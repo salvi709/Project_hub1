@@ -19,6 +19,7 @@ const FEATURES = [
     icon: FolderKanban,
     bg: '#EEE8FF',
     ink: '#6545C4',
+    accent: '#9272E8',
   },
   {
     title: 'Task Management',
@@ -27,6 +28,7 @@ const FEATURES = [
     icon: CheckSquare,
     bg: '#E2F0FF',
     ink: '#2A67A8',
+    accent: '#4D8CE8',
   },
   {
     title: 'Kanban Boards',
@@ -35,6 +37,7 @@ const FEATURES = [
     icon: Kanban,
     bg: '#DDF5E9',
     ink: '#277554',
+    accent: '#46A77C',
   },
   {
     title: 'GitHub Integration',
@@ -43,6 +46,7 @@ const FEATURES = [
     icon: GitBranch,
     bg: '#FFE8DC',
     ink: '#B35A30',
+    accent: '#E58A5E',
   },
   {
     title: 'Calendar & Deadlines',
@@ -51,6 +55,7 @@ const FEATURES = [
     icon: Calendar,
     bg: '#E2F0FF',
     ink: '#2A67A8',
+    accent: '#4D8CE8',
   },
   {
     title: 'Notes & Resources',
@@ -59,6 +64,7 @@ const FEATURES = [
     icon: FileText,
     bg: '#FFE8DC',
     ink: '#B35A30',
+    accent: '#E58A5E',
   },
   {
     title: 'Productivity Analytics',
@@ -67,6 +73,7 @@ const FEATURES = [
     icon: BarChart3,
     bg: '#DDF5E9',
     ink: '#277554',
+    accent: '#46A77C',
   },
   {
     title: 'Personal Workspace',
@@ -75,6 +82,7 @@ const FEATURES = [
     icon: LayoutDashboard,
     bg: '#EEE8FF',
     ink: '#6545C4',
+    accent: '#9272E8',
   },
 ];
 
@@ -103,12 +111,22 @@ export const LandingFeatures: React.FC = () => {
             const Icon = feature.icon;
             return (
               <SectionReveal key={feature.title} delay={Math.min(index * 0.03, 0.15)}>
-                <div className="group flex h-full flex-col rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-primary)]/55 p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ph-border-hover)] hover:bg-white hover:shadow-[var(--ph-shadow-md)]">
+                <div className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-primary)]/50 p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ph-border-hover)] hover:bg-white hover:shadow-[var(--ph-shadow-md)]">
                   <div
-                    className="flex h-10 w-10 items-center justify-center rounded-xl transition-transform duration-150 group-hover:scale-105"
-                    style={{ backgroundColor: feature.bg, color: feature.ink }}
-                  >
-                    <Icon className="h-5 w-5" />
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-1 opacity-80 transition-opacity group-hover:opacity-100"
+                    style={{ backgroundColor: feature.accent }}
+                  />
+                  <div className="flex items-center justify-between">
+                    <div
+                      className="flex h-10 w-10 items-center justify-center rounded-xl transition-transform duration-150 group-hover:scale-105"
+                      style={{ backgroundColor: feature.bg, color: feature.ink }}
+                    >
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="font-mono text-[11px] font-medium text-[var(--ph-text-muted)] tabular-nums">
+                      0{index + 1}
+                    </span>
                   </div>
                   <h3 className="mt-4 font-display text-[15px] font-semibold tracking-tight text-[var(--ph-text-primary)]">
                     {feature.title}

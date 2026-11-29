@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { BarChart3, Clock } from 'lucide-react';
 import { offsetISODate } from '../lib/date';
 import { PROJECT_STATUS_META, TASK_STATUS_META } from '../lib/statusMeta';
@@ -9,6 +9,7 @@ import { EmptyState } from '../components/ui/EmptyState';
 
 export const AnalyticsPage: React.FC = () => {
   const { projects, tasks, getProjectProgress } = useWorkspace();
+  const [hoveredDayIndex, setHoveredDayIndex] = useState<number | null>(null);
 
   const stats = useMemo(() => {
     const totalProjects = projects.length;
@@ -207,7 +208,17 @@ export const AnalyticsPage: React.FC = () => {
               <CardTitle>Weekly Productivity Window</CardTitle>
               <CardDescription>Completed vs. open tasks by scheduled due date</CardDescription>
             </div>
-            <BarChart3 className="h-4 w-4 text-[var(--ph-accent)]" />
+            <div className="flex items-center gap-3 text-[11px] text-[var(--ph-text-secondary)]">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--ph-accent)]" />
+                Done
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#B9D9FC]" />
+                Open
+              </span>
+              <BarChart3 className="h-4 w-4 text-[var(--ph-accent)]" />
+            </div>
           </CardHeader>
           <CardContent className="pt-5">
             {tasks.length === 0 ? (
@@ -218,23 +229,32 @@ export const AnalyticsPage: React.FC = () => {
               />
             ) : (
               <div className="grid grid-cols-7 gap-3 pt-2">
-                {stats.weeklySchedule.map((day) => {
+                {stats.weeklySchedule.map((day, index) => {
                   const doneH = Math.round((day.completed / maxWeekly) * 120);
                   const openH = Math.round((day.open / maxWeekly) * 120);
+                  const isHovered = hoveredDayIndex === index;
                   return (
-                    <div key={day.iso} className="flex flex-col items-center gap-2">
-                      <div className="flex h-36 w-full items-end justify-center gap-1.5 rounded-xl bg-[#FAF8FF] px-1.5 pb-2">
+                    <div
+                      key={day.iso}
+                      onMouseEnter={() => setHoveredDayIndex(index)}
+                      onMouseLeave={() => setHoveredDayIndex(null)}
+                      className="relative flex flex-col items-center gap-2"
+                    >
+                      {isHovered && (
+                        <div className="pointer-events-none absolute -top-9 z-10 whitespace-nowrap rounded-lg border border-[var(--ph-border)] bg-white px-2.5 py-1 text-[11px] font-medium text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-md)]">
+                          {day.completed} done · {day.open} open
+                        </div>
+                      )}
+                      <div className="flex h-36 w-full items-end justify-center gap-1.5 rounded-xl bg-[#FAF8FF] px-1.5 pb-2 transition-colors hover:bg-[var(--ph-bg-secondary)]">
                         <div
-                          title={`${day.completed} completed`}
-                          className="w-3.5 rounded-full bg-[var(--ph-accent)]"
+                          className="w-3.5 rounded-full bg-[var(--ph-accent)] transition-all duration-300 ease-out"
                           style={{
                             height: `${day.completed > 0 ? Math.max(12, doneH) : 6}px`,
                             opacity: day.completed > 0 ? 1 : 0.25,
                           }}
                         />
                         <div
-                          title={`${day.open} open`}
-                          className="w-3.5 rounded-full bg-[#B9D9FC]"
+                          className="w-3.5 rounded-full bg-[#B9D9FC] transition-all duration-300 ease-out"
                           style={{
                             height: `${day.open > 0 ? Math.max(12, openH) : 6}px`,
                             opacity: day.open > 0 ? 1 : 0.35,

@@ -146,9 +146,11 @@ export const GitHubPage: React.FC = () => {
         <Card className="lg:col-span-5">
           <CardHeader className="border-b border-[var(--ph-border)] pb-3">
             <div className="w-full space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <CardTitle>Repository Previews</CardTitle>
-                <Badge variant="accent">Sample data</Badge>
+                <span className="font-mono text-[11px] font-medium text-[var(--ph-text-muted)] tabular-nums">
+                  Sample previews · {filteredRepos.length}
+                </span>
               </div>
               <div className="relative">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ph-text-muted)]" />
@@ -314,7 +316,7 @@ export const GitHubPage: React.FC = () => {
                     {activeRepo.recentCommits.map((commit) => (
                       <div
                         key={commit.sha}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-[var(--ph-border)] bg-white px-3.5 py-2.5 text-xs"
+                        className="flex items-center justify-between gap-3 rounded-xl border border-[var(--ph-border)] bg-white px-3.5 py-2.5 text-xs transition-colors hover:border-[var(--ph-border-hover)] hover:bg-[#FAF8FF]"
                       >
                         <div className="flex min-w-0 items-center gap-2.5">
                           <GitCommit className="h-3.5 w-3.5 shrink-0 text-[var(--ph-accent)]" />

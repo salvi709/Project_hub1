@@ -1,9 +1,10 @@
 import React from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronLeft, ChevronRight, LogOut, Settings, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Layers, LogOut, Settings, X } from 'lucide-react';
 import { NAVIGATION_ITEMS, type NavSection } from '../../types/navigation';
 import { useAuth } from '../../features/auth/AuthContext';
+import { useWorkspace } from '../../features/workspace/WorkspaceContext';
 import { cn } from '../../lib/utils';
 import { BrandLogo } from '../ui/BrandLogo';
 import {
@@ -36,8 +37,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onCloseMobile,
 }) => {
   const { displayName, displayEmail, isPreviewMode, signOut } = useAuth();
+  const { projects, tasks } = useWorkspace();
   const navigate = useNavigate();
   const location = useLocation();
+
+  const activeProjectsCount = projects.filter((p) => p.status === 'active').length;
+  const openTasksCount = tasks.filter((t) => t.status !== 'completed').length;
 
   const initials = displayName
     .split(' ')
@@ -94,16 +99,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Workspace Card */}
         {!isCollapsed && (
           <div className="px-3.5 pb-2">
-            <div className="flex items-center justify-between rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] px-3 py-2">
-              <div className="min-w-0">
+            <div className="flex items-center gap-2.5 rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] px-3 py-2.5">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]">
+                <Layers className="h-4 w-4" />
+              </div>
+              <div className="min-w-0 flex-1">
                 <p className="truncate font-display text-xs font-semibold text-[var(--ph-text-primary)]">
                   Personal Workspace
                 </p>
-                <p className="truncate text-[11px] text-[var(--ph-text-secondary)]">
-                  {isPreviewMode ? 'Local Preview Mode' : 'Synced Workspace'}
+                <p className="truncate text-[11px] text-[var(--ph-text-secondary)] tabular-nums">
+                  {activeProjectsCount} active · {openTasksCount} open tasks
+                  {isPreviewMode ? '' : ' · Synced'}
                 </p>
               </div>
-              <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--ph-accent)]" />
             </div>
           </div>
         )}

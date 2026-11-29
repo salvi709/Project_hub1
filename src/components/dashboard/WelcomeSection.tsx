@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import {
   CheckCircle2,
   Clock,
@@ -46,6 +47,7 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
       label: 'Total Projects',
       value: totalProjects,
       sub: 'In workspace',
+      to: '/projects',
       icon: Layers,
       bg: '#EEE8FF',
       ink: '#6545C4',
@@ -54,6 +56,7 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
       label: 'Active Projects',
       value: activeProjects,
       sub: 'Currently running',
+      to: '/projects',
       icon: FolderKanban,
       bg: '#E2F0FF',
       ink: '#2A67A8',
@@ -62,6 +65,7 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
       label: 'Completed Tasks',
       value: completedTasks,
       sub: `${completionPct}% done`,
+      to: '/tasks',
       icon: CheckCircle2,
       bg: '#DDF5E9',
       ink: '#277554',
@@ -70,6 +74,7 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
       label: 'Pending Tasks',
       value: pendingTasks,
       sub: dueTodayCount > 0 ? `${dueTodayCount} due today` : 'All caught up',
+      to: '/tasks',
       icon: Clock,
       bg: '#FFE8DC',
       ink: '#B35A30',
@@ -112,16 +117,17 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
       </div>
 
       {/* Compact Balanced Overview Strip */}
-      <div className="mt-6 grid grid-cols-2 gap-3 rounded-xl border border-[var(--ph-border)] bg-white/85 p-3 backdrop-blur-sm sm:grid-cols-4 sm:divide-x sm:divide-[var(--ph-border)] sm:gap-0 sm:p-0">
+      <div className="mt-6 grid grid-cols-2 gap-3 rounded-xl border border-[var(--ph-border)] bg-white/90 p-3 backdrop-blur-sm sm:grid-cols-4 sm:divide-x sm:divide-[var(--ph-border)] sm:gap-0 sm:p-0">
         {overviewItems.map((item) => {
           const Icon = item.icon;
           return (
-            <div
+            <Link
               key={item.label}
-              className="flex items-center gap-3 rounded-lg px-2 py-1.5 sm:rounded-none sm:px-4 sm:py-3.5"
+              to={item.to}
+              className="group flex items-center gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-[var(--ph-bg-hover)]/75 sm:rounded-none sm:first:rounded-l-xl sm:last:rounded-r-xl sm:px-4 sm:py-3.5"
             >
               <div
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-transform duration-150 group-hover:scale-105"
                 style={{ backgroundColor: item.bg, color: item.ink }}
               >
                 <Icon className="h-4 w-4" />
@@ -139,7 +145,7 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
                   </span>
                 </div>
               </div>
-            </div>
+            </Link>
           );
         })}
       </div>

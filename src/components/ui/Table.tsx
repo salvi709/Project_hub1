@@ -5,7 +5,7 @@ export const Table = React.forwardRef<
   HTMLTableElement,
   React.TableHTMLAttributes<HTMLTableElement>
 >(({ className, ...props }, ref) => (
-  <div className="w-full overflow-x-auto">
+  <div className="w-full overflow-x-auto rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)] shadow-[var(--ph-shadow-sm)]">
     <table ref={ref} className={cn('w-full border-collapse text-left text-sm', className)} {...props} />
   </div>
 ));
@@ -17,7 +17,7 @@ export const TableHeader = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <thead
     ref={ref}
-    className={cn('border-b border-[var(--ph-border)] bg-[var(--ph-bg-secondary)]/60', className)}
+    className={cn('border-b border-[var(--ph-border)] bg-[#FAF8FF]', className)}
     {...props}
   />
 ));

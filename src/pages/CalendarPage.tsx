@@ -274,9 +274,9 @@ export const CalendarPage: React.FC = () => {
                       onClick={() => setSelectedISO(cell.iso)}
                       className={`min-h-[94px] p-2 text-left transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-[var(--ph-lavender-soft)]/70'
+                          ? 'bg-[var(--ph-lavender-soft)]/70 ring-1 ring-inset ring-[var(--ph-accent)]'
                           : 'bg-white hover:bg-[#FAF8FF]'
-                      } ${!cell.inMonth && 'opacity-40'}`}
+                      } ${!cell.inMonth ? 'opacity-40' : ''}`}
                     >
                       <div className="flex items-center justify-between">
                         <span
@@ -340,7 +340,9 @@ export const CalendarPage: React.FC = () => {
                     key={day.iso}
                     onClick={() => setSelectedISO(day.iso)}
                     className={`min-h-[280px] p-3 transition-colors cursor-pointer ${
-                      isSelected ? 'bg-[var(--ph-lavender-soft)]/50' : 'hover:bg-[#FAF8FF]'
+                      isSelected
+                        ? 'bg-[var(--ph-lavender-soft)]/50 ring-1 ring-inset ring-[var(--ph-accent)]'
+                        : 'hover:bg-[#FAF8FF]'
                     }`}
                   >
                     <div className="flex items-center justify-between border-b border-[var(--ph-border)] pb-2">
@@ -401,7 +403,7 @@ export const CalendarPage: React.FC = () => {
                       <Link
                         key={p.id}
                         to={`/projects/${p.id}`}
-                        className="flex items-center justify-between rounded-xl border border-[var(--ph-border)] p-3.5 hover:border-[var(--ph-border-hover)]"
+                        className="flex items-center justify-between rounded-xl border border-[var(--ph-border)] p-3.5 transition-colors hover:border-[var(--ph-border-hover)] hover:bg-[#FAF8FF]"
                       >
                         <div className="flex items-center gap-3">
                           <div
@@ -429,7 +431,7 @@ export const CalendarPage: React.FC = () => {
                   {selectedDayEvents.tasks.map((t) => (
                     <div
                       key={t.id}
-                      className="flex items-center justify-between rounded-xl border border-[var(--ph-border)] p-3.5"
+                      className="flex items-center justify-between rounded-xl border border-[var(--ph-border)] p-3.5 transition-colors hover:border-[var(--ph-border-hover)] hover:bg-[#FAF8FF]"
                     >
                       <div>
                         <p className="font-display text-sm font-semibold text-[var(--ph-text-primary)]">

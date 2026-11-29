@@ -3,9 +3,12 @@ import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
   Calendar,
+  CheckCircle2,
+  Clock,
   Edit3,
   FolderKanban,
   GitBranch,
+  Layers,
   LayoutGrid,
   List,
   MoreHorizontal,
@@ -140,29 +143,57 @@ export const ProjectsPage: React.FC = () => {
 
         {/* Compact Summary Row */}
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="rounded-xl border border-[var(--ph-border)] bg-white/85 px-4 py-2.5">
-            <p className="text-[11px] font-medium text-[var(--ph-text-secondary)]">Total Projects</p>
-            <p className="mt-0.5 font-display text-lg font-bold text-[var(--ph-text-primary)] tabular-nums">
-              {summary.total}
-            </p>
+          <div className="flex items-center gap-3 rounded-xl border border-[var(--ph-border)] bg-white/90 px-4 py-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EEE8FF] text-[#6545C4]">
+              <Layers className="h-4 w-4" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium text-[var(--ph-text-secondary)] truncate">
+                Total Projects
+              </p>
+              <p className="font-display text-lg font-bold text-[var(--ph-text-primary)] tabular-nums">
+                {summary.total}
+              </p>
+            </div>
           </div>
-          <div className="rounded-xl border border-[var(--ph-border)] bg-white/85 px-4 py-2.5">
-            <p className="text-[11px] font-medium text-[var(--ph-text-secondary)]">Active</p>
-            <p className="mt-0.5 font-display text-lg font-bold text-[var(--ph-lavender-ink)] tabular-nums">
-              {summary.active}
-            </p>
+          <div className="flex items-center gap-3 rounded-xl border border-[var(--ph-border)] bg-white/90 px-4 py-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E2F0FF] text-[#2A67A8]">
+              <FolderKanban className="h-4 w-4" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium text-[var(--ph-text-secondary)] truncate">
+                Active
+              </p>
+              <p className="font-display text-lg font-bold text-[var(--ph-text-primary)] tabular-nums">
+                {summary.active}
+              </p>
+            </div>
           </div>
-          <div className="rounded-xl border border-[var(--ph-border)] bg-white/85 px-4 py-2.5">
-            <p className="text-[11px] font-medium text-[var(--ph-text-secondary)]">Completed</p>
-            <p className="mt-0.5 font-display text-lg font-bold text-[var(--ph-mint-ink)] tabular-nums">
-              {summary.completed}
-            </p>
+          <div className="flex items-center gap-3 rounded-xl border border-[var(--ph-border)] bg-white/90 px-4 py-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#DDF5E9] text-[#277554]">
+              <CheckCircle2 className="h-4 w-4" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium text-[var(--ph-text-secondary)] truncate">
+                Completed
+              </p>
+              <p className="font-display text-lg font-bold text-[var(--ph-text-primary)] tabular-nums">
+                {summary.completed}
+              </p>
+            </div>
           </div>
-          <div className="rounded-xl border border-[var(--ph-border)] bg-white/85 px-4 py-2.5">
-            <p className="text-[11px] font-medium text-[var(--ph-text-secondary)]">Overdue</p>
-            <p className="mt-0.5 font-display text-lg font-bold text-[var(--ph-peach-ink)] tabular-nums">
-              {summary.overdue}
-            </p>
+          <div className="flex items-center gap-3 rounded-xl border border-[var(--ph-border)] bg-white/90 px-4 py-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFE8DC] text-[#B35A30]">
+              <Clock className="h-4 w-4" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium text-[var(--ph-text-secondary)] truncate">
+                Overdue
+              </p>
+              <p className="font-display text-lg font-bold text-[var(--ph-text-primary)] tabular-nums">
+                {summary.overdue}
+              </p>
+            </div>
           </div>
         </div>
       </section>

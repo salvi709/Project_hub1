@@ -3,12 +3,16 @@ import { Link } from 'react-router-dom';
 import {
   Calendar,
   Check,
+  CheckCircle2,
   CheckSquare,
   ChevronDown,
   ChevronRight,
+  Circle,
+  Clock,
   Edit3,
   Kanban,
   List,
+  PauseCircle,
   Plus,
   Search,
   Trash2,
@@ -41,7 +45,7 @@ const COLUMNS: {
   surfaceBg: string;
   headerBg: string;
   headerInk: string;
-  dotColor: string;
+  Icon: React.ComponentType<{ className?: string }>;
 }[] = [
   {
     status: 'todo',
@@ -49,7 +53,7 @@ const COLUMNS: {
     surfaceBg: '#F8F6FF',
     headerBg: '#EEE8FF',
     headerInk: '#6545C4',
-    dotColor: '#9272E8',
+    Icon: Circle,
   },
   {
     status: 'in_progress',
@@ -57,7 +61,7 @@ const COLUMNS: {
     surfaceBg: '#F4F9FF',
     headerBg: '#E2F0FF',
     headerInk: '#2A67A8',
-    dotColor: '#4D8CE8',
+    Icon: Clock,
   },
   {
     status: 'completed',
@@ -65,7 +69,7 @@ const COLUMNS: {
     surfaceBg: '#F3FBF7',
     headerBg: '#DDF5E9',
     headerInk: '#277554',
-    dotColor: '#46A77C',
+    Icon: CheckCircle2,
   },
   {
     status: 'on_hold',
@@ -73,7 +77,7 @@ const COLUMNS: {
     surfaceBg: '#FFF8F4',
     headerBg: '#FFE8DC',
     headerInk: '#B35A30',
-    dotColor: '#E5A34D',
+    Icon: PauseCircle,
   },
 ];
 
@@ -272,17 +276,9 @@ export const TasksPage: React.FC = () => {
                   className="mb-3 flex items-center justify-between rounded-xl px-3 py-2"
                   style={{ backgroundColor: col.headerBg }}
                 >
-                  <div className="flex items-center gap-2">
-                    <span
-                      className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: col.dotColor }}
-                    />
-                    <h3
-                      className="font-display text-xs font-bold"
-                      style={{ color: col.headerInk }}
-                    >
-                      {col.title}
-                    </h3>
+                  <div className="flex items-center gap-2" style={{ color: col.headerInk }}>
+                    <col.Icon className="h-3.5 w-3.5 shrink-0" />
+                    <h3 className="font-display text-xs font-bold">{col.title}</h3>
                     <span className="rounded-md bg-white/85 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--ph-text-primary)] tabular-nums">
                       {columnTasks.length}
                     </span>
@@ -298,6 +294,11 @@ export const TasksPage: React.FC = () => {
                 </div>
 
                 <div className="flex-1 space-y-3">
+                  {columnTasks.length === 0 && (
+                    <div className="rounded-xl border border-dashed border-[var(--ph-border)] bg-white/45 px-3 py-6 text-center text-[11px] text-[var(--ph-text-muted)]">
+                      No tasks in {col.title}
+                    </div>
+                  )}
                   {columnTasks.map((task) => {
                     const project = getProjectById(task.projectId);
                     const visual = project
@@ -380,7 +381,7 @@ export const TasksPage: React.FC = () => {
 
                             <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-[var(--ph-bg-secondary)]">
                               <div
-                                className="h-full rounded-full bg-[var(--ph-accent)] transition-all"
+                                className="h-full rounded-full bg-[var(--ph-accent)] transition-all duration-300 ease-out"
                                 style={{
                                   width: `${Math.round(
                                     (doneSubtasks / task.subtasks.length) * 100

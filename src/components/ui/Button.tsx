@@ -4,12 +4,12 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../../lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-md text-sm font-medium transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ph-bg-primary)] disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg text-sm font-medium transition-all duration-150 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ph-bg-primary)] disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
   {
     variants: {
       variant: {
         primary:
-          'bg-[var(--ph-accent)] text-[var(--ph-accent-foreground)] hover:bg-[var(--ph-accent-hover)] font-medium shadow-[var(--ph-shadow-sm)]',
+          'bg-[var(--ph-accent)] text-[var(--ph-accent-foreground)] hover:bg-[var(--ph-accent-hover)] font-medium shadow-[var(--ph-shadow-sm)] hover:shadow-[var(--ph-shadow-md)]',
         secondary:
           'bg-[var(--ph-bg-secondary)] text-[var(--ph-text-primary)] border border-[var(--ph-border)] hover:border-[var(--ph-border-hover)] hover:bg-[var(--ph-bg-hover)]',
         outline:

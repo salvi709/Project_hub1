@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
@@ -18,13 +18,6 @@ interface LandingHeroProps {
   getStartedPath: string;
 }
 
-const PREVIEW_METRICS = [
-  { label: 'Projects', value: '4', icon: Layers, bg: '#EEE8FF', ink: '#6545C4' },
-  { label: 'Active', value: '2', icon: FolderKanban, bg: '#E2F0FF', ink: '#2A67A8' },
-  { label: 'Completed', value: '12', icon: CheckCircle2, bg: '#DDF5E9', ink: '#277554' },
-  { label: 'Upcoming', value: '5', icon: Clock, bg: '#FFE8DC', ink: '#B35A30' },
-];
-
 const PREVIEW_PROJECTS = [
   {
     name: 'ProjectHub Core',
@@ -32,8 +25,6 @@ const PREVIEW_PROJECTS = [
     progress: 74,
     tasksLabel: '6/8 tasks',
     repo: 'project_hub',
-    softBg: '#EEE8FF',
-    ink: '#6545C4',
     bar: '#9272E8',
   },
   {
@@ -42,14 +33,13 @@ const PREVIEW_PROJECTS = [
     progress: 52,
     tasksLabel: '4/7 tasks',
     repo: 'edge-gateway',
-    softBg: '#E2F0FF',
-    ink: '#2A67A8',
     bar: '#4D8CE8',
   },
 ];
 
-const PREVIEW_TODAY_TASKS = [
+const INITIAL_TODAY_TASKS = [
   {
+    id: 'hero-t1',
     title: 'Finalize milestone timeline',
     project: 'ProjectHub Core',
     priority: 'High',
@@ -57,6 +47,7 @@ const PREVIEW_TODAY_TASKS = [
     done: false,
   },
   {
+    id: 'hero-t2',
     title: 'Review API gateway rate limits',
     project: 'Edge API Gateway',
     priority: 'Urgent',
@@ -64,6 +55,7 @@ const PREVIEW_TODAY_TASKS = [
     done: false,
   },
   {
+    id: 'hero-t3',
     title: 'Ship release checklist notes',
     project: 'Design System',
     priority: 'Medium',
@@ -72,7 +64,46 @@ const PREVIEW_TODAY_TASKS = [
   },
 ];
 
+const CAPSULE_DAYS = [
+  { day: 'Mon', done: 26, open: 18 },
+  { day: 'Tue', done: 34, open: 14 },
+  { day: 'Wed', done: 22, open: 26 },
+  { day: 'Thu', done: 38, open: 12 },
+  { day: 'Fri', done: 30, open: 16 },
+];
+
 export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
+  const [previewTasks, setPreviewTasks] = useState(INITIAL_TODAY_TASKS);
+
+  const togglePreviewTask = (id: string) => {
+    setPreviewTasks((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t))
+    );
+  };
+
+  const completedDelta =
+    previewTasks.filter((t) => t.done).length -
+    INITIAL_TODAY_TASKS.filter((t) => t.done).length;
+
+  const previewMetrics = [
+    { label: 'Projects', value: 4, icon: Layers, bg: '#EEE8FF', ink: '#6545C4' },
+    { label: 'Active', value: 2, icon: FolderKanban, bg: '#E2F0FF', ink: '#2A67A8' },
+    {
+      label: 'Completed',
+      value: 12 + completedDelta,
+      icon: CheckCircle2,
+      bg: '#DDF5E9',
+      ink: '#277554',
+    },
+    {
+      label: 'Upcoming',
+      value: 5 - completedDelta,
+      icon: Clock,
+      bg: '#FFE8DC',
+      ink: '#B35A30',
+    },
+  ];
+
   const handleExploreFeatures = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const target = document.getElementById('features');
     if (target) {
@@ -86,7 +117,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
       id="top"
       className="relative overflow-hidden border-b border-[var(--ph-border)] bg-[linear-gradient(155deg,#EEE8FF_0%,#F7F5FF_48%,#FFE8DC_100%)] pt-12 pb-16 sm:pt-16 sm:pb-24"
     >
-      {/* Subtle geometric background accents */}
+      {/* Subtle atmospheric accents */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 right-[-8%] h-80 w-80 rounded-full bg-[#E2F0FF]/55 blur-3xl"
@@ -140,7 +171,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
           </div>
         </motion.div>
 
-        {/* Faithful Product Dashboard Preview */}
+        {/* Interactive Product Dashboard Preview */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -159,7 +190,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                 ProjectHub · Sample workspace preview
               </span>
               <span className="text-[11px] font-medium text-[var(--ph-accent-text)]">
-                Illustrative data
+                Try clicking a task
               </span>
             </div>
 
@@ -191,8 +222,29 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                     )}
                   </div>
                 </div>
-                <div className="rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] p-3 text-[11px] text-[var(--ph-text-secondary)]">
-                  Projects, tasks, calendar &amp; GitHub synced in one place.
+
+                {/* Mini 5-day Cadence Strip */}
+                <div className="rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] p-3">
+                  <p className="text-[10px] font-semibold text-[var(--ph-text-secondary)]">
+                    Weekly Cadence
+                  </p>
+                  <div className="mt-2 grid grid-cols-5 gap-1.5">
+                    {CAPSULE_DAYS.map((d) => (
+                      <div key={d.day} className="flex flex-col items-center gap-1">
+                        <div className="flex h-11 w-full items-end justify-center gap-0.5 rounded-md bg-white p-1">
+                          <div
+                            className="w-1.5 rounded-full bg-[var(--ph-accent)]"
+                            style={{ height: `${d.done}px` }}
+                          />
+                          <div
+                            className="w-1.5 rounded-full bg-[#B9D9FC]"
+                            style={{ height: `${d.open}px` }}
+                          />
+                        </div>
+                        <span className="text-[9px] text-[var(--ph-text-muted)]">{d.day}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
 
@@ -200,7 +252,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
               <div className="space-y-4 p-4 sm:p-5 md:col-span-9">
                 {/* Compact Metrics Strip */}
                 <div className="grid grid-cols-2 gap-2.5 rounded-xl border border-[var(--ph-border)] bg-white p-2.5 sm:grid-cols-4">
-                  {PREVIEW_METRICS.map((m) => {
+                  {previewMetrics.map((m) => {
                     const Icon = m.icon;
                     return (
                       <div key={m.label} className="flex items-center gap-2.5 rounded-lg px-2 py-1">
@@ -274,26 +326,28 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                     </div>
                   </div>
 
-                  {/* Today's Priorities */}
+                  {/* Interactive Today's Priorities */}
                   <div className="rounded-xl border border-[var(--ph-border)] bg-white p-4 lg:col-span-5">
                     <div className="flex items-center justify-between border-b border-[var(--ph-border)] pb-2.5">
                       <span className="font-display text-xs font-bold text-[var(--ph-text-primary)]">
                         Today&apos;s Priorities
                       </span>
-                      <span className="text-[11px] font-medium text-[var(--ph-accent-text)]">
-                        3 tasks
+                      <span className="text-[11px] font-medium text-[var(--ph-accent-text)] tabular-nums">
+                        {previewTasks.filter((t) => !t.done).length} remaining
                       </span>
                     </div>
                     <div className="mt-3 space-y-2">
-                      {PREVIEW_TODAY_TASKS.map((task) => (
-                        <div
-                          key={task.title}
-                          className="flex items-center justify-between gap-2.5 rounded-lg p-2.5"
+                      {previewTasks.map((task) => (
+                        <button
+                          key={task.id}
+                          type="button"
+                          onClick={() => togglePreviewTask(task.id)}
+                          className="flex w-full items-center justify-between gap-2.5 rounded-lg p-2.5 text-left transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
                           style={{ backgroundColor: task.bg }}
                         >
                           <div className="flex min-w-0 items-center gap-2.5">
                             <span
-                              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
+                              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
                                 task.done
                                   ? 'border-[var(--ph-accent)] bg-[var(--ph-accent)] text-white'
                                   : 'border-[#29243A]/20 bg-white'
@@ -319,7 +373,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                           <span className="shrink-0 font-mono text-[10px] font-medium text-[var(--ph-text-secondary)]">
                             {task.priority}
                           </span>
-                        </div>
+                        </button>
                       ))}
                     </div>
                   </div>

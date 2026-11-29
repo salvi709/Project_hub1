@@ -268,6 +268,23 @@ export const NotesPage: React.FC = () => {
             />
           ) : (
             <form onSubmit={handleSave} className="space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ph-border)] pb-3 text-xs">
+                <div className="flex items-center gap-2">
+                  <span className="font-display font-semibold text-[var(--ph-text-primary)]">
+                    {activeNote ? 'Active Note' : 'New Draft'}
+                  </span>
+                  <span className="text-[var(--ph-text-muted)]">·</span>
+                  <span className="text-[var(--ph-text-secondary)]">
+                    {activeNote
+                      ? `Updated ${formatShortDate(activeNote.updatedAt)}`
+                      : 'Not saved yet'}
+                  </span>
+                </div>
+                <span className="font-mono text-[11px] text-[var(--ph-text-muted)] tabular-nums">
+                  {content.trim() ? content.trim().split(/\s+/).length : 0} words
+                </span>
+              </div>
+
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex-1">
                   <Input
