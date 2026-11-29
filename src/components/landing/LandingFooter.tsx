@@ -29,7 +29,7 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({
           <div className="lg:col-span-5">
             <BrandLogo />
             <p className="mt-3 max-w-xs text-xs leading-relaxed text-[var(--ph-text-secondary)]">
-              Your projects, plans and progress — all in one workspace.
+              Your projects, tasks, code links, and deadlines — unified in one calm workspace.
             </p>
           </div>
 
@@ -41,11 +41,11 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({
             <ul className="mt-3.5 space-y-2.5 text-xs">
               <li>
                 <a
-                  href="#features"
-                  onClick={(e) => scrollToSection(e, 'features')}
+                  href="#capabilities"
+                  onClick={(e) => scrollToSection(e, 'capabilities')}
                   className="text-[var(--ph-text-secondary)] transition-colors hover:text-[var(--ph-text-primary)]"
                 >
-                  Features
+                  Capabilities
                 </a>
               </li>
               <li>
@@ -78,25 +78,34 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({
           {/* Resources Column */}
           <div className="lg:col-span-2">
             <p className="text-[11px] font-semibold tracking-wider text-[var(--ph-text-muted)]">
-              RESOURCES
+              EXPLORE
             </p>
             <ul className="mt-3.5 space-y-2.5 text-xs">
               <li>
                 <a
-                  href="#how-it-works"
-                  onClick={(e) => scrollToSection(e, 'how-it-works')}
+                  href="#platform"
+                  onClick={(e) => scrollToSection(e, 'platform')}
                   className="text-[var(--ph-text-secondary)] transition-colors hover:text-[var(--ph-text-primary)]"
                 >
-                  How It Works
+                  Platform Preview
                 </a>
               </li>
               <li>
                 <a
-                  href="#about"
-                  onClick={(e) => scrollToSection(e, 'about')}
+                  href="#workflow"
+                  onClick={(e) => scrollToSection(e, 'workflow')}
                   className="text-[var(--ph-text-secondary)] transition-colors hover:text-[var(--ph-text-primary)]"
                 >
-                  About ProjectHub
+                  Workflow
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#architecture"
+                  onClick={(e) => scrollToSection(e, 'architecture')}
+                  className="text-[var(--ph-text-secondary)] transition-colors hover:text-[var(--ph-text-primary)]"
+                >
+                  Architecture
                 </a>
               </li>
             </ul>
@@ -121,7 +130,7 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({
                   to={getStartedPath}
                   className="font-medium text-[var(--ph-accent-text)] transition-colors hover:text-[var(--ph-accent-hover)]"
                 >
-                  Get Started
+                  {isAuthenticated ? 'Open Workspace' : 'Get Started'}
                 </Link>
               </li>
             </ul>
@@ -130,10 +139,8 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({
 
         {/* Bottom Bar */}
         <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[var(--ph-border)] pt-6 text-xs text-[var(--ph-text-muted)] sm:flex-row sm:items-center">
-          <p>
-            &copy; {currentYear} ProjectHub. All rights reserved.
-          </p>
-          <p>Designed for calm, focused personal project management.</p>
+          <p>&copy; {currentYear} ProjectHub. All rights reserved.</p>
+          <p>Fresh Lavender workspace for personal project management.</p>
         </div>
       </div>
     </footer>

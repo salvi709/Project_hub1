@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight,
   Calendar,
@@ -9,7 +9,9 @@ import {
   Clock,
   FolderKanban,
   GitBranch,
+  Kanban,
   Layers,
+  LayoutDashboard,
 } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { PH_EASE } from '../ui/MotionPrimitives';
@@ -18,22 +20,33 @@ interface LandingHeroProps {
   getStartedPath: string;
 }
 
+type HeroOsView = 'overview' | 'kanban' | 'schedule';
+
+const OS_VIEWS: { id: HeroOsView; label: string; icon: React.ComponentType<{ className?: string }> }[] =
+  [
+    { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+    { id: 'kanban', label: 'Kanban', icon: Kanban },
+    { id: 'schedule', label: 'Schedule', icon: Calendar },
+  ];
+
 const PREVIEW_PROJECTS = [
   {
     name: 'ProjectHub Core',
     category: 'Product · High priority',
-    progress: 74,
-    tasksLabel: '6/8 tasks',
+    progress: 78,
+    tasksLabel: '7/9 tasks',
     repo: 'project_hub',
     bar: '#9272E8',
+    soft: '#EEE8FF',
   },
   {
     name: 'Edge API Gateway',
     category: 'Backend · Urgent',
-    progress: 52,
+    progress: 54,
     tasksLabel: '4/7 tasks',
     repo: 'edge-gateway',
     bar: '#4D8CE8',
+    soft: '#E2F0FF',
   },
 ];
 
@@ -64,20 +77,60 @@ const INITIAL_TODAY_TASKS = [
   },
 ];
 
+const INITIAL_BOARD_TASKS: {
+  id: string;
+  title: string;
+  project: string;
+  stage: 'todo' | 'in_progress' | 'completed';
+}[] = [
+  { id: 'b1', title: 'Document Supabase RLS rules', project: 'ProjectHub Core', stage: 'todo' },
+  { id: 'b2', title: 'Verify webhook retry backoff', project: 'Edge API Gateway', stage: 'todo' },
+  {
+    id: 'b3',
+    title: 'Polish weekly productivity chart',
+    project: 'ProjectHub Core',
+    stage: 'in_progress',
+  },
+  { id: 'b4', title: 'Sync GitHub branch metadata', project: 'Edge API Gateway', stage: 'in_progress' },
+  { id: 'b5', title: 'Lock Fresh Lavender color tokens', project: 'Design System', stage: 'completed' },
+];
+
 const CAPSULE_DAYS = [
-  { day: 'Mon', done: 26, open: 18 },
-  { day: 'Tue', done: 34, open: 14 },
-  { day: 'Wed', done: 22, open: 26 },
-  { day: 'Thu', done: 38, open: 12 },
-  { day: 'Fri', done: 30, open: 16 },
+  { day: 'Mon', done: 24, open: 16 },
+  { day: 'Tue', done: 32, open: 12 },
+  { day: 'Wed', done: 20, open: 24 },
+  { day: 'Thu', done: 36, open: 10 },
+  { day: 'Fri', done: 28, open: 14 },
+];
+
+const SCHEDULE_ITEMS = [
+  { date: 'Today', title: 'Finalize milestone timeline', project: 'ProjectHub Core', kind: 'Task', tint: '#EEE8FF', ink: '#6545C4' },
+  { date: 'Tomorrow', title: 'Edge API Gateway beta milestone', project: 'Release 1.4', kind: 'Milestone', tint: '#DDF5E9', ink: '#277554' },
+  { date: 'Thu', title: 'Architecture notes & spec review', project: 'Design System', kind: 'Note', tint: '#FFE8DC', ink: '#B35A30' },
+  { date: 'Fri', title: 'Repository branch cleanup', project: 'salvi709/project_hub', kind: 'GitHub', tint: '#E2F0FF', ink: '#2A67A8' },
 ];
 
 export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
+  const [osView, setOsView] = useState<HeroOsView>('overview');
   const [previewTasks, setPreviewTasks] = useState(INITIAL_TODAY_TASKS);
+  const [boardTasks, setBoardTasks] = useState(INITIAL_BOARD_TASKS);
 
   const togglePreviewTask = (id: string) => {
-    setPreviewTasks((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t))
+    setPreviewTasks((prev) => prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
+  };
+
+  const advanceBoardTask = (id: string) => {
+    setBoardTasks((prev) =>
+      prev.map((item) => {
+        if (item.id !== id) return item;
+        const nextStage =
+          item.stage === 'todo'
+            ? 'in_progress'
+            : item.stage === 'in_progress'
+              ? 'completed'
+              : 'todo';
+        return { ...item, stage: nextStage };
+      })
     );
   };
 
@@ -104,8 +157,8 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
     },
   ];
 
-  const handleExploreFeatures = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const target = document.getElementById('features');
+  const handleExplorePlatform = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const target = document.getElementById('platform');
     if (target) {
       e.preventDefault();
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -117,14 +170,16 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
       id="top"
       className="relative overflow-hidden border-b border-[var(--ph-border)] bg-[linear-gradient(155deg,#EEE8FF_0%,#F7F5FF_48%,#FFE8DC_100%)] pt-12 pb-16 sm:pt-16 sm:pb-24"
     >
-      {/* Subtle atmospheric accents */}
+      {/* Subtle architectural hairline grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[-8%] h-80 w-80 rounded-full bg-[#E2F0FF]/55 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-[-6%] h-72 w-72 rounded-full bg-[#EEE8FF]/70 blur-3xl"
+        className="pointer-events-none absolute inset-0 opacity-[0.35]"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(146, 114, 232, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(146, 114, 232, 0.08) 1px, transparent 1px)',
+          backgroundSize: '44px 44px',
+          maskImage: 'radial-gradient(ellipse 80% 70% at 50% 25%, #000 45%, transparent 100%)',
+        }}
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -136,23 +191,23 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
           className="mx-auto max-w-3xl text-center"
         >
           <p className="text-sm font-medium text-[var(--ph-accent-text)]">
-            One workspace for everything you&apos;re building.
+            Personal project operating system
           </p>
 
           <h1
             className="mt-3 font-display font-bold tracking-tight text-[var(--ph-text-primary)]"
-            style={{ fontSize: 'clamp(2.25rem, 4.4vw, 3.65rem)', lineHeight: 1.08 }}
+            style={{ fontSize: 'clamp(2.35rem, 4.5vw, 3.75rem)', lineHeight: 1.07 }}
           >
-            Your projects. Your plans. One organized workspace.
+            Your projects, tasks, and code in one calm operating system.
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--ph-text-secondary)] sm:text-[17px]">
-            Everything you need to manage projects, organize tasks, track progress and stay on top
-            of your work — all in one place.
+            Plan deliverables, move work across Kanban stages, link GitHub repositories, and stay
+            ahead of every deadline from a single organized workspace.
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button asChild size="lg" className="h-11 px-6 text-sm w-full sm:w-auto">
+            <Button asChild size="lg" className="h-11 w-full px-6 text-sm sm:w-auto">
               <Link to={getStartedPath}>
                 <span>Get Started</span>
                 <ArrowRight className="h-4 w-4" />
@@ -162,35 +217,78 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
               asChild
               variant="outline"
               size="lg"
-              className="h-11 bg-white/90 px-6 text-sm w-full sm:w-auto hover:bg-white"
+              className="h-11 w-full bg-white/90 px-6 text-sm hover:bg-white sm:w-auto"
             >
-              <a href="#features" onClick={handleExploreFeatures}>
-                Explore Features
+              <a href="#platform" onClick={handleExplorePlatform}>
+                Explore the OS
               </a>
             </Button>
           </div>
         </motion.div>
 
-        {/* Interactive Product Dashboard Preview */}
+        {/* Interactive ProjectHub OS Deck */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.28, delay: 0.08, ease: PH_EASE }}
           className="mx-auto mt-12 max-w-5xl"
         >
-          <div className="overflow-hidden rounded-2xl border border-[var(--ph-border)] bg-white shadow-[0_20px_50px_rgba(41,36,58,0.08),0_4px_16px_rgba(146,114,232,0.08)]">
-            {/* Browser Top Chrome */}
-            <div className="flex items-center justify-between border-b border-[var(--ph-border)] bg-[#FAF8FF] px-4 py-2.5">
-              <div className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#E47777]/65" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#E5A34D]/65" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#46A77C]/65" />
+          <div className="overflow-hidden rounded-2xl border border-[var(--ph-border)] bg-white shadow-[0_22px_54px_rgba(41,36,58,0.08),0_4px_16px_rgba(146,114,232,0.08)]">
+            {/* OS Window Chrome with Interactive Mode Switcher */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--ph-border)] bg-[#FAF8FF] px-4 py-2.5">
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-[11px] font-medium text-[var(--ph-text-primary)]">
+                  ProjectHub OS
+                </span>
+                <span className="hidden sm:inline text-[var(--ph-text-muted)]">/</span>
+                <span className="hidden sm:inline text-[11px] text-[var(--ph-text-muted)]">
+                  Interactive sample workspace
+                </span>
               </div>
-              <span className="font-mono text-[11px] text-[var(--ph-text-muted)]">
-                ProjectHub · Sample workspace preview
-              </span>
-              <span className="text-[11px] font-medium text-[var(--ph-accent-text)]">
-                Try clicking a task
+
+              <div
+                role="tablist"
+                aria-label="Hero workspace view mode"
+                className="inline-flex items-center rounded-lg border border-[var(--ph-border)] bg-[var(--ph-bg-secondary)] p-0.5"
+              >
+                {OS_VIEWS.map((view) => {
+                  const Icon = view.icon;
+                  const active = osView === view.id;
+                  return (
+                    <button
+                      key={view.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setOsView(view.id)}
+                      className={`relative inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                        active
+                          ? 'text-[var(--ph-text-primary)]'
+                          : 'text-[var(--ph-text-secondary)] hover:text-[var(--ph-text-primary)]'
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="hero-os-tab"
+                          transition={{ duration: 0.18, ease: PH_EASE }}
+                          className="absolute inset-0 rounded-md bg-white shadow-[var(--ph-shadow-sm)]"
+                        />
+                      )}
+                      <span className="relative z-10 inline-flex items-center gap-1.5">
+                        <Icon className="h-3 w-3 text-[var(--ph-accent-text)]" />
+                        {view.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <span className="hidden md:inline text-[11px] font-medium text-[var(--ph-accent-text)]">
+                {osView === 'overview'
+                  ? 'Click a task to check it off'
+                  : osView === 'kanban'
+                    ? 'Click a card to advance stage'
+                    : 'Weekly deadline timeline'}
               </span>
             </div>
 
@@ -199,27 +297,42 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
               {/* Mini Sidebar */}
               <div className="hidden border-r border-[var(--ph-border)] bg-white p-4 md:col-span-3 md:flex md:flex-col md:justify-between">
                 <div className="space-y-4">
-                  <div className="rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] px-3 py-2">
+                  <div className="rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] px-3 py-2.5">
                     <p className="font-display text-xs font-semibold text-[var(--ph-text-primary)]">
                       Personal Workspace
                     </p>
-                    <p className="text-[11px] text-[var(--ph-text-muted)]">Sample preview</p>
+                    <p className="text-[11px] text-[var(--ph-text-muted)]">
+                      2 active · 12 completed
+                    </p>
                   </div>
                   <div className="space-y-1 text-xs">
-                    {['Overview', 'My Projects', 'Tasks', 'Calendar', 'GitHub', 'Notes'].map(
-                      (item, idx) => (
-                        <div
-                          key={item}
-                          className={`rounded-lg px-2.5 py-2 font-medium ${
-                            idx === 0
-                              ? 'bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)] font-semibold'
-                              : 'text-[var(--ph-text-secondary)]'
+                    {[
+                      { label: 'Overview', view: 'overview' as HeroOsView },
+                      { label: 'My Projects', view: 'overview' as HeroOsView },
+                      { label: 'Tasks Board', view: 'kanban' as HeroOsView },
+                      { label: 'Calendar', view: 'schedule' as HeroOsView },
+                      { label: 'GitHub', view: 'overview' as HeroOsView },
+                      { label: 'Notes', view: 'schedule' as HeroOsView },
+                    ].map((item, idx) => {
+                      const isActive =
+                        (osView === 'overview' && idx === 0) ||
+                        (osView === 'kanban' && idx === 2) ||
+                        (osView === 'schedule' && idx === 3);
+                      return (
+                        <button
+                          key={item.label}
+                          type="button"
+                          onClick={() => setOsView(item.view)}
+                          className={`flex w-full items-center rounded-lg px-2.5 py-2 text-left font-medium transition-colors cursor-pointer ${
+                            isActive
+                              ? 'bg-[var(--ph-lavender-soft)] font-semibold text-[var(--ph-lavender-ink)]'
+                              : 'text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)]'
                           }`}
                         >
-                          {item}
-                        </div>
-                      )
-                    )}
+                          {item.label}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
@@ -248,136 +361,279 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                 </div>
               </div>
 
-              {/* Mini Dashboard Content */}
-              <div className="space-y-4 p-4 sm:p-5 md:col-span-9">
-                {/* Compact Metrics Strip */}
-                <div className="grid grid-cols-2 gap-2.5 rounded-xl border border-[var(--ph-border)] bg-white p-2.5 sm:grid-cols-4">
-                  {previewMetrics.map((m) => {
-                    const Icon = m.icon;
-                    return (
-                      <div key={m.label} className="flex items-center gap-2.5 rounded-lg px-2 py-1">
-                        <div
-                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-                          style={{ backgroundColor: m.bg, color: m.ink }}
-                        >
-                          <Icon className="h-4 w-4" />
+              {/* Dynamic OS Canvas */}
+              <div className="p-4 sm:p-5 md:col-span-9">
+                <AnimatePresence mode="wait">
+                  {osView === 'overview' && (
+                    <motion.div
+                      key="hero-overview"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.16, ease: PH_EASE }}
+                      className="space-y-4"
+                    >
+                      {/* Compact Metrics Strip */}
+                      <div className="grid grid-cols-2 gap-2.5 rounded-xl border border-[var(--ph-border)] bg-white p-2.5 sm:grid-cols-4">
+                        {previewMetrics.map((m) => {
+                          const Icon = m.icon;
+                          return (
+                            <div
+                              key={m.label}
+                              className="flex items-center gap-2.5 rounded-lg px-2 py-1"
+                            >
+                              <div
+                                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+                                style={{ backgroundColor: m.bg, color: m.ink }}
+                              >
+                                <Icon className="h-4 w-4" />
+                              </div>
+                              <div>
+                                <p className="text-[10px] font-medium text-[var(--ph-text-secondary)]">
+                                  {m.label}
+                                </p>
+                                <p className="font-display text-sm font-bold text-[var(--ph-text-primary)] tabular-nums">
+                                  {m.value}
+                                </p>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      {/* Two-Column Preview Body */}
+                      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+                        {/* Active Projects */}
+                        <div className="rounded-xl border border-[var(--ph-border)] bg-white p-4 lg:col-span-7">
+                          <div className="flex items-center justify-between border-b border-[var(--ph-border)] pb-2.5">
+                            <span className="font-display text-xs font-bold text-[var(--ph-text-primary)]">
+                              Active Projects
+                            </span>
+                            <span className="text-[11px] text-[var(--ph-text-muted)]">
+                              2 running
+                            </span>
+                          </div>
+                          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                            {PREVIEW_PROJECTS.map((proj) => (
+                              <div
+                                key={proj.name}
+                                className="rounded-xl border border-[var(--ph-border)] bg-white p-3"
+                              >
+                                <p className="text-[10px] font-medium text-[var(--ph-text-secondary)]">
+                                  {proj.category}
+                                </p>
+                                <p className="mt-1 font-display text-sm font-semibold text-[var(--ph-text-primary)]">
+                                  {proj.name}
+                                </p>
+                                <div className="mt-3 flex items-center justify-between text-[11px]">
+                                  <span className="text-[var(--ph-text-secondary)]">
+                                    {proj.tasksLabel}
+                                  </span>
+                                  <span className="font-mono font-semibold text-[var(--ph-text-primary)] tabular-nums">
+                                    {proj.progress}%
+                                  </span>
+                                </div>
+                                <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--ph-bg-secondary)]">
+                                  <div
+                                    className="h-full rounded-full"
+                                    style={{ width: `${proj.progress}%`, backgroundColor: proj.bar }}
+                                  />
+                                </div>
+                                <div className="mt-2.5 flex items-center justify-between text-[10px] text-[var(--ph-text-muted)]">
+                                  <span className="inline-flex items-center gap-1">
+                                    <Calendar className="h-3 w-3" />
+                                    This week
+                                  </span>
+                                  <span className="inline-flex items-center gap-1 font-mono">
+                                    <GitBranch className="h-3 w-3" />
+                                    {proj.repo}
+                                  </span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
                         </div>
-                        <div>
-                          <p className="text-[10px] font-medium text-[var(--ph-text-secondary)]">
-                            {m.label}
-                          </p>
-                          <p className="font-display text-sm font-bold text-[var(--ph-text-primary)] tabular-nums">
-                            {m.value}
-                          </p>
+
+                        {/* Interactive Today's Priorities */}
+                        <div className="rounded-xl border border-[var(--ph-border)] bg-white p-4 lg:col-span-5">
+                          <div className="flex items-center justify-between border-b border-[var(--ph-border)] pb-2.5">
+                            <span className="font-display text-xs font-bold text-[var(--ph-text-primary)]">
+                              Today&apos;s Priorities
+                            </span>
+                            <span className="text-[11px] font-medium text-[var(--ph-accent-text)] tabular-nums">
+                              {previewTasks.filter((t) => !t.done).length} remaining
+                            </span>
+                          </div>
+                          <div className="mt-3 space-y-2">
+                            {previewTasks.map((task) => (
+                              <button
+                                key={task.id}
+                                type="button"
+                                onClick={() => togglePreviewTask(task.id)}
+                                className="flex w-full items-center justify-between gap-2.5 rounded-lg p-2.5 text-left transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
+                                style={{ backgroundColor: task.bg }}
+                              >
+                                <div className="flex min-w-0 items-center gap-2.5">
+                                  <span
+                                    className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
+                                      task.done
+                                        ? 'border-[var(--ph-accent)] bg-[var(--ph-accent)] text-white'
+                                        : 'border-[#29243A]/20 bg-white'
+                                    }`}
+                                  >
+                                    {task.done && <Check className="h-2.5 w-2.5" />}
+                                  </span>
+                                  <div className="min-w-0">
+                                    <p
+                                      className={`truncate text-xs font-semibold ${
+                                        task.done
+                                          ? 'line-through text-[var(--ph-text-muted)]'
+                                          : 'text-[var(--ph-text-primary)]'
+                                      }`}
+                                    >
+                                      {task.title}
+                                    </p>
+                                    <p className="truncate text-[10px] text-[var(--ph-text-secondary)]">
+                                      {task.project}
+                                    </p>
+                                  </div>
+                                </div>
+                                <span className="shrink-0 font-mono text-[10px] font-medium text-[var(--ph-text-secondary)]">
+                                  {task.priority}
+                                </span>
+                              </button>
+                            ))}
+                          </div>
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
+                    </motion.div>
+                  )}
 
-                {/* Two-Column Preview Body */}
-                <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-                  {/* Active Projects */}
-                  <div className="rounded-xl border border-[var(--ph-border)] bg-white p-4 lg:col-span-7">
-                    <div className="flex items-center justify-between border-b border-[var(--ph-border)] pb-2.5">
-                      <span className="font-display text-xs font-bold text-[var(--ph-text-primary)]">
-                        Active Projects
-                      </span>
-                      <span className="text-[11px] text-[var(--ph-text-muted)]">Sample view</span>
-                    </div>
-                    <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      {PREVIEW_PROJECTS.map((proj) => (
-                        <div
-                          key={proj.name}
-                          className="rounded-xl border border-[var(--ph-border)] bg-white p-3"
-                        >
-                          <p className="text-[10px] font-medium text-[var(--ph-text-secondary)]">
-                            {proj.category}
-                          </p>
-                          <p className="mt-1 font-display text-sm font-semibold text-[var(--ph-text-primary)]">
-                            {proj.name}
-                          </p>
-                          <div className="mt-3 flex items-center justify-between text-[11px]">
-                            <span className="text-[var(--ph-text-secondary)]">
-                              {proj.tasksLabel}
-                            </span>
-                            <span className="font-mono font-semibold text-[var(--ph-text-primary)] tabular-nums">
-                              {proj.progress}%
-                            </span>
-                          </div>
-                          <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--ph-bg-secondary)]">
+                  {osView === 'kanban' && (
+                    <motion.div
+                      key="hero-kanban"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.16, ease: PH_EASE }}
+                      className="grid grid-cols-1 gap-3 sm:grid-cols-3"
+                    >
+                      {(
+                        [
+                          {
+                            stage: 'todo' as const,
+                            title: 'To Do',
+                            surface: '#F8F6FF',
+                            head: '#EEE8FF',
+                            ink: '#6545C4',
+                          },
+                          {
+                            stage: 'in_progress' as const,
+                            title: 'In Progress',
+                            surface: '#F4F9FF',
+                            head: '#E2F0FF',
+                            ink: '#2A67A8',
+                          },
+                          {
+                            stage: 'completed' as const,
+                            title: 'Completed',
+                            surface: '#F3FBF7',
+                            head: '#DDF5E9',
+                            ink: '#277554',
+                          },
+                        ] as const
+                      ).map((col) => {
+                        const items = boardTasks.filter((t) => t.stage === col.stage);
+                        return (
+                          <div
+                            key={col.stage}
+                            className="rounded-xl border border-[var(--ph-border)] p-3"
+                            style={{ backgroundColor: col.surface }}
+                          >
                             <div
-                              className="h-full rounded-full"
-                              style={{ width: `${proj.progress}%`, backgroundColor: proj.bar }}
-                            />
-                          </div>
-                          <div className="mt-2.5 flex items-center justify-between text-[10px] text-[var(--ph-text-muted)]">
-                            <span className="inline-flex items-center gap-1">
-                              <Calendar className="h-3 w-3" />
-                              This week
-                            </span>
-                            <span className="inline-flex items-center gap-1 font-mono">
-                              <GitBranch className="h-3 w-3" />
-                              {proj.repo}
-                            </span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Interactive Today's Priorities */}
-                  <div className="rounded-xl border border-[var(--ph-border)] bg-white p-4 lg:col-span-5">
-                    <div className="flex items-center justify-between border-b border-[var(--ph-border)] pb-2.5">
-                      <span className="font-display text-xs font-bold text-[var(--ph-text-primary)]">
-                        Today&apos;s Priorities
-                      </span>
-                      <span className="text-[11px] font-medium text-[var(--ph-accent-text)] tabular-nums">
-                        {previewTasks.filter((t) => !t.done).length} remaining
-                      </span>
-                    </div>
-                    <div className="mt-3 space-y-2">
-                      {previewTasks.map((task) => (
-                        <button
-                          key={task.id}
-                          type="button"
-                          onClick={() => togglePreviewTask(task.id)}
-                          className="flex w-full items-center justify-between gap-2.5 rounded-lg p-2.5 text-left transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
-                          style={{ backgroundColor: task.bg }}
-                        >
-                          <div className="flex min-w-0 items-center gap-2.5">
-                            <span
-                              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
-                                task.done
-                                  ? 'border-[var(--ph-accent)] bg-[var(--ph-accent)] text-white'
-                                  : 'border-[#29243A]/20 bg-white'
-                              }`}
+                              className="mb-2.5 flex items-center justify-between rounded-lg px-2.5 py-1.5"
+                              style={{ backgroundColor: col.head, color: col.ink }}
                             >
-                              {task.done && <Check className="h-2.5 w-2.5" />}
-                            </span>
-                            <div className="min-w-0">
-                              <p
-                                className={`truncate text-xs font-semibold ${
-                                  task.done
-                                    ? 'line-through text-[var(--ph-text-muted)]'
-                                    : 'text-[var(--ph-text-primary)]'
-                                }`}
-                              >
-                                {task.title}
-                              </p>
-                              <p className="truncate text-[10px] text-[var(--ph-text-secondary)]">
-                                {task.project}
-                              </p>
+                              <span className="font-display text-xs font-bold">{col.title}</span>
+                              <span className="font-mono text-[11px] font-semibold tabular-nums">
+                                {items.length}
+                              </span>
+                            </div>
+                            <div className="space-y-2">
+                              {items.map((item) => (
+                                <button
+                                  key={item.id}
+                                  type="button"
+                                  onClick={() => advanceBoardTask(item.id)}
+                                  className="w-full rounded-lg border border-[var(--ph-border)] bg-white p-2.5 text-left shadow-[var(--ph-shadow-sm)] transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
+                                >
+                                  <p
+                                    className={`font-display text-xs font-semibold ${
+                                      item.stage === 'completed'
+                                        ? 'line-through text-[var(--ph-text-muted)]'
+                                        : 'text-[var(--ph-text-primary)]'
+                                    }`}
+                                  >
+                                    {item.title}
+                                  </p>
+                                  <p className="mt-1 text-[10px] text-[var(--ph-text-secondary)]">
+                                    {item.project} · Tap to move
+                                  </p>
+                                </button>
+                              ))}
                             </div>
                           </div>
-                          <span className="shrink-0 font-mono text-[10px] font-medium text-[var(--ph-text-secondary)]">
-                            {task.priority}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+                        );
+                      })}
+                    </motion.div>
+                  )}
+
+                  {osView === 'schedule' && (
+                    <motion.div
+                      key="hero-schedule"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.16, ease: PH_EASE }}
+                      className="rounded-xl border border-[var(--ph-border)] bg-white p-4"
+                    >
+                      <div className="flex items-center justify-between border-b border-[var(--ph-border)] pb-3">
+                        <div>
+                          <p className="font-display text-sm font-bold text-[var(--ph-text-primary)]">
+                            This Week&apos;s Deliverables
+                          </p>
+                          <p className="text-[11px] text-[var(--ph-text-secondary)]">
+                            Tasks, project milestones, and linked notes synchronized by date
+                          </p>
+                        </div>
+                        <Calendar className="h-4 w-4 text-[var(--ph-accent)]" />
+                      </div>
+                      <div className="mt-3 divide-y divide-[var(--ph-border)]">
+                        {SCHEDULE_ITEMS.map((item) => (
+                          <div
+                            key={item.title}
+                            className="flex items-center justify-between gap-3 py-3 text-xs"
+                          >
+                            <div className="min-w-0">
+                              <p className="truncate font-semibold text-[var(--ph-text-primary)]">
+                                {item.title}
+                              </p>
+                              <p className="truncate text-[11px] text-[var(--ph-text-secondary)]">
+                                {item.project} · {item.kind}
+                              </p>
+                            </div>
+                            <span
+                              className="shrink-0 rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold"
+                              style={{ backgroundColor: item.tint, color: item.ink }}
+                            >
+                              {item.date}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </div>
           </div>

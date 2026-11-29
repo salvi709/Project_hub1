@@ -18,18 +18,21 @@ export const LandingFinalCta: React.FC<LandingFinalCtaProps> = ({
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <SectionReveal>
           <div className="overflow-hidden rounded-3xl border border-[var(--ph-border)] bg-[linear-gradient(130deg,#EEE8FF_0%,#FFFFFF_52%,#FFE8DC_100%)] px-6 py-12 text-center shadow-[var(--ph-shadow-md)] sm:px-12 sm:py-16">
-            <h2 className="mx-auto max-w-2xl font-display text-2xl font-bold tracking-tight text-[var(--ph-text-primary)] sm:text-4xl">
-              Ready to bring your projects together?
+            <p className="text-xs font-semibold tracking-wide text-[var(--ph-accent-text)]">
+              Ready when you are
+            </p>
+            <h2 className="mx-auto mt-2 max-w-2xl font-display text-2xl font-bold tracking-tight text-[var(--ph-text-primary)] sm:text-4xl">
+              Bring your projects, tasks, and code into one calm workspace.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[var(--ph-text-secondary)] sm:text-base">
-              Start organizing your projects, managing your tasks and tracking your progress with
-              ProjectHub.
+              Launch your ProjectHub workspace to plan milestones, organize tasks, and keep daily
+              momentum visible.
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-4">
               <Button asChild size="lg" className="h-11 px-7 text-sm">
                 <Link to={getStartedPath}>
-                  <span>Get Started</span>
+                  <span>{isAuthenticated ? 'Open Workspace' : 'Get Started'}</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>

@@ -13,9 +13,10 @@ interface LandingNavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Features', href: '#features' },
-  { label: 'How It Works', href: '#how-it-works' },
-  { label: 'About', href: '#about' },
+  { label: 'Platform', href: '#platform' },
+  { label: 'Capabilities', href: '#capabilities' },
+  { label: 'Workflow', href: '#workflow' },
+  { label: 'Architecture', href: '#architecture' },
 ];
 
 export const LandingNavbar: React.FC<LandingNavbarProps> = ({
@@ -49,12 +50,12 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
       className={cn(
         'sticky top-0 z-40 transition-all duration-200',
         scrolled
-          ? 'border-b border-[var(--ph-border)] bg-white/90 shadow-[var(--ph-shadow-sm)] backdrop-blur-md'
-          : 'border-b border-transparent bg-[var(--ph-bg-primary)]/80 backdrop-blur-sm'
+          ? 'border-b border-[var(--ph-border)] bg-white/92 shadow-[var(--ph-shadow-sm)] backdrop-blur-md'
+          : 'border-b border-transparent bg-[var(--ph-bg-primary)]/85 backdrop-blur-sm'
       )}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Brand */}
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+        {/* Zone 1: Brand Wordmark */}
         <a
           href="#top"
           onClick={(e) => {
@@ -62,7 +63,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
             window.scrollTo({ top: 0, behavior: 'smooth' });
             setMobileOpen(false);
           }}
-          className="shrink-0 focus-visible:outline-none"
+          className="shrink-0 whitespace-nowrap focus-visible:outline-none"
         >
           <BrandLogo />
         </a>
@@ -81,7 +82,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
           ))}
         </nav>
 
-        {/* Zone 3: Auth Actions */}
+        {/* Zone 3: Account & Primary CTA */}
         <div className="hidden md:flex items-center gap-3 shrink-0">
           <Link
             to={isAuthenticated ? '/overview' : '/login'}
@@ -90,8 +91,8 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
             Sign In
           </Link>
           <Button asChild size="md">
-            <Link to={getStartedPath}>
-              <span>Get Started</span>
+            <Link to={getStartedPath} className="whitespace-nowrap shrink-0">
+              <span>{isAuthenticated ? 'Open Workspace' : 'Get Started'}</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </Button>
@@ -143,7 +144,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
               </Button>
               <Button asChild variant="primary" size="md" className="w-full">
                 <Link to={getStartedPath} onClick={() => setMobileOpen(false)}>
-                  <span>Get Started</span>
+                  <span>{isAuthenticated ? 'Open Workspace' : 'Get Started'}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </Button>
