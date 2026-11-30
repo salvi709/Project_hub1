@@ -88,7 +88,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
   return (
     <Card className="w-full max-w-md p-6 sm:p-7">
       <div className="mb-5">
-        <h2 className="text-xl font-semibold tracking-tight text-[var(--ph-text-primary)]">
+        <h2 className="font-display text-xl font-bold tracking-tight text-[var(--ph-text-primary)]">
           {mode === 'signin' ? 'Sign in to ProjectHub' : 'Create your workspace'}
         </h2>
         <p className="mt-1 text-xs text-[var(--ph-text-secondary)]">
@@ -97,11 +97,11 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
       </div>
 
       {!isSupabaseConfigured ? (
-        <div className="mb-5 rounded-md border border-[var(--ph-border)] bg-[var(--ph-warning-soft)] p-3.5 text-xs text-[var(--ph-text-secondary)]">
+        <div className="mb-5 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-warning-soft)] p-3.5 text-xs text-[var(--ph-text-secondary)]">
           <div className="flex items-start gap-2.5">
-            <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ph-warning)]" />
+            <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-[#9B6218]" />
             <div className="space-y-1">
-              <p className="font-semibold text-[var(--ph-warning)]">
+              <p className="font-semibold text-[#9B6218]">
                 Supabase credentials not configured
               </p>
               <p className="leading-relaxed">
@@ -112,7 +112,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
           </div>
         </div>
       ) : (
-        <div className="mb-5 flex items-center gap-2 rounded-md border border-[var(--ph-border)] bg-[var(--ph-success-soft)] px-3 py-2 text-xs text-[var(--ph-success)]">
+        <div className="mb-5 flex items-center gap-2 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-success-soft)] px-3.5 py-2.5 text-xs text-[var(--ph-mint-ink)]">
           <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
           <span>Supabase client configured · Ready for session verification</span>
         </div>
@@ -128,7 +128,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
       {errorMessage && (
         <div
           role="alert"
-          className="mb-4 flex items-start gap-2 rounded-md border border-[var(--ph-border)] bg-[var(--ph-error-soft)] px-3 py-2.5 text-xs text-[var(--ph-error)]"
+          className="mb-4 flex items-start gap-2 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-error-soft)] px-3.5 py-2.5 text-xs text-[#B53D3D]"
         >
           <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span>{errorMessage}</span>
@@ -138,7 +138,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
       {infoMessage && (
         <div
           role="status"
-          className="mb-4 flex items-start gap-2 rounded-md border border-[var(--ph-border)] bg-[var(--ph-success-soft)] px-3 py-2.5 text-xs text-[var(--ph-success)]"
+          className="mb-4 flex items-start gap-2 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-success-soft)] px-3.5 py-2.5 text-xs text-[var(--ph-mint-ink)]"
         >
           <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span>{infoMessage}</span>

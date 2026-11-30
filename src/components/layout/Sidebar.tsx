@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Layers, LogOut, Settings, X } from 'lucide-react';
@@ -41,15 +41,25 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const navigate = useNavigate();
   const location = useLocation();
 
-  const activeProjectsCount = projects.filter((p) => p.status === 'active').length;
-  const openTasksCount = tasks.filter((t) => t.status !== 'completed').length;
+  const activeProjectsCount = useMemo(
+    () => projects.filter((p) => p.status === 'active').length,
+    [projects]
+  );
+  const openTasksCount = useMemo(
+    () => tasks.filter((t) => t.status !== 'completed').length,
+    [tasks]
+  );
 
-  const initials = displayName
-    .split(' ')
-    .map((p) => p[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
+  const initials = useMemo(
+    () =>
+      displayName
+        .split(' ')
+        .map((p) => p[0])
+        .join('')
+        .slice(0, 2)
+        .toUpperCase(),
+    [displayName]
+  );
 
   const sections: NavSection[] = ['main', 'workspace', 'preferences'];
 
@@ -144,10 +154,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         className={({ isActive }) => {
                           const active = isActive || isProjectsRoute;
                           return cn(
-                            'group flex items-center gap-3 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-all duration-150',
+                            'group relative flex items-center gap-3 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors duration-150',
                             isCollapsed && 'justify-center px-2',
                             active
-                              ? 'bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)] font-semibold'
+                              ? 'text-[var(--ph-lavender-ink)] font-semibold'
                               : 'text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)]'
                           );
                         }}
@@ -156,9 +166,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           const active = isActive || isProjectsRoute;
                           return (
                             <>
+                              {active && (
+                                <motion.span
+                                  layoutId={
+                                    isMobile ? 'sidebar-active-mobile' : 'sidebar-active-desktop'
+                                  }
+                                  transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                                  className="absolute inset-0 rounded-lg bg-[var(--ph-lavender-soft)]"
+                                />
+                              )}
                               <span
                                 className={cn(
-                                  'flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors',
+                                  'relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors',
                                   active
                                     ? 'bg-white text-[var(--ph-accent-hover)] shadow-[var(--ph-shadow-sm)]'
                                     : 'text-[var(--ph-text-secondary)] group-hover:text-[var(--ph-text-primary)]'
@@ -167,7 +186,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                 <NavIcon name={item.iconName} className="h-4 w-4" />
                               </span>
                               {!isCollapsed && (
-                                <span className="truncate whitespace-nowrap">{item.label}</span>
+                                <span className="relative z-10 truncate whitespace-nowrap">
+                                  {item.label}
+                                </span>
                               )}
                             </>
                           );

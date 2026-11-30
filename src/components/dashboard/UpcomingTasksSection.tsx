@@ -72,12 +72,17 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = ({ onNe
             <CardTitle>Today&apos;s Priorities &amp; Quick Tasks</CardTitle>
             <CardDescription>Focus items, deadlines, and fast task capture</CardDescription>
           </div>
-          <Button asChild variant="ghost" size="sm">
-            <Link to="/tasks">
-              Board
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </Button>
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="font-mono text-[11px] font-medium text-[var(--ph-text-muted)] tabular-nums">
+              {openTasks.length} open
+            </span>
+            <Button asChild variant="ghost" size="sm">
+              <Link to="/tasks">
+                Board
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </Button>
+          </div>
         </CardHeader>
 
         <CardContent className="space-y-4 pt-4">
@@ -187,13 +192,13 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = ({ onNe
                   <p className="mb-2 text-[11px] font-semibold text-[var(--ph-text-secondary)]">
                     Upcoming Deadlines
                   </p>
-                  <div className="divide-y divide-[var(--ph-border)] rounded-xl border border-[var(--ph-border)] bg-white px-3">
+                  <div className="divide-y divide-[var(--ph-border)] rounded-xl border border-[var(--ph-border)] bg-white overflow-hidden">
                     {upcomingList.map((task) => {
                       const project = getProjectById(task.projectId);
                       return (
                         <div
                           key={task.id}
-                          className="flex items-center justify-between gap-2 py-2.5 text-xs"
+                          className="flex items-center justify-between gap-2 px-3 py-2.5 text-xs transition-colors hover:bg-[#FAF8FF]"
                         >
                           <div className="flex min-w-0 items-center gap-2.5">
                             <button

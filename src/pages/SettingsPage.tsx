@@ -38,7 +38,8 @@ export const SettingsPage: React.FC = () => {
     refreshProfile,
     signOut,
   } = useAuth();
-  const { hasSampleData, clearWorkspaceData, restoreSampleData } = useWorkspace();
+  const { projects, tasks, notes, hasSampleData, clearWorkspaceData, restoreSampleData } =
+    useWorkspace();
   const isOnline = useOnlineStatus();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -384,10 +385,9 @@ export const SettingsPage: React.FC = () => {
               <p className="text-sm font-medium text-[var(--ph-text-primary)]">
                 Sample Starter Workspace
               </p>
-              <p className="text-xs text-[var(--ph-text-secondary)]">
-                {hasSampleData
-                  ? 'Sample projects, tasks, and notes are loaded in browser storage.'
-                  : 'Workspace is using your custom records or empty state.'}
+              <p className="text-xs text-[var(--ph-text-secondary)] tabular-nums">
+                {projects.length} projects · {tasks.length} tasks · {notes.length} notes{' '}
+                {hasSampleData ? '(includes sample data)' : '(custom workspace)'}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">

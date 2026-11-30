@@ -38,10 +38,10 @@ export const RecentProjectsSection: React.FC<RecentProjectsSectionProps> = ({
               Track completion milestones across your active work
             </CardDescription>
           </div>
-          <Button asChild variant="ghost" size="sm">
+          <Button asChild variant="ghost" size="sm" className="group">
             <Link to="/projects">
               View all
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
             </Link>
           </Button>
         </CardHeader>
@@ -118,7 +118,7 @@ export const RecentProjectsSection: React.FC<RecentProjectsSectionProps> = ({
 
                       <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--ph-bg-secondary)]">
                         <div
-                          className="h-full rounded-full transition-all duration-300"
+                          className="h-full rounded-full transition-all duration-300 ease-out"
                           style={{ width: `${progress}%`, backgroundColor: visual.barColor }}
                         />
                       </div>

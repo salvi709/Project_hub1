@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, CheckSquare, FileText, FolderKanban, Search } from 'lucide-react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
@@ -25,7 +25,9 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
   onOpenChange,
 }) => {
   const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const listRef = useRef<HTMLDivElement | null>(null);
   const navigate = useNavigate();
   const { projects, tasks, notes, getProjectById } = useWorkspace();
 
@@ -48,7 +50,7 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
   }, [open]);
 
   const results = useMemo<SearchResultItem[]>(() => {
-    const q = query.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
 
     const navItems: SearchResultItem[] = NAVIGATION_ITEMS.map((item) => ({
       id: `nav-${item.id}`,
@@ -94,11 +96,18 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
           item.label.toLowerCase().includes(q) || item.subtitle.toLowerCase().includes(q)
       )
       .slice(0, 12);
-  }, [query, projects, tasks, notes, getProjectById]);
+  }, [deferredQuery, projects, tasks, notes, getProjectById]);
 
   useEffect(() => {
     setSelectedIndex(0);
   }, [results.length]);
+
+  useEffect(() => {
+    const el = listRef.current?.querySelector<HTMLElement>(
+      `[data-search-idx="${selectedIndex}"]`
+    );
+    el?.scrollIntoView({ block: 'nearest' });
+  }, [selectedIndex]);
 
   const handleSelect = (item: SearchResultItem) => {
     onOpenChange(false);
@@ -123,11 +132,11 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[#29243A]/25 backdrop-blur-[3px]" />
+        <DialogPrimitive.Overlay className="ph-overlay-anim fixed inset-0 z-50 bg-[#29243A]/25 backdrop-blur-[3px]" />
         <DialogPrimitive.Content
           onKeyDown={handleKeyDown}
           aria-label="Global workspace search"
-          className="fixed left-1/2 top-[14%] z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)] text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-md)] focus:outline-none"
+          className="ph-popover-anim fixed left-1/2 top-[14%] z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)] text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-md)] focus:outline-none"
         >
           <DialogPrimitive.Title className="sr-only">
             Search ProjectHub workspace
@@ -146,7 +155,7 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
             </kbd>
           </div>
 
-          <div className="max-h-80 overflow-y-auto p-2">
+          <div ref={listRef} className="max-h-80 overflow-y-auto p-2">
             {results.length === 0 ? (
               <div className="py-10 text-center text-xs text-[var(--ph-text-muted)]">
                 No matching pages, projects, tasks, or notes for &ldquo;{query}&rdquo;.
@@ -159,9 +168,10 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
                     <button
                       key={item.id}
                       type="button"
+                      data-search-idx={idx}
                       onClick={() => handleSelect(item)}
                       onMouseEnter={() => setSelectedIndex(idx)}
-                      className={`flex w-full items-center justify-between gap-3 rounded-md px-3 py-2 text-left transition-colors cursor-pointer ${
+                      className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors cursor-pointer ${
                         isSelected
                           ? 'bg-[var(--ph-accent-soft)] text-[var(--ph-accent-text)]'
                           : 'hover:bg-[var(--ph-bg-hover)]'
@@ -187,7 +197,7 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
                         </div>
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
-                        <span className="rounded border border-[var(--ph-border)] bg-[var(--ph-bg-secondary)] px-1.5 py-0.5 text-[10px] text-[var(--ph-text-secondary)]">
+                        <span className="text-[11px] font-medium text-[var(--ph-text-muted)]">
                           {item.group}
                         </span>
                         <ArrowRight className="h-3.5 w-3.5 text-[var(--ph-text-muted)]" />

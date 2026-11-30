@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { motion } from 'motion/react';
 import { CheckSquare, FileText, FolderKanban, History } from 'lucide-react';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/Card';
@@ -46,20 +47,30 @@ export const RecentActivitySection: React.FC = () => {
         </div>
 
         <div className="inline-flex rounded-lg border border-[var(--ph-border)] bg-[var(--ph-bg-secondary)] p-0.5">
-          {(['all', 'task', 'project', 'note'] as const).map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              onClick={() => setFilter(tab)}
-              className={`rounded-md px-2.5 py-1 text-[11px] font-medium capitalize transition-colors cursor-pointer ${
-                filter === tab
-                  ? 'bg-white text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-sm)]'
-                  : 'text-[var(--ph-text-secondary)] hover:text-[var(--ph-text-primary)]'
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
+          {(['all', 'task', 'project', 'note'] as const).map((tab) => {
+            const active = filter === tab;
+            return (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setFilter(tab)}
+                className={`relative rounded-md px-2.5 py-1 text-[11px] font-medium capitalize transition-colors cursor-pointer ${
+                  active
+                    ? 'text-[var(--ph-text-primary)]'
+                    : 'text-[var(--ph-text-secondary)] hover:text-[var(--ph-text-primary)]'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="activity-filter-pill"
+                    transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute inset-0 rounded-md bg-white shadow-[var(--ph-shadow-sm)]"
+                  />
+                )}
+                <span className="relative z-10">{tab}</span>
+              </button>
+            );
+          })}
         </div>
       </CardHeader>
 
@@ -71,11 +82,14 @@ export const RecentActivitySection: React.FC = () => {
             description="Creating or updating projects, tasks, and notes will appear here."
           />
         ) : (
-          <div className="space-y-3.5">
+          <div className="space-y-2">
             {items.map((item) => {
               const v = getVisual(item.category);
               return (
-                <div key={item.id} className="flex items-start gap-3">
+                <div
+                  key={item.id}
+                  className="flex items-start gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-[#FAF8FF]"
+                >
                   <div
                     className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
                     style={{ backgroundColor: v.bg, color: v.ink }}

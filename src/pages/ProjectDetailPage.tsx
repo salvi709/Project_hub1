@@ -242,7 +242,7 @@ export const ProjectDetailPage: React.FC = () => {
                   return (
                     <div
                       key={task.id}
-                      className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"
+                      className="flex flex-col gap-3 p-4 transition-colors hover:bg-[#FAF8FF] sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="flex min-w-0 items-start gap-3">
                         <button
@@ -414,10 +414,14 @@ export const ProjectDetailPage: React.FC = () => {
                         {linkedRepo.description}
                       </p>
                     </div>
-                    <div className="flex items-center gap-2 text-xs">
-                      <Badge variant="accent">{linkedRepo.branch}</Badge>
-                      <Badge variant="peach">{linkedRepo.openIssues} issues</Badge>
-                      <Badge variant="sky">{linkedRepo.openPrs} PRs</Badge>
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--ph-text-secondary)]">
+                      <span className="font-semibold text-[var(--ph-lavender-ink)]">
+                        {linkedRepo.branch}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>{linkedRepo.openIssues} issues</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{linkedRepo.openPrs} PRs</span>
                     </div>
                   </div>
 
@@ -428,7 +432,7 @@ export const ProjectDetailPage: React.FC = () => {
                     {linkedRepo.recentCommits.map((commit) => (
                       <div
                         key={commit.sha}
-                        className="flex items-center justify-between gap-3 rounded-lg border border-[var(--ph-border)] px-3 py-2 text-xs"
+                        className="flex items-center justify-between gap-3 rounded-lg border border-[var(--ph-border)] px-3 py-2 text-xs transition-colors hover:border-[var(--ph-border-hover)] hover:bg-[#FAF8FF]"
                       >
                         <div className="flex min-w-0 items-center gap-2">
                           <GitCommit className="h-3.5 w-3.5 shrink-0 text-[var(--ph-accent)]" />
