@@ -2,11 +2,14 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Calendar as CalendarIcon,
+  Check,
   ChevronLeft,
   ChevronRight,
+  Edit3,
   FolderKanban,
   Plus,
 } from 'lucide-react';
+import type { WorkspaceTask } from '../types/domain';
 import { formatFullDate, formatShortDate, toISODate } from '../lib/date';
 import { getProjectVisual } from '../lib/projectVisuals';
 import { PRIORITY_META, PROJECT_STATUS_META, TASK_STATUS_META } from '../lib/statusMeta';
@@ -21,12 +24,23 @@ type CalendarMode = 'month' | 'week' | 'day';
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 export const CalendarPage: React.FC = () => {
-  const { projects, tasks, getProjectById } = useWorkspace();
+  const { projects, tasks, getProjectById, moveTaskStatus } = useWorkspace();
 
   const [mode, setMode] = useState<CalendarMode>('month');
   const [cursorDate, setCursorDate] = useState<Date>(() => new Date());
   const [selectedISO, setSelectedISO] = useState<string>(() => toISODate(new Date()));
   const [taskDialogOpen, setTaskDialogOpen] = useState(false);
+  const [editingTask, setEditingTask] = useState<WorkspaceTask | null>(null);
+
+  const openCreateTask = () => {
+    setEditingTask(null);
+    setTaskDialogOpen(true);
+  };
+
+  const openEditTask = (task: WorkspaceTask) => {
+    setEditingTask(task);
+    setTaskDialogOpen(true);
+  };
 
   const todayISO = toISODate(new Date());
 
@@ -219,7 +233,7 @@ export const CalendarPage: React.FC = () => {
             </button>
           </div>
 
-          <Button size="md" onClick={() => setTaskDialogOpen(true)}>
+          <Button size="md" onClick={openCreateTask}>
             <Plus className="h-4 w-4" />
             Add Task
           </Button>
@@ -428,29 +442,60 @@ export const CalendarPage: React.FC = () => {
                     );
                   })}
 
-                  {selectedDayEvents.tasks.map((t) => (
-                    <div
-                      key={t.id}
-                      className="flex items-center justify-between rounded-xl border border-[var(--ph-border)] p-3.5 transition-colors hover:border-[var(--ph-border-hover)] hover:bg-[#FAF8FF]"
-                    >
-                      <div>
-                        <p className="font-display text-sm font-semibold text-[var(--ph-text-primary)]">
-                          {t.title}
-                        </p>
-                        <p className="text-xs text-[var(--ph-text-secondary)]">
-                          {getProjectById(t.projectId)?.name ?? 'Personal'}
-                        </p>
+                  {selectedDayEvents.tasks.map((t) => {
+                    const isDone = t.status === 'completed';
+                    return (
+                      <div
+                        key={t.id}
+                        className="flex items-center justify-between gap-3 rounded-xl border border-[var(--ph-border)] p-3.5 transition-colors hover:border-[var(--ph-border-hover)] hover:bg-[#FAF8FF]"
+                      >
+                        <div className="flex min-w-0 items-center gap-3">
+                          <button
+                            type="button"
+                            onClick={() => moveTaskStatus(t.id, isDone ? 'todo' : 'completed')}
+                            aria-label={isDone ? `Mark ${t.title} incomplete` : `Mark ${t.title} completed`}
+                            className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded border transition-colors cursor-pointer ${
+                              isDone
+                                ? 'border-[var(--ph-accent)] bg-[var(--ph-accent)] text-white'
+                                : 'border-[var(--ph-border-hover)] hover:border-[var(--ph-accent)]'
+                            }`}
+                          >
+                            {isDone && <Check className="h-3 w-3" />}
+                          </button>
+                          <div className="min-w-0">
+                            <p
+                              className={`truncate font-display text-sm font-semibold ${
+                                isDone
+                                  ? 'line-through text-[var(--ph-text-muted)]'
+                                  : 'text-[var(--ph-text-primary)]'
+                              }`}
+                            >
+                              {t.title}
+                            </p>
+                            <p className="text-xs text-[var(--ph-text-secondary)]">
+                              {getProjectById(t.projectId)?.name ?? 'Personal'}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex shrink-0 items-center gap-2">
+                          <Badge variant={PRIORITY_META[t.priority].variant}>
+                            {PRIORITY_META[t.priority].label}
+                          </Badge>
+                          <Badge variant={TASK_STATUS_META[t.status].variant}>
+                            {TASK_STATUS_META[t.status].label}
+                          </Badge>
+                          <button
+                            type="button"
+                            onClick={() => openEditTask(t)}
+                            aria-label={`Edit ${t.title}`}
+                            className="rounded-md p-1.5 text-[var(--ph-text-muted)] hover:bg-[var(--ph-bg-secondary)] hover:text-[var(--ph-text-primary)] cursor-pointer"
+                          >
+                            <Edit3 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <Badge variant={PRIORITY_META[t.priority].variant}>
-                          {PRIORITY_META[t.priority].label}
-                        </Badge>
-                        <Badge variant={TASK_STATUS_META[t.status].variant}>
-                          {TASK_STATUS_META[t.status].label}
-                        </Badge>
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </div>
@@ -468,7 +513,7 @@ export const CalendarPage: React.FC = () => {
                   item(s)
                 </CardDescription>
               </div>
-              <Button variant="subtle" size="sm" onClick={() => setTaskDialogOpen(true)}>
+              <Button variant="subtle" size="sm" onClick={openCreateTask}>
                 <Plus className="h-3.5 w-3.5" />
                 Add
               </Button>
@@ -496,21 +541,44 @@ export const CalendarPage: React.FC = () => {
                   ))}
                   {selectedDayEvents.tasks.map((t) => {
                     const tint = getTaskTint(t.priority);
+                    const isDone = t.status === 'completed';
                     return (
                       <div
                         key={t.id}
-                        className="rounded-xl p-3 text-xs"
+                        className="rounded-xl p-3 text-xs transition-opacity"
                         style={{ backgroundColor: tint.bg }}
                       >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-semibold text-[var(--ph-text-primary)]">
-                            {t.title}
-                          </span>
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="flex min-w-0 items-start gap-2">
+                            <button
+                              type="button"
+                              onClick={() => moveTaskStatus(t.id, isDone ? 'todo' : 'completed')}
+                              aria-label={isDone ? `Mark ${t.title} incomplete` : `Mark ${t.title} completed`}
+                              className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors cursor-pointer ${
+                                isDone
+                                  ? 'border-[var(--ph-accent)] bg-[var(--ph-accent)] text-white'
+                                  : 'border-[#29243A]/25 bg-white hover:border-[var(--ph-accent)]'
+                              }`}
+                            >
+                              {isDone && <Check className="h-2.5 w-2.5" />}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => openEditTask(t)}
+                              className={`text-left font-semibold hover:underline cursor-pointer ${
+                                isDone
+                                  ? 'line-through text-[var(--ph-text-muted)]'
+                                  : 'text-[var(--ph-text-primary)]'
+                              }`}
+                            >
+                              {t.title}
+                            </button>
+                          </div>
                           <Badge variant={PRIORITY_META[t.priority].variant}>
                             {PRIORITY_META[t.priority].label}
                           </Badge>
                         </div>
-                        <p className="mt-1 text-[11px] text-[var(--ph-text-secondary)]">
+                        <p className="mt-1 pl-6 text-[11px] text-[var(--ph-text-secondary)]">
                           {getProjectById(t.projectId)?.name ?? 'Personal'} ·{' '}
                           {TASK_STATUS_META[t.status].label}
                         </p>
@@ -526,7 +594,7 @@ export const CalendarPage: React.FC = () => {
             <CardHeader className="border-b border-[var(--ph-border)] pb-3">
               <div>
                 <CardTitle>Upcoming Deadlines</CardTitle>
-                <CardDescription>Next tasks and project milestones</CardDescription>
+                <CardDescription>Click an item to jump to its date</CardDescription>
               </div>
               <CalendarIcon className="h-4 w-4 text-[var(--ph-accent)]" />
             </CardHeader>
@@ -538,13 +606,18 @@ export const CalendarPage: React.FC = () => {
               ) : (
                 <div className="divide-y divide-[var(--ph-border)]">
                   {upcomingEvents.map((item) => (
-                    <div
+                    <button
                       key={item.id}
-                      className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0 text-xs"
+                      type="button"
+                      onClick={() => {
+                        setSelectedISO(item.date);
+                        setCursorDate(new Date(`${item.date}T12:00:00`));
+                      }}
+                      className="flex w-full items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0 text-left text-xs transition-colors hover:bg-[var(--ph-bg-hover)] rounded-md px-1 -mx-1 cursor-pointer"
                     >
                       <div className="flex min-w-0 items-center gap-2">
                         <span
-                          className="h-2 w-2 shrink-0 rounded-full"
+                          className="h-2 w-2 shrink-0 rounded-[3px]"
                           style={{
                             backgroundColor:
                               item.type === 'milestone' ? '#46A77C' : '#9272E8',
@@ -562,7 +635,7 @@ export const CalendarPage: React.FC = () => {
                       <span className="shrink-0 font-mono text-[11px] font-medium text-[var(--ph-text-secondary)]">
                         {formatShortDate(item.date)}
                       </span>
-                    </div>
+                    </button>
                   ))}
                 </div>
               )}
@@ -573,7 +646,11 @@ export const CalendarPage: React.FC = () => {
 
       <TaskFormDialog
         open={taskDialogOpen}
-        onOpenChange={setTaskDialogOpen}
+        onOpenChange={(open) => {
+          setTaskDialogOpen(open);
+          if (!open) setEditingTask(null);
+        }}
+        task={editingTask}
         defaultDueDate={selectedISO}
       />
     </div>

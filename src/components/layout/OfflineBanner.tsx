@@ -10,7 +10,7 @@ export const OfflineBanner: React.FC = () => {
   return (
     <div
       role="status"
-      className="fixed bottom-4 left-4 z-50 flex items-center gap-2 rounded-md border border-[var(--ph-border)] bg-[var(--ph-warning-soft)] px-3.5 py-2 text-xs font-medium text-[var(--ph-warning)] shadow-[var(--ph-shadow-md)]"
+      className="fixed bottom-4 left-4 z-50 flex items-center gap-2 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-warning-soft)] px-3.5 py-2 text-xs font-medium text-[#9B6218] shadow-[var(--ph-shadow-md)]"
     >
       <WifiOff className="h-3.5 w-3.5 shrink-0" />
       <span>Offline mode — local shell active</span>

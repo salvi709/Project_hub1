@@ -177,6 +177,29 @@ export const TaskFormDialog: React.FC<TaskFormDialogProps> = ({
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
               />
+              <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                {[
+                  { label: 'Today', value: offsetISODate(0) },
+                  { label: 'Tomorrow', value: offsetISODate(1) },
+                  { label: '+1 week', value: offsetISODate(7) },
+                ].map((preset) => {
+                  const isActive = dueDate === preset.value;
+                  return (
+                    <button
+                      key={preset.label}
+                      type="button"
+                      onClick={() => setDueDate(preset.value)}
+                      className={`rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors cursor-pointer ${
+                        isActive
+                          ? 'border-[var(--ph-accent)] bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]'
+                          : 'border-[var(--ph-border)] bg-[var(--ph-bg-secondary)] text-[var(--ph-text-secondary)] hover:border-[var(--ph-border-hover)] hover:text-[var(--ph-text-primary)]'
+                      }`}
+                    >
+                      {preset.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
@@ -215,7 +238,7 @@ export const TaskFormDialog: React.FC<TaskFormDialogProps> = ({
           </div>
 
           {/* Subtasks */}
-          <div className="space-y-2 rounded-lg border border-[var(--ph-border)] bg-[var(--ph-bg-secondary)] p-3">
+          <div className="space-y-2 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-secondary)] p-3.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-[var(--ph-text-primary)]">
                 Subtasks ({subtasks.filter((s) => s.completed).length}/{subtasks.length})
@@ -227,7 +250,7 @@ export const TaskFormDialog: React.FC<TaskFormDialogProps> = ({
                 {subtasks.map((sub) => (
                   <div
                     key={sub.id}
-                    className="flex items-center justify-between gap-2 rounded-md border border-[var(--ph-border)] bg-[var(--ph-bg-card)] px-2.5 py-1.5"
+                    className="flex items-center justify-between gap-2 rounded-lg border border-[var(--ph-border)] bg-[var(--ph-bg-card)] px-2.5 py-1.5 transition-colors hover:border-[var(--ph-border-hover)]"
                   >
                     <button
                       type="button"

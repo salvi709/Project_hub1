@@ -38,6 +38,11 @@
     background-color: var(--ph-lavender-soft);
     color: var(--ph-lavender-ink);
   }
+
+  :focus-visible {
+    outline: 2px solid rgba(146, 114, 232, 0.55);
+    outline-offset: 2px;
+  }
 }
 
 .font-display {

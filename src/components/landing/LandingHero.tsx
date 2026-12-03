@@ -460,9 +460,31 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                             <span className="font-display text-xs font-bold text-[var(--ph-text-primary)]">
                               Today&apos;s Priorities
                             </span>
-                            <span className="text-[11px] font-medium text-[var(--ph-accent-text)] tabular-nums">
-                              {previewTasks.filter((t) => !t.done).length} remaining
-                            </span>
+                            {previewTasks.filter((t) => !t.done).length === 0 ? (
+                              <button
+                                type="button"
+                                onClick={() => setPreviewTasks(INITIAL_TODAY_TASKS)}
+                                className="text-[11px] font-semibold text-[var(--ph-accent-text)] hover:underline cursor-pointer"
+                              >
+                                All caught up · Reset
+                              </button>
+                            ) : (
+                              <span className="text-[11px] font-medium text-[var(--ph-accent-text)] tabular-nums">
+                                {previewTasks.filter((t) => !t.done).length} remaining
+                              </span>
+                            )}
+                          </div>
+                          <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-[var(--ph-bg-secondary)]">
+                            <div
+                              className="h-full rounded-full bg-[var(--ph-accent)] transition-all duration-300 ease-out"
+                              style={{
+                                width: `${Math.round(
+                                  (previewTasks.filter((t) => t.done).length /
+                                    previewTasks.length) *
+                                    100
+                                )}%`,
+                              }}
+                            />
                           </div>
                           <div className="mt-3 space-y-2">
                             {previewTasks.map((task) => (

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ExternalLink,
   FileText,
@@ -39,6 +39,7 @@ export const NotesPage: React.FC = () => {
   const [newLinkLabel, setNewLinkLabel] = useState('');
   const [newLinkUrl, setNewLinkUrl] = useState('');
   const [newAttachment, setNewAttachment] = useState('');
+  const formRef = useRef<HTMLFormElement | null>(null);
 
   const filteredNotes = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -110,8 +111,26 @@ export const NotesPage: React.FC = () => {
     setNewAttachment('');
   };
 
-  const handleSave = (e: React.FormEvent) => {
-    e.preventDefault();
+  const isDirty = useMemo(() => {
+    if (!activeNote) {
+      return Boolean(
+        title.trim() ||
+          content.trim() ||
+          projectId ||
+          resourceLinks.length > 0 ||
+          attachmentNames.length > 0
+      );
+    }
+    return (
+      title !== activeNote.title ||
+      content !== activeNote.content ||
+      projectId !== (activeNote.projectId ?? '') ||
+      JSON.stringify(resourceLinks) !== JSON.stringify(activeNote.resourceLinks) ||
+      JSON.stringify(attachmentNames) !== JSON.stringify(activeNote.attachmentNames)
+    );
+  }, [activeNote, title, content, projectId, resourceLinks, attachmentNames]);
+
+  const handleSaveNote = useCallback(() => {
     if (!title.trim()) return;
 
     if (activeNote) {
@@ -134,7 +153,27 @@ export const NotesPage: React.FC = () => {
       setSelectedNoteId(created.id);
       toast({ title: 'Note created', description: created.title, variant: 'success' });
     }
+  }, [activeNote, title, content, projectId, resourceLinks, attachmentNames, updateNote, createNote, toast]);
+
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    handleSaveNote();
   };
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        if (title.trim()) {
+          handleSaveNote();
+        } else {
+          formRef.current?.reportValidity();
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleSaveNote, title]);
 
   const handleDelete = () => {
     if (!activeNote) return;
@@ -267,9 +306,9 @@ export const NotesPage: React.FC = () => {
               }
             />
           ) : (
-            <form onSubmit={handleSave} className="space-y-5">
+            <form ref={formRef} onSubmit={handleSave} className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ph-border)] pb-3 text-xs">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="font-display font-semibold text-[var(--ph-text-primary)]">
                     {activeNote ? 'Active Note' : 'New Draft'}
                   </span>
@@ -279,10 +318,20 @@ export const NotesPage: React.FC = () => {
                       ? `Updated ${formatShortDate(activeNote.updatedAt)}`
                       : 'Not saved yet'}
                   </span>
+                  {isDirty && (
+                    <span className="rounded-md bg-[var(--ph-warning-soft)] px-2 py-0.5 text-[11px] font-medium text-[#9B6218]">
+                      Unsaved changes
+                    </span>
+                  )}
                 </div>
-                <span className="font-mono text-[11px] text-[var(--ph-text-muted)] tabular-nums">
-                  {content.trim() ? content.trim().split(/\s+/).length : 0} words
-                </span>
+                <div className="flex items-center gap-3">
+                  <span className="hidden sm:inline text-[11px] text-[var(--ph-text-muted)]">
+                    ⌘S / Ctrl+S to save
+                  </span>
+                  <span className="font-mono text-[11px] text-[var(--ph-text-muted)] tabular-nums">
+                    {content.trim() ? content.trim().split(/\s+/).length : 0} words
+                  </span>
+                </div>
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

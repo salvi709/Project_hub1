@@ -89,7 +89,7 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
     }));
 
     const all = [...projectItems, ...taskItems, ...noteItems, ...navItems];
-    if (!q) return [...navItems.slice(0, 4), ...projectItems.slice(0, 4)];
+    if (!q) return [...navItems, ...projectItems.slice(0, 4), ...taskItems.slice(0, 4)];
     return all
       .filter(
         (item) =>

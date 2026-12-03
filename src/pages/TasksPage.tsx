@@ -117,6 +117,15 @@ export const TasksPage: React.FC = () => {
     });
   }, [tasks, search, projectFilter, priorityFilter]);
 
+  const hasActiveFilters =
+    search.trim() !== '' || projectFilter !== 'all' || priorityFilter !== 'all';
+
+  const resetFilters = () => {
+    setSearch('');
+    setProjectFilter('all');
+    setPriorityFilter('all');
+  };
+
   const toggleExpanded = (taskId: string) => {
     setExpandedTasks((prev) => ({ ...prev, [taskId]: !prev[taskId] }));
   };
@@ -249,6 +258,17 @@ export const TasksPage: React.FC = () => {
             </Button>
           }
         />
+      ) : filteredTasks.length === 0 && hasActiveFilters ? (
+        <EmptyState
+          icon={<Search className="h-5 w-5" />}
+          title="No matching tasks"
+          description="Try clearing or adjusting your search query, project filter, or priority filter."
+          action={
+            <Button variant="outline" size="sm" onClick={resetFilters}>
+              Reset filters
+            </Button>
+          }
+        />
       ) : viewMode === 'kanban' ? (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
           {COLUMNS.map((col) => {
@@ -322,7 +342,30 @@ export const TasksPage: React.FC = () => {
                         className="cursor-grab active:cursor-grabbing rounded-xl border border-[var(--ph-border)] bg-white p-3.5 shadow-[var(--ph-shadow-sm)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ph-border-hover)] hover:shadow-[var(--ph-shadow-md)]"
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <Badge variant={priorityMeta.variant}>{priorityMeta.label}</Badge>
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                moveTaskStatus(
+                                  task.id,
+                                  task.status === 'completed' ? 'todo' : 'completed'
+                                )
+                              }
+                              aria-label={
+                                task.status === 'completed'
+                                  ? `Mark ${task.title} incomplete`
+                                  : `Mark ${task.title} completed`
+                              }
+                              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors cursor-pointer ${
+                                task.status === 'completed'
+                                  ? 'border-[var(--ph-accent)] bg-[var(--ph-accent)] text-white'
+                                  : 'border-[var(--ph-border-hover)] hover:border-[var(--ph-accent)]'
+                              }`}
+                            >
+                              {task.status === 'completed' && <Check className="h-3 w-3" />}
+                            </button>
+                            <Badge variant={priorityMeta.variant}>{priorityMeta.label}</Badge>
+                          </div>
                           <div className="flex items-center gap-0.5">
                             <button
                               type="button"
@@ -431,7 +474,7 @@ export const TasksPage: React.FC = () => {
                               className="inline-flex min-w-0 items-center gap-1.5 text-[var(--ph-text-secondary)] hover:text-[var(--ph-accent-hover)] transition-colors"
                             >
                               <span
-                                className="h-2 w-2 shrink-0 rounded-full"
+                                className="h-2 w-2 shrink-0 rounded-[3px]"
                                 style={{ backgroundColor: visual?.barColor ?? '#9272E8' }}
                               />
                               <span className="truncate font-medium">{project.name}</span>
