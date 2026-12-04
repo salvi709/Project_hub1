@@ -112,6 +112,7 @@ const SCHEDULE_ITEMS = [
 
 export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
   const [osView, setOsView] = useState<HeroOsView>('overview');
+  const [activeNavLabel, setActiveNavLabel] = useState<string>('Overview');
   const [previewTasks, setPreviewTasks] = useState(INITIAL_TODAY_TASKS);
   const [boardTasks, setBoardTasks] = useState(INITIAL_BOARD_TASKS);
 
@@ -260,7 +261,16 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                       type="button"
                       role="tab"
                       aria-selected={active}
-                      onClick={() => setOsView(view.id)}
+                      onClick={() => {
+                        setOsView(view.id);
+                        setActiveNavLabel(
+                          view.id === 'overview'
+                            ? 'Overview'
+                            : view.id === 'kanban'
+                            ? 'Tasks Board'
+                            : 'Calendar'
+                        );
+                      }}
                       className={`relative inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                         active
                           ? 'text-[var(--ph-text-primary)]'
@@ -313,16 +323,16 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                       { label: 'Calendar', view: 'schedule' as HeroOsView },
                       { label: 'GitHub', view: 'overview' as HeroOsView },
                       { label: 'Notes', view: 'schedule' as HeroOsView },
-                    ].map((item, idx) => {
-                      const isActive =
-                        (osView === 'overview' && idx === 0) ||
-                        (osView === 'kanban' && idx === 2) ||
-                        (osView === 'schedule' && idx === 3);
+                    ].map((item) => {
+                      const isActive = activeNavLabel === item.label;
                       return (
                         <button
                           key={item.label}
                           type="button"
-                          onClick={() => setOsView(item.view)}
+                          onClick={() => {
+                            setOsView(item.view);
+                            setActiveNavLabel(item.label);
+                          }}
                           className={`flex w-full items-center rounded-lg px-2.5 py-2 text-left font-medium transition-colors cursor-pointer ${
                             isActive
                               ? 'bg-[var(--ph-lavender-soft)] font-semibold text-[var(--ph-lavender-ink)]'

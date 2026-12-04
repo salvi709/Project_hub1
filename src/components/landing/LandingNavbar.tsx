@@ -25,22 +25,52 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 14);
+      if (window.scrollY < 160) {
+        setActiveSection(null);
+      }
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const ids = NAV_LINKS.map((l) => l.href.slice(1));
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target?.id) {
+          setActiveSection(visible.target.id);
+        }
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   const handleSectionClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (!href.startsWith('#')) return;
-    const target = document.getElementById(href.slice(1));
+    const id = href.slice(1);
+    const target = document.getElementById(id);
     if (target) {
       e.preventDefault();
       setMobileOpen(false);
+      setActiveSection(id);
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
@@ -61,6 +91,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
           onClick={(e) => {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            setActiveSection(null);
             setMobileOpen(false);
           }}
           className="shrink-0 whitespace-nowrap focus-visible:outline-none"
@@ -70,16 +101,24 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
 
         {/* Zone 2: Section Navigation */}
         <nav aria-label="Landing navigation" className="hidden md:flex items-center gap-7">
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={(e) => handleSectionClick(e, item.href)}
-              className="relative py-1 text-sm font-medium text-[var(--ph-text-secondary)] transition-colors hover:text-[var(--ph-text-primary)] whitespace-nowrap shrink-0 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:rounded-full after:bg-[var(--ph-accent)] after:transition-all after:duration-200 hover:after:w-full"
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const isActive = activeSection === item.href.slice(1);
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => handleSectionClick(e, item.href)}
+                className={cn(
+                  'relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:rounded-full after:bg-[var(--ph-accent)] after:transition-all after:duration-200',
+                  isActive
+                    ? 'text-[var(--ph-text-primary)] after:w-full'
+                    : 'text-[var(--ph-text-secondary)] hover:text-[var(--ph-text-primary)] after:w-0 hover:after:w-full'
+                )}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Zone 3: Account & Primary CTA */}

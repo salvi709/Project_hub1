@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { BarChart3, Clock } from 'lucide-react';
-import { offsetISODate } from '../lib/date';
+import { Link } from 'react-router-dom';
+import { AlertCircle, BarChart3, CheckCircle2, Clock, FolderKanban } from 'lucide-react';
+import { isOverdueISO, isTodayISO, offsetISODate } from '../lib/date';
 import { PROJECT_STATUS_META, TASK_STATUS_META } from '../lib/statusMeta';
 import { useWorkspace } from '../features/workspace/WorkspaceContext';
 import { Badge } from '../components/ui/Badge';
@@ -74,6 +75,13 @@ export const AnalyticsPage: React.FC = () => {
       };
     });
 
+    const overdueTasks = tasks.filter(
+      (t) => t.status !== 'completed' && isOverdueISO(t.dueDate)
+    ).length;
+    const dueTodayTasks = tasks.filter(
+      (t) => t.status !== 'completed' && isTodayISO(t.dueDate)
+    ).length;
+
     return {
       totalProjects,
       completedProjects,
@@ -82,6 +90,8 @@ export const AnalyticsPage: React.FC = () => {
       completedTasks,
       taskCompletionPct,
       avgProjectProgress,
+      overdueTasks,
+      dueTodayTasks,
       projectStatusBreakdown,
       taskStatusBreakdown,
       weeklySchedule,
@@ -124,21 +134,21 @@ export const AnalyticsPage: React.FC = () => {
 
               <div className="mt-5 space-y-3">
                 <div className="flex items-center gap-2.5 text-xs">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#9272E8]" />
+                  <span className="h-2.5 w-2.5 rounded-[3px] bg-[#9272E8]" />
                   <span className="text-[var(--ph-text-secondary)]">Task Completion</span>
                   <span className="ml-auto font-mono font-bold text-[var(--ph-text-primary)] tabular-nums">
                     {stats.taskCompletionPct}%
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5 text-xs">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#46A77C]" />
+                  <span className="h-2.5 w-2.5 rounded-[3px] bg-[#46A77C]" />
                   <span className="text-[var(--ph-text-secondary)]">Avg Project Progress</span>
                   <span className="ml-auto font-mono font-bold text-[var(--ph-text-primary)] tabular-nums">
                     {stats.avgProjectProgress}%
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5 text-xs">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#4D8CE8]" />
+                  <span className="h-2.5 w-2.5 rounded-[3px] bg-[#4D8CE8]" />
                   <span className="text-[var(--ph-text-secondary)]">Projects Done</span>
                   <span className="ml-auto font-mono font-bold text-[var(--ph-text-primary)] tabular-nums">
                     {stats.completedProjects}/{stats.totalProjects}
@@ -210,11 +220,11 @@ export const AnalyticsPage: React.FC = () => {
             </div>
             <div className="flex items-center gap-3 text-[11px] text-[var(--ph-text-secondary)]">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[var(--ph-accent)]" />
+                <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--ph-accent)]" />
                 Done
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#B9D9FC]" />
+                <span className="h-2.5 w-2.5 rounded-[3px] bg-[#B9D9FC]" />
                 Open
               </span>
               <BarChart3 className="h-4 w-4 text-[var(--ph-accent)]" />
@@ -236,9 +246,12 @@ export const AnalyticsPage: React.FC = () => {
                   return (
                     <div
                       key={day.iso}
+                      tabIndex={0}
                       onMouseEnter={() => setHoveredDayIndex(index)}
                       onMouseLeave={() => setHoveredDayIndex(null)}
-                      className="relative flex flex-col items-center gap-2"
+                      onFocus={() => setHoveredDayIndex(index)}
+                      onBlur={() => setHoveredDayIndex(null)}
+                      className="relative flex flex-col items-center gap-2 rounded-lg focus-visible:outline-none"
                     >
                       {isHovered && (
                         <div className="pointer-events-none absolute -top-9 z-10 whitespace-nowrap rounded-lg border border-[var(--ph-border)] bg-white px-2.5 py-1 text-[11px] font-medium text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-md)]">
@@ -320,9 +333,10 @@ export const AnalyticsPage: React.FC = () => {
               </p>
               <div className="grid grid-cols-2 gap-2.5">
                 {stats.taskStatusBreakdown.map((item) => (
-                  <div
+                  <Link
                     key={item.status}
-                    className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs"
+                    to="/tasks"
+                    className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs transition-transform duration-150 hover:-translate-y-0.5"
                     style={{ backgroundColor: item.bg }}
                   >
                     <span className="font-medium" style={{ color: item.ink }}>
@@ -331,22 +345,61 @@ export const AnalyticsPage: React.FC = () => {
                     <span className="font-mono font-bold text-[var(--ph-text-primary)] tabular-nums">
                       {item.count}
                     </span>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="lg:col-span-6">
+        <Card className="lg:col-span-6 flex flex-col justify-between">
           <CardHeader className="border-b border-[var(--ph-border)] pb-4">
             <div>
-              <CardTitle>Time Tracking</CardTitle>
-              <CardDescription>Focused session logs per project</CardDescription>
+              <CardTitle>Deadline Health &amp; Time Tracking</CardTitle>
+              <CardDescription>Live due-date workload and focus-session logs</CardDescription>
             </div>
             <Clock className="h-4 w-4 text-[var(--ph-accent)]" />
           </CardHeader>
-          <CardContent className="pt-5">
+          <CardContent className="space-y-4 pt-5">
+            <div className="grid grid-cols-3 gap-2.5">
+              <Link
+                to="/tasks"
+                className="rounded-xl bg-[var(--ph-error-soft)] p-3 transition-transform duration-150 hover:-translate-y-0.5"
+              >
+                <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#B53D3D]">
+                  <AlertCircle className="h-3.5 w-3.5" />
+                  Overdue
+                </div>
+                <p className="mt-1 font-display text-xl font-bold text-[var(--ph-text-primary)] tabular-nums">
+                  {stats.overdueTasks}
+                </p>
+              </Link>
+              <Link
+                to="/calendar"
+                className="rounded-xl bg-[var(--ph-lavender-soft)] p-3 transition-transform duration-150 hover:-translate-y-0.5"
+              >
+                <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--ph-lavender-ink)]">
+                  <FolderKanban className="h-3.5 w-3.5" />
+                  Due Today
+                </div>
+                <p className="mt-1 font-display text-xl font-bold text-[var(--ph-text-primary)] tabular-nums">
+                  {stats.dueTodayTasks}
+                </p>
+              </Link>
+              <Link
+                to="/tasks"
+                className="rounded-xl bg-[var(--ph-mint-soft)] p-3 transition-transform duration-150 hover:-translate-y-0.5"
+              >
+                <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--ph-mint-ink)]">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  Completed
+                </div>
+                <p className="mt-1 font-display text-xl font-bold text-[var(--ph-text-primary)] tabular-nums">
+                  {stats.completedTasks}
+                </p>
+              </Link>
+            </div>
+
             <EmptyState
               icon={<Clock className="h-5 w-5" />}
               title="No time entries logged yet"

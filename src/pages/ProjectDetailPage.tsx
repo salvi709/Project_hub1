@@ -14,6 +14,7 @@ import {
   Plus,
   Trash2,
 } from 'lucide-react';
+import type { WorkspaceTask, WorkspaceTaskStatus } from '../types/domain';
 import { formatFullDate, formatShortDate } from '../lib/date';
 import { getProjectVisual } from '../lib/projectVisuals';
 import { PRIORITY_META, PROJECT_STATUS_META, TASK_STATUS_META } from '../lib/statusMeta';
@@ -26,6 +27,7 @@ import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/Card';
 import { EmptyState } from '../components/ui/EmptyState';
+import { Select } from '../components/ui/Select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/Tabs';
 import { useToast } from '../components/ui/ToastProvider';
 
@@ -46,6 +48,17 @@ export const ProjectDetailPage: React.FC = () => {
 
   const [editProjectOpen, setEditProjectOpen] = useState(false);
   const [taskDialogOpen, setTaskDialogOpen] = useState(false);
+  const [editingTask, setEditingTask] = useState<WorkspaceTask | null>(null);
+
+  const openNewTask = () => {
+    setEditingTask(null);
+    setTaskDialogOpen(true);
+  };
+
+  const openEditTask = (task: WorkspaceTask) => {
+    setEditingTask(task);
+    setTaskDialogOpen(true);
+  };
 
   const project = getProjectById(projectId ?? null);
 
@@ -169,7 +182,7 @@ export const ProjectDetailPage: React.FC = () => {
               <Edit3 className="h-3.5 w-3.5" />
               Edit Project
             </Button>
-            <Button size="sm" onClick={() => setTaskDialogOpen(true)}>
+            <Button size="sm" onClick={openNewTask}>
               <Plus className="h-3.5 w-3.5" />
               Add Task
             </Button>
@@ -225,7 +238,7 @@ export const ProjectDetailPage: React.FC = () => {
               title="No tasks in this project"
               description="Break this project into actionable tasks with deadlines and subtasks."
               action={
-                <Button size="sm" onClick={() => setTaskDialogOpen(true)}>
+                <Button size="sm" onClick={openNewTask}>
                   <Plus className="h-3.5 w-3.5" />
                   Add first task
                 </Button>
@@ -238,6 +251,7 @@ export const ProjectDetailPage: React.FC = () => {
                   const tStatus = TASK_STATUS_META[task.status];
                   const tPriority = PRIORITY_META[task.priority];
                   const isDone = task.status === 'completed';
+                  const doneSubs = task.subtasks.filter((s) => s.completed).length;
 
                   return (
                     <div
@@ -260,34 +274,66 @@ export const ProjectDetailPage: React.FC = () => {
                           {isDone && <Check className="h-3 w-3" />}
                         </button>
                         <div className="min-w-0">
-                          <p
-                            className={`text-sm font-medium ${
+                          <button
+                            type="button"
+                            onClick={() => openEditTask(task)}
+                            className={`text-left text-sm font-medium hover:text-[var(--ph-accent-hover)] hover:underline cursor-pointer ${
                               isDone
                                 ? 'line-through text-[var(--ph-text-muted)]'
                                 : 'text-[var(--ph-text-primary)]'
                             }`}
                           >
                             {task.title}
-                          </p>
+                          </button>
                           {task.description && (
                             <p className="mt-0.5 text-xs text-[var(--ph-text-secondary)]">
                               {task.description}
+                            </p>
+                          )}
+                          {task.subtasks.length > 0 && (
+                            <p className="mt-1 font-mono text-[11px] text-[var(--ph-text-muted)] tabular-nums">
+                              {doneSubs}/{task.subtasks.length} subtasks
                             </p>
                           )}
                         </div>
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
-                        <Badge variant={tStatus.variant}>{tStatus.label}</Badge>
+                        <Select
+                          aria-label={`Status for ${task.title}`}
+                          value={task.status}
+                          onChange={(e) =>
+                            moveTaskStatus(task.id, e.target.value as WorkspaceTaskStatus)
+                          }
+                          className="h-7 w-28 text-xs"
+                        >
+                          <option value="todo">To Do</option>
+                          <option value="in_progress">In Progress</option>
+                          <option value="completed">Completed</option>
+                          <option value="on_hold">On Hold</option>
+                        </Select>
+                        <span className="sr-only">{tStatus.label}</span>
                         <Badge variant={tPriority.variant}>{tPriority.label}</Badge>
-                        <span className="font-mono text-xs text-[var(--ph-text-secondary)]">
+                        <span className="font-mono text-xs text-[var(--ph-text-secondary)] tabular-nums">
                           {formatShortDate(task.dueDate)}
                         </span>
                         <Button
                           variant="ghost"
                           size="icon"
+                          aria-label={`Edit ${task.title}`}
+                          onClick={() => openEditTask(task)}
+                          className="h-7 w-7 text-[var(--ph-text-muted)] hover:text-[var(--ph-text-primary)]"
+                        >
+                          <Edit3 className="h-3.5 w-3.5" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
                           aria-label={`Delete ${task.title}`}
-                          onClick={() => deleteTask(task.id)}
+                          onClick={() => {
+                            deleteTask(task.id);
+                            toast({ title: 'Task deleted', description: task.title });
+                          }}
                           className="h-7 w-7 text-[var(--ph-text-muted)] hover:text-[var(--ph-error)]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -510,7 +556,11 @@ export const ProjectDetailPage: React.FC = () => {
       />
       <TaskFormDialog
         open={taskDialogOpen}
-        onOpenChange={setTaskDialogOpen}
+        onOpenChange={(open) => {
+          setTaskDialogOpen(open);
+          if (!open) setEditingTask(null);
+        }}
+        task={editingTask}
         defaultProjectId={project.id}
       />
     </div>

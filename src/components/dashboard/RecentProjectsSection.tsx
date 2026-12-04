@@ -147,24 +147,28 @@ export const RecentProjectsSection: React.FC<RecentProjectsSectionProps> = ({
       {/* Recently Updated Footer Strip */}
       {recentlyUpdated.length > 0 && (
         <div className="border-t border-[var(--ph-border)] bg-[#FAF8FF] px-5 py-3.5 rounded-b-xl">
-          <div className="mb-2 flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--ph-text-secondary)]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--ph-text-secondary)] shrink-0">
               <Clock className="h-3.5 w-3.5 text-[var(--ph-accent)]" />
-              Recently Updated
+              Recently Updated:
             </span>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {recentlyUpdated.map((p) => (
-              <Link
-                key={p.id}
-                to={`/projects/${p.id}`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--ph-border)] bg-white px-2.5 py-1 text-xs text-[var(--ph-text-primary)] transition-colors hover:border-[var(--ph-border-hover)] hover:text-[var(--ph-accent-hover)]"
-              >
-                <span className="font-medium truncate max-w-[150px]">{p.name}</span>
-                <span className="text-[10px] text-[var(--ph-text-muted)]">
-                  · {formatShortDate(p.updatedAt)}
-                </span>
-              </Link>
+            {recentlyUpdated.map((p, idx) => (
+              <React.Fragment key={p.id}>
+                {idx > 0 && (
+                  <span aria-hidden="true" className="text-[var(--ph-text-muted)]">
+                    /
+                  </span>
+                )}
+                <Link
+                  to={`/projects/${p.id}`}
+                  className="inline-flex items-center gap-1.5 text-xs text-[var(--ph-text-primary)] transition-colors hover:text-[var(--ph-accent-hover)]"
+                >
+                  <span className="font-medium truncate max-w-[160px]">{p.name}</span>
+                  <span className="font-mono text-[10px] text-[var(--ph-text-muted)] tabular-nums">
+                    {formatShortDate(p.updatedAt)}
+                  </span>
+                </Link>
+              </React.Fragment>
             ))}
           </div>
         </div>

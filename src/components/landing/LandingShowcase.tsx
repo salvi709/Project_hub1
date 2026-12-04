@@ -49,7 +49,9 @@ const SAMPLE_REPOS = [
 export const LandingShowcase: React.FC = () => {
   const [activeTab, setActiveTab] = useState<PlatformTab>('projects');
   const [subtasks, setSubtasks] = useState(INITIAL_SUBTASKS);
+  const [selectedProjectIdx, setSelectedProjectIdx] = useState(0);
   const [selectedRepoIdx, setSelectedRepoIdx] = useState(0);
+  const [hoveredCalIdx, setHoveredCalIdx] = useState<number | null>(null);
   const [studioImgError, setStudioImgError] = useState(false);
 
   const toggleSubtask = (id: string) => {
@@ -146,6 +148,7 @@ export const LandingShowcase: React.FC = () => {
                         {
                           name: 'ProjectHub Web App',
                           meta: 'Product · Linked to salvi709/project_hub',
+                          nextStep: 'Next: Finalize milestone timeline · 7/9 tasks complete',
                           pct: 78,
                           bar: '#9272E8',
                           tint: '#EEE8FF',
@@ -155,6 +158,7 @@ export const LandingShowcase: React.FC = () => {
                         {
                           name: 'Edge API Gateway',
                           meta: 'Infrastructure · Target date in 5 days',
+                          nextStep: 'Next: Verify webhook retry backoff · 4/7 tasks complete',
                           pct: 54,
                           bar: '#4D8CE8',
                           tint: '#E2F0FF',
@@ -164,46 +168,61 @@ export const LandingShowcase: React.FC = () => {
                         {
                           name: 'Editorial Design System',
                           meta: 'Design · All milestone deliverables complete',
+                          nextStep: 'Completed: Fresh Lavender color & type tokens shipped',
                           pct: 100,
                           bar: '#46A77C',
                           tint: '#DDF5E9',
                           ink: '#277554',
                           status: 'Completed',
                         },
-                      ].map((item) => (
-                        <div
-                          key={item.name}
-                          className="rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] p-4"
-                        >
-                          <div className="flex items-center justify-between gap-3">
-                            <div className="min-w-0">
-                              <p className="font-display text-sm font-semibold text-[var(--ph-text-primary)]">
-                                {item.name}
-                              </p>
-                              <p className="mt-0.5 truncate text-xs text-[var(--ph-text-secondary)]">
-                                {item.meta}
-                              </p>
+                      ].map((item, idx) => {
+                        const isSelected = selectedProjectIdx === idx;
+                        return (
+                          <button
+                            key={item.name}
+                            type="button"
+                            onClick={() => setSelectedProjectIdx(idx)}
+                            className={`w-full rounded-xl border p-4 text-left transition-all cursor-pointer ${
+                              isSelected
+                                ? 'border-[var(--ph-accent)] bg-[#FAF8FF] shadow-[var(--ph-shadow-sm)]'
+                                : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)] hover:bg-[#FAF8FF]'
+                            }`}
+                          >
+                            <div className="flex items-center justify-between gap-3">
+                              <div className="min-w-0">
+                                <p className="font-display text-sm font-semibold text-[var(--ph-text-primary)]">
+                                  {item.name}
+                                </p>
+                                <p className="mt-0.5 truncate text-xs text-[var(--ph-text-secondary)]">
+                                  {item.meta}
+                                </p>
+                              </div>
+                              <span
+                                className="shrink-0 rounded-md px-2.5 py-1 text-[11px] font-semibold"
+                                style={{ backgroundColor: item.tint, color: item.ink }}
+                              >
+                                {item.status}
+                              </span>
                             </div>
-                            <span
-                              className="shrink-0 rounded-md px-2.5 py-1 text-[11px] font-semibold"
-                              style={{ backgroundColor: item.tint, color: item.ink }}
-                            >
-                              {item.status}
-                            </span>
-                          </div>
-                          <div className="mt-3 flex items-center gap-3">
-                            <div className="h-2 flex-1 overflow-hidden rounded-full bg-white">
-                              <div
-                                className="h-full rounded-full transition-all duration-300"
-                                style={{ width: `${item.pct}%`, backgroundColor: item.bar }}
-                              />
+                            <div className="mt-3 flex items-center gap-3">
+                              <div className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--ph-bg-secondary)]">
+                                <div
+                                  className="h-full rounded-full transition-all duration-300"
+                                  style={{ width: `${item.pct}%`, backgroundColor: item.bar }}
+                                />
+                              </div>
+                              <span className="font-mono text-xs font-semibold text-[var(--ph-text-primary)] tabular-nums">
+                                {item.pct}%
+                              </span>
                             </div>
-                            <span className="font-mono text-xs font-semibold text-[var(--ph-text-primary)] tabular-nums">
-                              {item.pct}%
-                            </span>
-                          </div>
-                        </div>
-                      ))}
+                            {isSelected && (
+                              <p className="mt-2.5 border-t border-[var(--ph-border)] pt-2 text-[11px] font-medium text-[var(--ph-accent-text)]">
+                                {item.nextStep}
+                              </p>
+                            )}
+                          </button>
+                        );
+                      })}
                     </motion.div>
                   )}
 
@@ -358,16 +377,29 @@ export const LandingShowcase: React.FC = () => {
                         </div>
                         <div className="mt-4 grid grid-cols-7 gap-2">
                           {[
-                            { d: 'Mon', h1: 38, h2: 18 },
-                            { d: 'Tue', h1: 48, h2: 24 },
-                            { d: 'Wed', h1: 28, h2: 32 },
-                            { d: 'Today', h1: 54, h2: 20 },
-                            { d: 'Fri', h1: 34, h2: 26 },
-                            { d: 'Sat', h1: 18, h2: 12 },
-                            { d: 'Sun', h1: 12, h2: 10 },
-                          ].map((col) => (
-                            <div key={col.d} className="flex flex-col items-center gap-1.5">
-                              <div className="flex h-20 w-full items-end justify-center gap-1 rounded-lg bg-white p-1.5">
+                            { d: 'Mon', h1: 38, h2: 18, done: 4, open: 2 },
+                            { d: 'Tue', h1: 48, h2: 24, done: 5, open: 3 },
+                            { d: 'Wed', h1: 28, h2: 32, done: 3, open: 4 },
+                            { d: 'Today', h1: 54, h2: 20, done: 6, open: 2 },
+                            { d: 'Fri', h1: 34, h2: 26, done: 4, open: 3 },
+                            { d: 'Sat', h1: 18, h2: 12, done: 2, open: 1 },
+                            { d: 'Sun', h1: 12, h2: 10, done: 1, open: 1 },
+                          ].map((col, idx) => (
+                            <div
+                              key={col.d}
+                              tabIndex={0}
+                              onMouseEnter={() => setHoveredCalIdx(idx)}
+                              onMouseLeave={() => setHoveredCalIdx(null)}
+                              onFocus={() => setHoveredCalIdx(idx)}
+                              onBlur={() => setHoveredCalIdx(null)}
+                              className="relative flex flex-col items-center gap-1.5 focus-visible:outline-none"
+                            >
+                              {hoveredCalIdx === idx && (
+                                <div className="pointer-events-none absolute -top-8 z-10 whitespace-nowrap rounded-md border border-[var(--ph-border)] bg-white px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-sm)]">
+                                  {col.done} done · {col.open} open
+                                </div>
+                              )}
+                              <div className="flex h-20 w-full items-end justify-center gap-1 rounded-lg bg-white p-1.5 transition-colors hover:bg-[var(--ph-lavender-soft)]/40">
                                 <div
                                   className="w-2 rounded-full bg-[var(--ph-accent)]"
                                   style={{ height: `${col.h1}px` }}
@@ -377,7 +409,13 @@ export const LandingShowcase: React.FC = () => {
                                   style={{ height: `${col.h2}px` }}
                                 />
                               </div>
-                              <span className="text-[10px] font-medium text-[var(--ph-text-secondary)]">
+                              <span
+                                className={`text-[10px] font-medium ${
+                                  col.d === 'Today'
+                                    ? 'font-semibold text-[var(--ph-accent-hover)]'
+                                    : 'text-[var(--ph-text-secondary)]'
+                                }`}
+                              >
                                 {col.d}
                               </span>
                             </div>

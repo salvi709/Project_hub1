@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Calendar,
   CheckCircle2,
+  CheckSquare,
   Clock,
   Edit3,
   FolderKanban,
@@ -23,6 +24,7 @@ import { getProjectVisual } from '../lib/projectVisuals';
 import { PRIORITY_META, PROJECT_STATUS_META } from '../lib/statusMeta';
 import { useWorkspace } from '../features/workspace/WorkspaceContext';
 import { ProjectFormDialog } from '../components/projects/ProjectFormDialog';
+import { TaskFormDialog } from '../components/tasks/TaskFormDialog';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import {
@@ -57,6 +59,7 @@ export const ProjectsPage: React.FC = () => {
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingProject, setEditingProject] = useState<WorkspaceProject | null>(null);
+  const [taskDialogProjectId, setTaskDialogProjectId] = useState<string | null>(null);
 
   const summary = useMemo(() => {
     const active = projects.filter((p) => p.status === 'active').length;
@@ -323,6 +326,10 @@ export const ProjectsPage: React.FC = () => {
             const taskStats = taskStatsByProject.get(project.id) ?? { total: 0, done: 0 };
             const doneCount = taskStats.done;
             const totalCount = taskStats.total;
+            const isOverdue =
+              project.status !== 'completed' &&
+              project.status !== 'archived' &&
+              isOverdueISO(project.targetDate);
 
             return (
               <article
@@ -372,6 +379,10 @@ export const ProjectsPage: React.FC = () => {
                           </button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
+                          <DropdownMenuItem onSelect={() => setTaskDialogProjectId(project.id)}>
+                            <CheckSquare className="h-3.5 w-3.5" />
+                            <span>Add task</span>
+                          </DropdownMenuItem>
                           <DropdownMenuItem onSelect={() => handleEdit(project)}>
                             <Edit3 className="h-3.5 w-3.5" />
                             <span>Edit project</span>
@@ -409,9 +420,13 @@ export const ProjectsPage: React.FC = () => {
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--ph-text-secondary)]">
-                      <span className="inline-flex items-center gap-1.5 font-medium">
-                        <Calendar className="h-3.5 w-3.5 text-[var(--ph-text-muted)]" />
-                        Due {formatShortDate(project.targetDate)}
+                      <span
+                        className={`inline-flex items-center gap-1.5 font-medium ${
+                          isOverdue ? 'text-[#B53D3D]' : ''
+                        }`}
+                      >
+                        <Calendar className="h-3.5 w-3.5 shrink-0" />
+                        {isOverdue ? 'Overdue' : 'Due'} {formatShortDate(project.targetDate)}
                         <span className="text-[var(--ph-text-muted)]">
                           · {doneCount}/{totalCount} tasks
                         </span>
@@ -530,6 +545,13 @@ export const ProjectsPage: React.FC = () => {
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         project={editingProject}
+      />
+      <TaskFormDialog
+        open={Boolean(taskDialogProjectId)}
+        onOpenChange={(open) => {
+          if (!open) setTaskDialogProjectId(null);
+        }}
+        defaultProjectId={taskDialogProjectId}
       />
     </div>
   );

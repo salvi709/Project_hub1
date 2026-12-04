@@ -9,6 +9,7 @@ import {
   Github,
   Link2,
   Search,
+  X,
 } from 'lucide-react';
 import { authService } from '../services/authService';
 import { useAuth } from '../features/auth/AuthContext';
@@ -29,6 +30,7 @@ export const GitHubPage: React.FC = () => {
   const [search, setSearch] = useState('');
   const [selectedRepoId, setSelectedRepoId] = useState<string>(SAMPLE_REPOS[0]?.id ?? '');
   const [linkProjectId, setLinkProjectId] = useState<string>('');
+  const [customRepoName, setCustomRepoName] = useState<string>('');
   const [connecting, setConnecting] = useState(false);
 
   const githubUsername =
@@ -75,15 +77,25 @@ export const GitHubPage: React.FC = () => {
   };
 
   const handleLinkRepoToProject = () => {
-    if (!activeRepo || !linkProjectId) return;
-    updateProject(linkProjectId, { githubRepo: activeRepo.fullName });
+    const repoToLink = customRepoName.trim() || activeRepo?.fullName;
+    if (!repoToLink || !linkProjectId) return;
+    updateProject(linkProjectId, { githubRepo: repoToLink });
     const proj = projects.find((p) => p.id === linkProjectId);
     toast({
       title: 'Repository linked',
-      description: `${activeRepo.fullName} linked to ${proj?.name ?? 'project'}.`,
+      description: `${repoToLink} linked to ${proj?.name ?? 'project'}.`,
       variant: 'success',
     });
     setLinkProjectId('');
+    setCustomRepoName('');
+  };
+
+  const handleUnlinkRepoFromProject = (projectIdToUnlink: string, projectName: string) => {
+    updateProject(projectIdToUnlink, { githubRepo: '' });
+    toast({
+      title: 'Repository unlinked',
+      description: `Removed linked repository from ${projectName}.`,
+    });
   };
 
   return (
@@ -262,8 +274,8 @@ export const GitHubPage: React.FC = () => {
                   <p className="mt-0.5 text-[11px] text-[var(--ph-text-secondary)]">
                     Linked projects surface branch and commit metadata on their Project Detail page.
                   </p>
-                  <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-                    <div className="flex-1">
+                  <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-12">
+                    <div className="sm:col-span-5">
                       <Select
                         aria-label="Select project to link"
                         value={linkProjectId}
@@ -278,14 +290,24 @@ export const GitHubPage: React.FC = () => {
                         ))}
                       </Select>
                     </div>
+                    <div className="sm:col-span-4">
+                      <Input
+                        aria-label="Custom owner/repo (optional)"
+                        value={customRepoName}
+                        onChange={(e) => setCustomRepoName(e.target.value)}
+                        placeholder={activeRepo.fullName}
+                        className="bg-white font-mono text-xs"
+                      />
+                    </div>
                     <Button
                       size="sm"
                       variant="primary"
                       disabled={!linkProjectId}
                       onClick={handleLinkRepoToProject}
+                      className="sm:col-span-3"
                     >
                       <Link2 className="h-3.5 w-3.5" />
-                      Link repository
+                      Link repo
                     </Button>
                   </div>
 
@@ -295,13 +317,22 @@ export const GitHubPage: React.FC = () => {
                       {projects
                         .filter((p) => p.githubRepo === activeRepo.fullName)
                         .map((p) => (
-                          <Link
+                          <span
                             key={p.id}
-                            to={`/projects/${p.id}`}
-                            className="rounded-md bg-[var(--ph-lavender-soft)] px-2 py-0.5 font-medium text-[var(--ph-lavender-ink)] hover:underline"
+                            className="inline-flex items-center gap-1 rounded-md bg-[var(--ph-lavender-soft)] px-2 py-0.5 font-medium text-[var(--ph-lavender-ink)]"
                           >
-                            {p.name}
-                          </Link>
+                            <Link to={`/projects/${p.id}`} className="hover:underline">
+                              {p.name}
+                            </Link>
+                            <button
+                              type="button"
+                              onClick={() => handleUnlinkRepoFromProject(p.id, p.name)}
+                              aria-label={`Unlink ${p.name}`}
+                              className="rounded p-0.5 hover:bg-white/70 hover:text-[#B53D3D] cursor-pointer"
+                            >
+                              <X className="h-3 w-3" />
+                            </button>
+                          </span>
                         ))}
                     </div>
                   )}

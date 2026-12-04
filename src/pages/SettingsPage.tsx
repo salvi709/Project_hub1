@@ -4,6 +4,7 @@ import {
   Bell,
   CheckCircle2,
   Database,
+  Download,
   Github,
   LogOut,
   RotateCcw,
@@ -13,6 +14,7 @@ import {
   User,
 } from 'lucide-react';
 import { env } from '../lib/env';
+import { toISODate } from '../lib/date';
 import { profileService } from '../services/profileService';
 import { useAuth } from '../features/auth/AuthContext';
 import { useWorkspace } from '../features/workspace/WorkspaceContext';
@@ -21,6 +23,7 @@ import { PWAInstallButton } from '../components/layout/PWAInstallButton';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/Card';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/Dialog';
 import { Input } from '../components/ui/Input';
 import { Switch } from '../components/ui/Switch';
 import { useToast } from '../components/ui/ToastProvider';
@@ -51,6 +54,30 @@ export const SettingsPage: React.FC = () => {
   const [dueReminders, setDueReminders] = useState(true);
   const [milestoneAlerts, setMilestoneAlerts] = useState(true);
   const [weeklyDigest, setWeeklyDigest] = useState(false);
+  const [confirmClearOpen, setConfirmClearOpen] = useState(false);
+
+  const handleExportWorkspace = () => {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      projects,
+      tasks,
+      notes,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `projecthub-workspace-${toISODate(new Date())}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    toast({
+      title: 'Workspace exported',
+      description: `Saved ${projects.length} projects, ${tasks.length} tasks, and ${notes.length} notes.`,
+      variant: 'success',
+    });
+  };
 
   useEffect(() => {
     if (profile) {
@@ -394,6 +421,15 @@ export const SettingsPage: React.FC = () => {
               <Button
                 variant="outline"
                 size="sm"
+                onClick={handleExportWorkspace}
+                disabled={projects.length === 0 && tasks.length === 0 && notes.length === 0}
+              >
+                <Download className="h-3.5 w-3.5" />
+                Export JSON
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
                 onClick={() => {
                   restoreSampleData();
                   toast({ title: 'Sample data restored', variant: 'success' });
@@ -405,10 +441,7 @@ export const SettingsPage: React.FC = () => {
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => {
-                  clearWorkspaceData();
-                  toast({ title: 'Workspace cleared', description: 'Showing clean empty states.' });
-                }}
+                onClick={() => setConfirmClearOpen(true)}
                 className="text-[#B53D3D]"
               >
                 <Trash2 className="h-3.5 w-3.5" />
@@ -418,6 +451,34 @@ export const SettingsPage: React.FC = () => {
           </div>
         </CardContent>
       </Card>
+
+      <Dialog open={confirmClearOpen} onOpenChange={setConfirmClearOpen}>
+        <DialogContent className="max-w-md">
+          <DialogTitle>Clear workspace data?</DialogTitle>
+          <DialogDescription>
+            This removes all local projects, tasks, notes, and activity items so you can start
+            from clean empty states. Export a JSON backup first if you want to keep a copy.
+          </DialogDescription>
+          <div className="mt-5 flex items-center justify-end gap-2">
+            <Button variant="ghost" size="sm" onClick={() => setConfirmClearOpen(false)}>
+              Cancel
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="border-[#E47777] bg-[var(--ph-error-soft)] text-[#B53D3D] hover:bg-[#FADADA]"
+              onClick={() => {
+                clearWorkspaceData();
+                setConfirmClearOpen(false);
+                toast({ title: 'Workspace cleared', description: 'Showing clean empty states.' });
+              }}
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+              Confirm clear
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

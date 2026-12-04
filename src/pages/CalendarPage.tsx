@@ -249,15 +249,15 @@ export const CalendarPage: React.FC = () => {
             </h3>
             <div className="flex items-center gap-3 text-[11px] text-[var(--ph-text-secondary)]">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[var(--ph-sky-soft)] border border-[#4D8CE8]" />
+                <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--ph-sky-soft)] border border-[#4D8CE8]" />
                 Task
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[var(--ph-mint-soft)] border border-[#46A77C]" />
+                <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--ph-mint-soft)] border border-[#46A77C]" />
                 Milestone
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[var(--ph-peach-soft)] border border-[#E58A5E]" />
+                <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--ph-peach-soft)] border border-[#E58A5E]" />
                 Urgent
               </span>
             </div>

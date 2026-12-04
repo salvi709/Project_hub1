@@ -47,11 +47,11 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
         <div className="flex items-center gap-4">
           <div className="hidden sm:flex items-center gap-3 text-[11px] text-[var(--ph-text-secondary)]">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[var(--ph-accent)]" />
+              <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--ph-accent)]" />
               Completed
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#B9D9FC]" />
+              <span className="h-2.5 w-2.5 rounded-[3px] bg-[#B9D9FC]" />
               Scheduled
             </span>
           </div>
@@ -78,9 +78,12 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
               return (
                 <div
                   key={day.iso}
+                  tabIndex={0}
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
-                  className="relative flex flex-col items-center gap-2"
+                  onFocus={() => setHoveredIndex(index)}
+                  onBlur={() => setHoveredIndex(null)}
+                  className="relative flex flex-col items-center gap-2 rounded-lg focus-visible:outline-none"
                 >
                   {isHovered && (
                     <div className="pointer-events-none absolute -top-9 z-10 whitespace-nowrap rounded-lg border border-[var(--ph-border)] bg-white px-2.5 py-1 text-[11px] font-medium text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-md)]">

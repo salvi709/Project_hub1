@@ -2,14 +2,18 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, Calendar, Check, CheckSquare, Plus } from 'lucide-react';
+import type { PriorityLevel } from '../../types/database';
+import type { WorkspaceTask } from '../../types/domain';
 import { formatShortDate, isOverdueISO, isTodayISO, offsetISODate } from '../../lib/date';
 import { PRIORITY_META } from '../../lib/statusMeta';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
+import { TaskFormDialog } from '../tasks/TaskFormDialog';
 import { Badge } from '../ui/Badge';
 import { Button } from '../ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/Card';
 import { EmptyState } from '../ui/EmptyState';
 import { Input } from '../ui/Input';
+import { Select } from '../ui/Select';
 import { useToast } from '../ui/ToastProvider';
 
 interface UpcomingTasksSectionProps {
@@ -22,6 +26,8 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = ({ onNe
   const { tasks, getProjectById, moveTaskStatus, createTask } = useWorkspace();
   const { toast } = useToast();
   const [quickTitle, setQuickTitle] = useState('');
+  const [quickPriority, setQuickPriority] = useState<PriorityLevel>('medium');
+  const [editingTask, setEditingTask] = useState<WorkspaceTask | null>(null);
 
   const openTasks = useMemo(
     () =>
@@ -56,7 +62,7 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = ({ onNe
       title: clean,
       projectId: null,
       status: 'todo',
-      priority: 'medium',
+      priority: quickPriority,
       dueDate: offsetISODate(0),
       subtasks: [],
     });
@@ -92,8 +98,19 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = ({ onNe
               value={quickTitle}
               onChange={(e) => setQuickTitle(e.target.value)}
               placeholder="Quick add a task for today..."
-              className="h-9 bg-[#FAF8FF]"
+              className="h-9 flex-1 bg-[#FAF8FF]"
             />
+            <Select
+              aria-label="Quick task priority"
+              value={quickPriority}
+              onChange={(e) => setQuickPriority(e.target.value as PriorityLevel)}
+              className="h-9 w-24 shrink-0 bg-[#FAF8FF] text-xs"
+            >
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+              <option value="urgent">Urgent</option>
+            </Select>
             <Button type="submit" size="sm" variant="subtle" disabled={!quickTitle.trim()}>
               <Plus className="h-3.5 w-3.5" />
               Add
@@ -152,9 +169,13 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = ({ onNe
                             <Check className="h-3 w-3" />
                           </button>
                           <div className="min-w-0">
-                            <p className="truncate font-display text-sm font-semibold text-[var(--ph-text-primary)]">
+                            <button
+                              type="button"
+                              onClick={() => setEditingTask(task)}
+                              className="block max-w-full truncate text-left font-display text-sm font-semibold text-[var(--ph-text-primary)] hover:text-[var(--ph-accent-hover)] hover:underline cursor-pointer"
+                            >
                               {task.title}
-                            </p>
+                            </button>
                             <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-[var(--ph-text-secondary)]">
                               <span>{project?.name ?? 'Personal'}</span>
                               {task.subtasks.length > 0 && (
@@ -210,9 +231,13 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = ({ onNe
                               <Check className="h-2.5 w-2.5" />
                             </button>
                             <div className="min-w-0">
-                              <p className="truncate font-medium text-[var(--ph-text-primary)]">
+                              <button
+                                type="button"
+                                onClick={() => setEditingTask(task)}
+                                className="block max-w-full truncate text-left font-medium text-[var(--ph-text-primary)] hover:text-[var(--ph-accent-hover)] hover:underline cursor-pointer"
+                              >
                                 {task.title}
-                              </p>
+                              </button>
                               <p className="truncate text-[11px] text-[var(--ph-text-muted)]">
                                 {project?.name ?? 'Personal'}
                               </p>
@@ -233,6 +258,14 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = ({ onNe
           )}
         </CardContent>
       </div>
+
+      <TaskFormDialog
+        open={Boolean(editingTask)}
+        onOpenChange={(open) => {
+          if (!open) setEditingTask(null);
+        }}
+        task={editingTask}
+      />
     </Card>
   );
 };
