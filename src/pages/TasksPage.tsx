@@ -216,6 +216,16 @@ export const TasksPage: React.FC = () => {
             </Select>
           </div>
 
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="px-2 py-1 text-xs font-medium text-[var(--ph-accent-text)] hover:underline cursor-pointer"
+            >
+              Reset ({filteredTasks.length}/{tasks.length})
+            </button>
+          )}
+
           <div className="inline-flex rounded-lg border border-[var(--ph-border)] bg-[var(--ph-bg-secondary)] p-0.5">
             <button
               type="button"
@@ -549,6 +559,8 @@ export const TasksPage: React.FC = () => {
               const statusMeta = TASK_STATUS_META[task.status];
               const priorityMeta = PRIORITY_META[task.priority];
               const isDone = task.status === 'completed';
+              const overdue = !isDone && isOverdueISO(task.dueDate);
+              const dueToday = isTodayISO(task.dueDate);
 
               return (
                 <TableRow key={task.id}>
@@ -567,15 +579,17 @@ export const TasksPage: React.FC = () => {
                     </button>
                   </TableCell>
                   <TableCell>
-                    <p
-                      className={`font-medium ${
+                    <button
+                      type="button"
+                      onClick={() => openEditModal(task)}
+                      className={`text-left font-medium hover:text-[var(--ph-accent-hover)] hover:underline cursor-pointer ${
                         isDone
                           ? 'line-through text-[var(--ph-text-muted)]'
                           : 'text-[var(--ph-text-primary)]'
                       }`}
                     >
                       {task.title}
-                    </p>
+                    </button>
                     {task.subtasks.length > 0 && (
                       <p className="text-[11px] text-[var(--ph-text-muted)]">
                         {task.subtasks.filter((s) => s.completed).length}/{task.subtasks.length}{' '}
@@ -614,8 +628,20 @@ export const TasksPage: React.FC = () => {
                   <TableCell>
                     <Badge variant={priorityMeta.variant}>{priorityMeta.label}</Badge>
                   </TableCell>
-                  <TableCell className="font-mono text-xs text-[var(--ph-text-secondary)]">
-                    {formatShortDate(task.dueDate)}
+                  <TableCell
+                    className={`font-mono text-xs tabular-nums ${
+                      overdue
+                        ? 'font-semibold text-[#B53D3D]'
+                        : dueToday
+                        ? 'font-semibold text-[var(--ph-accent-hover)]'
+                        : 'text-[var(--ph-text-secondary)]'
+                    }`}
+                  >
+                    {overdue
+                      ? `Overdue · ${formatShortDate(task.dueDate)}`
+                      : dueToday
+                      ? 'Today'
+                      : formatShortDate(task.dueDate)}
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="inline-flex items-center gap-1">

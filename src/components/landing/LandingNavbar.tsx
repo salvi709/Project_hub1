@@ -63,6 +63,15 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
   const handleSectionClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (!href.startsWith('#')) return;
     const id = href.slice(1);
@@ -159,17 +168,25 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
             transition={{ duration: 0.18, ease: PH_EASE }}
             className="border-b border-[var(--ph-border)] bg-white px-4 pb-5 pt-2 shadow-[var(--ph-shadow-md)] md:hidden"
           >
-            <nav className="flex flex-col space-y-1">
-              {NAV_LINKS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={(e) => handleSectionClick(e, item.href)}
-                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--ph-text-secondary)] transition-colors hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)]"
-                >
-                  {item.label}
-                </a>
-              ))}
+            <nav aria-label="Mobile landing navigation" className="flex flex-col space-y-1">
+              {NAV_LINKS.map((item) => {
+                const isActive = activeSection === item.href.slice(1);
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={(e) => handleSectionClick(e, item.href)}
+                    className={cn(
+                      'rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+                      isActive
+                        ? 'bg-[var(--ph-lavender-soft)] font-semibold text-[var(--ph-lavender-ink)]'
+                        : 'text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)]'
+                    )}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
             </nav>
 
             <div className="mt-4 flex flex-col gap-2.5 border-t border-[var(--ph-border)] pt-4">

@@ -255,6 +255,20 @@ export const ProjectsPage: React.FC = () => {
             </Select>
           </div>
 
+          {(search.trim() !== '' || statusFilter !== 'all' || priorityFilter !== 'all') && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearch('');
+                setStatusFilter('all');
+                setPriorityFilter('all');
+              }}
+              className="px-2 py-1 text-xs font-medium text-[var(--ph-accent-text)] hover:underline cursor-pointer"
+            >
+              Reset ({filteredProjects.length}/{projects.length})
+            </button>
+          )}
+
           <div className="inline-flex rounded-lg border border-[var(--ph-border)] bg-[var(--ph-bg-secondary)] p-0.5">
             <button
               type="button"
@@ -465,6 +479,10 @@ export const ProjectsPage: React.FC = () => {
               const priorityMeta = PRIORITY_META[project.priority];
               const visual = getProjectVisual(project.category, project.id);
               const Icon = visual.Icon;
+              const isOverdue =
+                project.status !== 'completed' &&
+                project.status !== 'archived' &&
+                isOverdueISO(project.targetDate);
 
               return (
                 <TableRow key={project.id}>
@@ -506,8 +524,14 @@ export const ProjectsPage: React.FC = () => {
                       </span>
                     </div>
                   </TableCell>
-                  <TableCell className="font-mono text-xs text-[var(--ph-text-secondary)]">
-                    {formatShortDate(project.targetDate)}
+                  <TableCell
+                    className={`font-mono text-xs tabular-nums ${
+                      isOverdue
+                        ? 'font-semibold text-[#B53D3D]'
+                        : 'text-[var(--ph-text-secondary)]'
+                    }`}
+                  >
+                    {isOverdue ? `Overdue · ${formatShortDate(project.targetDate)}` : formatShortDate(project.targetDate)}
                   </TableCell>
                   <TableCell className="font-mono text-xs text-[var(--ph-text-muted)]">
                     {project.githubRepo || '—'}

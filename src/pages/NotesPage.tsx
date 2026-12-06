@@ -232,9 +232,23 @@ export const NotesPage: React.FC = () => {
 
           <div className="flex-1 space-y-2 overflow-y-auto p-3 max-h-[580px]">
             {filteredNotes.length === 0 ? (
-              <p className="py-10 text-center text-xs text-[var(--ph-text-muted)]">
-                No notes match the current filter.
-              </p>
+              <div className="py-10 text-center space-y-2">
+                <p className="text-xs text-[var(--ph-text-muted)]">
+                  No notes match the current filter.
+                </p>
+                {(search.trim() !== '' || projectFilter !== 'all') && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearch('');
+                      setProjectFilter('all');
+                    }}
+                    className="text-xs font-medium text-[var(--ph-accent-text)] hover:underline cursor-pointer"
+                  >
+                    Reset filters
+                  </button>
+                )}
+              </div>
             ) : (
               filteredNotes.map((note) => {
                 const selected = selectedNoteId === note.id;

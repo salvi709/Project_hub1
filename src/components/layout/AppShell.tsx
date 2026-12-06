@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { Header } from './Header';
@@ -20,6 +20,10 @@ export const AppShell: React.FC = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
 
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
+
   const handleToggleCollapse = () => {
     setSidebarCollapsed((prev) => {
       const next = !prev;
@@ -34,6 +38,13 @@ export const AppShell: React.FC = () => {
 
   return (
     <div className="flex min-h-screen bg-[var(--ph-bg-primary)] text-[var(--ph-text-primary)]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[var(--ph-accent)] focus:px-3.5 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-[var(--ph-shadow-md)]"
+      >
+        Skip to main content
+      </a>
+
       <Sidebar
         collapsed={sidebarCollapsed}
         onToggleCollapse={handleToggleCollapse}
@@ -47,7 +58,11 @@ export const AppShell: React.FC = () => {
           onOpenSearch={() => setSearchOpen(true)}
         />
 
-        <main className="mx-auto w-full max-w-[1360px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-7">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-[1360px] flex-1 px-4 py-6 outline-none sm:px-6 lg:px-8 lg:py-7"
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}

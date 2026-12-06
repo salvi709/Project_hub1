@@ -15,7 +15,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import type { WorkspaceTask, WorkspaceTaskStatus } from '../types/domain';
-import { formatFullDate, formatShortDate } from '../lib/date';
+import { formatFullDate, formatShortDate, isOverdueISO, isTodayISO } from '../lib/date';
 import { getProjectVisual } from '../lib/projectVisuals';
 import { PRIORITY_META, PROJECT_STATUS_META, TASK_STATUS_META } from '../lib/statusMeta';
 import { SAMPLE_REPOS } from '../features/github/sampleRepos';
@@ -252,6 +252,8 @@ export const ProjectDetailPage: React.FC = () => {
                   const tPriority = PRIORITY_META[task.priority];
                   const isDone = task.status === 'completed';
                   const doneSubs = task.subtasks.filter((s) => s.completed).length;
+                  const overdue = !isDone && isOverdueISO(task.dueDate);
+                  const dueToday = isTodayISO(task.dueDate);
 
                   return (
                     <div
@@ -314,8 +316,20 @@ export const ProjectDetailPage: React.FC = () => {
                         </Select>
                         <span className="sr-only">{tStatus.label}</span>
                         <Badge variant={tPriority.variant}>{tPriority.label}</Badge>
-                        <span className="font-mono text-xs text-[var(--ph-text-secondary)] tabular-nums">
-                          {formatShortDate(task.dueDate)}
+                        <span
+                          className={`font-mono text-xs tabular-nums ${
+                            overdue
+                              ? 'font-semibold text-[#B53D3D]'
+                              : dueToday
+                              ? 'font-semibold text-[var(--ph-accent-hover)]'
+                              : 'text-[var(--ph-text-secondary)]'
+                          }`}
+                        >
+                          {overdue
+                            ? `Overdue · ${formatShortDate(task.dueDate)}`
+                            : dueToday
+                            ? 'Today'
+                            : formatShortDate(task.dueDate)}
                         </span>
                         <Button
                           variant="ghost"
@@ -362,21 +376,31 @@ export const ProjectDetailPage: React.FC = () => {
                   }
                 />
               ) : (
-                projectNotes.map((note) => (
-                  <Card key={note.id} className="p-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <h4 className="font-display text-sm font-semibold text-[var(--ph-text-primary)]">
-                        {note.title}
-                      </h4>
-                      <span className="text-[11px] text-[var(--ph-text-muted)]">
-                        Updated {formatShortDate(note.updatedAt)}
-                      </span>
-                    </div>
-                    <p className="mt-2 whitespace-pre-line text-xs leading-relaxed text-[var(--ph-text-secondary)]">
-                      {note.content}
-                    </p>
-                  </Card>
-                ))
+                <>
+                  <div className="flex items-center justify-between px-1">
+                    <span className="text-xs font-medium text-[var(--ph-text-secondary)]">
+                      {projectNotes.length} project {projectNotes.length === 1 ? 'note' : 'notes'}
+                    </span>
+                    <Button asChild variant="outline" size="sm">
+                      <Link to="/notes">Manage in Notes</Link>
+                    </Button>
+                  </div>
+                  {projectNotes.map((note) => (
+                    <Card key={note.id} className="p-4">
+                      <div className="flex items-center justify-between gap-2">
+                        <h4 className="font-display text-sm font-semibold text-[var(--ph-text-primary)]">
+                          {note.title}
+                        </h4>
+                        <span className="text-[11px] text-[var(--ph-text-muted)]">
+                          Updated {formatShortDate(note.updatedAt)}
+                        </span>
+                      </div>
+                      <p className="mt-2 whitespace-pre-line text-xs leading-relaxed text-[var(--ph-text-secondary)]">
+                        {note.content}
+                      </p>
+                    </Card>
+                  ))}
+                </>
               )}
             </div>
 
@@ -508,41 +532,70 @@ export const ProjectDetailPage: React.FC = () => {
 
         <TabsContent value="timeline">
           <Card className="p-5">
-            <h4 className="font-display text-sm font-semibold text-[var(--ph-text-primary)]">
-              Milestone Timeline
-            </h4>
-            <div className="mt-4 space-y-4 border-l border-[var(--ph-border)] pl-4">
-              <div>
-                <p className="text-xs font-medium text-[var(--ph-text-primary)]">Project Created</p>
-                <p className="text-[11px] text-[var(--ph-text-muted)]">
+            <div className="flex items-center justify-between border-b border-[var(--ph-border)] pb-3">
+              <h4 className="font-display text-sm font-semibold text-[var(--ph-text-primary)]">
+                Milestone Timeline
+              </h4>
+              <span className="text-[11px] text-[var(--ph-text-muted)]">
+                Click any task to edit
+              </span>
+            </div>
+            <div className="divide-y divide-[var(--ph-border)]">
+              <div className="flex items-center justify-between gap-2 py-3.5">
+                <div>
+                  <p className="text-xs font-medium text-[var(--ph-text-primary)]">Project Created</p>
+                  <p className="text-[11px] text-[var(--ph-text-muted)]">Kickoff milestone</p>
+                </div>
+                <span className="font-mono text-[11px] text-[var(--ph-text-muted)] tabular-nums">
                   {formatFullDate(project.createdAt)}
-                </p>
+                </span>
               </div>
               {projectTasks
                 .slice()
                 .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
-                .map((task) => (
-                  <div key={task.id} className="flex items-center justify-between gap-2">
-                    <div>
-                      <p className="text-xs font-medium text-[var(--ph-text-primary)]">
-                        {task.title}
-                      </p>
-                      <p className="text-[11px] text-[var(--ph-text-muted)]">
-                        {TASK_STATUS_META[task.status].label}
-                      </p>
-                    </div>
-                    <span className="font-mono text-[11px] text-[var(--ph-text-secondary)]">
-                      {formatShortDate(task.dueDate)}
-                    </span>
-                  </div>
-                ))}
-              <div>
-                <p className="text-xs font-semibold text-[var(--ph-lavender-ink)]">
-                  Target Completion Date
-                </p>
-                <p className="text-[11px] text-[var(--ph-text-secondary)]">
+                .map((task) => {
+                  const overdue = task.status !== 'completed' && isOverdueISO(task.dueDate);
+                  return (
+                    <button
+                      key={task.id}
+                      type="button"
+                      onClick={() => openEditTask(task)}
+                      className="flex w-full items-center justify-between gap-2 py-3 text-left transition-colors hover:bg-[#FAF8FF] cursor-pointer"
+                    >
+                      <div className="min-w-0">
+                        <p
+                          className={`truncate text-xs font-medium ${
+                            task.status === 'completed'
+                              ? 'line-through text-[var(--ph-text-muted)]'
+                              : 'text-[var(--ph-text-primary)]'
+                          }`}
+                        >
+                          {task.title}
+                        </p>
+                        <p className="text-[11px] text-[var(--ph-text-muted)]">
+                          {TASK_STATUS_META[task.status].label}
+                        </p>
+                      </div>
+                      <span
+                        className={`shrink-0 font-mono text-[11px] tabular-nums ${
+                          overdue ? 'font-semibold text-[#B53D3D]' : 'text-[var(--ph-text-secondary)]'
+                        }`}
+                      >
+                        {formatShortDate(task.dueDate)}
+                      </span>
+                    </button>
+                  );
+                })}
+              <div className="flex items-center justify-between gap-2 pt-3.5">
+                <div>
+                  <p className="text-xs font-semibold text-[var(--ph-lavender-ink)]">
+                    Target Completion Date
+                  </p>
+                  <p className="text-[11px] text-[var(--ph-text-secondary)]">Scheduled delivery</p>
+                </div>
+                <span className="font-mono text-[11px] font-semibold text-[var(--ph-lavender-ink)] tabular-nums">
                   {formatFullDate(project.targetDate)}
-                </p>
+                </span>
               </div>
             </div>
           </Card>

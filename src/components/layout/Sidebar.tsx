@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Layers, LogOut, Settings, X } from 'lucide-react';
@@ -25,9 +25,9 @@ interface SidebarProps {
 }
 
 const SECTION_TITLES: Record<NavSection, string> = {
-  main: 'MAIN',
-  workspace: 'WORKSPACE',
-  preferences: 'PREFERENCES',
+  main: 'Main',
+  workspace: 'Workspace',
+  preferences: 'Preferences',
 };
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -40,6 +40,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const { projects, tasks } = useWorkspace();
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onCloseMobile();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen, onCloseMobile]);
 
   const activeProjectsCount = useMemo(
     () => projects.filter((p) => p.status === 'active').length,
@@ -136,7 +145,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             return (
               <div key={section}>
                 {!isCollapsed && (
-                  <p className="mb-2 px-2.5 text-[10px] font-semibold tracking-wider text-[var(--ph-text-muted)]">
+                  <p className="mb-2 px-2.5 text-[11px] font-semibold text-[var(--ph-text-muted)]">
                     {SECTION_TITLES[section]}
                   </p>
                 )}

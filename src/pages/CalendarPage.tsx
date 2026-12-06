@@ -352,8 +352,16 @@ export const CalendarPage: React.FC = () => {
                 return (
                   <div
                     key={day.iso}
+                    role="button"
+                    tabIndex={0}
                     onClick={() => setSelectedISO(day.iso)}
-                    className={`min-h-[280px] p-3 transition-colors cursor-pointer ${
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedISO(day.iso);
+                      }
+                    }}
+                    className={`min-h-[280px] p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ph-accent)] cursor-pointer ${
                       isSelected
                         ? 'bg-[var(--ph-lavender-soft)]/50 ring-1 ring-inset ring-[var(--ph-accent)]'
                         : 'hover:bg-[#FAF8FF]'
@@ -463,15 +471,17 @@ export const CalendarPage: React.FC = () => {
                             {isDone && <Check className="h-3 w-3" />}
                           </button>
                           <div className="min-w-0">
-                            <p
-                              className={`truncate font-display text-sm font-semibold ${
+                            <button
+                              type="button"
+                              onClick={() => openEditTask(t)}
+                              className={`truncate text-left font-display text-sm font-semibold hover:text-[var(--ph-accent-hover)] hover:underline cursor-pointer ${
                                 isDone
                                   ? 'line-through text-[var(--ph-text-muted)]'
                                   : 'text-[var(--ph-text-primary)]'
                               }`}
                             >
                               {t.title}
-                            </p>
+                            </button>
                             <p className="text-xs text-[var(--ph-text-secondary)]">
                               {getProjectById(t.projectId)?.name ?? 'Personal'}
                             </p>

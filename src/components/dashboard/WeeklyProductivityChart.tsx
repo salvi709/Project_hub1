@@ -35,7 +35,7 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
     totalScheduled === 0 ? 0 : Math.round((totalCompleted / totalScheduled) * 100);
 
   return (
-    <Card>
+    <Card className="flex h-full flex-col justify-between">
       <CardHeader className="border-b border-[var(--ph-border)] pb-4">
         <div>
           <CardTitle>Weekly Productivity</CardTitle>
@@ -61,7 +61,7 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
         </div>
       </CardHeader>
 
-      <CardContent className="pt-5">
+      <CardContent className="flex flex-1 flex-col justify-end pt-5">
         {tasks.length === 0 ? (
           <EmptyState
             icon={<BarChart3 className="h-5 w-5" />}
@@ -79,14 +79,15 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
                 <div
                   key={day.iso}
                   tabIndex={0}
+                  aria-label={`${day.label}: ${day.completed} completed, ${day.active} scheduled`}
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
                   onFocus={() => setHoveredIndex(index)}
                   onBlur={() => setHoveredIndex(null)}
-                  className="relative flex flex-col items-center gap-2 rounded-lg focus-visible:outline-none"
+                  className="relative flex flex-col items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)]"
                 >
                   {isHovered && (
-                    <div className="pointer-events-none absolute -top-9 z-10 whitespace-nowrap rounded-lg border border-[var(--ph-border)] bg-white px-2.5 py-1 text-[11px] font-medium text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-md)]">
+                    <div className="pointer-events-none absolute -top-9 z-10 whitespace-nowrap rounded-lg border border-[var(--ph-border)] bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-md)]">
                       {day.completed} done · {day.active} open
                     </div>
                   )}

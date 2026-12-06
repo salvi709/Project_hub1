@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { CheckSquare, FileText, FolderKanban, History } from 'lucide-react';
+import { CheckSquare, ChevronRight, FileText, FolderKanban, History } from 'lucide-react';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/Card';
 import { EmptyState } from '../ui/EmptyState';
@@ -38,8 +39,19 @@ export const RecentActivitySection: React.FC = () => {
     }
   };
 
+  const getDestination = (category: 'project' | 'task' | 'note') => {
+    switch (category) {
+      case 'project':
+        return '/projects';
+      case 'task':
+        return '/tasks';
+      case 'note':
+        return '/notes';
+    }
+  };
+
   return (
-    <Card>
+    <Card className="flex h-full flex-col">
       <CardHeader className="flex-col gap-3 border-b border-[var(--ph-border)] pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <CardTitle>Recent Activity</CardTitle>
@@ -74,7 +86,7 @@ export const RecentActivitySection: React.FC = () => {
         </div>
       </CardHeader>
 
-      <CardContent className="pt-4">
+      <CardContent className="flex-1 pt-4">
         {items.length === 0 ? (
           <EmptyState
             icon={<History className="h-5 w-5" />}
@@ -82,13 +94,14 @@ export const RecentActivitySection: React.FC = () => {
             description="Creating or updating projects, tasks, and notes will appear here."
           />
         ) : (
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             {items.map((item) => {
               const v = getVisual(item.category);
               return (
-                <div
+                <Link
                   key={item.id}
-                  className="flex items-start gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-[#FAF8FF]"
+                  to={getDestination(item.category)}
+                  className="group flex items-start gap-3 rounded-xl px-2.5 py-2 transition-colors hover:bg-[#FAF8FF]"
                 >
                   <div
                     className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
@@ -102,7 +115,7 @@ export const RecentActivitySection: React.FC = () => {
                         {item.actor}
                       </span>{' '}
                       {item.action}{' '}
-                      <span className="font-semibold text-[var(--ph-text-primary)]">
+                      <span className="font-semibold text-[var(--ph-text-primary)] group-hover:text-[var(--ph-accent-hover)] transition-colors">
                         {item.target}
                       </span>
                     </p>
@@ -110,7 +123,8 @@ export const RecentActivitySection: React.FC = () => {
                       {item.context} · {item.timestamp}
                     </p>
                   </div>
-                </div>
+                  <ChevronRight className="mt-2 h-3.5 w-3.5 shrink-0 text-[var(--ph-text-muted)] opacity-0 transition-opacity group-hover:opacity-100" />
+                </Link>
               );
             })}
           </div>

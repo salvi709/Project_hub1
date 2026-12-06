@@ -35,8 +35,8 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({
 
           {/* Product Column */}
           <div className="lg:col-span-3">
-            <p className="text-[11px] font-semibold tracking-wider text-[var(--ph-text-muted)]">
-              PRODUCT
+            <p className="text-xs font-semibold text-[var(--ph-text-primary)]">
+              Product
             </p>
             <ul className="mt-3.5 space-y-2.5 text-xs">
               <li>
@@ -77,8 +77,8 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({
 
           {/* Resources Column */}
           <div className="lg:col-span-2">
-            <p className="text-[11px] font-semibold tracking-wider text-[var(--ph-text-muted)]">
-              EXPLORE
+            <p className="text-xs font-semibold text-[var(--ph-text-primary)]">
+              Explore
             </p>
             <ul className="mt-3.5 space-y-2.5 text-xs">
               <li>
@@ -113,8 +113,8 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({
 
           {/* Account Column */}
           <div className="lg:col-span-2">
-            <p className="text-[11px] font-semibold tracking-wider text-[var(--ph-text-muted)]">
-              ACCOUNT
+            <p className="text-xs font-semibold text-[var(--ph-text-primary)]">
+              Account
             </p>
             <ul className="mt-3.5 space-y-2.5 text-xs">
               <li>

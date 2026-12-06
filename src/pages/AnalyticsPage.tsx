@@ -247,14 +247,15 @@ export const AnalyticsPage: React.FC = () => {
                     <div
                       key={day.iso}
                       tabIndex={0}
+                      aria-label={`${day.label}: ${day.completed} done, ${day.open} open`}
                       onMouseEnter={() => setHoveredDayIndex(index)}
                       onMouseLeave={() => setHoveredDayIndex(null)}
                       onFocus={() => setHoveredDayIndex(index)}
                       onBlur={() => setHoveredDayIndex(null)}
-                      className="relative flex flex-col items-center gap-2 rounded-lg focus-visible:outline-none"
+                      className="relative flex flex-col items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)]"
                     >
                       {isHovered && (
-                        <div className="pointer-events-none absolute -top-9 z-10 whitespace-nowrap rounded-lg border border-[var(--ph-border)] bg-white px-2.5 py-1 text-[11px] font-medium text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-md)]">
+                        <div className="pointer-events-none absolute -top-9 z-10 whitespace-nowrap rounded-lg border border-[var(--ph-border)] bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-md)]">
                           {day.completed} done · {day.open} open
                         </div>
                       )}
