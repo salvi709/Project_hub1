@@ -1,4 +1,4 @@
-import { supabase } from '../lib/supabase';
+import { getSupabaseClient } from '../lib/supabase';
 import type { Profile, ThemePreference } from '../types/database';
 
 export interface ProfileUpdateInput {
@@ -11,10 +11,11 @@ export interface ProfileUpdateInput {
 
 export const profileService = {
   async getProfile(userId: string): Promise<{ profile: Profile | null; error: string | null }> {
-    if (!supabase) {
+    const client = await getSupabaseClient();
+    if (!client) {
       return { profile: null, error: 'Supabase is not configured.' };
     }
-    const { data, error } = await supabase
+    const { data, error } = await client
       .from('profiles')
       .select('*')
       .eq('id', userId)
@@ -30,10 +31,11 @@ export const profileService = {
     userId: string,
     updates: ProfileUpdateInput
   ): Promise<{ profile: Profile | null; error: string | null }> {
-    if (!supabase) {
+    const client = await getSupabaseClient();
+    if (!client) {
       return { profile: null, error: 'Supabase is not configured.' };
     }
-    const { data, error } = await supabase
+    const { data, error } = await client
       .from('profiles')
       .update(updates)
       .eq('id', userId)

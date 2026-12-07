@@ -6,7 +6,7 @@ import { useWorkspace } from '../../features/workspace/WorkspaceContext';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/Card';
 import { EmptyState } from '../ui/EmptyState';
 
-export const RecentActivitySection: React.FC = () => {
+export const RecentActivitySection: React.FC = React.memo(() => {
   const { activity } = useWorkspace();
   const [filter, setFilter] = useState<'all' | 'project' | 'task' | 'note'>('all');
 
@@ -132,4 +132,5 @@ export const RecentActivitySection: React.FC = () => {
       </CardContent>
     </Card>
   );
-};
+});
+RecentActivitySection.displayName = 'RecentActivitySection';

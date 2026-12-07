@@ -32,17 +32,6 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
   const { projects, tasks, notes, getProjectById } = useWorkspace();
 
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        onOpenChange(!open);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [open, onOpenChange]);
-
-  useEffect(() => {
     if (!open) {
       setQuery('');
       setSelectedIndex(0);
@@ -50,6 +39,7 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
   }, [open]);
 
   const results = useMemo<SearchResultItem[]>(() => {
+    if (!open) return [];
     const q = deferredQuery.trim().toLowerCase();
 
     const navItems: SearchResultItem[] = NAVIGATION_ITEMS.map((item) => ({
@@ -96,7 +86,7 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
           item.label.toLowerCase().includes(q) || item.subtitle.toLowerCase().includes(q)
       )
       .slice(0, 12);
-  }, [deferredQuery, projects, tasks, notes, getProjectById]);
+  }, [open, deferredQuery, projects, tasks, notes, getProjectById]);
 
   useEffect(() => {
     setSelectedIndex(0);

@@ -1,10 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { Header } from './Header';
 import { OfflineBanner } from './OfflineBanner';
-import { SearchCommandModal } from './SearchCommandModal';
 import { Sidebar } from './Sidebar';
+
+const SearchCommandModal = lazy(() =>
+  import('./SearchCommandModal').then((m) => ({ default: m.SearchCommandModal }))
+);
 
 const SIDEBAR_STORAGE_KEY = 'projecthub-sidebar-collapsed';
 
@@ -18,11 +21,29 @@ export const AppShell: React.FC = () => {
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchMounted, setSearchMounted] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchMounted(true);
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  const openSearch = () => {
+    setSearchMounted(true);
+    setSearchOpen(true);
+  };
 
   const handleToggleCollapse = () => {
     setSidebarCollapsed((prev) => {
@@ -55,7 +76,7 @@ export const AppShell: React.FC = () => {
       <div className="flex min-w-0 flex-1 flex-col">
         <Header
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
-          onOpenSearch={() => setSearchOpen(true)}
+          onOpenSearch={openSearch}
         />
 
         <main
@@ -77,7 +98,11 @@ export const AppShell: React.FC = () => {
         </main>
       </div>
 
-      <SearchCommandModal open={searchOpen} onOpenChange={setSearchOpen} />
+      {searchMounted && (
+        <Suspense fallback={null}>
+          <SearchCommandModal open={searchOpen} onOpenChange={setSearchOpen} />
+        </Suspense>
+      )}
       <OfflineBanner />
     </div>
   );

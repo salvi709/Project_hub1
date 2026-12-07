@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Layers, LogOut, Settings, X } from 'lucide-r
 import { NAVIGATION_ITEMS, type NavSection } from '../../types/navigation';
 import { useAuth } from '../../features/auth/AuthContext';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
+import { prefetchRoute } from '../../lib/routePrefetch';
 import { cn } from '../../lib/utils';
 import { BrandLogo } from '../ui/BrandLogo';
 import {
@@ -159,6 +160,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         to={item.path}
                         end={item.path === '/overview'}
                         onClick={onCloseMobile}
+                        onMouseEnter={() => prefetchRoute(item.path)}
+                        onFocus={() => prefetchRoute(item.path)}
                         title={isCollapsed ? item.label : undefined}
                         className={({ isActive }) => {
                           const active = isActive || isProjectsRoute;

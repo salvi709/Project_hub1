@@ -48,7 +48,7 @@ import {
 import { useToast } from '../components/ui/ToastProvider';
 
 export const ProjectsPage: React.FC = () => {
-  const { projects, tasks, getProjectProgress, deleteProject } = useWorkspace();
+  const { projects, getProjectProgress, getProjectTaskStats, deleteProject } = useWorkspace();
   const { toast } = useToast();
 
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
@@ -69,18 +69,6 @@ export const ProjectsPage: React.FC = () => {
     ).length;
     return { total: projects.length, active, completed, overdue };
   }, [projects]);
-
-  const taskStatsByProject = useMemo(() => {
-    const map = new Map<string, { total: number; done: number }>();
-    for (const task of tasks) {
-      if (!task.projectId) continue;
-      const entry = map.get(task.projectId) ?? { total: 0, done: 0 };
-      entry.total += 1;
-      if (task.status === 'completed') entry.done += 1;
-      map.set(task.projectId, entry);
-    }
-    return map;
-  }, [tasks]);
 
   const filteredProjects = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -337,8 +325,8 @@ export const ProjectsPage: React.FC = () => {
             const priorityMeta = PRIORITY_META[project.priority];
             const visual = getProjectVisual(project.category, project.id);
             const Icon = visual.Icon;
-            const taskStats = taskStatsByProject.get(project.id) ?? { total: 0, done: 0 };
-            const doneCount = taskStats.done;
+            const taskStats = getProjectTaskStats(project.id);
+            const doneCount = taskStats.completed;
             const totalCount = taskStats.total;
             const isOverdue =
               project.status !== 'completed' &&

@@ -1,4 +1,12 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import type { PriorityLevel, ProjectStatus } from '../../types/database';
 import type {
   WorkspaceActivityItem,
@@ -57,6 +65,7 @@ interface WorkspaceContextValue {
   hasSampleData: boolean;
   getProjectById: (id: string | null) => WorkspaceProject | undefined;
   getProjectProgress: (projectId: string) => number;
+  getProjectTaskStats: (projectId: string) => { total: number; completed: number };
   createProject: (input: ProjectInput) => WorkspaceProject;
   updateProject: (id: string, updates: Partial<ProjectInput>) => void;
   deleteProject: (id: string) => void;
@@ -117,14 +126,41 @@ function nowStamp(): string {
 
 export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [state, setState] = useState<WorkspacePersistedState>(loadInitialState);
+  const latestStateRef = useRef(state);
+  const hasMountedRef = useRef(false);
+  latestStateRef.current = state;
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem(WORKSPACE_STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      // Ignore storage quota errors
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
     }
+    const timer = window.setTimeout(() => {
+      try {
+        window.localStorage.setItem(WORKSPACE_STORAGE_KEY, JSON.stringify(latestStateRef.current));
+      } catch {
+        // Ignore storage quota errors
+      }
+    }, 200);
+
+    return () => window.clearTimeout(timer);
   }, [state]);
+
+  useEffect(() => {
+    const flushState = () => {
+      try {
+        window.localStorage.setItem(WORKSPACE_STORAGE_KEY, JSON.stringify(latestStateRef.current));
+      } catch {
+        // Ignore storage quota errors
+      }
+    };
+    window.addEventListener('pagehide', flushState);
+    window.addEventListener('beforeunload', flushState);
+    return () => {
+      window.removeEventListener('pagehide', flushState);
+      window.removeEventListener('beforeunload', flushState);
+    };
+  }, []);
 
   const appendActivity = (
     prev: WorkspaceActivityItem[],
@@ -154,7 +190,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     return map;
   }, [state.projects]);
 
-  const projectProgressMap = useMemo(() => {
+  const taskStatsByProject = useMemo(() => {
     const taskStats = new Map<string, { total: number; completed: number; inProgress: number }>();
     for (const task of state.tasks) {
       if (!task.projectId) continue;
@@ -164,14 +200,17 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       else if (task.status === 'in_progress') entry.inProgress += 1;
       taskStats.set(task.projectId, entry);
     }
+    return taskStats;
+  }, [state.tasks]);
 
+  const projectProgressMap = useMemo(() => {
     const progressMap = new Map<string, number>();
     for (const project of state.projects) {
       if (project.status === 'completed') {
         progressMap.set(project.id, 100);
         continue;
       }
-      const stats = taskStats.get(project.id);
+      const stats = taskStatsByProject.get(project.id);
       if (!stats || stats.total === 0) {
         progressMap.set(project.id, project.status === 'active' ? 15 : 0);
         continue;
@@ -182,7 +221,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       );
     }
     return progressMap;
-  }, [state.projects, state.tasks]);
+  }, [state.projects, taskStatsByProject]);
 
   const getProjectById = useCallback(
     (id: string | null) => {
@@ -195,6 +234,14 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const getProjectProgress = useCallback(
     (projectId: string) => projectProgressMap.get(projectId) ?? 0,
     [projectProgressMap]
+  );
+
+  const getProjectTaskStats = useCallback(
+    (projectId: string) => {
+      const stats = taskStatsByProject.get(projectId);
+      return stats ? { total: stats.total, completed: stats.completed } : { total: 0, completed: 0 };
+    },
+    [taskStatsByProject]
   );
 
   const createProject = useCallback((input: ProjectInput): WorkspaceProject => {
@@ -510,6 +557,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       hasSampleData,
       getProjectById,
       getProjectProgress,
+      getProjectTaskStats,
       createProject,
       updateProject,
       deleteProject,
@@ -534,6 +582,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       hasSampleData,
       getProjectById,
       getProjectProgress,
+      getProjectTaskStats,
       createProject,
       updateProject,
       deleteProject,

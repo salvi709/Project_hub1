@@ -1,15 +1,19 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
-import { AppShell } from './components/layout/AppShell';
 import { PageLoadingSkeleton } from './components/ui/MotionPrimitives';
 import { ToastProvider } from './components/ui/ToastProvider';
 import { TooltipProvider } from './components/ui/Tooltip';
 import { AuthProvider } from './features/auth/AuthContext';
 import { ProtectedRoute } from './features/auth/ProtectedRoute';
 import { WorkspaceProvider } from './features/workspace/WorkspaceContext';
-import { LandingPage } from './pages/LandingPage';
 
+const LandingPage = lazy(() =>
+  import('./pages/LandingPage').then((m) => ({ default: m.LandingPage }))
+);
+const AppShell = lazy(() =>
+  import('./components/layout/AppShell').then((m) => ({ default: m.AppShell }))
+);
 const AuthPage = lazy(() =>
   import('./pages/AuthPage').then((m) => ({ default: m.AuthPage }))
 );
@@ -47,7 +51,7 @@ const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
 
-const AuthFallback: React.FC = () => (
+const RouteScreenFallback: React.FC = () => (
   <div className="flex min-h-screen items-center justify-center bg-[var(--ph-bg-primary)]">
     <div className="h-7 w-7 animate-spin rounded-full border-2 border-[var(--ph-border)] border-t-[var(--ph-accent)]" />
   </div>
@@ -63,11 +67,18 @@ export default function App() {
               <BrowserRouter>
                 <Routes>
                   {/* Public SaaS Landing & Auth Routes */}
-                  <Route path="/" element={<LandingPage />} />
+                  <Route
+                    path="/"
+                    element={
+                      <Suspense fallback={<RouteScreenFallback />}>
+                        <LandingPage />
+                      </Suspense>
+                    }
+                  />
                   <Route
                     path="/login"
                     element={
-                      <Suspense fallback={<AuthFallback />}>
+                      <Suspense fallback={<RouteScreenFallback />}>
                         <AuthPage initialMode="signin" />
                       </Suspense>
                     }
@@ -75,7 +86,7 @@ export default function App() {
                   <Route
                     path="/signup"
                     element={
-                      <Suspense fallback={<AuthFallback />}>
+                      <Suspense fallback={<RouteScreenFallback />}>
                         <AuthPage initialMode="signup" />
                       </Suspense>
                     }
@@ -83,7 +94,7 @@ export default function App() {
                   <Route
                     path="/auth/callback"
                     element={
-                      <Suspense fallback={<AuthFallback />}>
+                      <Suspense fallback={<RouteScreenFallback />}>
                         <AuthCallbackPage />
                       </Suspense>
                     }
@@ -93,7 +104,9 @@ export default function App() {
                   <Route
                     element={
                       <ProtectedRoute>
-                        <AppShell />
+                        <Suspense fallback={<RouteScreenFallback />}>
+                          <AppShell />
+                        </Suspense>
                       </ProtectedRoute>
                     }
                   >

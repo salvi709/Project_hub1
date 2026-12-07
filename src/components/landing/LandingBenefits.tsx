@@ -73,6 +73,10 @@ export const LandingBenefits: React.FC = () => {
                   <img
                     src={systemArchitectureImg}
                     alt="Isometric layered architectural diagram representing connected ProjectHub workspace modules"
+                    width={960}
+                    height={717}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     onError={() => setArchImgError(true)}
                     className="h-full w-full object-cover"

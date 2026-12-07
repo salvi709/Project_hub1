@@ -1,6 +1,6 @@
 import type { AuthChangeEvent, Session, User } from '@supabase/supabase-js';
 import { env } from '../lib/env';
-import { supabase } from '../lib/supabase';
+import { getSupabaseClient } from '../lib/supabase';
 
 export interface AuthResult {
   error: string | null;
@@ -14,14 +14,15 @@ const NOT_CONFIGURED_MESSAGE =
 
 export const authService = {
   isConfigured(): boolean {
-    return env.isSupabaseConfigured && supabase !== null;
+    return env.isSupabaseConfigured;
   },
 
   async getSession(): Promise<{ session: Session | null; error: string | null }> {
-    if (!supabase) {
+    const client = await getSupabaseClient();
+    if (!client) {
       return { session: null, error: null };
     }
-    const { data, error } = await supabase.auth.getSession();
+    const { data, error } = await client.auth.getSession();
     return {
       session: data.session,
       error: error ? error.message : null,
@@ -29,10 +30,11 @@ export const authService = {
   },
 
   async signInWithEmail(email: string, password: string): Promise<AuthResult> {
-    if (!supabase) {
+    const client = await getSupabaseClient();
+    if (!client) {
       return { error: NOT_CONFIGURED_MESSAGE };
     }
-    const { data, error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await client.auth.signInWithPassword({
       email: email.trim(),
       password,
     });
@@ -43,10 +45,11 @@ export const authService = {
   },
 
   async signUpWithEmail(email: string, password: string, fullName?: string): Promise<AuthResult> {
-    if (!supabase) {
+    const client = await getSupabaseClient();
+    if (!client) {
       return { error: NOT_CONFIGURED_MESSAGE };
     }
-    const { data, error } = await supabase.auth.signUp({
+    const { data, error } = await client.auth.signUp({
       email: email.trim(),
       password,
       options: {
@@ -66,10 +69,11 @@ export const authService = {
   },
 
   async signInWithGitHub(): Promise<AuthResult> {
-    if (!supabase) {
+    const client = await getSupabaseClient();
+    if (!client) {
       return { error: NOT_CONFIGURED_MESSAGE };
     }
-    const { error } = await supabase.auth.signInWithOAuth({
+    const { error } = await client.auth.signInWithOAuth({
       provider: 'github',
       options: {
         redirectTo: `${window.location.origin}/auth/callback`,
@@ -83,20 +87,32 @@ export const authService = {
   },
 
   async signOut(): Promise<{ error: string | null }> {
-    if (!supabase) {
+    const client = await getSupabaseClient();
+    if (!client) {
       return { error: null };
     }
-    const { error } = await supabase.auth.signOut();
+    const { error } = await client.auth.signOut();
     return { error: error ? error.message : null };
   },
 
   onAuthStateChange(callback: (event: AuthChangeEvent, session: Session | null) => void) {
-    if (!supabase) {
+    if (!env.isSupabaseConfigured) {
       return { unsubscribe: () => {} };
     }
-    const { data } = supabase.auth.onAuthStateChange(callback);
+    let unsubscribed = false;
+    let subscription: { unsubscribe: () => void } | null = null;
+
+    getSupabaseClient().then((client) => {
+      if (!client || unsubscribed) return;
+      const { data } = client.auth.onAuthStateChange(callback);
+      subscription = data.subscription;
+    });
+
     return {
-      unsubscribe: () => data.subscription.unsubscribe(),
+      unsubscribe: () => {
+        unsubscribed = true;
+        subscription?.unsubscribe();
+      },
     };
   },
 };

@@ -438,6 +438,10 @@ export const LandingShowcase: React.FC = () => {
                 <img
                   src={workspaceStudioImg}
                   alt="Minimalist sunlit workspace desk with laptop and open project notebook"
+                  width={960}
+                  height={536}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   onError={() => setStudioImgError(true)}
                   className="absolute inset-0 h-full w-full object-cover"

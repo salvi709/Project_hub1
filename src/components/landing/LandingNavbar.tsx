@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, Menu, X } from 'lucide-react';
+import { prefetchRoute } from '../../lib/routePrefetch';
 import { cn } from '../../lib/utils';
 import { BrandLogo } from '../ui/BrandLogo';
 import { Button } from '../ui/Button';
@@ -134,12 +135,19 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
         <div className="hidden md:flex items-center gap-3 shrink-0">
           <Link
             to={isAuthenticated ? '/overview' : '/login'}
+            onMouseEnter={() => prefetchRoute(isAuthenticated ? '/overview' : '/login')}
+            onFocus={() => prefetchRoute(isAuthenticated ? '/overview' : '/login')}
             className="px-3 py-2 text-sm font-medium text-[var(--ph-text-secondary)] transition-colors hover:text-[var(--ph-text-primary)] whitespace-nowrap shrink-0"
           >
             Sign In
           </Link>
           <Button asChild size="md">
-            <Link to={getStartedPath} className="whitespace-nowrap shrink-0">
+            <Link
+              to={getStartedPath}
+              onMouseEnter={() => prefetchRoute(getStartedPath)}
+              onFocus={() => prefetchRoute(getStartedPath)}
+              className="whitespace-nowrap shrink-0"
+            >
               <span>{isAuthenticated ? 'Open Workspace' : 'Get Started'}</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Clock, FolderKanban, GitBranch, Plus } from 'lucide-react';
 import { formatShortDate } from '../../lib/date';
@@ -14,19 +14,24 @@ interface RecentProjectsSectionProps {
   onNewProject: () => void;
 }
 
-export const RecentProjectsSection: React.FC<RecentProjectsSectionProps> = ({
+export const RecentProjectsSection: React.FC<RecentProjectsSectionProps> = React.memo(({
   onNewProject,
 }) => {
-  const { projects, tasks, getProjectProgress } = useWorkspace();
+  const { projects, getProjectProgress, getProjectTaskStats } = useWorkspace();
 
-  const activeProjects = projects
-    .filter((p) => p.status === 'active' || p.status === 'planning')
-    .sort((a, b) => a.targetDate.localeCompare(b.targetDate))
-    .slice(0, 4);
+  const activeProjects = useMemo(
+    () =>
+      projects
+        .filter((p) => p.status === 'active' || p.status === 'planning')
+        .sort((a, b) => a.targetDate.localeCompare(b.targetDate))
+        .slice(0, 4),
+    [projects]
+  );
 
-  const recentlyUpdated = [...projects]
-    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
-    .slice(0, 3);
+  const recentlyUpdated = useMemo(
+    () => [...projects].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 3),
+    [projects]
+  );
 
   return (
     <Card className="h-full flex flex-col justify-between">
@@ -78,8 +83,7 @@ export const RecentProjectsSection: React.FC<RecentProjectsSectionProps> = ({
                 const statusMeta = PROJECT_STATUS_META[project.status];
                 const visual = getProjectVisual(project.category, project.id);
                 const Icon = visual.Icon;
-                const projectTasks = tasks.filter((t) => t.projectId === project.id);
-                const doneTasks = projectTasks.filter((t) => t.status === 'completed').length;
+                const { total: totalTasks, completed: doneTasks } = getProjectTaskStats(project.id);
 
                 return (
                   <Link
@@ -109,7 +113,7 @@ export const RecentProjectsSection: React.FC<RecentProjectsSectionProps> = ({
                     <div className="mt-4 space-y-2.5 pt-3 border-t border-[var(--ph-border)]">
                       <div className="flex items-center justify-between text-[11px]">
                         <span className="text-[var(--ph-text-secondary)]">
-                          {doneTasks}/{projectTasks.length} tasks
+                          {doneTasks}/{totalTasks} tasks
                         </span>
                         <span className="font-mono font-semibold text-[var(--ph-text-primary)] tabular-nums">
                           {progress}%
@@ -175,4 +179,5 @@ export const RecentProjectsSection: React.FC<RecentProjectsSectionProps> = ({
       )}
     </Card>
   );
-};
+});
+RecentProjectsSection.displayName = 'RecentProjectsSection';

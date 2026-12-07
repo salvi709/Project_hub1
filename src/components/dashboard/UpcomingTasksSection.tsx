@@ -22,7 +22,7 @@ interface UpcomingTasksSectionProps {
 
 const PRIORITY_CARD_TINTS = ['#E2F0FF', '#EEE8FF', '#FFE8DC'];
 
-export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = ({ onNewTask }) => {
+export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.memo(({ onNewTask }) => {
   const { tasks, getProjectById, moveTaskStatus, createTask } = useWorkspace();
   const { toast } = useToast();
   const [quickTitle, setQuickTitle] = useState('');
@@ -268,4 +268,5 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = ({ onNe
       />
     </Card>
   );
-};
+});
+UpcomingTasksSection.displayName = 'UpcomingTasksSection';
