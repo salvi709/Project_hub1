@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { isOverdueISO, isTodayISO } from '../lib/date';
+import { isTaskDone } from '../lib/statusMeta';
 import { useWorkspace } from '../features/workspace/WorkspaceContext';
 import { RecentActivitySection } from '../components/dashboard/RecentActivitySection';
 import { RecentProjectsSection } from '../components/dashboard/RecentProjectsSection';
@@ -16,10 +17,10 @@ export const OverviewPage: React.FC = () => {
 
   const metrics = useMemo(() => {
     const activeProjects = projects.filter((p) => p.status === 'active').length;
-    const completedTasks = tasks.filter((t) => t.status === 'completed').length;
+    const completedTasks = tasks.filter((t) => isTaskDone(t.status)).length;
     const pendingTasks = tasks.length - completedTasks;
     const dueTodayCount = tasks.filter(
-      (t) => t.status !== 'completed' && (isTodayISO(t.dueDate) || isOverdueISO(t.dueDate))
+      (t) => !isTaskDone(t.status) && (isTodayISO(t.dueDate) || isOverdueISO(t.dueDate))
     ).length;
 
     return {

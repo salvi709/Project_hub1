@@ -24,7 +24,7 @@ export const profileService = {
     if (error) {
       return { profile: null, error: error.message };
     }
-    return { profile: data as Profile | null, error: null };
+    return { profile: data, error: null };
   },
 
   async updateProfile(
@@ -45,6 +45,6 @@ export const profileService = {
     if (error) {
       return { profile: null, error: error.message };
     }
-    return { profile: data as Profile, error: null };
+    return { profile: data, error: null };
   },
 };

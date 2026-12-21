@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertCircle, BarChart3, CheckCircle2, Clock, FolderKanban } from 'lucide-react';
 import { isOverdueISO, isTodayISO, offsetISODate } from '../lib/date';
-import { PROJECT_STATUS_META, TASK_STATUS_META } from '../lib/statusMeta';
+import { isTaskDone, PROJECT_STATUS_META, TASK_STATUS_META } from '../lib/statusMeta';
 import { useWorkspace } from '../features/workspace/WorkspaceContext';
 import { Badge } from '../components/ui/Badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/Card';
@@ -19,7 +19,7 @@ export const AnalyticsPage: React.FC = () => {
       totalProjects === 0 ? 0 : Math.round((completedProjects / totalProjects) * 100);
 
     const totalTasks = tasks.length;
-    const completedTasks = tasks.filter((t) => t.status === 'completed').length;
+    const completedTasks = tasks.filter((t) => isTaskDone(t.status)).length;
     const taskCompletionPct =
       totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
 
@@ -48,10 +48,11 @@ export const AnalyticsPage: React.FC = () => {
 
     const taskStatusBreakdown = (
       [
+        { status: 'backlog', bg: '#F2F0F7', ink: '#5F5B72' },
         { status: 'todo', bg: '#EEE8FF', ink: '#6545C4' },
         { status: 'in_progress', bg: '#E2F0FF', ink: '#2A67A8' },
-        { status: 'completed', bg: '#DDF5E9', ink: '#277554' },
-        { status: 'on_hold', bg: '#FFE8DC', ink: '#B35A30' },
+        { status: 'review', bg: '#FFE8DC', ink: '#B35A30' },
+        { status: 'done', bg: '#DDF5E9', ink: '#277554' },
       ] as const
     ).map((item) => ({
       ...item,
@@ -70,16 +71,16 @@ export const AnalyticsPage: React.FC = () => {
       return {
         iso,
         label,
-        completed: matching.filter((t) => t.status === 'completed').length,
-        open: matching.filter((t) => t.status !== 'completed').length,
+        completed: matching.filter((t) => isTaskDone(t.status)).length,
+        open: matching.filter((t) => !isTaskDone(t.status)).length,
       };
     });
 
     const overdueTasks = tasks.filter(
-      (t) => t.status !== 'completed' && isOverdueISO(t.dueDate)
+      (t) => !isTaskDone(t.status) && isOverdueISO(t.dueDate)
     ).length;
     const dueTodayTasks = tasks.filter(
-      (t) => t.status !== 'completed' && isTodayISO(t.dueDate)
+      (t) => !isTaskDone(t.status) && isTodayISO(t.dueDate)
     ).length;
 
     return {

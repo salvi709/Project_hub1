@@ -12,7 +12,12 @@ import {
 import type { WorkspaceTask } from '../types/domain';
 import { formatFullDate, formatShortDate, toISODate } from '../lib/date';
 import { getProjectVisual } from '../lib/projectVisuals';
-import { PRIORITY_META, PROJECT_STATUS_META, TASK_STATUS_META } from '../lib/statusMeta';
+import {
+  isTaskDone,
+  PRIORITY_META,
+  PROJECT_STATUS_META,
+  TASK_STATUS_META,
+} from '../lib/statusMeta';
 import { useWorkspace } from '../features/workspace/WorkspaceContext';
 import { TaskFormDialog } from '../components/tasks/TaskFormDialog';
 import { Badge } from '../components/ui/Badge';
@@ -142,7 +147,7 @@ export const CalendarPage: React.FC = () => {
     }[] = [];
 
     tasks
-      .filter((t) => t.status !== 'completed' && t.dueDate >= todayISO)
+      .filter((t) => !isTaskDone(t.status) && t.dueDate >= todayISO)
       .forEach((t) => {
         combined.push({
           id: `t-${t.id}`,
@@ -451,7 +456,7 @@ export const CalendarPage: React.FC = () => {
                   })}
 
                   {selectedDayEvents.tasks.map((t) => {
-                    const isDone = t.status === 'completed';
+                    const isDone = isTaskDone(t.status);
                     return (
                       <div
                         key={t.id}
@@ -460,7 +465,7 @@ export const CalendarPage: React.FC = () => {
                         <div className="flex min-w-0 items-center gap-3">
                           <button
                             type="button"
-                            onClick={() => moveTaskStatus(t.id, isDone ? 'todo' : 'completed')}
+                            onClick={() => moveTaskStatus(t.id, isDone ? 'todo' : 'done')}
                             aria-label={isDone ? `Mark ${t.title} incomplete` : `Mark ${t.title} completed`}
                             className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded border transition-colors cursor-pointer ${
                               isDone
@@ -551,7 +556,7 @@ export const CalendarPage: React.FC = () => {
                   ))}
                   {selectedDayEvents.tasks.map((t) => {
                     const tint = getTaskTint(t.priority);
-                    const isDone = t.status === 'completed';
+                    const isDone = isTaskDone(t.status);
                     return (
                       <div
                         key={t.id}
@@ -562,7 +567,7 @@ export const CalendarPage: React.FC = () => {
                           <div className="flex min-w-0 items-start gap-2">
                             <button
                               type="button"
-                              onClick={() => moveTaskStatus(t.id, isDone ? 'todo' : 'completed')}
+                              onClick={() => moveTaskStatus(t.id, isDone ? 'todo' : 'done')}
                               aria-label={isDone ? `Mark ${t.title} incomplete` : `Mark ${t.title} completed`}
                               className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors cursor-pointer ${
                                 isDone

@@ -3,6 +3,7 @@ import { Check, Plus, Trash2 } from 'lucide-react';
 import type { PriorityLevel } from '../../types/database';
 import type { WorkspaceSubtask, WorkspaceTask, WorkspaceTaskStatus } from '../../types/domain';
 import { offsetISODate } from '../../lib/date';
+import { TASK_STATUS_META, TASK_STATUS_ORDER } from '../../lib/statusMeta';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
 import { Button } from '../ui/Button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../ui/Dialog';
@@ -213,11 +214,17 @@ export const TaskFormDialog: React.FC<TaskFormDialogProps> = ({
                 value={status}
                 onChange={(e) => setStatus(e.target.value as WorkspaceTaskStatus)}
               >
-                <option value="todo">To Do</option>
-                <option value="in_progress">In Progress</option>
-                <option value="completed">Completed</option>
-                <option value="on_hold">On Hold</option>
+                {TASK_STATUS_ORDER.map((stage) => (
+                  <option key={stage} value={stage}>
+                    {TASK_STATUS_META[stage].label}
+                  </option>
+                ))}
               </Select>
+              {task?.legacyStatus === 'on_hold' && status === 'backlog' && (
+                <p className="text-[11px] text-[var(--ph-text-muted)]">
+                  Previously marked <span className="font-medium">On Hold</span>. Change status to move it into the standard workflow.
+                </p>
+              )}
             </div>
 
             <div className="space-y-1.5">

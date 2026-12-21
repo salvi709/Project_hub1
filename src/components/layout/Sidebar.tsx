@@ -6,6 +6,7 @@ import { NAVIGATION_ITEMS, type NavSection } from '../../types/navigation';
 import { useAuth } from '../../features/auth/AuthContext';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
 import { prefetchRoute } from '../../lib/routePrefetch';
+import { isTaskDone } from '../../lib/statusMeta';
 import { cn } from '../../lib/utils';
 import { BrandLogo } from '../ui/BrandLogo';
 import {
@@ -56,7 +57,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     [projects]
   );
   const openTasksCount = useMemo(
-    () => tasks.filter((t) => t.status !== 'completed').length,
+    () => tasks.filter((t) => !isTaskDone(t.status)).length,
     [tasks]
   );
 

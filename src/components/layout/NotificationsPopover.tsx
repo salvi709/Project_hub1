@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { BarChart3, Bell, Calendar, CheckCheck, FolderKanban } from 'lucide-react';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
 import { formatShortDate, isOverdueISO, isTodayISO, offsetISODate } from '../../lib/date';
+import { isTaskDone } from '../../lib/statusMeta';
 import { useNotificationPrefs } from '../../lib/notificationPrefs';
 import { safeReadJson, safeWriteJson } from '../../lib/storage';
 import { cn } from '../../lib/utils';
@@ -47,7 +48,7 @@ export const NotificationsPopover: React.FC = () => {
       tasks
         .filter(
           (t) =>
-            t.status !== 'completed' &&
+            !isTaskDone(t.status) &&
             (isOverdueISO(t.dueDate) || isTodayISO(t.dueDate) || t.dueDate <= soonLimit)
         )
         .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
@@ -92,7 +93,7 @@ export const NotificationsPopover: React.FC = () => {
     }
 
     if (prefs.weeklyDigest) {
-      const completedCount = tasks.filter((t) => t.status === 'completed').length;
+      const completedCount = tasks.filter((t) => isTaskDone(t.status)).length;
       const openCount = tasks.length - completedCount;
       const activeProjects = projects.filter((p) => p.status === 'active').length;
       const todayKey = offsetISODate(0);

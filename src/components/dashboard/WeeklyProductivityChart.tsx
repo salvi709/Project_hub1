@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { BarChart3 } from 'lucide-react';
 import { offsetISODate } from '../../lib/date';
+import { isTaskDone } from '../../lib/statusMeta';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/Card';
 import { EmptyState } from '../ui/EmptyState';
@@ -21,8 +22,8 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
           : date.toLocaleDateString('en-US', { weekday: 'short' });
 
       const matching = tasks.filter((t) => t.dueDate === iso);
-      const completed = matching.filter((t) => t.status === 'completed').length;
-      const active = matching.filter((t) => t.status !== 'completed').length;
+      const completed = matching.filter((t) => isTaskDone(t.status)).length;
+      const active = matching.filter((t) => !isTaskDone(t.status)).length;
       buckets.push({ label, iso, completed, active });
     }
     return buckets;

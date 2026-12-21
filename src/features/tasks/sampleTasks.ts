@@ -46,7 +46,7 @@ export const SAMPLE_TASKS: WorkspaceTask[] = [
     title: 'Ship dedicated Project Detail workspace route',
     description: 'Consolidate tasks, notes, resource links, and timeline milestones per project.',
     projectId: 'proj-sample-1',
-    status: 'completed',
+    status: 'done',
     priority: 'high',
     dueDate: offsetISODate(-1),
     subtasks: [
@@ -77,7 +77,8 @@ export const SAMPLE_TASKS: WorkspaceTask[] = [
     title: 'Review API gateway retry backoff policy',
     description: 'Wait for upstream SLA confirmation before finalizing circuit-breaker thresholds.',
     projectId: 'proj-sample-2',
-    status: 'on_hold',
+    status: 'backlog',
+    legacyStatus: 'on_hold',
     priority: 'medium',
     dueDate: offsetISODate(4),
     subtasks: [],
@@ -90,7 +91,7 @@ export const SAMPLE_TASKS: WorkspaceTask[] = [
     title: 'Publish spacing & radius guidelines',
     description: 'Lock rounded-md controls, rounded-lg cards, and rounded-xl dialogs.',
     projectId: 'proj-sample-3',
-    status: 'completed',
+    status: 'done',
     priority: 'low',
     dueDate: offsetISODate(-3),
     subtasks: [

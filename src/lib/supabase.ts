@@ -1,10 +1,11 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import type { Database } from '../types/database';
 import { env } from './env';
 
-let supabaseInstance: SupabaseClient | null = null;
-let supabaseInitPromise: Promise<SupabaseClient | null> | null = null;
+let supabaseInstance: SupabaseClient<Database> | null = null;
+let supabaseInitPromise: Promise<SupabaseClient<Database> | null> | null = null;
 
-export async function getSupabaseClient(): Promise<SupabaseClient | null> {
+export async function getSupabaseClient(): Promise<SupabaseClient<Database> | null> {
   if (!env.isSupabaseConfigured) {
     return null;
   }
@@ -14,7 +15,7 @@ export async function getSupabaseClient(): Promise<SupabaseClient | null> {
   if (!supabaseInitPromise) {
     supabaseInitPromise = import('@supabase/supabase-js')
       .then(({ createClient }) => {
-        supabaseInstance = createClient(env.supabaseUrl, env.supabaseAnonKey, {
+        supabaseInstance = createClient<Database>(env.supabaseUrl, env.supabaseAnonKey, {
           auth: {
             persistSession: true,
             autoRefreshToken: true,
@@ -33,7 +34,7 @@ export async function getSupabaseClient(): Promise<SupabaseClient | null> {
   return supabaseInitPromise;
 }
 
-export async function requireSupabaseClient(): Promise<SupabaseClient> {
+export async function requireSupabaseClient(): Promise<SupabaseClient<Database>> {
   const client = await getSupabaseClient();
   if (!client) {
     throw new Error(

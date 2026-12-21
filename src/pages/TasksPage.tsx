@@ -10,9 +10,10 @@ import {
   Circle,
   Clock,
   Edit3,
+  Eye,
+  Inbox,
   Kanban,
   List,
-  PauseCircle,
   Plus,
   Search,
   Trash2,
@@ -21,7 +22,12 @@ import type { PriorityLevel } from '../types/database';
 import type { WorkspaceTask, WorkspaceTaskStatus } from '../types/domain';
 import { formatShortDate, isOverdueISO, isTodayISO } from '../lib/date';
 import { getProjectVisual } from '../lib/projectVisuals';
-import { PRIORITY_META, TASK_STATUS_META } from '../lib/statusMeta';
+import {
+  isTaskDone,
+  PRIORITY_META,
+  TASK_STATUS_META,
+  TASK_STATUS_ORDER,
+} from '../lib/statusMeta';
 import { useWorkspace } from '../features/workspace/WorkspaceContext';
 import { TaskFormDialog } from '../components/tasks/TaskFormDialog';
 import { Badge } from '../components/ui/Badge';
@@ -48,6 +54,14 @@ const COLUMNS: {
   Icon: React.ComponentType<{ className?: string }>;
 }[] = [
   {
+    status: 'backlog',
+    title: 'Backlog',
+    surfaceBg: '#F6F5F9',
+    headerBg: '#EDEAF4',
+    headerInk: '#5F5B72',
+    Icon: Inbox,
+  },
+  {
     status: 'todo',
     title: 'To Do',
     surfaceBg: '#F8F6FF',
@@ -64,20 +78,20 @@ const COLUMNS: {
     Icon: Clock,
   },
   {
-    status: 'completed',
-    title: 'Completed',
+    status: 'review',
+    title: 'Review',
+    surfaceBg: '#FFF8F4',
+    headerBg: '#FFE8DC',
+    headerInk: '#B35A30',
+    Icon: Eye,
+  },
+  {
+    status: 'done',
+    title: 'Done',
     surfaceBg: '#F3FBF7',
     headerBg: '#DDF5E9',
     headerInk: '#277554',
     Icon: CheckCircle2,
-  },
-  {
-    status: 'on_hold',
-    title: 'On Hold',
-    surfaceBg: '#FFF8F4',
-    headerBg: '#FFE8DC',
-    headerInk: '#B35A30',
-    Icon: PauseCircle,
   },
 ];
 
@@ -280,7 +294,7 @@ export const TasksPage: React.FC = () => {
           }
         />
       ) : viewMode === 'kanban' ? (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:flex xl:overflow-x-auto xl:pb-2">
           {COLUMNS.map((col) => {
             const columnTasks = filteredTasks.filter((t) => t.status === col.status);
             const isOver = dragOverCol === col.status;
@@ -294,7 +308,7 @@ export const TasksPage: React.FC = () => {
                 }}
                 onDragLeave={() => setDragOverCol(null)}
                 onDrop={() => handleDrop(col.status)}
-                className={`flex min-h-[420px] flex-col rounded-2xl border p-3 transition-all duration-150 ${
+                className={`flex min-h-[420px] flex-col rounded-2xl border p-3 transition-all duration-150 xl:min-w-[230px] xl:flex-1 ${
                   isOver
                     ? 'border-[var(--ph-accent)] ring-2 ring-[var(--ph-lavender-soft)]'
                     : 'border-[var(--ph-border)]'
@@ -337,7 +351,8 @@ export const TasksPage: React.FC = () => {
                     const priorityMeta = PRIORITY_META[task.priority];
                     const doneSubtasks = task.subtasks.filter((s) => s.completed).length;
                     const isExpanded = Boolean(expandedTasks[task.id]);
-                    const overdue = task.status !== 'completed' && isOverdueISO(task.dueDate);
+                    const isDone = isTaskDone(task.status);
+                    const overdue = !isDone && isOverdueISO(task.dueDate);
                     const dueToday = isTodayISO(task.dueDate);
 
                     return (
@@ -352,29 +367,29 @@ export const TasksPage: React.FC = () => {
                         className="cursor-grab active:cursor-grabbing rounded-xl border border-[var(--ph-border)] bg-white p-3.5 shadow-[var(--ph-shadow-sm)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ph-border-hover)] hover:shadow-[var(--ph-shadow-md)]"
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <div className="flex items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-1.5">
                             <button
                               type="button"
                               onClick={() =>
-                                moveTaskStatus(
-                                  task.id,
-                                  task.status === 'completed' ? 'todo' : 'completed'
-                                )
+                                moveTaskStatus(task.id, isDone ? 'todo' : 'done')
                               }
                               aria-label={
-                                task.status === 'completed'
+                                isDone
                                   ? `Mark ${task.title} incomplete`
-                                  : `Mark ${task.title} completed`
+                                  : `Mark ${task.title} done`
                               }
                               className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors cursor-pointer ${
-                                task.status === 'completed'
+                                isDone
                                   ? 'border-[var(--ph-accent)] bg-[var(--ph-accent)] text-white'
                                   : 'border-[var(--ph-border-hover)] hover:border-[var(--ph-accent)]'
                               }`}
                             >
-                              {task.status === 'completed' && <Check className="h-3 w-3" />}
+                              {isDone && <Check className="h-3 w-3" />}
                             </button>
                             <Badge variant={priorityMeta.variant}>{priorityMeta.label}</Badge>
+                            {task.legacyStatus === 'on_hold' && (
+                              <Badge variant="peach">On Hold</Badge>
+                            )}
                           </div>
                           <div className="flex items-center gap-0.5">
                             <button
@@ -398,7 +413,7 @@ export const TasksPage: React.FC = () => {
 
                         <p
                           className={`mt-2.5 font-display text-sm font-semibold leading-snug ${
-                            task.status === 'completed'
+                            isDone
                               ? 'line-through text-[var(--ph-text-muted)]'
                               : 'text-[var(--ph-text-primary)]'
                           }`}
@@ -517,10 +532,11 @@ export const TasksPage: React.FC = () => {
                             }
                             className="h-7 text-[11px]"
                           >
-                            <option value="todo">Move to To Do</option>
-                            <option value="in_progress">Move to In Progress</option>
-                            <option value="completed">Move to Completed</option>
-                            <option value="on_hold">Move to On Hold</option>
+                            {TASK_STATUS_ORDER.map((stage) => (
+                              <option key={stage} value={stage}>
+                                Move to {TASK_STATUS_META[stage].label}
+                              </option>
+                            ))}
                           </Select>
                         </div>
                       </div>
@@ -558,7 +574,7 @@ export const TasksPage: React.FC = () => {
               const project = getProjectById(task.projectId);
               const statusMeta = TASK_STATUS_META[task.status];
               const priorityMeta = PRIORITY_META[task.priority];
-              const isDone = task.status === 'completed';
+              const isDone = isTaskDone(task.status);
               const overdue = !isDone && isOverdueISO(task.dueDate);
               const dueToday = isTodayISO(task.dueDate);
 
@@ -567,7 +583,7 @@ export const TasksPage: React.FC = () => {
                   <TableCell>
                     <button
                       type="button"
-                      onClick={() => moveTaskStatus(task.id, isDone ? 'todo' : 'completed')}
+                      onClick={() => moveTaskStatus(task.id, isDone ? 'todo' : 'done')}
                       aria-label={`Toggle ${task.title}`}
                       className={`flex h-4 w-4 items-center justify-center rounded border transition-colors cursor-pointer ${
                         isDone
@@ -610,19 +626,25 @@ export const TasksPage: React.FC = () => {
                     )}
                   </TableCell>
                   <TableCell>
-                    <Select
-                      aria-label={`Change status for ${task.title}`}
-                      value={task.status}
-                      onChange={(e) =>
-                        moveTaskStatus(task.id, e.target.value as WorkspaceTaskStatus)
-                      }
-                      className="h-7 w-32 text-xs"
-                    >
-                      <option value="todo">To Do</option>
-                      <option value="in_progress">In Progress</option>
-                      <option value="completed">Completed</option>
-                      <option value="on_hold">On Hold</option>
-                    </Select>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <Select
+                        aria-label={`Change status for ${task.title}`}
+                        value={task.status}
+                        onChange={(e) =>
+                          moveTaskStatus(task.id, e.target.value as WorkspaceTaskStatus)
+                        }
+                        className="h-7 w-32 text-xs"
+                      >
+                        {TASK_STATUS_ORDER.map((stage) => (
+                          <option key={stage} value={stage}>
+                            {TASK_STATUS_META[stage].label}
+                          </option>
+                        ))}
+                      </Select>
+                      {task.legacyStatus === 'on_hold' && (
+                        <Badge variant="peach">On Hold</Badge>
+                      )}
+                    </div>
                     <span className="sr-only">{statusMeta.label}</span>
                   </TableCell>
                   <TableCell>

@@ -17,6 +17,11 @@ import type {
   WorkspaceTaskStatus,
 } from '../../types/domain';
 import { toISODate } from '../../lib/date';
+import {
+  calculateProjectProgress,
+  isTaskDone,
+  normalizeTaskStatus,
+} from '../../lib/statusMeta';
 import { safeReadJson, safeWriteJson } from '../../lib/storage';
 import { useToast } from '../../components/ui/ToastProvider';
 import { SAMPLE_PROJECTS } from '../projects/sampleProjects';
@@ -112,13 +117,43 @@ interface InitialLoadResult {
   loadError: string | null;
 }
 
+function normalizeTaskRecord(task: WorkspaceTask): WorkspaceTask {
+  const { status, legacyStatus } = normalizeTaskStatus(task.status, task.legacyStatus);
+  const subtasks = Array.isArray(task.subtasks) ? task.subtasks : [];
+  if (
+    status === task.status &&
+    legacyStatus === task.legacyStatus &&
+    subtasks === task.subtasks
+  ) {
+    return task;
+  }
+  const normalized: WorkspaceTask = {
+    ...task,
+    status,
+    subtasks,
+  };
+  if (legacyStatus) {
+    normalized.legacyStatus = legacyStatus;
+  } else {
+    delete normalized.legacyStatus;
+  }
+  return normalized;
+}
+
+function normalizeWorkspaceState(raw: WorkspacePersistedState): WorkspacePersistedState {
+  return {
+    ...raw,
+    tasks: raw.tasks.map((task) => normalizeTaskRecord(task)),
+  };
+}
+
 function loadInitialState(): InitialLoadResult {
   const result = safeReadJson<WorkspacePersistedState>(
     WORKSPACE_STORAGE_KEY,
     isWorkspacePersistedState
   );
   if (result.value) {
-    return { state: result.value, loadError: null };
+    return { state: normalizeWorkspaceState(result.value), loadError: null };
   }
   return {
     state: getDefaultState(),
@@ -238,12 +273,21 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   }, [state.projects]);
 
   const taskStatsByProject = useMemo(() => {
-    const taskStats = new Map<string, { total: number; completed: number; inProgress: number }>();
+    const taskStats = new Map<
+      string,
+      { total: number; done: number; review: number; inProgress: number }
+    >();
     for (const task of state.tasks) {
       if (!task.projectId) continue;
-      const entry = taskStats.get(task.projectId) ?? { total: 0, completed: 0, inProgress: 0 };
+      const entry = taskStats.get(task.projectId) ?? {
+        total: 0,
+        done: 0,
+        review: 0,
+        inProgress: 0,
+      };
       entry.total += 1;
-      if (task.status === 'completed') entry.completed += 1;
+      if (isTaskDone(task.status)) entry.done += 1;
+      else if (task.status === 'review') entry.review += 1;
       else if (task.status === 'in_progress') entry.inProgress += 1;
       taskStats.set(task.projectId, entry);
     }
@@ -253,19 +297,13 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const projectProgressMap = useMemo(() => {
     const progressMap = new Map<string, number>();
     for (const project of state.projects) {
-      if (project.status === 'completed') {
-        progressMap.set(project.id, 100);
-        continue;
-      }
-      const stats = taskStatsByProject.get(project.id);
-      if (!stats || stats.total === 0) {
-        progressMap.set(project.id, project.status === 'active' ? 15 : 0);
-        continue;
-      }
-      progressMap.set(
-        project.id,
-        Math.round(((stats.completed + stats.inProgress * 0.4) / stats.total) * 100)
-      );
+      const stats = taskStatsByProject.get(project.id) ?? {
+        total: 0,
+        done: 0,
+        review: 0,
+        inProgress: 0,
+      };
+      progressMap.set(project.id, calculateProjectProgress(project.status, stats));
     }
     return progressMap;
   }, [state.projects, taskStatsByProject]);
@@ -286,7 +324,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const getProjectTaskStats = useCallback(
     (projectId: string) => {
       const stats = taskStatsByProject.get(projectId);
-      return stats ? { total: stats.total, completed: stats.completed } : { total: 0, completed: 0 };
+      return stats ? { total: stats.total, completed: stats.done } : { total: 0, completed: 0 };
     },
     [taskStatsByProject]
   );
@@ -404,21 +442,24 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       const projectName = prev.projects.find((p) => p.id === nextProjectId)?.name ?? 'Personal';
       return {
         ...prev,
-        tasks: prev.tasks.map((t) =>
-          t.id === id
-            ? {
-                ...t,
-                ...updates,
-                title: nextTitle,
-                description:
-                  updates.description !== undefined
-                    ? updates.description.trim() || undefined
-                    : t.description,
-                updatedAt: today,
-                isSample: false,
-              }
-            : t
-        ),
+        tasks: prev.tasks.map((t) => {
+          if (t.id !== id) return t;
+          const nextTask: WorkspaceTask = {
+            ...t,
+            ...updates,
+            title: nextTitle,
+            description:
+              updates.description !== undefined
+                ? updates.description.trim() || undefined
+                : t.description,
+            updatedAt: today,
+            isSample: false,
+          };
+          if (updates.status !== undefined && updates.status !== t.status) {
+            delete nextTask.legacyStatus;
+          }
+          return nextTask;
+        }),
         activity: appendActivity(prev.activity, 'updated task', nextTitle, projectName, 'task'),
       };
     });
@@ -442,15 +483,25 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     const today = toISODate(new Date());
     updateState((prev) => {
       const target = prev.tasks.find((t) => t.id === id);
-      if (!target || target.status === status) return prev;
+      if (!target || (target.status === status && !target.legacyStatus)) return prev;
       const projectName =
         prev.projects.find((p) => p.id === target.projectId)?.name ?? 'Personal';
-      const actionVerb = status === 'completed' ? 'completed task' : `moved task to ${status.replace('_', ' ')}`;
+      const actionVerb = isTaskDone(status)
+        ? 'completed task'
+        : `moved task to ${status.replace('_', ' ')}`;
       return {
         ...prev,
-        tasks: prev.tasks.map((t) =>
-          t.id === id ? { ...t, status, updatedAt: today, isSample: false } : t
-        ),
+        tasks: prev.tasks.map((t) => {
+          if (t.id !== id) return t;
+          const nextTask: WorkspaceTask = {
+            ...t,
+            status,
+            updatedAt: today,
+            isSample: false,
+          };
+          delete nextTask.legacyStatus;
+          return nextTask;
+        }),
         activity: appendActivity(prev.activity, actionVerb, target.title, projectName, 'task'),
       };
     });

@@ -1,6 +1,12 @@
-import type { PriorityLevel, ProjectStatus } from './database';
+import type { PriorityLevel, ProjectStatus, TaskStatus } from './database';
 
-export type WorkspaceTaskStatus = 'todo' | 'in_progress' | 'completed' | 'on_hold';
+export type WorkspaceTaskStatus = TaskStatus;
+
+/**
+ * Legacy pre-Phase-1 task status preserved on migrated localStorage records so
+ * the original "on_hold" meaning is never silently discarded.
+ */
+export type LegacyTaskStatus = 'on_hold';
 
 export interface WorkspaceSubtask {
   id: string;
@@ -28,6 +34,7 @@ export interface WorkspaceTask {
   description?: string;
   projectId: string | null;
   status: WorkspaceTaskStatus;
+  legacyStatus?: LegacyTaskStatus;
   priority: PriorityLevel;
   dueDate: string;
   subtasks: WorkspaceSubtask[];

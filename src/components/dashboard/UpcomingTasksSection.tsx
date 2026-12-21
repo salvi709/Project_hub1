@@ -5,7 +5,7 @@ import { ArrowRight, Calendar, Check, CheckSquare, Plus } from 'lucide-react';
 import type { PriorityLevel } from '../../types/database';
 import type { WorkspaceTask } from '../../types/domain';
 import { formatShortDate, isOverdueISO, isTodayISO, offsetISODate } from '../../lib/date';
-import { PRIORITY_META } from '../../lib/statusMeta';
+import { isTaskDone, PRIORITY_META } from '../../lib/statusMeta';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
 import { TaskFormDialog } from '../tasks/TaskFormDialog';
 import { Badge } from '../ui/Badge';
@@ -32,7 +32,7 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
   const openTasks = useMemo(
     () =>
       tasks
-        .filter((t) => t.status !== 'completed')
+        .filter((t) => !isTaskDone(t.status))
         .sort((a, b) => {
           const priorityDiff =
             PRIORITY_META[b.priority].rank - PRIORITY_META[a.priority].rank;
@@ -156,7 +156,7 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
                           <button
                             type="button"
                             onClick={() => {
-                              moveTaskStatus(task.id, 'completed');
+                              moveTaskStatus(task.id, 'done');
                               toast({
                                 title: 'Task completed',
                                 description: task.title,
@@ -224,7 +224,7 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
                           <div className="flex min-w-0 items-center gap-2.5">
                             <button
                               type="button"
-                              onClick={() => moveTaskStatus(task.id, 'completed')}
+                              onClick={() => moveTaskStatus(task.id, 'done')}
                               aria-label={`Complete ${task.title}`}
                               className="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-[var(--ph-border-hover)] text-transparent hover:border-[var(--ph-accent)] hover:text-[var(--ph-accent)] cursor-pointer"
                             >

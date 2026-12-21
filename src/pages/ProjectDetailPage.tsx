@@ -17,7 +17,13 @@ import {
 import type { WorkspaceTask, WorkspaceTaskStatus } from '../types/domain';
 import { formatFullDate, formatShortDate, isOverdueISO, isTodayISO } from '../lib/date';
 import { getProjectVisual } from '../lib/projectVisuals';
-import { PRIORITY_META, PROJECT_STATUS_META, TASK_STATUS_META } from '../lib/statusMeta';
+import {
+  isTaskDone,
+  PRIORITY_META,
+  PROJECT_STATUS_META,
+  TASK_STATUS_META,
+  TASK_STATUS_ORDER,
+} from '../lib/statusMeta';
 import { SAMPLE_REPOS } from '../features/github/sampleRepos';
 import { useAuth } from '../features/auth/AuthContext';
 import { useWorkspace } from '../features/workspace/WorkspaceContext';
@@ -115,9 +121,12 @@ export const ProjectDetailPage: React.FC = () => {
   const visual = getProjectVisual(project.category, project.id);
   const Icon = visual.Icon;
 
-  const completedTasks = projectTasks.filter((t) => t.status === 'completed').length;
+  const completedTasks = projectTasks.filter((t) => isTaskDone(t.status)).length;
+  const reviewTasks = projectTasks.filter((t) => t.status === 'review').length;
   const inProgressTasks = projectTasks.filter((t) => t.status === 'in_progress').length;
-  const todoTasks = projectTasks.filter((t) => t.status === 'todo').length;
+  const todoTasks = projectTasks.filter(
+    (t) => t.status === 'todo' || t.status === 'backlog'
+  ).length;
 
   const handleDeleteProject = () => {
     deleteProject(project.id);
@@ -206,7 +215,7 @@ export const ProjectDetailPage: React.FC = () => {
                 Project Completion
               </p>
               <p className="text-xs text-[var(--ph-text-secondary)]">
-                {completedTasks} completed · {inProgressTasks} in progress · {todoTasks} to do
+                {completedTasks} done · {reviewTasks} review · {inProgressTasks} in progress · {todoTasks} queued
               </p>
             </div>
             <span className="font-mono text-xl font-bold text-[var(--ph-text-primary)] tabular-nums">
@@ -250,7 +259,7 @@ export const ProjectDetailPage: React.FC = () => {
                 {projectTasks.map((task) => {
                   const tStatus = TASK_STATUS_META[task.status];
                   const tPriority = PRIORITY_META[task.priority];
-                  const isDone = task.status === 'completed';
+                  const isDone = isTaskDone(task.status);
                   const doneSubs = task.subtasks.filter((s) => s.completed).length;
                   const overdue = !isDone && isOverdueISO(task.dueDate);
                   const dueToday = isTodayISO(task.dueDate);
@@ -264,7 +273,7 @@ export const ProjectDetailPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() =>
-                            moveTaskStatus(task.id, isDone ? 'todo' : 'completed')
+                            moveTaskStatus(task.id, isDone ? 'todo' : 'done')
                           }
                           aria-label={`Toggle completion for ${task.title}`}
                           className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors cursor-pointer ${
@@ -309,11 +318,15 @@ export const ProjectDetailPage: React.FC = () => {
                           }
                           className="h-7 w-28 text-xs"
                         >
-                          <option value="todo">To Do</option>
-                          <option value="in_progress">In Progress</option>
-                          <option value="completed">Completed</option>
-                          <option value="on_hold">On Hold</option>
+                          {TASK_STATUS_ORDER.map((stage) => (
+                            <option key={stage} value={stage}>
+                              {TASK_STATUS_META[stage].label}
+                            </option>
+                          ))}
                         </Select>
+                        {task.legacyStatus === 'on_hold' && (
+                          <Badge variant="peach">On Hold</Badge>
+                        )}
                         <span className="sr-only">{tStatus.label}</span>
                         <Badge variant={tPriority.variant}>{tPriority.label}</Badge>
                         <span
@@ -554,7 +567,7 @@ export const ProjectDetailPage: React.FC = () => {
                 .slice()
                 .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
                 .map((task) => {
-                  const overdue = task.status !== 'completed' && isOverdueISO(task.dueDate);
+                  const overdue = !isTaskDone(task.status) && isOverdueISO(task.dueDate);
                   return (
                     <button
                       key={task.id}
@@ -565,7 +578,7 @@ export const ProjectDetailPage: React.FC = () => {
                       <div className="min-w-0">
                         <p
                           className={`truncate text-xs font-medium ${
-                            task.status === 'completed'
+                            isTaskDone(task.status)
                               ? 'line-through text-[var(--ph-text-muted)]'
                               : 'text-[var(--ph-text-primary)]'
                           }`}
