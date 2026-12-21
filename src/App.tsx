@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
+import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { PageLoadingSkeleton } from './components/ui/MotionPrimitives';
 import { ToastProvider } from './components/ui/ToastProvider';
 import { TooltipProvider } from './components/ui/Tooltip';
@@ -59,16 +60,17 @@ const RouteScreenFallback: React.FC = () => (
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <TooltipProvider delayDuration={200}>
-        <ToastProvider>
-          <AuthProvider>
-            <WorkspaceProvider>
-              <BrowserRouter>
-                <Routes>
-                  {/* Public SaaS Landing & Auth Routes */}
-                  <Route
-                    path="/"
+    <ErrorBoundary variant="app">
+      <MotionConfig reducedMotion="user">
+        <TooltipProvider delayDuration={200}>
+          <ToastProvider>
+            <AuthProvider>
+              <WorkspaceProvider>
+                <BrowserRouter>
+                  <Routes>
+                    {/* Public SaaS Landing & Auth Routes */}
+                    <Route
+                      path="/"
                     element={
                       <Suspense fallback={<RouteScreenFallback />}>
                         <LandingPage />
@@ -193,10 +195,11 @@ export default function App() {
                   </Route>
                 </Routes>
               </BrowserRouter>
-            </WorkspaceProvider>
-          </AuthProvider>
-        </ToastProvider>
-      </TooltipProvider>
-    </MotionConfig>
+              </WorkspaceProvider>
+            </AuthProvider>
+          </ToastProvider>
+        </TooltipProvider>
+      </MotionConfig>
+    </ErrorBoundary>
   );
 }

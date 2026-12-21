@@ -17,6 +17,8 @@ import type {
   WorkspaceTaskStatus,
 } from '../../types/domain';
 import { toISODate } from '../../lib/date';
+import { safeReadJson, safeWriteJson } from '../../lib/storage';
+import { useToast } from '../../components/ui/ToastProvider';
 import { SAMPLE_PROJECTS } from '../projects/sampleProjects';
 import { SAMPLE_ACTIVITY, SAMPLE_NOTES, SAMPLE_TASKS } from '../tasks/sampleTasks';
 
@@ -94,29 +96,34 @@ function getDefaultState(): WorkspacePersistedState {
   };
 }
 
-function loadInitialState(): WorkspacePersistedState {
-  if (typeof window === 'undefined') return getDefaultState();
-  try {
-    const raw = window.localStorage.getItem(WORKSPACE_STORAGE_KEY);
-    if (!raw) return getDefaultState();
-    const parsed = JSON.parse(raw) as Partial<WorkspacePersistedState>;
-    if (
-      Array.isArray(parsed.projects) &&
-      Array.isArray(parsed.tasks) &&
-      Array.isArray(parsed.notes) &&
-      Array.isArray(parsed.activity)
-    ) {
-      return {
-        projects: parsed.projects,
-        tasks: parsed.tasks,
-        notes: parsed.notes,
-        activity: parsed.activity,
-      };
-    }
-  } catch {
-    // Fall back to sample starter state if storage is unreadable
+function isWorkspacePersistedState(candidate: unknown): candidate is WorkspacePersistedState {
+  if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) return false;
+  const record = candidate as Partial<WorkspacePersistedState>;
+  return (
+    Array.isArray(record.projects) &&
+    Array.isArray(record.tasks) &&
+    Array.isArray(record.notes) &&
+    Array.isArray(record.activity)
+  );
+}
+
+interface InitialLoadResult {
+  state: WorkspacePersistedState;
+  loadError: string | null;
+}
+
+function loadInitialState(): InitialLoadResult {
+  const result = safeReadJson<WorkspacePersistedState>(
+    WORKSPACE_STORAGE_KEY,
+    isWorkspacePersistedState
+  );
+  if (result.value) {
+    return { state: result.value, loadError: null };
   }
-  return getDefaultState();
+  return {
+    state: getDefaultState(),
+    loadError: result.error,
+  };
 }
 
 function nowStamp(): string {
@@ -125,34 +132,74 @@ function nowStamp(): string {
 }
 
 export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [state, setState] = useState<WorkspacePersistedState>(loadInitialState);
+  const { toast } = useToast();
+  const [initialLoad] = useState<InitialLoadResult>(loadInitialState);
+  const [state, setState] = useState<WorkspacePersistedState>(initialLoad.state);
   const latestStateRef = useRef(state);
-  const hasMountedRef = useRef(false);
-  latestStateRef.current = state;
+  const hasUserMutatedRef = useRef(false);
+  const lastWriteErrorRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!hasMountedRef.current) {
-      hasMountedRef.current = true;
+    latestStateRef.current = state;
+  }, [state]);
+
+  const updateState = useCallback(
+    (
+      updater:
+        | WorkspacePersistedState
+        | ((prev: WorkspacePersistedState) => WorkspacePersistedState)
+    ) => {
+      hasUserMutatedRef.current = true;
+      setState(updater);
+    },
+    []
+  );
+
+  useEffect(() => {
+    if (initialLoad.loadError) {
+      toast({
+        title: 'Local workspace could not be loaded',
+        description: `${initialLoad.loadError} Showing starter workspace data temporarily.`,
+        variant: 'warning',
+      });
+    }
+  }, [initialLoad.loadError, toast]);
+
+  const persistState = useCallback(
+    (snapshot: WorkspacePersistedState) => {
+      const result = safeWriteJson(WORKSPACE_STORAGE_KEY, snapshot);
+      if (!result.ok) {
+        const message = result.error ?? 'Unable to save workspace data locally.';
+        if (lastWriteErrorRef.current !== message) {
+          lastWriteErrorRef.current = message;
+          toast({
+            title: result.isQuotaError ? 'Browser storage is full' : 'Local save failed',
+            description: message,
+            variant: 'error',
+          });
+        }
+      } else {
+        lastWriteErrorRef.current = null;
+      }
+    },
+    [toast]
+  );
+
+  useEffect(() => {
+    if (!hasUserMutatedRef.current) {
       return;
     }
     const timer = window.setTimeout(() => {
-      try {
-        window.localStorage.setItem(WORKSPACE_STORAGE_KEY, JSON.stringify(latestStateRef.current));
-      } catch {
-        // Ignore storage quota errors
-      }
+      persistState(latestStateRef.current);
     }, 200);
 
     return () => window.clearTimeout(timer);
-  }, [state]);
+  }, [state, persistState]);
 
   useEffect(() => {
     const flushState = () => {
-      try {
-        window.localStorage.setItem(WORKSPACE_STORAGE_KEY, JSON.stringify(latestStateRef.current));
-      } catch {
-        // Ignore storage quota errors
-      }
+      if (!hasUserMutatedRef.current) return;
+      safeWriteJson(WORKSPACE_STORAGE_KEY, latestStateRef.current);
     };
     window.addEventListener('pagehide', flushState);
     window.addEventListener('beforeunload', flushState);
@@ -259,7 +306,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       updatedAt: today,
       isSample: false,
     };
-    setState((prev) => ({
+    updateState((prev) => ({
       ...prev,
       projects: [newProject, ...prev.projects],
       activity: appendActivity(
@@ -271,11 +318,11 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       ),
     }));
     return newProject;
-  }, []);
+  }, [updateState]);
 
   const updateProject = useCallback((id: string, updates: Partial<ProjectInput>) => {
     const today = toISODate(new Date());
-    setState((prev) => {
+    updateState((prev) => {
       const existing = prev.projects.find((p) => p.id === id);
       if (!existing) return prev;
       const nextName = updates.name !== undefined ? updates.name.trim() : existing.name;
@@ -303,10 +350,10 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         activity: appendActivity(prev.activity, 'updated project', nextName, 'Projects', 'project'),
       };
     });
-  }, []);
+  }, [updateState]);
 
   const deleteProject = useCallback((id: string) => {
-    setState((prev) => {
+    updateState((prev) => {
       const target = prev.projects.find((p) => p.id === id);
       if (!target) return prev;
       return {
@@ -317,7 +364,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         activity: appendActivity(prev.activity, 'deleted project', target.name, 'Projects', 'project'),
       };
     });
-  }, []);
+  }, [updateState]);
 
   const createTask = useCallback((input: TaskInput): WorkspaceTask => {
     const today = toISODate(new Date());
@@ -334,7 +381,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       updatedAt: today,
       isSample: false,
     };
-    setState((prev) => {
+    updateState((prev) => {
       const projectName =
         prev.projects.find((p) => p.id === newTask.projectId)?.name ?? 'Personal';
       return {
@@ -344,11 +391,11 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       };
     });
     return newTask;
-  }, []);
+  }, [updateState]);
 
   const updateTask = useCallback((id: string, updates: Partial<TaskInput>) => {
     const today = toISODate(new Date());
-    setState((prev) => {
+    updateState((prev) => {
       const existing = prev.tasks.find((t) => t.id === id);
       if (!existing) return prev;
       const nextTitle = updates.title !== undefined ? updates.title.trim() : existing.title;
@@ -375,10 +422,10 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         activity: appendActivity(prev.activity, 'updated task', nextTitle, projectName, 'task'),
       };
     });
-  }, []);
+  }, [updateState]);
 
   const deleteTask = useCallback((id: string) => {
-    setState((prev) => {
+    updateState((prev) => {
       const target = prev.tasks.find((t) => t.id === id);
       if (!target) return prev;
       const projectName =
@@ -389,11 +436,11 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         activity: appendActivity(prev.activity, 'deleted task', target.title, projectName, 'task'),
       };
     });
-  }, []);
+  }, [updateState]);
 
   const moveTaskStatus = useCallback((id: string, status: WorkspaceTaskStatus) => {
     const today = toISODate(new Date());
-    setState((prev) => {
+    updateState((prev) => {
       const target = prev.tasks.find((t) => t.id === id);
       if (!target || target.status === status) return prev;
       const projectName =
@@ -407,11 +454,11 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         activity: appendActivity(prev.activity, actionVerb, target.title, projectName, 'task'),
       };
     });
-  }, []);
+  }, [updateState]);
 
   const toggleSubtask = useCallback((taskId: string, subtaskId: string) => {
     const today = toISODate(new Date());
-    setState((prev) => ({
+    updateState((prev) => ({
       ...prev,
       tasks: prev.tasks.map((t) =>
         t.id === taskId
@@ -425,13 +472,13 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           : t
       ),
     }));
-  }, []);
+  }, [updateState]);
 
   const addSubtask = useCallback((taskId: string, title: string) => {
     const clean = title.trim();
     if (!clean) return;
     const today = toISODate(new Date());
-    setState((prev) => ({
+    updateState((prev) => ({
       ...prev,
       tasks: prev.tasks.map((t) =>
         t.id === taskId
@@ -450,11 +497,11 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           : t
       ),
     }));
-  }, []);
+  }, [updateState]);
 
   const deleteSubtask = useCallback((taskId: string, subtaskId: string) => {
     const today = toISODate(new Date());
-    setState((prev) => ({
+    updateState((prev) => ({
       ...prev,
       tasks: prev.tasks.map((t) =>
         t.id === taskId
@@ -466,7 +513,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           : t
       ),
     }));
-  }, []);
+  }, [updateState]);
 
   const createNote = useCallback((input: NoteInput): WorkspaceNote => {
     const today = toISODate(new Date());
@@ -480,7 +527,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       updatedAt: today,
       isSample: false,
     };
-    setState((prev) => {
+    updateState((prev) => {
       const projectName =
         prev.projects.find((p) => p.id === newNote.projectId)?.name ?? 'General Notes';
       return {
@@ -490,11 +537,11 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       };
     });
     return newNote;
-  }, []);
+  }, [updateState]);
 
   const updateNote = useCallback((id: string, updates: Partial<NoteInput>) => {
     const today = toISODate(new Date());
-    setState((prev) => {
+    updateState((prev) => {
       const existing = prev.notes.find((n) => n.id === id);
       if (!existing) return prev;
       const nextTitle = updates.title !== undefined ? updates.title.trim() : existing.title;
@@ -518,10 +565,10 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         activity: appendActivity(prev.activity, 'updated note', nextTitle, projectName, 'note'),
       };
     });
-  }, []);
+  }, [updateState]);
 
   const deleteNote = useCallback((id: string) => {
-    setState((prev) => {
+    updateState((prev) => {
       const target = prev.notes.find((n) => n.id === id);
       if (!target) return prev;
       return {
@@ -530,15 +577,15 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         activity: appendActivity(prev.activity, 'deleted note', target.title, 'Notes', 'note'),
       };
     });
-  }, []);
+  }, [updateState]);
 
   const clearWorkspaceData = useCallback(() => {
-    setState({ projects: [], tasks: [], notes: [], activity: [] });
-  }, []);
+    updateState({ projects: [], tasks: [], notes: [], activity: [] });
+  }, [updateState]);
 
   const restoreSampleData = useCallback(() => {
-    setState(getDefaultState());
-  }, []);
+    updateState(getDefaultState());
+  }, [updateState]);
 
   const hasSampleData = useMemo(
     () =>

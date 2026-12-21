@@ -80,6 +80,6 @@ export const NAVIGATION_ITEMS: NavItem[] = [
     path: '/settings',
     iconName: 'Settings',
     section: 'preferences',
-    description: 'Profile, appearance, account, GitHub, and preferences',
+    description: 'Profile, account, GitHub, notifications, and preferences',
   },
 ];

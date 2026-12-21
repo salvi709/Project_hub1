@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { formatShortDate } from '../lib/date';
 import { getProjectVisual } from '../lib/projectVisuals';
+import { isSafeExternalUrl, normalizeExternalUrl } from '../lib/url';
 import { useWorkspace } from '../features/workspace/WorkspaceContext';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
@@ -38,6 +39,7 @@ export const NotesPage: React.FC = () => {
 
   const [newLinkLabel, setNewLinkLabel] = useState('');
   const [newLinkUrl, setNewLinkUrl] = useState('');
+  const [linkError, setLinkError] = useState<string | null>(null);
   const [newAttachment, setNewAttachment] = useState('');
   const formRef = useRef<HTMLFormElement | null>(null);
 
@@ -96,11 +98,22 @@ export const NotesPage: React.FC = () => {
   };
 
   const handleAddLink = () => {
-    if (!newLinkLabel.trim() || !newLinkUrl.trim()) return;
-    const normalizedUrl = newLinkUrl.trim().startsWith('http')
-      ? newLinkUrl.trim()
-      : `https://${newLinkUrl.trim()}`;
-    setResourceLinks((prev) => [...prev, { label: newLinkLabel.trim(), url: normalizedUrl }]);
+    setLinkError(null);
+    if (!newLinkLabel.trim() || !newLinkUrl.trim()) {
+      setLinkError('Enter both a label and a URL.');
+      return;
+    }
+    const { url, error } = normalizeExternalUrl(newLinkUrl);
+    if (!url || error) {
+      setLinkError(error ?? 'Only http:// and https:// URLs are allowed.');
+      toast({
+        title: 'Invalid resource URL',
+        description: error ?? 'Only http:// and https:// URLs are allowed.',
+        variant: 'error',
+      });
+      return;
+    }
+    setResourceLinks((prev) => [...prev, { label: newLinkLabel.trim(), url }]);
     setNewLinkLabel('');
     setNewLinkUrl('');
   };
@@ -390,32 +403,44 @@ export const NotesPage: React.FC = () => {
 
                 {resourceLinks.length > 0 && (
                   <div className="space-y-1.5">
-                    {resourceLinks.map((link, idx) => (
-                      <div
-                        key={`${link.url}-${idx}`}
-                        className="flex items-center justify-between gap-2 rounded-lg border border-[var(--ph-border)] bg-white px-3 py-2 text-xs"
-                      >
-                        <a
-                          href={link.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex min-w-0 items-center gap-1.5 font-medium text-[var(--ph-sky-ink)] hover:underline"
+                    {resourceLinks.map((link, idx) => {
+                      const safe = isSafeExternalUrl(link.url);
+                      return (
+                        <div
+                          key={`${link.url}-${idx}`}
+                          className="flex items-center justify-between gap-2 rounded-lg border border-[var(--ph-border)] bg-white px-3 py-2 text-xs"
                         >
-                          <span className="truncate">{link.label}</span>
-                          <ExternalLink className="h-3 w-3 shrink-0" />
-                        </a>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setResourceLinks((prev) => prev.filter((_, i) => i !== idx))
-                          }
-                          aria-label="Remove link"
-                          className="text-[var(--ph-text-muted)] hover:text-[#B53D3D] cursor-pointer"
-                        >
-                          <X className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    ))}
+                          {safe ? (
+                            <a
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-w-0 items-center gap-1.5 font-medium text-[var(--ph-sky-ink)] hover:underline"
+                            >
+                              <span className="truncate">{link.label}</span>
+                              <ExternalLink className="h-3 w-3 shrink-0" />
+                            </a>
+                          ) : (
+                            <span className="inline-flex min-w-0 items-center gap-1.5 text-[var(--ph-text-muted)]">
+                              <span className="truncate">{link.label}</span>
+                              <span className="shrink-0 rounded bg-[var(--ph-error-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[#B53D3D]">
+                                Unsupported URL scheme
+                              </span>
+                            </span>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setResourceLinks((prev) => prev.filter((_, i) => i !== idx))
+                            }
+                            aria-label="Remove link"
+                            className="text-[var(--ph-text-muted)] hover:text-[#B53D3D] cursor-pointer"
+                          >
+                            <X className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      );
+                    })}
                   </div>
                 )}
 
@@ -423,13 +448,20 @@ export const NotesPage: React.FC = () => {
                   <Input
                     placeholder="Link label (e.g., API Spec)"
                     value={newLinkLabel}
-                    onChange={(e) => setNewLinkLabel(e.target.value)}
+                    onChange={(e) => {
+                      setNewLinkLabel(e.target.value);
+                      if (linkError) setLinkError(null);
+                    }}
                     className="h-8 bg-white text-xs sm:col-span-4"
                   />
                   <Input
                     placeholder="https://..."
                     value={newLinkUrl}
-                    onChange={(e) => setNewLinkUrl(e.target.value)}
+                    onChange={(e) => {
+                      setNewLinkUrl(e.target.value);
+                      if (linkError) setLinkError(null);
+                    }}
+                    aria-invalid={Boolean(linkError)}
                     className="h-8 bg-white text-xs sm:col-span-6"
                   />
                   <Button
@@ -442,6 +474,11 @@ export const NotesPage: React.FC = () => {
                     Add link
                   </Button>
                 </div>
+                {linkError && (
+                  <p role="alert" className="text-[11px] font-medium text-[#B53D3D]">
+                    {linkError}
+                  </p>
+                )}
               </div>
 
               {/* Attachment Metadata */}

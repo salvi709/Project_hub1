@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { AlertCircle, CheckCircle2, Github, KeyRound, Mail } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { AlertCircle, CheckCircle2, Github, KeyRound, Mail, ShieldAlert } from 'lucide-react';
 import { env } from '../../lib/env';
+import { getSafeInternalRedirect } from '../../lib/url';
 import { authService } from '../../services/authService';
 import { useAuth } from './AuthContext';
 import { Button } from '../../components/ui/Button';
@@ -13,6 +14,14 @@ interface AuthFormProps {
   initialMode?: 'signin' | 'signup';
 }
 
+interface LocationState {
+  from?: {
+    pathname?: string;
+    search?: string;
+    hash?: string;
+  };
+}
+
 export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) => {
   const [mode, setMode] = useState<'signin' | 'signup'>(initialMode);
   const [email, setEmail] = useState('');
@@ -21,18 +30,33 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
   useEffect(() => {
     setMode(initialMode);
   }, [initialMode]);
+
   const [fullName, setFullName] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
 
-  const { isSupabaseConfigured, enterPreviewMode } = useAuth();
+  const { isSupabaseConfigured, isDemoModeEnabled, authError, clearAuthError, enterPreviewMode } =
+    useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const redirectTo = useMemo(() => {
+    const state = location.state as LocationState | null;
+    const from = state?.from;
+    const rawTarget = from?.pathname
+      ? `${from.pathname}${from.search ?? ''}${from.hash ?? ''}`
+      : null;
+    return getSafeInternalRedirect(rawTarget, '/overview');
+  }, [location.state]);
+
+  const displayedError = errorMessage ?? authError;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
     setInfoMessage(null);
+    clearAuthError();
 
     if (!isSupabaseConfigured) {
       setErrorMessage(
@@ -48,7 +72,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
         if (result.error) {
           setErrorMessage(result.error);
         } else {
-          navigate('/overview');
+          navigate(redirectTo, { replace: true });
         }
       } else {
         const result = await authService.signUpWithEmail(email, password, fullName);
@@ -57,7 +81,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
         } else if (result.requiresEmailConfirmation) {
           setInfoMessage('Check your inbox for a confirmation link to activate your account.');
         } else {
-          navigate('/overview');
+          navigate(redirectTo, { replace: true });
         }
       }
     } finally {
@@ -68,21 +92,23 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
   const handleGitHubAuth = async () => {
     setErrorMessage(null);
     setInfoMessage(null);
+    clearAuthError();
     if (!isSupabaseConfigured) {
       setErrorMessage(
         'GitHub OAuth requires valid Supabase credentials and GitHub provider configuration.'
       );
       return;
     }
-    const result = await authService.signInWithGitHub();
+    const result = await authService.signInWithGitHub(redirectTo);
     if (result.error) {
       setErrorMessage(result.error);
     }
   };
 
   const handleEnterPreview = () => {
-    enterPreviewMode();
-    navigate('/overview');
+    if (enterPreviewMode()) {
+      navigate(redirectTo, { replace: true });
+    }
   };
 
   return (
@@ -97,20 +123,39 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
       </div>
 
       {!isSupabaseConfigured ? (
-        <div className="mb-5 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-warning-soft)] p-3.5 text-xs text-[var(--ph-text-secondary)]">
-          <div className="flex items-start gap-2.5">
-            <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-[#9B6218]" />
-            <div className="space-y-1">
-              <p className="font-semibold text-[#9B6218]">
-                Supabase credentials not configured
-              </p>
-              <p className="leading-relaxed">
-                Authentication is prepared in code, but {env.validationIssues.join(' ')} Supply valid
-                credentials in <code className="font-mono text-[11px]">.env</code> to enable live sign-in.
-              </p>
+        isDemoModeEnabled ? (
+          <div className="mb-5 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-warning-soft)] p-3.5 text-xs text-[var(--ph-text-secondary)]">
+            <div className="flex items-start gap-2.5">
+              <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-[#9B6218]" />
+              <div className="space-y-1">
+                <p className="font-semibold text-[#9B6218]">
+                  Supabase not configured · Demo mode enabled
+                </p>
+                <p className="leading-relaxed">
+                  {env.validationIssues.join(' ')} Supply valid credentials in{' '}
+                  <code className="font-mono text-[11px]">.env</code> for live sign-in, or continue
+                  in the explicit local preview workspace.
+                </p>
+              </div>
             </div>
           </div>
-        </div>
+        ) : (
+          <div
+            role="alert"
+            className="mb-5 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-error-soft)] p-3.5 text-xs text-[#B53D3D]"
+          >
+            <div className="flex items-start gap-2.5">
+              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
+              <div className="space-y-1">
+                <p className="font-semibold">Authentication service unavailable</p>
+                <p className="leading-relaxed text-[var(--ph-text-secondary)]">
+                  This deployment requires valid Supabase authentication configuration before
+                  workspace routes can be accessed. {env.validationIssues.join(' ')}
+                </p>
+              </div>
+            </div>
+          </div>
+        )
       ) : (
         <div className="mb-5 flex items-center gap-2 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-success-soft)] px-3.5 py-2.5 text-xs text-[var(--ph-mint-ink)]">
           <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
@@ -125,13 +170,13 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
         </TabsList>
       </Tabs>
 
-      {errorMessage && (
+      {displayedError && (
         <div
           role="alert"
           className="mb-4 flex items-start gap-2 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-error-soft)] px-3.5 py-2.5 text-xs text-[#B53D3D]"
         >
           <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-          <span>{errorMessage}</span>
+          <span>{displayedError}</span>
         </div>
       )}
 
@@ -193,7 +238,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
           />
         </div>
 
-        <Button type="submit" className="w-full" disabled={submitting}>
+        <Button type="submit" className="w-full" disabled={submitting || !isSupabaseConfigured}>
           <Mail className="h-4 w-4" />
           <span>
             {submitting
@@ -211,12 +256,18 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
         <div className="h-px flex-1 bg-[var(--ph-border)]" />
       </div>
 
-      <Button type="button" variant="outline" className="w-full" onClick={handleGitHubAuth}>
+      <Button
+        type="button"
+        variant="outline"
+        className="w-full"
+        disabled={!isSupabaseConfigured}
+        onClick={handleGitHubAuth}
+      >
         <Github className="h-4 w-4" />
         <span>Continue with GitHub</span>
       </Button>
 
-      {!isSupabaseConfigured && (
+      {!isSupabaseConfigured && isDemoModeEnabled && (
         <div className="mt-5 border-t border-[var(--ph-border)] pt-4">
           <Button
             type="button"

@@ -6,7 +6,7 @@ export const SAMPLE_PROJECTS: WorkspaceProject[] = [
     id: 'proj-sample-1',
     name: 'ProjectHub Core',
     description:
-      'Centralized personal workspace with Soft Lavender dual-theme tokens, Supabase persistence readiness, and responsive productivity tools.',
+      'Centralized personal workspace with Fresh Lavender light-only tokens, Supabase persistence readiness, and responsive productivity tools.',
     category: 'Web App',
     status: 'active',
     priority: 'high',

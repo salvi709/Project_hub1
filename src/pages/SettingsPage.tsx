@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { env } from '../lib/env';
 import { toISODate } from '../lib/date';
+import { type NotificationPrefs, useNotificationPrefs } from '../lib/notificationPrefs';
 import { profileService } from '../services/profileService';
 import { useAuth } from '../features/auth/AuthContext';
 import { useWorkspace } from '../features/workspace/WorkspaceContext';
@@ -27,8 +28,6 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../compon
 import { Input } from '../components/ui/Input';
 import { Switch } from '../components/ui/Switch';
 import { useToast } from '../components/ui/ToastProvider';
-
-const NOTIF_PREFS_KEY = 'projecthub-notification-prefs';
 
 export const SettingsPage: React.FC = () => {
   const {
@@ -51,9 +50,7 @@ export const SettingsPage: React.FC = () => {
   const [roleTitle, setRoleTitle] = useState(profile?.role_title ?? 'Builder');
   const [saving, setSaving] = useState(false);
 
-  const [dueReminders, setDueReminders] = useState(true);
-  const [milestoneAlerts, setMilestoneAlerts] = useState(true);
-  const [weeklyDigest, setWeeklyDigest] = useState(false);
+  const { prefs, updatePref } = useNotificationPrefs();
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
 
   const handleExportWorkspace = () => {
@@ -86,37 +83,15 @@ export const SettingsPage: React.FC = () => {
     }
   }, [profile]);
 
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(NOTIF_PREFS_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (typeof parsed.dueReminders === 'boolean') setDueReminders(parsed.dueReminders);
-        if (typeof parsed.milestoneAlerts === 'boolean') setMilestoneAlerts(parsed.milestoneAlerts);
-        if (typeof parsed.weeklyDigest === 'boolean') setWeeklyDigest(parsed.weeklyDigest);
-      }
-    } catch {
-      // ignore storage errors
-    }
-  }, []);
-
-  const updateNotifPref = (
-    key: 'dueReminders' | 'milestoneAlerts' | 'weeklyDigest',
-    value: boolean
-  ) => {
-    const next = {
-      dueReminders,
-      milestoneAlerts,
-      weeklyDigest,
-      [key]: value,
-    };
-    setDueReminders(next.dueReminders);
-    setMilestoneAlerts(next.milestoneAlerts);
-    setWeeklyDigest(next.weeklyDigest);
-    try {
-      window.localStorage.setItem(NOTIF_PREFS_KEY, JSON.stringify(next));
-    } catch {
-      // ignore
+  const updateNotifPref = (key: keyof NotificationPrefs, value: boolean) => {
+    const result = updatePref(key, value);
+    if (!result.ok) {
+      toast({
+        title: 'Unable to save preference',
+        description: result.error ?? 'Local browser storage could not be updated.',
+        variant: 'error',
+      });
+      return;
     }
     toast({ title: 'Notification preference updated' });
   };
@@ -336,7 +311,7 @@ export const SettingsPage: React.FC = () => {
               </p>
             </div>
             <Switch
-              checked={dueReminders}
+              checked={prefs.dueReminders}
               onCheckedChange={(v) => updateNotifPref('dueReminders', v)}
               aria-label="Toggle tasks due today reminders"
             />
@@ -352,7 +327,7 @@ export const SettingsPage: React.FC = () => {
               </p>
             </div>
             <Switch
-              checked={milestoneAlerts}
+              checked={prefs.milestoneAlerts}
               onCheckedChange={(v) => updateNotifPref('milestoneAlerts', v)}
               aria-label="Toggle project milestone alerts"
             />
@@ -364,11 +339,11 @@ export const SettingsPage: React.FC = () => {
                 Weekly summary digest
               </p>
               <p className="text-xs text-[var(--ph-text-secondary)]">
-                Summarize completed tasks and open milestones at week end.
+                Include a summary digest inside your workspace reminders popover.
               </p>
             </div>
             <Switch
-              checked={weeklyDigest}
+              checked={prefs.weeklyDigest}
               onCheckedChange={(v) => updateNotifPref('weeklyDigest', v)}
               aria-label="Toggle weekly summary digest"
             />

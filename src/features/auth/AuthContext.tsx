@@ -8,6 +8,11 @@ import React, {
 } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
 import { env } from '../../lib/env';
+import {
+  safeReadSessionItem,
+  safeRemoveSessionItem,
+  safeWriteSessionItem,
+} from '../../lib/storage';
 import { authService } from '../../services/authService';
 import { profileService } from '../../services/profileService';
 import type { Profile } from '../../types/database';
@@ -18,13 +23,16 @@ interface AuthContextValue {
   profile: Profile | null;
   isLoading: boolean;
   isSupabaseConfigured: boolean;
-  /** True only when Supabase credentials are absent and user is exploring the UI preview */
+  isDemoModeEnabled: boolean;
+  /** True only when Supabase is absent, demo/dev mode is explicitly enabled, and user has not signed out of preview */
   isPreviewMode: boolean;
   isAuthenticatedOrPreview: boolean;
+  authError: string | null;
+  clearAuthError: () => void;
   displayName: string;
   displayEmail: string;
-  signOut: () => Promise<void>;
-  enterPreviewMode: () => void;
+  signOut: () => Promise<{ error: string | null }>;
+  enterPreviewMode: () => boolean;
   refreshProfile: () => Promise<void>;
 }
 
@@ -35,50 +43,81 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [session, setSession] = useState<Session | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [authError, setAuthError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(env.isSupabaseConfigured);
   const [previewSignedOut, setPreviewSignedOut] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    return window.sessionStorage.getItem(PREVIEW_SIGNED_OUT_KEY) === 'true';
+    return safeReadSessionItem(PREVIEW_SIGNED_OUT_KEY) === 'true';
   });
 
   const isSupabaseConfigured = env.isSupabaseConfigured;
-  const isPreviewMode = !isSupabaseConfigured && !previewSignedOut;
+  const isDemoModeEnabled = env.isDemoModeEnabled;
+  const isPreviewMode = !isSupabaseConfigured && isDemoModeEnabled && !previewSignedOut;
 
   const loadProfile = useCallback(async (userId: string) => {
-    const { profile: fetched } = await profileService.getProfile(userId);
-    setProfile(fetched);
+    try {
+      const { profile: fetched, error } = await profileService.getProfile(userId);
+      if (error) {
+        if (import.meta.env.DEV) {
+          console.error('[AuthContext] Failed to load profile:', error);
+        }
+        return;
+      }
+      setProfile(fetched);
+    } catch (err) {
+      if (import.meta.env.DEV) {
+        console.error('[AuthContext] Unexpected error loading profile:', err);
+      }
+    }
   }, []);
 
   useEffect(() => {
     if (!isSupabaseConfigured) {
-      setIsLoading(false);
       return;
     }
 
     let mounted = true;
 
-    authService.getSession().then(({ session: activeSession }) => {
-      if (!mounted) return;
-      setSession(activeSession);
-      setUser(activeSession?.user ?? null);
-      if (activeSession?.user) {
-        loadProfile(activeSession.user.id).finally(() => {
-          if (mounted) setIsLoading(false);
-        });
-      } else {
+    authService
+      .getSession()
+      .then(({ session: activeSession, error }) => {
+        if (!mounted) return;
+        if (error) {
+          setAuthError(error);
+        }
+        setSession(activeSession);
+        setUser(activeSession?.user ?? null);
+        if (activeSession?.user) {
+          loadProfile(activeSession.user.id).finally(() => {
+            if (mounted) setIsLoading(false);
+          });
+        } else {
+          setIsLoading(false);
+        }
+      })
+      .catch((err: unknown) => {
+        if (!mounted) return;
+        setAuthError(err instanceof Error ? err.message : 'Unable to verify session.');
         setIsLoading(false);
-      }
-    });
+      });
 
-    const { unsubscribe } = authService.onAuthStateChange((_event, nextSession) => {
-      setSession(nextSession);
-      setUser(nextSession?.user ?? null);
-      if (nextSession?.user) {
-        loadProfile(nextSession.user.id);
-      } else {
-        setProfile(null);
+    const { unsubscribe } = authService.onAuthStateChange(
+      (_event, nextSession) => {
+        if (!mounted) return;
+        setSession(nextSession);
+        setUser(nextSession?.user ?? null);
+        if (nextSession?.user) {
+          setAuthError(null);
+          void loadProfile(nextSession.user.id);
+        } else {
+          setProfile(null);
+        }
+      },
+      (message) => {
+        if (mounted) {
+          setAuthError(message);
+        }
       }
-    });
+    );
 
     return () => {
       mounted = false;
@@ -86,21 +125,35 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
   }, [isSupabaseConfigured, loadProfile]);
 
-  const signOut = useCallback(async () => {
+  const signOut = useCallback(async (): Promise<{ error: string | null }> => {
     if (isSupabaseConfigured) {
-      await authService.signOut();
+      const { error } = await authService.signOut();
+      if (error) {
+        setAuthError(error);
+        return { error };
+      }
       setSession(null);
       setUser(null);
       setProfile(null);
-    } else {
-      window.sessionStorage.setItem(PREVIEW_SIGNED_OUT_KEY, 'true');
-      setPreviewSignedOut(true);
+      setAuthError(null);
+      return { error: null };
     }
+    safeWriteSessionItem(PREVIEW_SIGNED_OUT_KEY, 'true');
+    setPreviewSignedOut(true);
+    return { error: null };
   }, [isSupabaseConfigured]);
 
-  const enterPreviewMode = useCallback(() => {
-    window.sessionStorage.removeItem(PREVIEW_SIGNED_OUT_KEY);
+  const enterPreviewMode = useCallback((): boolean => {
+    if (isSupabaseConfigured || !isDemoModeEnabled) {
+      return false;
+    }
+    safeRemoveSessionItem(PREVIEW_SIGNED_OUT_KEY);
     setPreviewSignedOut(false);
+    return true;
+  }, [isSupabaseConfigured, isDemoModeEnabled]);
+
+  const clearAuthError = useCallback(() => {
+    setAuthError(null);
   }, []);
 
   const refreshProfile = useCallback(async () => {
@@ -118,7 +171,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const displayEmail =
     profile?.email ||
     user?.email ||
-    (isPreviewMode ? 'Unconfigured · Local UI Preview' : '');
+    (isPreviewMode ? 'Demo Mode · Local Preview' : '');
 
   const isAuthenticatedOrPreview = isSupabaseConfigured ? Boolean(session) : isPreviewMode;
 
@@ -129,8 +182,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       profile,
       isLoading,
       isSupabaseConfigured,
+      isDemoModeEnabled,
       isPreviewMode,
       isAuthenticatedOrPreview,
+      authError,
+      clearAuthError,
       displayName,
       displayEmail,
       signOut,
@@ -143,8 +199,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       profile,
       isLoading,
       isSupabaseConfigured,
+      isDemoModeEnabled,
       isPreviewMode,
       isAuthenticatedOrPreview,
+      authError,
+      clearAuthError,
       displayName,
       displayEmail,
       signOut,

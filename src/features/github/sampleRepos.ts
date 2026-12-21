@@ -40,7 +40,7 @@ export const SAMPLE_REPOS: SampleRepoPreview[] = [
     openPrs: 0,
     lastPush: '5 days ago',
     recentCommits: [
-      { sha: '3d91e52', message: 'docs: document dual-theme contrast pairs', timestamp: '5d ago' },
+      { sha: '3d91e52', message: 'docs: document Fresh Lavender light-only contrast pairs', timestamp: '5d ago' },
       { sha: 'b12f08a', message: 'refactor: standardize rounded-md controls', timestamp: '1w ago' },
     ],
   },

@@ -19,6 +19,7 @@ export async function getSupabaseClient(): Promise<SupabaseClient | null> {
             persistSession: true,
             autoRefreshToken: true,
             detectSessionInUrl: true,
+            flowType: 'pkce',
             storageKey: 'projecthub-auth-session',
           },
         });

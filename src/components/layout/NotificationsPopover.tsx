@@ -1,8 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Bell, Calendar, CheckCheck, FolderKanban } from 'lucide-react';
+import { BarChart3, Bell, Calendar, CheckCheck, FolderKanban } from 'lucide-react';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
 import { formatShortDate, isOverdueISO, isTodayISO, offsetISODate } from '../../lib/date';
+import { useNotificationPrefs } from '../../lib/notificationPrefs';
+import { safeReadJson, safeWriteJson } from '../../lib/storage';
 import { cn } from '../../lib/utils';
 import {
   DropdownMenu,
@@ -18,72 +20,94 @@ interface ReminderItem {
   detail: string;
   timestamp: string;
   path: string;
-  kind: 'task' | 'milestone';
+  kind: 'task' | 'milestone' | 'digest';
+}
+
+function isReadMap(candidate: unknown): candidate is Record<string, boolean> {
+  return candidate !== null && typeof candidate === 'object' && !Array.isArray(candidate);
 }
 
 export const NotificationsPopover: React.FC = () => {
   const { tasks, projects, getProjectById } = useWorkspace();
+  const { prefs } = useNotificationPrefs();
   const navigate = useNavigate();
 
   const [readIds, setReadIds] = useState<Record<string, boolean>>(() => {
-    try {
-      const saved = window.localStorage.getItem(READ_STORAGE_KEY);
-      return saved ? (JSON.parse(saved) as Record<string, boolean>) : {};
-    } catch {
-      return {};
-    }
+    const { value } = safeReadJson<Record<string, boolean>>(READ_STORAGE_KEY, isReadMap);
+    return value ?? {};
   });
+
+  const allDisabled = !prefs.dueReminders && !prefs.milestoneAlerts && !prefs.weeklyDigest;
 
   const reminders = useMemo<ReminderItem[]>(() => {
     const items: ReminderItem[] = [];
     const soonLimit = offsetISODate(3);
 
-    tasks
-      .filter(
-        (t) =>
-          t.status !== 'completed' &&
-          (isOverdueISO(t.dueDate) || isTodayISO(t.dueDate) || t.dueDate <= soonLimit)
-      )
-      .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
-      .slice(0, 4)
-      .forEach((t) => {
-        const projectName = getProjectById(t.projectId)?.name ?? 'Personal';
-        const overdue = isOverdueISO(t.dueDate);
-        const dueToday = isTodayISO(t.dueDate);
-        items.push({
-          id: `rem-task-${t.id}-${t.dueDate}`,
-          title: t.title,
-          detail: `${projectName} · ${
-            overdue ? 'Overdue' : dueToday ? 'Due today' : `Due ${formatShortDate(t.dueDate)}`
-          }`,
-          timestamp: dueToday ? 'Today' : formatShortDate(t.dueDate),
-          path: '/tasks',
-          kind: 'task',
+    if (prefs.dueReminders) {
+      tasks
+        .filter(
+          (t) =>
+            t.status !== 'completed' &&
+            (isOverdueISO(t.dueDate) || isTodayISO(t.dueDate) || t.dueDate <= soonLimit)
+        )
+        .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
+        .slice(0, 4)
+        .forEach((t) => {
+          const projectName = getProjectById(t.projectId)?.name ?? 'Personal';
+          const overdue = isOverdueISO(t.dueDate);
+          const dueToday = isTodayISO(t.dueDate);
+          items.push({
+            id: `rem-task-${t.id}-${t.dueDate}`,
+            title: t.title,
+            detail: `${projectName} · ${
+              overdue ? 'Overdue' : dueToday ? 'Due today' : `Due ${formatShortDate(t.dueDate)}`
+            }`,
+            timestamp: dueToday ? 'Today' : formatShortDate(t.dueDate),
+            path: '/tasks',
+            kind: 'task',
+          });
         });
-      });
+    }
 
-    projects
-      .filter(
-        (p) =>
-          p.status !== 'completed' &&
-          p.status !== 'archived' &&
-          p.targetDate <= offsetISODate(7)
-      )
-      .sort((a, b) => a.targetDate.localeCompare(b.targetDate))
-      .slice(0, 2)
-      .forEach((p) => {
-        items.push({
-          id: `rem-proj-${p.id}-${p.targetDate}`,
-          title: `${p.name} milestone`,
-          detail: `${p.category} · Target ${formatShortDate(p.targetDate)}`,
-          timestamp: formatShortDate(p.targetDate),
-          path: `/projects/${p.id}`,
-          kind: 'milestone',
+    if (prefs.milestoneAlerts) {
+      projects
+        .filter(
+          (p) =>
+            p.status !== 'completed' &&
+            p.status !== 'archived' &&
+            p.targetDate <= offsetISODate(7)
+        )
+        .sort((a, b) => a.targetDate.localeCompare(b.targetDate))
+        .slice(0, 2)
+        .forEach((p) => {
+          items.push({
+            id: `rem-proj-${p.id}-${p.targetDate}`,
+            title: `${p.name} milestone`,
+            detail: `${p.category} · Target ${formatShortDate(p.targetDate)}`,
+            timestamp: formatShortDate(p.targetDate),
+            path: `/projects/${p.id}`,
+            kind: 'milestone',
+          });
         });
+    }
+
+    if (prefs.weeklyDigest) {
+      const completedCount = tasks.filter((t) => t.status === 'completed').length;
+      const openCount = tasks.length - completedCount;
+      const activeProjects = projects.filter((p) => p.status === 'active').length;
+      const todayKey = offsetISODate(0);
+      items.push({
+        id: `rem-digest-${todayKey}`,
+        title: 'Weekly Summary Digest',
+        detail: `${completedCount} completed · ${openCount} open tasks · ${activeProjects} active projects`,
+        timestamp: 'Weekly',
+        path: '/analytics',
+        kind: 'digest',
       });
+    }
 
     return items;
-  }, [tasks, projects, getProjectById]);
+  }, [tasks, projects, getProjectById, prefs.dueReminders, prefs.milestoneAlerts, prefs.weeklyDigest]);
 
   const unreadCount = useMemo(
     () => reminders.filter((item) => !readIds[item.id]).length,
@@ -92,11 +116,7 @@ export const NotificationsPopover: React.FC = () => {
 
   const persistRead = (next: Record<string, boolean>) => {
     setReadIds(next);
-    try {
-      window.localStorage.setItem(READ_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // ignore storage errors
-    }
+    safeWriteJson(READ_STORAGE_KEY, next);
   };
 
   const markAllRead = () => {
@@ -152,7 +172,9 @@ export const NotificationsPopover: React.FC = () => {
         <div className="mt-1 max-h-72 space-y-1 overflow-y-auto">
           {reminders.length === 0 ? (
             <div className="px-2.5 py-6 text-center text-xs text-[var(--ph-text-muted)]">
-              No overdue or upcoming deadlines right now.
+              {allDisabled
+                ? 'All reminder categories are turned off in Settings.'
+                : 'No overdue or upcoming deadlines right now.'}
             </div>
           ) : (
             reminders.map((item) => {
@@ -172,11 +194,15 @@ export const NotificationsPopover: React.FC = () => {
                       'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md',
                       item.kind === 'milestone'
                         ? 'bg-[var(--ph-mint-soft)] text-[var(--ph-mint-ink)]'
+                        : item.kind === 'digest'
+                        ? 'bg-[var(--ph-sky-soft)] text-[var(--ph-sky-ink)]'
                         : 'bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]'
                     )}
                   >
                     {item.kind === 'milestone' ? (
                       <FolderKanban className="h-3.5 w-3.5" />
+                    ) : item.kind === 'digest' ? (
+                      <BarChart3 className="h-3.5 w-3.5" />
                     ) : (
                       <Calendar className="h-3.5 w-3.5" />
                     )}
@@ -200,8 +226,15 @@ export const NotificationsPopover: React.FC = () => {
           )}
         </div>
 
-        <div className="mt-1 border-t border-[var(--ph-border)] px-2.5 pt-2 pb-1 text-[10px] text-[var(--ph-text-muted)]">
-          Synced to live tasks &amp; upcoming project milestones
+        <div className="mt-1 flex items-center justify-between border-t border-[var(--ph-border)] px-2.5 pt-2 pb-1 text-[10px] text-[var(--ph-text-muted)]">
+          <span>Synced to Settings reminder preferences</span>
+          <button
+            type="button"
+            onClick={() => navigate('/settings')}
+            className="font-medium text-[var(--ph-accent-text)] hover:underline cursor-pointer"
+          >
+            Manage
+          </button>
         </div>
       </DropdownMenuContent>
     </DropdownMenu>
