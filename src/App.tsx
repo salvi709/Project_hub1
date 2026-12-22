@@ -47,6 +47,9 @@ const NotesPage = lazy(() =>
 const AnalyticsPage = lazy(() =>
   import('./pages/AnalyticsPage').then((m) => ({ default: m.AnalyticsPage }))
 );
+const ProfilePage = lazy(() =>
+  import('./pages/ProfilePage').then((m) => ({ default: m.ProfilePage }))
+);
 const SettingsPage = lazy(() =>
   import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage }))
 );
@@ -176,6 +179,14 @@ export default function App() {
                       element={
                         <Suspense fallback={<PageLoadingSkeleton />}>
                           <AnalyticsPage />
+                        </Suspense>
+                      }
+                    />
+                    <Route
+                      path="/profile"
+                      element={
+                        <Suspense fallback={<PageLoadingSkeleton />}>
+                          <ProfilePage />
                         </Suspense>
                       }
                     />

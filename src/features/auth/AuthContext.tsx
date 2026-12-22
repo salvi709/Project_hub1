@@ -17,6 +17,12 @@ import {
 import { authService } from '../../services/authService';
 import { profileService } from '../../services/profileService';
 import type { Profile } from '../../types/database';
+import { clearGuestProjectMeta, setProjectMetaGuestMode } from '../projects/projectMetaStore';
+import {
+  clearAllGuestStorage,
+  GUEST_MODE_SESSION_KEY,
+  isGuestModeStored,
+} from './guestMode';
 
 interface AuthContextValue {
   user: User | null;
@@ -27,6 +33,8 @@ interface AuthContextValue {
   isDemoModeEnabled: boolean;
   /** True only when Supabase is absent, demo/dev mode is explicitly enabled, and user has not signed out of preview */
   isPreviewMode: boolean;
+  /** True when user explicitly clicked "Preview as Guest" (isolated session, works even when Supabase is configured) */
+  isGuestMode: boolean;
   isAuthenticatedOrPreview: boolean;
   authError: string | null;
   clearAuthError: () => void;
@@ -34,6 +42,8 @@ interface AuthContextValue {
   displayEmail: string;
   signOut: () => Promise<{ error: string | null }>;
   enterPreviewMode: () => boolean;
+  enterGuestMode: () => void;
+  exitGuestMode: () => void;
   applySession: (nextSession: Session) => void;
   refreshProfile: () => Promise<void>;
 }
@@ -46,14 +56,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [authError, setAuthError] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(env.isSupabaseConfigured);
+  const [isGuestMode, setIsGuestMode] = useState<boolean>(() => isGuestModeStored());
+  const [isLoading, setIsLoading] = useState<boolean>(
+    () => env.isSupabaseConfigured && !isGuestModeStored()
+  );
   const [previewSignedOut, setPreviewSignedOut] = useState<boolean>(() => {
     return safeReadSessionItem(PREVIEW_SIGNED_OUT_KEY) === 'true';
   });
 
   const isSupabaseConfigured = env.isSupabaseConfigured;
   const isDemoModeEnabled = env.isDemoModeEnabled;
-  const isPreviewMode = !isSupabaseConfigured && isDemoModeEnabled && !previewSignedOut;
+  const isPreviewMode =
+    !isGuestMode && !isSupabaseConfigured && isDemoModeEnabled && !previewSignedOut;
 
   const activeUserIdRef = useRef<string | null>(null);
 
@@ -78,11 +92,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   useEffect(() => {
-    if (!isSupabaseConfigured) {
+    if (!isSupabaseConfigured || isGuestMode) {
+      setIsLoading(false);
       return;
     }
 
     let mounted = true;
+    setIsLoading(true);
 
     authService
       .getSession()
@@ -138,9 +154,32 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       mounted = false;
       unsubscribe();
     };
-  }, [isSupabaseConfigured, loadProfile]);
+  }, [isSupabaseConfigured, isGuestMode, loadProfile]);
+
+  const enterGuestMode = useCallback(() => {
+    safeWriteSessionItem(GUEST_MODE_SESSION_KEY, 'true');
+    setProjectMetaGuestMode(true);
+    setIsGuestMode(true);
+    setIsLoading(false);
+    setAuthError(null);
+  }, []);
+
+  const exitGuestMode = useCallback(() => {
+    clearAllGuestStorage();
+    clearGuestProjectMeta();
+    setProjectMetaGuestMode(false);
+    setIsGuestMode(false);
+    if (!isSupabaseConfigured) {
+      safeWriteSessionItem(PREVIEW_SIGNED_OUT_KEY, 'true');
+      setPreviewSignedOut(true);
+    }
+  }, [isSupabaseConfigured]);
 
   const signOut = useCallback(async (): Promise<{ error: string | null }> => {
+    if (isGuestMode) {
+      exitGuestMode();
+      return { error: null };
+    }
     if (isSupabaseConfigured) {
       const { error } = await authService.signOut();
       if (error) {
@@ -157,7 +196,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     safeWriteSessionItem(PREVIEW_SIGNED_OUT_KEY, 'true');
     setPreviewSignedOut(true);
     return { error: null };
-  }, [isSupabaseConfigured]);
+  }, [isGuestMode, exitGuestMode, isSupabaseConfigured]);
 
   const enterPreviewMode = useCallback((): boolean => {
     if (isSupabaseConfigured || !isDemoModeEnabled) {
@@ -170,6 +209,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const applySession = useCallback(
     (nextSession: Session) => {
+      if (isGuestMode) {
+        clearAllGuestStorage();
+        clearGuestProjectMeta();
+        setProjectMetaGuestMode(false);
+        setIsGuestMode(false);
+      }
       const nextUserId = nextSession.user.id;
       const userChanged = activeUserIdRef.current !== nextUserId;
       activeUserIdRef.current = nextUserId;
@@ -182,7 +227,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
       void loadProfile(nextUserId);
     },
-    [loadProfile]
+    [isGuestMode, loadProfile]
   );
 
   const clearAuthError = useCallback(() => {
@@ -190,33 +235,42 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const refreshProfile = useCallback(async () => {
-    if (user) {
+    if (!isGuestMode && user) {
       await loadProfile(user.id);
     }
-  }, [user, loadProfile]);
+  }, [isGuestMode, user, loadProfile]);
 
-  const displayName =
-    profile?.full_name ||
-    (user?.user_metadata?.full_name as string | undefined) ||
-    (user?.user_metadata?.name as string | undefined) ||
-    (isPreviewMode ? 'Workspace Preview' : 'User');
+  // Never leak real account identity while in Guest Preview Mode.
+  const exposedUser = isGuestMode ? null : user;
+  const exposedSession = isGuestMode ? null : session;
+  const exposedProfile = isGuestMode ? null : profile;
 
-  const displayEmail =
-    profile?.email ||
-    user?.email ||
-    (isPreviewMode ? 'Demo Mode · Local Preview' : '');
+  const displayName = isGuestMode
+    ? 'Guest Explorer'
+    : exposedProfile?.full_name ||
+      (exposedUser?.user_metadata?.full_name as string | undefined) ||
+      (exposedUser?.user_metadata?.name as string | undefined) ||
+      (isPreviewMode ? 'Workspace Preview' : 'User');
 
-  const isAuthenticatedOrPreview = isSupabaseConfigured ? Boolean(session) : isPreviewMode;
+  const displayEmail = isGuestMode
+    ? 'Guest Preview · Temporary session'
+    : exposedProfile?.email ||
+      exposedUser?.email ||
+      (isPreviewMode ? 'Demo Mode · Local Preview' : '');
+
+  const isAuthenticatedOrPreview =
+    isGuestMode || (isSupabaseConfigured ? Boolean(session) : isPreviewMode);
 
   const value = useMemo<AuthContextValue>(
     () => ({
-      user,
-      session,
-      profile,
+      user: exposedUser,
+      session: exposedSession,
+      profile: exposedProfile,
       isLoading,
       isSupabaseConfigured,
       isDemoModeEnabled,
       isPreviewMode,
+      isGuestMode,
       isAuthenticatedOrPreview,
       authError,
       clearAuthError,
@@ -224,17 +278,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       displayEmail,
       signOut,
       enterPreviewMode,
+      enterGuestMode,
+      exitGuestMode,
       applySession,
       refreshProfile,
     }),
     [
-      user,
-      session,
-      profile,
+      exposedUser,
+      exposedSession,
+      exposedProfile,
       isLoading,
       isSupabaseConfigured,
       isDemoModeEnabled,
       isPreviewMode,
+      isGuestMode,
       isAuthenticatedOrPreview,
       authError,
       clearAuthError,
@@ -242,6 +299,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       displayEmail,
       signOut,
       enterPreviewMode,
+      enterGuestMode,
+      exitGuestMode,
       applySession,
       refreshProfile,
     ]

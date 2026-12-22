@@ -12,6 +12,7 @@ import {
 import { formatShortDate } from '../lib/date';
 import { getProjectVisual } from '../lib/projectVisuals';
 import { isSafeExternalUrl, normalizeExternalUrl } from '../lib/url';
+import { useProjectMeta } from '../features/projects/projectMetaStore';
 import { useWorkspace } from '../features/workspace/WorkspaceContext';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
@@ -25,6 +26,7 @@ import { useToast } from '../components/ui/ToastProvider';
 export const NotesPage: React.FC = () => {
   const { dataSource, projects, notes, getProjectById, createNote, updateNote, deleteNote } =
     useWorkspace();
+  const { getMeta } = useProjectMeta();
   const { toast } = useToast();
 
   const [search, setSearch] = useState('');
@@ -237,10 +239,18 @@ export const NotesPage: React.FC = () => {
               <option value="general">General Notes</option>
               {projects.map((p) => (
                 <option key={p.id} value={p.id}>
-                  {p.name}
+                  [{getMeta(p).projectType === 'collab' ? 'Collab' : 'Personal'}] {p.name}
                 </option>
               ))}
             </Select>
+
+            <div className="flex items-center justify-between pt-0.5 text-[11px] text-[var(--ph-text-muted)] tabular-nums">
+              <span>{filteredNotes.length} notes shown</span>
+              <span>
+                {notes.reduce((sum, n) => sum + n.resourceLinks.length, 0)} links ·{' '}
+                {notes.reduce((sum, n) => sum + n.attachmentNames.length, 0)} refs
+              </span>
+            </div>
           </div>
 
           <div className="flex-1 space-y-2 overflow-y-auto p-3 max-h-[580px]">

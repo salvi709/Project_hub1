@@ -126,3 +126,81 @@ export function safeRemoveSessionItem(key: string): void {
     // Ignore storage removal errors in restricted contexts
   }
 }
+
+export function safeReadSessionJson<T>(
+  key: string,
+  validator?: (candidate: unknown) => candidate is T
+): StorageReadResult<T> {
+  if (typeof window === 'undefined') {
+    return { value: null, error: null, hadCorruptData: false };
+  }
+
+  let raw: string | null;
+  try {
+    raw = window.sessionStorage.getItem(key);
+  } catch {
+    return {
+      value: null,
+      error: 'Session storage is unavailable.',
+      hadCorruptData: false,
+    };
+  }
+
+  if (raw === null) {
+    return { value: null, error: null, hadCorruptData: false };
+  }
+
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (validator && !validator(parsed)) {
+      return {
+        value: null,
+        error: `Session data for "${key}" has an unexpected format.`,
+        hadCorruptData: true,
+      };
+    }
+    return { value: parsed as T, error: null, hadCorruptData: false };
+  } catch {
+    return {
+      value: null,
+      error: `Session data for "${key}" could not be parsed.`,
+      hadCorruptData: true,
+    };
+  }
+}
+
+export function safeWriteSessionJson(key: string, value: unknown): StorageWriteResult {
+  if (typeof window === 'undefined') {
+    return { ok: true, error: null, isQuotaError: false };
+  }
+
+  let serialized: string;
+  try {
+    serialized = JSON.stringify(value);
+  } catch {
+    return {
+      ok: false,
+      error: 'Failed to serialize temporary session data.',
+      isQuotaError: false,
+    };
+  }
+
+  try {
+    window.sessionStorage.setItem(key, serialized);
+    return { ok: true, error: null, isQuotaError: false };
+  } catch (err) {
+    if (isQuotaExceededError(err)) {
+      return {
+        ok: false,
+        error: 'Session storage quota is full.',
+        isQuotaError: true,
+      };
+    }
+    return {
+      ok: false,
+      error: 'Unable to save temporary session data.',
+      isQuotaError: false,
+    };
+  }
+}
+

@@ -8,6 +8,7 @@ import {
   GitBranch,
   LayoutDashboard,
   Settings,
+  User,
 } from 'lucide-react';
 import type { NavItem } from '../../types/navigation';
 
@@ -32,6 +33,8 @@ export const NavIcon: React.FC<NavIconProps> = ({ name, className = 'h-4 w-4' })
       return <FileText className={className} />;
     case 'BarChart3':
       return <BarChart3 className={className} />;
+    case 'User':
+      return <User className={className} />;
     case 'Settings':
       return <Settings className={className} />;
   }

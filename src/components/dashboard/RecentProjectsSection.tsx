@@ -4,6 +4,7 @@ import { ArrowRight, Calendar, Clock, FolderKanban, GitBranch, Plus } from 'luci
 import { formatShortDate } from '../../lib/date';
 import { getProjectVisual } from '../../lib/projectVisuals';
 import { PROJECT_STATUS_META } from '../../lib/statusMeta';
+import { useProjectMeta } from '../../features/projects/projectMetaStore';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
 import { Badge } from '../ui/Badge';
 import { Button } from '../ui/Button';
@@ -18,6 +19,7 @@ export const RecentProjectsSection: React.FC<RecentProjectsSectionProps> = React
   onNewProject,
 }) => {
   const { projects, getProjectProgress, getProjectTaskStats } = useWorkspace();
+  const { getMeta } = useProjectMeta();
 
   const activeProjects = useMemo(
     () =>
@@ -84,6 +86,7 @@ export const RecentProjectsSection: React.FC<RecentProjectsSectionProps> = React
                 const visual = getProjectVisual(project.category, project.id);
                 const Icon = visual.Icon;
                 const { total: totalTasks, completed: doneTasks } = getProjectTaskStats(project.id);
+                const pMeta = getMeta(project);
 
                 return (
                   <Link
@@ -102,7 +105,10 @@ export const RecentProjectsSection: React.FC<RecentProjectsSectionProps> = React
                         <Badge variant={statusMeta.variant}>{statusMeta.label}</Badge>
                       </div>
 
-                      <h4 className="mt-3 truncate font-display text-sm font-semibold text-[var(--ph-text-primary)] group-hover:text-[var(--ph-accent-hover)] transition-colors">
+                      <p className="mt-2.5 text-[10px] font-semibold text-[var(--ph-text-muted)]">
+                        {pMeta.projectType === 'collab' ? 'Collab' : 'Personal'} · {project.category}
+                      </p>
+                      <h4 className="mt-0.5 truncate font-display text-sm font-semibold text-[var(--ph-text-primary)] group-hover:text-[var(--ph-accent-hover)] transition-colors">
                         {project.name}
                       </h4>
                       <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--ph-text-secondary)]">

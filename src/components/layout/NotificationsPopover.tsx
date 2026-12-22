@@ -1,11 +1,18 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BarChart3, Bell, Calendar, CheckCheck, FolderKanban } from 'lucide-react';
+import { useAuth } from '../../features/auth/AuthContext';
+import { GUEST_READ_REMINDERS_KEY } from '../../features/auth/guestMode';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
 import { formatShortDate, isOverdueISO, isTodayISO, offsetISODate } from '../../lib/date';
 import { isTaskDone } from '../../lib/statusMeta';
 import { useNotificationPrefs } from '../../lib/notificationPrefs';
-import { safeReadJson, safeWriteJson } from '../../lib/storage';
+import {
+  safeReadJson,
+  safeReadSessionJson,
+  safeWriteJson,
+  safeWriteSessionJson,
+} from '../../lib/storage';
 import { cn } from '../../lib/utils';
 import {
   DropdownMenu,
@@ -28,15 +35,26 @@ function isReadMap(candidate: unknown): candidate is Record<string, boolean> {
   return candidate !== null && typeof candidate === 'object' && !Array.isArray(candidate);
 }
 
+function readReminderMap(isGuestMode: boolean): Record<string, boolean> {
+  const result = isGuestMode
+    ? safeReadSessionJson<Record<string, boolean>>(GUEST_READ_REMINDERS_KEY, isReadMap)
+    : safeReadJson<Record<string, boolean>>(READ_STORAGE_KEY, isReadMap);
+  return result.value ?? {};
+}
+
 export const NotificationsPopover: React.FC = () => {
+  const { isGuestMode } = useAuth();
   const { tasks, projects, getProjectById } = useWorkspace();
   const { prefs } = useNotificationPrefs();
   const navigate = useNavigate();
 
-  const [readIds, setReadIds] = useState<Record<string, boolean>>(() => {
-    const { value } = safeReadJson<Record<string, boolean>>(READ_STORAGE_KEY, isReadMap);
-    return value ?? {};
-  });
+  const [readIds, setReadIds] = useState<Record<string, boolean>>(() =>
+    readReminderMap(isGuestMode)
+  );
+
+  useEffect(() => {
+    setReadIds(readReminderMap(isGuestMode));
+  }, [isGuestMode]);
 
   const allDisabled = !prefs.dueReminders && !prefs.milestoneAlerts && !prefs.weeklyDigest;
 
@@ -117,7 +135,11 @@ export const NotificationsPopover: React.FC = () => {
 
   const persistRead = (next: Record<string, boolean>) => {
     setReadIds(next);
-    safeWriteJson(READ_STORAGE_KEY, next);
+    if (isGuestMode) {
+      safeWriteSessionJson(GUEST_READ_REMINDERS_KEY, next);
+    } else {
+      safeWriteJson(READ_STORAGE_KEY, next);
+    }
   };
 
   const markAllRead = () => {

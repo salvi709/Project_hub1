@@ -19,10 +19,10 @@ interface AuthRedirectState {
 }
 
 export const AuthPage: React.FC<AuthPageProps> = ({ initialMode = 'signin' }) => {
-  const { session, isSupabaseConfigured } = useAuth();
+  const { session, isSupabaseConfigured, isGuestMode } = useAuth();
   const location = useLocation();
 
-  if (isSupabaseConfigured && session) {
+  if (isSupabaseConfigured && session && !isGuestMode) {
     const state = location.state as AuthRedirectState | null;
     const from = state?.from;
     const rawTarget = from?.pathname
@@ -38,7 +38,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ initialMode = 'signin' }) =>
           <BrandLogo />
         </Link>
         <p className="mt-2.5 text-xs font-medium text-[var(--ph-text-secondary)]">
-          Centralized personal project &amp; productivity workspace
+          Personal &amp; collaborative project management workspace
         </p>
       </div>
 

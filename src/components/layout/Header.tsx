@@ -1,6 +1,18 @@
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ChevronRight, Globe, LogOut, Menu, Search, Settings } from 'lucide-react';
+import {
+  ChevronDown,
+  ChevronRight,
+  Eye,
+  Globe,
+  LogIn,
+  LogOut,
+  Menu,
+  Play,
+  Search,
+  Settings,
+  User,
+} from 'lucide-react';
 import { NAVIGATION_ITEMS } from '../../types/navigation';
 import { useAuth } from '../../features/auth/AuthContext';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
@@ -23,7 +35,7 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onOpenSearch }) => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { displayName, isPreviewMode, signOut } = useAuth();
+  const { displayName, isPreviewMode, isGuestMode, exitGuestMode, signOut } = useAuth();
   const { getProjectById } = useWorkspace();
 
   const projectMatch = location.pathname.match(/^\/projects\/([^/]+)$/);
@@ -78,8 +90,59 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onOpenSearch }
         </div>
       </div>
 
-      {/* Right: Search, PWA Install, Notifications, User */}
-      <div className="flex items-center gap-2.5">
+      {/* Right: Guest Preview, Search, PWA Install, Notifications, User */}
+      <div className="flex items-center gap-2 sm:gap-2.5">
+        {isGuestMode && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                aria-label="Guest preview options"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#DCD0FA] bg-[var(--ph-lavender-soft)] px-2.5 text-xs font-semibold text-[var(--ph-lavender-ink)] transition-colors hover:bg-[#E4DBFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] cursor-pointer whitespace-nowrap"
+              >
+                <Eye className="h-3.5 w-3.5 shrink-0" />
+                <span className="hidden sm:inline">Guest Preview</span>
+                <ChevronDown className="h-3 w-3 shrink-0 opacity-75" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-60">
+              <DropdownMenuLabel className="space-y-0.5">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--ph-lavender-ink)]">
+                  <Eye className="h-3.5 w-3.5" />
+                  <span>Guest Preview Mode</span>
+                </div>
+                <p className="text-[11px] font-normal text-[var(--ph-text-muted)]">
+                  Exploring isolated sample data. Changes clear when you exit.
+                </p>
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>
+                <Play className="h-3.5 w-3.5 text-[var(--ph-accent)]" />
+                <span>Continue Exploring</span>
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onSelect={() => {
+                  exitGuestMode();
+                  navigate('/login');
+                }}
+              >
+                <LogIn className="h-3.5 w-3.5 text-[var(--ph-accent)]" />
+                <span>Sign In / Create Account</span>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem
+                onSelect={() => {
+                  exitGuestMode();
+                  navigate('/login');
+                }}
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                <span>Exit Preview</span>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
+
         <PWAInstallButton compact />
 
         <button
@@ -111,6 +174,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onOpenSearch }
           <DropdownMenuContent align="end" className="w-48">
             <DropdownMenuLabel className="truncate">{displayName}</DropdownMenuLabel>
             <DropdownMenuSeparator />
+            <DropdownMenuItem onSelect={() => navigate('/profile')}>
+              <User className="h-3.5 w-3.5" />
+              <span>Profile</span>
+            </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => navigate('/settings')}>
               <Settings className="h-3.5 w-3.5" />
               <span>Settings</span>
@@ -127,7 +194,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onOpenSearch }
               }}
             >
               <LogOut className="h-3.5 w-3.5" />
-              <span>{isPreviewMode ? 'Exit preview' : 'Sign out'}</span>
+              <span>{isGuestMode || isPreviewMode ? 'Exit preview' : 'Sign out'}</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

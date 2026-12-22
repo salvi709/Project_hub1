@@ -33,7 +33,14 @@ import {
   isTaskDone,
   normalizeTaskStatus,
 } from '../../lib/statusMeta';
-import { safeReadJson, safeReadSessionItem, safeWriteJson, safeWriteSessionItem } from '../../lib/storage';
+import {
+  safeReadJson,
+  safeReadSessionItem,
+  safeReadSessionJson,
+  safeWriteJson,
+  safeWriteSessionItem,
+  safeWriteSessionJson,
+} from '../../lib/storage';
 import { activityLogService } from '../../services/activityLogService';
 import {
   inspectLocalMigration,
@@ -57,6 +64,7 @@ import { subtaskService } from '../../services/subtaskService';
 import { taskService } from '../../services/taskService';
 import { workspaceService } from '../../services/workspaceService';
 import { useAuth } from '../auth/AuthContext';
+import { GUEST_WORKSPACE_STORAGE_KEY } from '../auth/guestMode';
 import { SAMPLE_PROJECTS } from '../projects/sampleProjects';
 import { SAMPLE_ACTIVITY, SAMPLE_NOTES, SAMPLE_TASKS } from '../tasks/sampleTasks';
 import { useToast } from '../../components/ui/ToastProvider';
@@ -99,7 +107,7 @@ export interface NoteInput {
 }
 
 interface WorkspaceContextValue {
-  dataSource: 'supabase' | 'local';
+  dataSource: 'supabase' | 'local' | 'guest';
   workspaceId: string | null;
   isLoading: boolean;
   isFetching: boolean;
@@ -220,6 +228,17 @@ function loadInitialLocalState(): InitialLoadResult {
   };
 }
 
+function loadInitialGuestState(): WorkspacePersistedState {
+  const result = safeReadSessionJson<WorkspacePersistedState>(
+    GUEST_WORKSPACE_STORAGE_KEY,
+    isWorkspacePersistedState
+  );
+  if (result.value) {
+    return normalizeWorkspaceState(result.value);
+  }
+  return getDefaultLocalState();
+}
+
 function nowStamp(): string {
   const now = new Date();
   return `Today · ${now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`;
@@ -238,11 +257,58 @@ function getErrorMessage(err: unknown, fallback: string): string {
 export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const { user, isSupabaseConfigured, isDemoModeEnabled } = useAuth();
+  const { user, isSupabaseConfigured, isDemoModeEnabled, isGuestMode } = useAuth();
 
-  const isSupabaseMode = isSupabaseConfigured && Boolean(user);
-  const isLocalPreviewMode = !isSupabaseConfigured && isDemoModeEnabled;
-  const userId = user?.id ?? null;
+  const isSupabaseMode = !isGuestMode && isSupabaseConfigured && Boolean(user);
+  const isLocalPreviewMode = !isGuestMode && !isSupabaseConfigured && isDemoModeEnabled;
+  const isUsingClientState = isGuestMode || isLocalPreviewMode;
+  const userId = isGuestMode ? null : (user?.id ?? null);
+
+  // ---------------------------------------------------------------------------
+  // Isolated Guest Preview State (sessionStorage only; NEVER touches localStorage or Supabase)
+  // ---------------------------------------------------------------------------
+  const [guestState, setGuestState] = useState<WorkspacePersistedState>(() =>
+    isGuestMode ? loadInitialGuestState() : getDefaultLocalState()
+  );
+  const latestGuestStateRef = useRef(guestState);
+  const hasUserMutatedGuestRef = useRef(false);
+  const prevGuestModeRef = useRef(isGuestMode);
+
+  useEffect(() => {
+    latestGuestStateRef.current = guestState;
+  }, [guestState]);
+
+  useEffect(() => {
+    if (prevGuestModeRef.current !== isGuestMode) {
+      prevGuestModeRef.current = isGuestMode;
+      hasUserMutatedGuestRef.current = false;
+      setGuestState(isGuestMode ? loadInitialGuestState() : getDefaultLocalState());
+    }
+  }, [isGuestMode]);
+
+  useEffect(() => {
+    if (!isGuestMode || !hasUserMutatedGuestRef.current) {
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      safeWriteSessionJson(GUEST_WORKSPACE_STORAGE_KEY, latestGuestStateRef.current);
+    }, 150);
+    return () => window.clearTimeout(timer);
+  }, [isGuestMode, guestState]);
+
+  useEffect(() => {
+    if (!isGuestMode) return;
+    const flushGuestState = () => {
+      if (!hasUserMutatedGuestRef.current) return;
+      safeWriteSessionJson(GUEST_WORKSPACE_STORAGE_KEY, latestGuestStateRef.current);
+    };
+    window.addEventListener('pagehide', flushGuestState);
+    window.addEventListener('beforeunload', flushGuestState);
+    return () => {
+      window.removeEventListener('pagehide', flushGuestState);
+      window.removeEventListener('beforeunload', flushGuestState);
+    };
+  }, [isGuestMode]);
 
   // ---------------------------------------------------------------------------
   // Local Preview State (used ONLY when Supabase is not configured & demo mode is enabled)
@@ -265,10 +331,16 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         | WorkspacePersistedState
         | ((prev: WorkspacePersistedState) => WorkspacePersistedState)
     ) => {
+      if (isGuestMode) {
+        hasUserMutatedGuestRef.current = true;
+        setGuestState(updater);
+        return;
+      }
+      if (!isLocalPreviewMode) return;
       hasUserMutatedLocalRef.current = true;
       setLocalState(updater);
     },
-    []
+    [isGuestMode, isLocalPreviewMode]
   );
 
   useEffect(() => {
@@ -511,21 +583,29 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const projects = isSupabaseMode
     ? supabaseProjects
+    : isGuestMode
+    ? guestState.projects
     : isLocalPreviewMode
     ? localState.projects
     : EMPTY_PROJECTS;
   const tasks = isSupabaseMode
     ? supabaseTasks
+    : isGuestMode
+    ? guestState.tasks
     : isLocalPreviewMode
     ? localState.tasks
     : EMPTY_TASKS;
   const notes = isSupabaseMode
     ? supabaseNotes
+    : isGuestMode
+    ? guestState.notes
     : isLocalPreviewMode
     ? localState.notes
     : EMPTY_NOTES;
   const activity = isSupabaseMode
     ? supabaseActivity
+    : isGuestMode
+    ? guestState.activity
     : isLocalPreviewMode
     ? localState.activity
     : EMPTY_ACTIVITY;
@@ -1282,7 +1362,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   ): WorkspaceActivityItem[] => {
     const item: WorkspaceActivityItem = {
       id: `act-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-      actor: 'You',
+      actor: isGuestMode ? 'Guest' : 'You',
       action,
       target,
       context,
@@ -1395,7 +1475,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         return newProject;
       }
 
-      if (isLocalPreviewMode) {
+      if (isUsingClientState) {
         updateLocalState((prev) => ({
           ...prev,
           projects: [newProject, ...prev.projects],
@@ -1410,7 +1490,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       }
       return newProject;
     },
-    [isSupabaseMode, isLocalPreviewMode, requireWorkspaceIds, createProjectMutation, updateLocalState]
+    [isSupabaseMode, isUsingClientState, requireWorkspaceIds, createProjectMutation, updateLocalState]
   );
 
   const updateProject = useCallback(
@@ -1426,7 +1506,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         return;
       }
 
-      if (!isLocalPreviewMode) return;
+      if (!isUsingClientState) return;
       const today = toISODate(new Date());
       updateLocalState((prev) => {
         const existing = prev.projects.find((p) => p.id === id);
@@ -1456,7 +1536,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         };
       });
     },
-    [isSupabaseMode, isLocalPreviewMode, requireWorkspaceIds, updateProjectMutation, updateLocalState]
+    [isSupabaseMode, isUsingClientState, requireWorkspaceIds, updateProjectMutation, updateLocalState]
   );
 
   const deleteProject = useCallback(
@@ -1473,7 +1553,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         return;
       }
 
-      if (!isLocalPreviewMode) return;
+      if (!isUsingClientState) return;
       updateLocalState((prev) => {
         const target = prev.projects.find((p) => p.id === id);
         if (!target) return prev;
@@ -1486,7 +1566,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         };
       });
     },
-    [isSupabaseMode, isLocalPreviewMode, requireWorkspaceIds, projectsById, deleteProjectMutation, updateLocalState]
+    [isSupabaseMode, isUsingClientState, requireWorkspaceIds, projectsById, deleteProjectMutation, updateLocalState]
   );
 
   const createTask = useCallback(
@@ -1532,7 +1612,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         return newTask;
       }
 
-      if (isLocalPreviewMode) {
+      if (isUsingClientState) {
         updateLocalState((prev) => {
           const projectName =
             prev.projects.find((p) => p.id === newTask.projectId)?.name ?? 'Personal';
@@ -1545,7 +1625,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       }
       return newTask;
     },
-    [isSupabaseMode, isLocalPreviewMode, requireWorkspaceIds, createTaskMutation, updateLocalState]
+    [isSupabaseMode, isUsingClientState, requireWorkspaceIds, createTaskMutation, updateLocalState]
   );
 
   const updateTask = useCallback(
@@ -1561,7 +1641,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         return;
       }
 
-      if (!isLocalPreviewMode) return;
+      if (!isUsingClientState) return;
       const today = toISODate(new Date());
       updateLocalState((prev) => {
         const existing = prev.tasks.find((t) => t.id === id);
@@ -1594,7 +1674,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         };
       });
     },
-    [isSupabaseMode, isLocalPreviewMode, requireWorkspaceIds, updateTaskMutation, updateLocalState]
+    [isSupabaseMode, isUsingClientState, requireWorkspaceIds, updateTaskMutation, updateLocalState]
   );
 
   const deleteTask = useCallback(
@@ -1613,7 +1693,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         return;
       }
 
-      if (!isLocalPreviewMode) return;
+      if (!isUsingClientState) return;
       updateLocalState((prev) => {
         const target = prev.tasks.find((t) => t.id === id);
         if (!target) return prev;
@@ -1626,7 +1706,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         };
       });
     },
-    [isSupabaseMode, isLocalPreviewMode, requireWorkspaceIds, tasks, getProjectById, deleteTaskMutation, updateLocalState]
+    [isSupabaseMode, isUsingClientState, requireWorkspaceIds, tasks, getProjectById, deleteTaskMutation, updateLocalState]
   );
 
   const moveTaskStatus = useCallback(
@@ -1647,7 +1727,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         return;
       }
 
-      if (!isLocalPreviewMode) return;
+      if (!isUsingClientState) return;
       const today = toISODate(new Date());
       updateLocalState((prev) => {
         const target = prev.tasks.find((t) => t.id === id);
@@ -1674,7 +1754,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         };
       });
     },
-    [isSupabaseMode, isLocalPreviewMode, requireWorkspaceIds, tasks, getProjectById, moveTaskStatusMutation, updateLocalState]
+    [isSupabaseMode, isUsingClientState, requireWorkspaceIds, tasks, getProjectById, moveTaskStatusMutation, updateLocalState]
   );
 
   const toggleSubtask = useCallback(
@@ -1693,7 +1773,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         return;
       }
 
-      if (!isLocalPreviewMode) return;
+      if (!isUsingClientState) return;
       const today = toISODate(new Date());
       updateLocalState((prev) => ({
         ...prev,
@@ -1710,7 +1790,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         ),
       }));
     },
-    [isSupabaseMode, isLocalPreviewMode, requireWorkspaceIds, tasks, toggleSubtaskMutation, updateLocalState]
+    [isSupabaseMode, isUsingClientState, requireWorkspaceIds, tasks, toggleSubtaskMutation, updateLocalState]
   );
 
   const addSubtask = useCallback(
@@ -1732,7 +1812,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         return;
       }
 
-      if (!isLocalPreviewMode) return;
+      if (!isUsingClientState) return;
       const today = toISODate(new Date());
       updateLocalState((prev) => ({
         ...prev,
@@ -1754,7 +1834,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         ),
       }));
     },
-    [isSupabaseMode, isLocalPreviewMode, requireWorkspaceIds, tasks, addSubtaskMutation, updateLocalState]
+    [isSupabaseMode, isUsingClientState, requireWorkspaceIds, tasks, addSubtaskMutation, updateLocalState]
   );
 
   const deleteSubtask = useCallback(
@@ -1769,7 +1849,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         return;
       }
 
-      if (!isLocalPreviewMode) return;
+      if (!isUsingClientState) return;
       const today = toISODate(new Date());
       updateLocalState((prev) => ({
         ...prev,
@@ -1784,7 +1864,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         ),
       }));
     },
-    [isSupabaseMode, isLocalPreviewMode, requireWorkspaceIds, deleteSubtaskMutation, updateLocalState]
+    [isSupabaseMode, isUsingClientState, requireWorkspaceIds, deleteSubtaskMutation, updateLocalState]
   );
 
   const createNote = useCallback(
@@ -1818,7 +1898,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         return newNote;
       }
 
-      if (isLocalPreviewMode) {
+      if (isUsingClientState) {
         updateLocalState((prev) => {
           const projectName =
             prev.projects.find((p) => p.id === newNote.projectId)?.name ?? 'General Notes';
@@ -1831,7 +1911,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       }
       return newNote;
     },
-    [isSupabaseMode, isLocalPreviewMode, requireWorkspaceIds, createNoteMutation, updateLocalState]
+    [isSupabaseMode, isUsingClientState, requireWorkspaceIds, createNoteMutation, updateLocalState]
   );
 
   const updateNote = useCallback(
@@ -1850,7 +1930,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         return;
       }
 
-      if (!isLocalPreviewMode) return;
+      if (!isUsingClientState) return;
       const today = toISODate(new Date());
       updateLocalState((prev) => {
         const existing = prev.notes.find((n) => n.id === id);
@@ -1877,7 +1957,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         };
       });
     },
-    [isSupabaseMode, isLocalPreviewMode, requireWorkspaceIds, updateNoteMutation, updateLocalState]
+    [isSupabaseMode, isUsingClientState, requireWorkspaceIds, updateNoteMutation, updateLocalState]
   );
 
   const deleteNote = useCallback(
@@ -1894,7 +1974,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         return;
       }
 
-      if (!isLocalPreviewMode) return;
+      if (!isUsingClientState) return;
       updateLocalState((prev) => {
         const target = prev.notes.find((n) => n.id === id);
         if (!target) return prev;
@@ -1905,7 +1985,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         };
       });
     },
-    [isSupabaseMode, isLocalPreviewMode, requireWorkspaceIds, notes, deleteNoteMutation, updateLocalState]
+    [isSupabaseMode, isUsingClientState, requireWorkspaceIds, notes, deleteNoteMutation, updateLocalState]
   );
 
   const clearWorkspaceData = useCallback(() => {
@@ -1925,10 +2005,10 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       return;
     }
 
-    if (isLocalPreviewMode) {
+    if (isUsingClientState) {
       updateLocalState(getEmptyLocalState());
     }
-  }, [isSupabaseMode, isLocalPreviewMode, requireWorkspaceIds, invalidateWorkspaceEntities, toast, notifyMutationError, updateLocalState]);
+  }, [isSupabaseMode, isUsingClientState, requireWorkspaceIds, invalidateWorkspaceEntities, toast, notifyMutationError, updateLocalState]);
 
   const restoreSampleData = useCallback(() => {
     if (isSupabaseMode) {
@@ -1948,10 +2028,10 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       return;
     }
 
-    if (isLocalPreviewMode) {
+    if (isUsingClientState) {
       updateLocalState(getDefaultLocalState());
     }
-  }, [isSupabaseMode, isLocalPreviewMode, requireWorkspaceIds, invalidateWorkspaceEntities, toast, notifyMutationError, updateLocalState]);
+  }, [isSupabaseMode, isUsingClientState, requireWorkspaceIds, invalidateWorkspaceEntities, toast, notifyMutationError, updateLocalState]);
 
   const runLocalMigration = useCallback(
     async (options: { includeSampleData: boolean }): Promise<LocalMigrationResult> => {
@@ -1994,7 +2074,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const value = useMemo<WorkspaceContextValue>(
     () => ({
-      dataSource: isSupabaseMode ? 'supabase' : 'local',
+      dataSource: isSupabaseMode ? 'supabase' : isGuestMode ? 'guest' : 'local',
       workspaceId: activeWorkspaceId,
       isLoading,
       isFetching,
@@ -2031,6 +2111,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }),
     [
       isSupabaseMode,
+      isGuestMode,
       activeWorkspaceId,
       isLoading,
       isFetching,

@@ -6,8 +6,12 @@ import {
   CloudUpload,
   Database,
   Download,
+  Eye,
   Github,
+  LogIn,
   LogOut,
+  Mail,
+  Plug,
   RefreshCw,
   RotateCcw,
   ShieldAlert,
@@ -27,6 +31,7 @@ import { PWAInstallButton } from '../components/layout/PWAInstallButton';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/Card';
+import { IntegrationCard } from '../components/ui/ConnectionStatus';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/Dialog';
 import { Input } from '../components/ui/Input';
 import { Switch } from '../components/ui/Switch';
@@ -38,9 +43,11 @@ export const SettingsPage: React.FC = () => {
     profile,
     isSupabaseConfigured,
     isPreviewMode,
+    isGuestMode,
     displayName,
     displayEmail,
     refreshProfile,
+    exitGuestMode,
     signOut,
   } = useAuth();
   const {
@@ -132,6 +139,14 @@ export const SettingsPage: React.FC = () => {
   }, [profile]);
 
   const updateNotifPref = (key: keyof NotificationPrefs, value: boolean) => {
+    if (isGuestMode) {
+      toast({
+        title: 'Preview mode is read-only for preferences',
+        description: 'Notification preferences are saved locally once you exit Guest Preview or sign in.',
+        variant: 'warning',
+      });
+      return;
+    }
     const result = updatePref(key, value);
     if (!result.ok) {
       toast({
@@ -232,7 +247,9 @@ export const SettingsPage: React.FC = () => {
 
             <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
               <span className="text-xs text-[var(--ph-text-muted)]">
-                {isSupabaseConfigured && user
+                {isGuestMode
+                  ? 'Profile editing is disabled in Guest Preview Mode.'
+                  : isSupabaseConfigured && user
                   ? 'Changes save directly to Supabase.'
                   : 'Connect Supabase and sign in to persist profile edits.'}
               </span>
@@ -265,7 +282,20 @@ export const SettingsPage: React.FC = () => {
           </div>
         </CardHeader>
         <CardContent className="space-y-4 pt-5">
-          {isSupabaseConfigured ? (
+          {isGuestMode ? (
+            <div className="flex items-start gap-2.5 rounded-xl border border-[#DCD0FA] bg-[var(--ph-lavender-soft)]/70 p-3.5 text-xs text-[var(--ph-text-secondary)]">
+              <Eye className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ph-lavender-ink)]" />
+              <div className="space-y-1">
+                <p className="font-semibold text-[var(--ph-lavender-ink)]">
+                  Guest Preview Mode Active
+                </p>
+                <p>
+                  You are exploring isolated sample data. Changes stay temporary for this tab and
+                  never modify Supabase records or saved browser workspace data.
+                </p>
+              </div>
+            </div>
+          ) : isSupabaseConfigured ? (
             <div className="flex items-start gap-2.5 rounded-xl bg-[var(--ph-mint-soft)] p-3.5 text-xs text-[var(--ph-mint-ink)]">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
               <div>
@@ -287,51 +317,136 @@ export const SettingsPage: React.FC = () => {
             </div>
           )}
 
-          <div className="flex items-center justify-between pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <span className="text-xs text-[var(--ph-text-secondary)]">
-              {isPreviewMode ? 'Exploring local preview workspace' : `Signed in as ${displayEmail}`}
+              {isGuestMode
+                ? 'No account connected during guest preview'
+                : isPreviewMode
+                ? 'Exploring local preview workspace'
+                : `Signed in as ${displayEmail}`}
             </span>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={async () => {
-                await signOut();
-                navigate('/login');
-              }}
-            >
-              <LogOut className="h-3.5 w-3.5" />
-              {isPreviewMode ? 'Go to Sign In' : 'Sign out'}
-            </Button>
+            <div className="flex items-center gap-2">
+              {isGuestMode ? (
+                <>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      exitGuestMode();
+                      navigate('/login');
+                    }}
+                  >
+                    <LogOut className="h-3.5 w-3.5" />
+                    Exit Preview
+                  </Button>
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    onClick={() => {
+                      exitGuestMode();
+                      navigate('/login');
+                    }}
+                  >
+                    <LogIn className="h-3.5 w-3.5" />
+                    Sign In / Create Account
+                  </Button>
+                </>
+              ) : (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={async () => {
+                    await signOut();
+                    navigate('/login');
+                  }}
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  {isPreviewMode ? 'Go to Sign In' : 'Sign out'}
+                </Button>
+              )}
+            </div>
           </div>
         </CardContent>
       </Card>
 
-      {/* 3. GitHub Settings */}
+      {/* 3. Integrations & Auth Providers */}
       <Card>
         <CardHeader className="border-b border-[var(--ph-border)] pb-4">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--ph-peach-soft)] text-[var(--ph-peach-ink)]">
-              <Github className="h-4 w-4" />
+              <Plug className="h-4 w-4" />
             </div>
             <div>
-              <CardTitle>GitHub Settings</CardTitle>
-              <CardDescription>OAuth identity and repository linking status</CardDescription>
+              <CardTitle>Integrations</CardTitle>
+              <CardDescription>
+                Manage optional developer integrations and upcoming authentication providers
+              </CardDescription>
             </div>
           </div>
-          <Badge variant={isGitHubConnected ? 'mint' : 'neutral'}>
-            {isGitHubConnected ? `Connected · @${githubUsername ?? 'github'}` : 'Not connected'}
-          </Badge>
         </CardHeader>
-        <CardContent className="flex flex-col gap-3 pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-[var(--ph-text-secondary)]">
-            {isGitHubConnected
-              ? 'GitHub provider linked to your Supabase user session.'
-              : 'Connect GitHub via Supabase OAuth from the GitHub page or Sign In screen.'}
-          </p>
-          <Button variant="outline" size="sm" onClick={() => navigate('/github')}>
-            <Github className="h-3.5 w-3.5" />
-            Open GitHub view
-          </Button>
+        <CardContent className="space-y-3 pt-5">
+          <IntegrationCard
+            icon={<Github className="h-5 w-5 text-[var(--ph-text-primary)]" />}
+            iconBg="bg-[var(--ph-bg-secondary)]"
+            title="GitHub"
+            subtitle="Optional integration · Repositories, branches & contribution calendar"
+            description={
+              isGitHubConnected
+                ? `GitHub account linked as @${githubUsername ?? 'github'}.`
+                : 'Connect GitHub anytime to import repositories into Personal or Collab Projects. You can use all core features without connecting.'
+            }
+            state={isGitHubConnected ? 'connected' : 'not_connected'}
+            stateLabel={
+              isGitHubConnected ? `Connected · @${githubUsername ?? 'github'}` : 'Not Connected'
+            }
+            action={
+              <Button variant="outline" size="sm" onClick={() => navigate('/github')}>
+                <Github className="h-3.5 w-3.5" />
+                {isGitHubConnected ? 'Manage GitHub' : 'Open GitHub'}
+              </Button>
+            }
+          />
+
+          <IntegrationCard
+            icon={
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path
+                  fill="#4285F4"
+                  d="M23.52 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.58-5.17 3.58-8.83z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.88-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.28v3.1A12 12 0 0 0 12 24z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M5.29 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.28a12 12 0 0 0 0 10.8l4.01-3.1z"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M12 4.75c1.76 0 3.34.6 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.6l4.01 3.1c.94-2.84 3.59-4.95 6.71-4.95z"
+                />
+              </svg>
+            }
+            iconBg="bg-white border border-[var(--ph-border)]"
+            title="Google Sign-In (Firebase Authentication)"
+            subtitle="Future authentication option · Frontend-ready"
+            description="UI placeholder prepared for future Firebase Google authentication. No Firebase SDK or credentials are configured in this frontend phase."
+            state="coming_soon"
+          />
+
+          <IntegrationCard
+            icon={<Mail className="h-5 w-5 text-[var(--ph-lavender-ink)]" />}
+            iconBg="bg-[var(--ph-lavender-soft)]"
+            title="Email Authentication"
+            subtitle="Current sign-in provider"
+            description={
+              isSupabaseConfigured && user
+                ? `Authenticated session active for ${displayEmail}.`
+                : 'Available once valid Supabase URL and public key are configured.'
+            }
+            state={isSupabaseConfigured && user ? 'connected' : 'not_connected'}
+          />
         </CardContent>
       </Card>
 
@@ -433,12 +548,18 @@ export const SettingsPage: React.FC = () => {
           <div className="border-t border-[var(--ph-border)] pt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm font-medium text-[var(--ph-text-primary)]">
-                {dataSource === 'supabase' ? 'Workspace Data (Supabase Cloud)' : 'Sample Starter Workspace'}
+                {dataSource === 'supabase'
+                  ? 'Workspace Data (Supabase Cloud)'
+                  : dataSource === 'guest'
+                  ? 'Guest Preview Workspace (Temporary)'
+                  : 'Sample Starter Workspace'}
               </p>
               <p className="text-xs text-[var(--ph-text-secondary)] tabular-nums">
                 {projects.length} projects · {tasks.length} tasks · {notes.length} notes{' '}
                 {dataSource === 'supabase'
                   ? '(synced to your personal Supabase workspace)'
+                  : dataSource === 'guest'
+                  ? '(isolated preview data · cleared on exit)'
                   : hasSampleData
                   ? '(includes sample data)'
                   : '(custom workspace)'}
@@ -657,6 +778,8 @@ export const SettingsPage: React.FC = () => {
           <DialogDescription>
             {dataSource === 'supabase'
               ? 'This removes all projects, tasks, subtasks, notes, and note links in your active Supabase workspace. Append-only activity logs and local browser backups are preserved. Export a JSON backup first if you want a copy.'
+              : dataSource === 'guest'
+              ? 'This clears your temporary Guest Preview items only. Real saved browser data and Supabase records are completely unaffected.'
               : 'This removes all local projects, tasks, notes, and activity items so you can start from clean empty states. Export a JSON backup first if you want to keep a copy.'}
           </DialogDescription>
           <div className="mt-5 flex items-center justify-end gap-2">

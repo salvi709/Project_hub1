@@ -28,6 +28,7 @@ import {
   TASK_STATUS_META,
   TASK_STATUS_ORDER,
 } from '../lib/statusMeta';
+import { useProjectMeta } from '../features/projects/projectMetaStore';
 import { useWorkspace } from '../features/workspace/WorkspaceContext';
 import { TaskFormDialog } from '../components/tasks/TaskFormDialog';
 import { Badge } from '../components/ui/Badge';
@@ -98,6 +99,7 @@ const COLUMNS: {
 export const TasksPage: React.FC = () => {
   const { projects, tasks, getProjectById, moveTaskStatus, toggleSubtask, deleteTask } =
     useWorkspace();
+  const { getMeta } = useProjectMeta();
   const { toast } = useToast();
 
   const [viewMode, setViewMode] = useState<'kanban' | 'list'>('kanban');
@@ -185,6 +187,29 @@ export const TasksPage: React.FC = () => {
           <Plus className="h-4 w-4" />
           <span>New Task</span>
         </Button>
+      </div>
+
+      {/* Stage Summary Strip */}
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+        {COLUMNS.map((col) => {
+          const count = filteredTasks.filter((t) => t.status === col.status).length;
+          return (
+            <div
+              key={col.status}
+              className="flex items-center justify-between gap-2 rounded-xl border border-[var(--ph-border)] bg-white px-3.5 py-2.5 shadow-[var(--ph-shadow-sm)]"
+            >
+              <div className="flex min-w-0 items-center gap-2" style={{ color: col.headerInk }}>
+                <col.Icon className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate text-xs font-medium text-[var(--ph-text-secondary)]">
+                  {col.title}
+                </span>
+              </div>
+              <span className="font-mono text-sm font-bold text-[var(--ph-text-primary)] tabular-nums">
+                {count}
+              </span>
+            </div>
+          );
+        })}
       </div>
 
       {/* Filters Toolbar */}
@@ -497,6 +522,7 @@ export const TasksPage: React.FC = () => {
                             <Link
                               to={`/projects/${project.id}`}
                               className="inline-flex min-w-0 items-center gap-1.5 text-[var(--ph-text-secondary)] hover:text-[var(--ph-accent-hover)] transition-colors"
+                              title={`${getMeta(project).projectType === 'collab' ? 'Collab' : 'Personal'} project`}
                             >
                               <span
                                 className="h-2 w-2 shrink-0 rounded-[3px]"

@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronLeft, ChevronRight, Layers, LogOut, Settings, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Layers, LogOut, Settings, User, X } from 'lucide-react';
 import { NAVIGATION_ITEMS, type NavSection } from '../../types/navigation';
 import { useAuth } from '../../features/auth/AuthContext';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
@@ -38,7 +38,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   mobileOpen,
   onCloseMobile,
 }) => {
-  const { displayName, displayEmail, isPreviewMode, signOut } = useAuth();
+  const { displayName, displayEmail, isPreviewMode, isGuestMode, signOut } = useAuth();
   const { projects, tasks } = useWorkspace();
   const navigate = useNavigate();
   const location = useLocation();
@@ -126,11 +126,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate font-display text-xs font-semibold text-[var(--ph-text-primary)]">
-                  Personal Workspace
+                  {isGuestMode ? 'Guest Workspace' : 'Personal Workspace'}
                 </p>
                 <p className="truncate text-[11px] text-[var(--ph-text-secondary)] tabular-nums">
                   {activeProjectsCount} active · {openTasksCount} open tasks
-                  {isPreviewMode ? '' : ' · Synced'}
+                  {isGuestMode ? ' · Preview' : isPreviewMode ? '' : ' · Synced'}
                 </p>
               </div>
             </div>
@@ -268,6 +268,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <DropdownMenuItem
                 onSelect={() => {
                   onCloseMobile();
+                  navigate('/profile');
+                }}
+              >
+                <User className="h-3.5 w-3.5" />
+                <span>Profile</span>
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onSelect={() => {
+                  onCloseMobile();
                   navigate('/settings');
                 }}
               >
@@ -283,7 +292,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 }}
               >
                 <LogOut className="h-3.5 w-3.5" />
-                <span>{isPreviewMode ? 'Exit preview' : 'Sign out'}</span>
+                <span>{isGuestMode || isPreviewMode ? 'Exit preview' : 'Sign out'}</span>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

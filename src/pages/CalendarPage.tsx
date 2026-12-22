@@ -18,6 +18,7 @@ import {
   PROJECT_STATUS_META,
   TASK_STATUS_META,
 } from '../lib/statusMeta';
+import { useProjectMeta } from '../features/projects/projectMetaStore';
 import { useWorkspace } from '../features/workspace/WorkspaceContext';
 import { TaskFormDialog } from '../components/tasks/TaskFormDialog';
 import { Badge } from '../components/ui/Badge';
@@ -30,8 +31,10 @@ const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 export const CalendarPage: React.FC = () => {
   const { projects, tasks, getProjectById, moveTaskStatus } = useWorkspace();
+  const { getMeta } = useProjectMeta();
 
   const [mode, setMode] = useState<CalendarMode>('month');
+  const [eventFilter, setEventFilter] = useState<'all' | 'tasks' | 'milestones'>('all');
   const [cursorDate, setCursorDate] = useState<Date>(() => new Date());
   const [selectedISO, setSelectedISO] = useState<string>(() => toISODate(new Date()));
   const [taskDialogOpen, setTaskDialogOpen] = useState(false);
@@ -63,15 +66,19 @@ export const CalendarPage: React.FC = () => {
       return map[iso];
     };
 
-    tasks.forEach((t) => {
-      if (t.dueDate) ensure(t.dueDate).tasks.push(t);
-    });
-    projects.forEach((p) => {
-      if (p.targetDate) ensure(p.targetDate).milestones.push(p);
-    });
+    if (eventFilter === 'all' || eventFilter === 'tasks') {
+      tasks.forEach((t) => {
+        if (t.dueDate) ensure(t.dueDate).tasks.push(t);
+      });
+    }
+    if (eventFilter === 'all' || eventFilter === 'milestones') {
+      projects.forEach((p) => {
+        if (p.targetDate) ensure(p.targetDate).milestones.push(p);
+      });
+    }
 
     return map;
-  }, [tasks, projects]);
+  }, [tasks, projects, eventFilter]);
 
   const monthCells = useMemo(() => {
     const year = cursorDate.getFullYear();
@@ -252,14 +259,36 @@ export const CalendarPage: React.FC = () => {
             <h3 className="font-display text-sm font-bold text-[var(--ph-text-primary)]">
               {periodLabel}
             </h3>
-            <div className="flex items-center gap-3 text-[11px] text-[var(--ph-text-secondary)]">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] text-[var(--ph-text-secondary)]">
+              <div className="inline-flex rounded-lg border border-[var(--ph-border)] bg-white p-0.5">
+                {(
+                  [
+                    { id: 'all', label: 'All' },
+                    { id: 'tasks', label: 'Tasks' },
+                    { id: 'milestones', label: 'Project Deadlines' },
+                  ] as const
+                ).map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setEventFilter(opt.id)}
+                    className={`rounded-md px-2 py-1 text-[11px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                      eventFilter === opt.id
+                        ? 'bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]'
+                        : 'text-[var(--ph-text-secondary)] hover:text-[var(--ph-text-primary)]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--ph-sky-soft)] border border-[#4D8CE8]" />
                 Task
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--ph-mint-soft)] border border-[#46A77C]" />
-                Milestone
+                Project Deadline
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--ph-peach-soft)] border border-[#E58A5E]" />
@@ -444,7 +473,7 @@ export const CalendarPage: React.FC = () => {
                               {p.name}
                             </p>
                             <p className="text-xs text-[var(--ph-text-secondary)]">
-                              Project target deadline
+                              {getMeta(p).projectType === 'collab' ? 'Collab' : 'Personal'} project deadline
                             </p>
                           </div>
                         </div>

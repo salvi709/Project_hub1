@@ -31,9 +31,9 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
   onNewProject,
   onNewTask,
 }) => {
-  const { displayName, isPreviewMode } = useAuth();
+  const { displayName, isPreviewMode, isGuestMode } = useAuth();
   const firstName =
-    displayName === 'Workspace Preview'
+    displayName === 'Workspace Preview' || displayName === 'Guest Explorer'
       ? 'there'
       : displayName.split(' ')[0] || 'there';
 
@@ -87,7 +87,11 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
         <div>
           <p className="text-xs font-medium text-[var(--ph-text-secondary)]">
             {formatTodayBanner()}
-            {isPreviewMode && ' · Local Preview Workspace'}
+            {isGuestMode
+              ? ' · Guest Preview'
+              : isPreviewMode
+              ? ' · Local Preview Workspace'
+              : ''}
           </p>
           <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[var(--ph-text-primary)] sm:text-[28px]">
             {getGreeting()}, {firstName}

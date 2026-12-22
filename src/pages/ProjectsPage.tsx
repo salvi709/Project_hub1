@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowUpRight,
   Calendar,
@@ -9,19 +9,21 @@ import {
   Edit3,
   FolderKanban,
   GitBranch,
-  Layers,
   LayoutGrid,
   List,
   MoreHorizontal,
   Plus,
   Search,
   Trash2,
+  User,
+  Users,
 } from 'lucide-react';
 import type { PriorityLevel, ProjectStatus } from '../types/database';
 import type { WorkspaceProject } from '../types/domain';
 import { formatShortDate, isOverdueISO } from '../lib/date';
 import { getProjectVisual } from '../lib/projectVisuals';
 import { PRIORITY_META, PROJECT_STATUS_META } from '../lib/statusMeta';
+import { type ProjectType, useProjectMeta } from '../features/projects/projectMetaStore';
 import { useWorkspace } from '../features/workspace/WorkspaceContext';
 import { ProjectFormDialog } from '../components/projects/ProjectFormDialog';
 import { TaskFormDialog } from '../components/tasks/TaskFormDialog';
@@ -47,9 +49,30 @@ import {
 } from '../components/ui/Table';
 import { useToast } from '../components/ui/ToastProvider';
 
+function getMemberInitials(name: string): string {
+  return name
+    .split(' ')
+    .filter(Boolean)
+    .map((p) => p[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+}
+
 export const ProjectsPage: React.FC = () => {
   const { projects, getProjectProgress, getProjectTaskStats, deleteProject } = useWorkspace();
+  const { getMeta, deleteMeta } = useProjectMeta();
   const { toast } = useToast();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const activeTab: ProjectType =
+    searchParams.get('tab') === 'collab' ? 'collab' : 'personal';
+
+  const setActiveTab = (tab: ProjectType) => {
+    const next = new URLSearchParams(searchParams);
+    next.set('tab', tab);
+    setSearchParams(next, { replace: true });
+  };
 
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [search, setSearch] = useState('');
@@ -61,28 +84,52 @@ export const ProjectsPage: React.FC = () => {
   const [editingProject, setEditingProject] = useState<WorkspaceProject | null>(null);
   const [taskDialogProjectId, setTaskDialogProjectId] = useState<string | null>(null);
 
+  // Strictly separate Personal Projects and Collab Projects — never mixed anywhere here
+  const { personalProjects, collabProjects } = useMemo(() => {
+    const personal: WorkspaceProject[] = [];
+    const collab: WorkspaceProject[] = [];
+    for (const p of projects) {
+      const meta = getMeta(p);
+      if (meta.projectType === 'collab') {
+        collab.push(p);
+      } else {
+        personal.push(p);
+      }
+    }
+    return { personalProjects: personal, collabProjects: collab };
+  }, [projects, getMeta]);
+
+  const tabProjects = activeTab === 'personal' ? personalProjects : collabProjects;
+
   const summary = useMemo(() => {
-    const active = projects.filter((p) => p.status === 'active').length;
-    const completed = projects.filter((p) => p.status === 'completed').length;
-    const overdue = projects.filter(
+    const active = tabProjects.filter((p) => p.status === 'active').length;
+    const completed = tabProjects.filter((p) => p.status === 'completed').length;
+    const overdue = tabProjects.filter(
       (p) => p.status !== 'completed' && p.status !== 'archived' && isOverdueISO(p.targetDate)
     ).length;
-    return { total: projects.length, active, completed, overdue };
-  }, [projects]);
+    const withRepo = tabProjects.filter((p) => Boolean(p.githubRepo)).length;
+    return { total: tabProjects.length, active, completed, overdue, withRepo };
+  }, [tabProjects]);
 
   const filteredProjects = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return projects
+    return tabProjects
       .filter((p) => {
         if (statusFilter !== 'all' && p.status !== statusFilter) return false;
         if (priorityFilter !== 'all' && p.priority !== priorityFilter) return false;
-        if (
-          q &&
-          !p.name.toLowerCase().includes(q) &&
-          !p.description.toLowerCase().includes(q) &&
-          !p.category.toLowerCase().includes(q)
-        ) {
-          return false;
+        if (q) {
+          const meta = getMeta(p);
+          const collaboratorMatch = meta.collaborators.some((c) =>
+            c.name.toLowerCase().includes(q)
+          );
+          if (
+            !p.name.toLowerCase().includes(q) &&
+            !p.description.toLowerCase().includes(q) &&
+            !p.category.toLowerCase().includes(q) &&
+            !collaboratorMatch
+          ) {
+            return false;
+          }
         }
         return true;
       })
@@ -93,7 +140,7 @@ export const ProjectsPage: React.FC = () => {
         }
         return a.targetDate.localeCompare(b.targetDate);
       });
-  }, [projects, search, statusFilter, priorityFilter, sortBy, getProjectProgress]);
+  }, [tabProjects, search, statusFilter, priorityFilter, sortBy, getProjectProgress, getMeta]);
 
   const handleCreate = () => {
     setEditingProject(null);
@@ -107,6 +154,7 @@ export const ProjectsPage: React.FC = () => {
 
   const handleDelete = (project: WorkspaceProject) => {
     deleteProject(project.id);
+    deleteMeta(project.id);
     toast({
       title: 'Project deleted',
       description: `${project.name} was removed from your workspace.`,
@@ -115,32 +163,103 @@ export const ProjectsPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Pastel Hero Header */}
-      <section className="rounded-2xl border border-[var(--ph-border)] bg-[linear-gradient(120deg,#EEE8FF_0%,#FFFFFF_55%,#E2F0FF_100%)] p-5 shadow-[var(--ph-shadow-sm)] sm:p-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      {/* Header with Clean Personal / Collab Separation */}
+      <section
+        className={`rounded-2xl border border-[var(--ph-border)] p-5 shadow-[var(--ph-shadow-sm)] sm:p-6 transition-colors duration-200 ${
+          activeTab === 'personal'
+            ? 'bg-[linear-gradient(120deg,#EEE8FF_0%,#FFFFFF_55%,#F7F5FF_100%)]'
+            : 'bg-[linear-gradient(120deg,#E2F0FF_0%,#FFFFFF_55%,#EEE8FF_100%)]'
+        }`}
+      >
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--ph-text-primary)]">
-              My Projects
+              {activeTab === 'personal' ? 'Personal Projects' : 'Collab Projects'}
             </h2>
-            <p className="mt-1 text-sm text-[var(--ph-text-secondary)]">
-              Manage deliverables, progress milestones, and linked GitHub repositories.
+            <p className="mt-1 max-w-xl text-sm text-[var(--ph-text-secondary)]">
+              {activeTab === 'personal'
+                ? 'Projects owned and managed individually by you, including imported personal repositories.'
+                : 'Shared projects you collaborate on with friends or teammates, including imported collab repositories.'}
             </p>
           </div>
-          <Button size="md" onClick={handleCreate}>
+          <Button size="md" onClick={handleCreate} className="shrink-0">
             <Plus className="h-4 w-4" />
-            <span>New Project</span>
+            <span>Create Project</span>
           </Button>
         </div>
 
-        {/* Compact Summary Row */}
+        {/* Dedicated Category Switcher */}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <div
+            role="tablist"
+            aria-label="Project sections"
+            className="inline-flex w-full rounded-xl border border-[var(--ph-border)] bg-white/90 p-1 shadow-[var(--ph-shadow-sm)] sm:w-auto"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'personal'}
+              onClick={() => setActiveTab('personal')}
+              className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all whitespace-nowrap cursor-pointer sm:flex-none ${
+                activeTab === 'personal'
+                  ? 'bg-[var(--ph-accent)] text-white shadow-[var(--ph-shadow-sm)]'
+                  : 'text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)]'
+              }`}
+            >
+              <User className="h-3.5 w-3.5 shrink-0" />
+              <span>Personal Projects</span>
+              <span
+                className={`font-mono text-[11px] tabular-nums ${
+                  activeTab === 'personal' ? 'text-white/90' : 'text-[var(--ph-text-muted)]'
+                }`}
+              >
+                {personalProjects.length}
+              </span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'collab'}
+              onClick={() => setActiveTab('collab')}
+              className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all whitespace-nowrap cursor-pointer sm:flex-none ${
+                activeTab === 'collab'
+                  ? 'bg-[#4D8CE8] text-white shadow-[var(--ph-shadow-sm)]'
+                  : 'text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)]'
+              }`}
+            >
+              <Users className="h-3.5 w-3.5 shrink-0" />
+              <span>Collab Projects</span>
+              <span
+                className={`font-mono text-[11px] tabular-nums ${
+                  activeTab === 'collab' ? 'text-white/90' : 'text-[var(--ph-text-muted)]'
+                }`}
+              >
+                {collabProjects.length}
+              </span>
+            </button>
+          </div>
+
+          <Button asChild variant="outline" size="sm" className="bg-white/90 hover:bg-white">
+            <Link to="/github">
+              <GitBranch className="h-3.5 w-3.5 text-[var(--ph-accent)]" />
+              <span>Import from GitHub</span>
+            </Link>
+          </Button>
+        </div>
+
+        {/* Summary Strip Scoped to Active Category Only */}
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="flex items-center gap-3 rounded-xl border border-[var(--ph-border)] bg-white/90 px-4 py-3">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EEE8FF] text-[#6545C4]">
-              <Layers className="h-4 w-4" />
+              {activeTab === 'personal' ? (
+                <User className="h-4 w-4" />
+              ) : (
+                <Users className="h-4 w-4" />
+              )}
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-medium text-[var(--ph-text-secondary)] truncate">
-                Total Projects
+              <p className="truncate text-[11px] font-medium text-[var(--ph-text-secondary)]">
+                {activeTab === 'personal' ? 'Personal Total' : 'Collab Total'}
               </p>
               <p className="font-display text-lg font-bold text-[var(--ph-text-primary)] tabular-nums">
                 {summary.total}
@@ -152,7 +271,7 @@ export const ProjectsPage: React.FC = () => {
               <FolderKanban className="h-4 w-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-medium text-[var(--ph-text-secondary)] truncate">
+              <p className="truncate text-[11px] font-medium text-[var(--ph-text-secondary)]">
                 Active
               </p>
               <p className="font-display text-lg font-bold text-[var(--ph-text-primary)] tabular-nums">
@@ -165,7 +284,7 @@ export const ProjectsPage: React.FC = () => {
               <CheckCircle2 className="h-4 w-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-medium text-[var(--ph-text-secondary)] truncate">
+              <p className="truncate text-[11px] font-medium text-[var(--ph-text-secondary)]">
                 Completed
               </p>
               <p className="font-display text-lg font-bold text-[var(--ph-text-primary)] tabular-nums">
@@ -178,7 +297,7 @@ export const ProjectsPage: React.FC = () => {
               <Clock className="h-4 w-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-medium text-[var(--ph-text-secondary)] truncate">
+              <p className="truncate text-[11px] font-medium text-[var(--ph-text-secondary)]">
                 Overdue
               </p>
               <p className="font-display text-lg font-bold text-[var(--ph-text-primary)] tabular-nums">
@@ -196,7 +315,11 @@ export const ProjectsPage: React.FC = () => {
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search projects by name, category, or description..."
+            placeholder={
+              activeTab === 'collab'
+                ? 'Search collab projects or collaborators...'
+                : 'Search personal projects...'
+            }
             className="pl-8"
           />
         </div>
@@ -253,7 +376,7 @@ export const ProjectsPage: React.FC = () => {
               }}
               className="px-2 py-1 text-xs font-medium text-[var(--ph-accent-text)] hover:underline cursor-pointer"
             >
-              Reset ({filteredProjects.length}/{projects.length})
+              Reset ({filteredProjects.length}/{tabProjects.length})
             </button>
           )}
 
@@ -286,21 +409,35 @@ export const ProjectsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Grid / List */}
+      {/* Grid / List for Active Section Only */}
       {filteredProjects.length === 0 ? (
         <EmptyState
-          icon={<FolderKanban className="h-5 w-5" />}
-          title={projects.length === 0 ? 'No projects created yet' : 'No matching projects'}
+          icon={
+            activeTab === 'personal' ? (
+              <User className="h-5 w-5" />
+            ) : (
+              <Users className="h-5 w-5" />
+            )
+          }
+          title={
+            tabProjects.length === 0
+              ? activeTab === 'personal'
+                ? 'No personal projects yet'
+                : 'No collab projects yet'
+              : 'No matching projects'
+          }
           description={
-            projects.length === 0
-              ? 'Create your first project to track tasks, deadlines, notes, and repository links.'
-              : 'Adjust your search query or filters to view your projects.'
+            tabProjects.length === 0
+              ? activeTab === 'personal'
+                ? 'Create a personal project or import a personal GitHub repository to track your solo work.'
+                : 'Create a collaborative project with teammates or import a shared repository into Collab Projects.'
+              : 'Adjust your search query or filters to view projects in this section.'
           }
           action={
-            projects.length === 0 ? (
+            tabProjects.length === 0 ? (
               <Button size="sm" onClick={handleCreate}>
                 <Plus className="h-3.5 w-3.5" />
-                Create project
+                {activeTab === 'personal' ? 'Create Personal Project' : 'Create Collab Project'}
               </Button>
             ) : (
               <Button
@@ -320,14 +457,13 @@ export const ProjectsPage: React.FC = () => {
       ) : viewMode === 'grid' ? (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {filteredProjects.map((project) => {
+            const meta = getMeta(project);
             const progress = getProjectProgress(project.id);
             const statusMeta = PROJECT_STATUS_META[project.status];
             const priorityMeta = PRIORITY_META[project.priority];
             const visual = getProjectVisual(project.category, project.id);
             const Icon = visual.Icon;
             const taskStats = getProjectTaskStats(project.id);
-            const doneCount = taskStats.completed;
-            const totalCount = taskStats.total;
             const isOverdue =
               project.status !== 'completed' &&
               project.status !== 'archived' &&
@@ -338,7 +474,6 @@ export const ProjectsPage: React.FC = () => {
                 key={project.id}
                 className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[var(--ph-border)] bg-white shadow-[var(--ph-shadow-sm)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ph-border-hover)] hover:shadow-[var(--ph-shadow-md)]"
               >
-                {/* Top Pastel Accent Bar */}
                 <div className="h-1.5 w-full" style={{ backgroundColor: visual.softBg }}>
                   <div
                     className="h-full transition-all duration-300"
@@ -349,7 +484,7 @@ export const ProjectsPage: React.FC = () => {
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
                         <div
                           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
                           style={{ backgroundColor: visual.softBg, color: visual.inkColor }}
@@ -357,15 +492,15 @@ export const ProjectsPage: React.FC = () => {
                           <Icon className="h-5 w-5" />
                         </div>
                         <div className="min-w-0">
-                          <p className="text-[11px] font-medium text-[var(--ph-text-secondary)]">
+                          <p className="truncate text-[11px] font-medium text-[var(--ph-text-secondary)]">
                             {project.category} · {priorityMeta.label} priority
                           </p>
                           <Link
                             to={`/projects/${project.id}`}
-                            className="mt-0.5 inline-flex items-center gap-1 font-display text-base font-semibold tracking-tight text-[var(--ph-text-primary)] group-hover:text-[var(--ph-accent-hover)] transition-colors"
+                            className="mt-0.5 inline-flex max-w-full items-center gap-1 font-display text-base font-semibold tracking-tight text-[var(--ph-text-primary)] group-hover:text-[var(--ph-accent-hover)] transition-colors"
                           >
                             <span className="truncate">{project.name}</span>
-                            <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
+                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
                           </Link>
                         </div>
                       </div>
@@ -404,9 +539,48 @@ export const ProjectsPage: React.FC = () => {
                     <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[var(--ph-text-secondary)]">
                       {project.description || 'No project description provided.'}
                     </p>
+
+                    {/* Collaborators row for Collab projects */}
+                    {activeTab === 'collab' && (
+                      <div className="mt-3.5 flex items-center justify-between gap-2 rounded-lg bg-[#F5FAFF] px-2.5 py-2 text-[11px]">
+                        {meta.collaborators.length > 0 ? (
+                          <>
+                            <div className="flex min-w-0 items-center gap-2">
+                              <div className="flex -space-x-1.5 shrink-0">
+                                {meta.collaborators.slice(0, 3).map((member) => (
+                                  <span
+                                    key={member.id}
+                                    title={`${member.name} · ${member.role}`}
+                                    className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-[var(--ph-sky-soft)] text-[9px] font-bold text-[var(--ph-sky-ink)]"
+                                  >
+                                    {getMemberInitials(member.name)}
+                                  </span>
+                                ))}
+                              </div>
+                              <span className="truncate text-[var(--ph-text-secondary)]">
+                                {meta.collaborators.map((c) => c.name.split(' ')[0]).join(', ')}
+                              </span>
+                            </div>
+                            <span className="shrink-0 font-mono text-[10px] font-medium text-[var(--ph-sky-ink)] tabular-nums">
+                              {meta.collaborators.length} member
+                              {meta.collaborators.length === 1 ? '' : 's'}
+                            </span>
+                          </>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => handleEdit(project)}
+                            className="inline-flex items-center gap-1.5 font-medium text-[var(--ph-sky-ink)] hover:underline cursor-pointer"
+                          >
+                            <Users className="h-3 w-3" />
+                            <span>Add collaborators</span>
+                          </button>
+                        )}
+                      </div>
+                    )}
                   </div>
 
-                  <div className="mt-5 space-y-3 pt-4 border-t border-[var(--ph-border)]">
+                  <div className="mt-5 space-y-3 border-t border-[var(--ph-border)] pt-4">
                     <div className="flex items-center justify-between">
                       <Badge variant={statusMeta.variant}>{statusMeta.label}</Badge>
                       <span className="font-mono text-xs font-semibold text-[var(--ph-text-primary)] tabular-nums">
@@ -429,13 +603,13 @@ export const ProjectsPage: React.FC = () => {
                       >
                         <Calendar className="h-3.5 w-3.5 shrink-0" />
                         {isOverdue ? 'Overdue' : 'Due'} {formatShortDate(project.targetDate)}
-                        <span className="text-[var(--ph-text-muted)]">
-                          · {doneCount}/{totalCount} tasks
+                        <span className="text-[var(--ph-text-muted)] tabular-nums">
+                          · {taskStats.completed}/{taskStats.total} tasks
                         </span>
                       </span>
 
                       {project.githubRepo && (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-[var(--ph-bg-secondary)] px-2 py-0.5 font-mono text-[10px] text-[var(--ph-text-primary)]">
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[var(--ph-text-primary)]">
                           <GitBranch className="h-3 w-3 text-[var(--ph-accent)]" />
                           {project.githubRepo.split('/')[1] ?? project.githubRepo}
                         </span>
@@ -452,16 +626,18 @@ export const ProjectsPage: React.FC = () => {
           <TableHeader>
             <TableRow>
               <TableHead>Project</TableHead>
+              {activeTab === 'collab' && <TableHead>Collaborators</TableHead>}
               <TableHead>Status</TableHead>
               <TableHead>Priority</TableHead>
               <TableHead>Progress</TableHead>
-              <TableHead>Target Date</TableHead>
+              <TableHead>Deadline</TableHead>
               <TableHead>Repository</TableHead>
               <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {filteredProjects.map((project) => {
+              const meta = getMeta(project);
               const progress = getProjectProgress(project.id);
               const statusMeta = PROJECT_STATUS_META[project.status];
               const priorityMeta = PRIORITY_META[project.priority];
@@ -489,10 +665,36 @@ export const ProjectsPage: React.FC = () => {
                         >
                           {project.name}
                         </Link>
-                        <p className="text-[11px] text-[var(--ph-text-muted)]">{project.category}</p>
+                        <p className="text-[11px] text-[var(--ph-text-muted)]">
+                          {project.category} · Started {formatShortDate(meta.startDate)}
+                        </p>
                       </div>
                     </div>
                   </TableCell>
+                  {activeTab === 'collab' && (
+                    <TableCell className="text-xs text-[var(--ph-text-secondary)]">
+                      {meta.collaborators.length > 0 ? (
+                        <div className="flex items-center gap-1.5">
+                          <div className="flex -space-x-1.5">
+                            {meta.collaborators.slice(0, 3).map((m) => (
+                              <span
+                                key={m.id}
+                                title={`${m.name} (${m.role})`}
+                                className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-[var(--ph-sky-soft)] text-[9px] font-bold text-[var(--ph-sky-ink)]"
+                              >
+                                {getMemberInitials(m.name)}
+                              </span>
+                            ))}
+                          </div>
+                          <span className="font-mono text-[11px] tabular-nums">
+                            {meta.collaborators.length}
+                          </span>
+                        </div>
+                      ) : (
+                        <span className="text-[var(--ph-text-muted)]">None</span>
+                      )}
+                    </TableCell>
+                  )}
                   <TableCell>
                     <Badge variant={statusMeta.variant}>{statusMeta.label}</Badge>
                   </TableCell>
@@ -500,7 +702,7 @@ export const ProjectsPage: React.FC = () => {
                     <Badge variant={priorityMeta.variant}>{priorityMeta.label}</Badge>
                   </TableCell>
                   <TableCell>
-                    <div className="flex items-center gap-2.5 w-32">
+                    <div className="flex w-32 items-center gap-2.5">
                       <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--ph-bg-secondary)]">
                         <div
                           className="h-full rounded-full"
@@ -519,7 +721,9 @@ export const ProjectsPage: React.FC = () => {
                         : 'text-[var(--ph-text-secondary)]'
                     }`}
                   >
-                    {isOverdue ? `Overdue · ${formatShortDate(project.targetDate)}` : formatShortDate(project.targetDate)}
+                    {isOverdue
+                      ? `Overdue · ${formatShortDate(project.targetDate)}`
+                      : formatShortDate(project.targetDate)}
                   </TableCell>
                   <TableCell className="font-mono text-xs text-[var(--ph-text-muted)]">
                     {project.githubRepo || '—'}
@@ -557,6 +761,12 @@ export const ProjectsPage: React.FC = () => {
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         project={editingProject}
+        defaultProjectType={activeTab}
+        onSaved={(_proj, savedType) => {
+          if (savedType !== activeTab) {
+            setActiveTab(savedType);
+          }
+        }}
       />
       <TaskFormDialog
         open={Boolean(taskDialogProjectId)}

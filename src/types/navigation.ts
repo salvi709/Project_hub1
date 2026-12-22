@@ -12,6 +12,7 @@ export interface NavItem {
     | 'GitBranch'
     | 'FileText'
     | 'BarChart3'
+    | 'User'
     | 'Settings';
   section: NavSection;
   description: string;
@@ -75,11 +76,19 @@ export const NAVIGATION_ITEMS: NavItem[] = [
     description: 'Completion breakdown, status distribution, and cadence',
   },
   {
+    id: 'profile',
+    label: 'Profile',
+    path: '/profile',
+    iconName: 'User',
+    section: 'preferences',
+    description: 'User profile, project stats, activity, and integrations',
+  },
+  {
     id: 'settings',
     label: 'Settings',
     path: '/settings',
     iconName: 'Settings',
     section: 'preferences',
-    description: 'Profile, account, GitHub, notifications, and preferences',
+    description: 'Profile, account, integrations, notifications, and preferences',
   },
 ];

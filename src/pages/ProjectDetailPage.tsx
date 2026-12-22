@@ -13,6 +13,8 @@ import {
   GitCommit,
   Plus,
   Trash2,
+  User,
+  Users,
 } from 'lucide-react';
 import type { WorkspaceTask, WorkspaceTaskStatus } from '../types/domain';
 import { formatFullDate, formatShortDate, isOverdueISO, isTodayISO } from '../lib/date';
@@ -24,7 +26,8 @@ import {
   TASK_STATUS_META,
   TASK_STATUS_ORDER,
 } from '../lib/statusMeta';
-import { SAMPLE_REPOS } from '../features/github/sampleRepos';
+import { MOCK_IMPORTABLE_REPOS } from '../features/github/mockGitHubData';
+import { useProjectMeta } from '../features/projects/projectMetaStore';
 import { useAuth } from '../features/auth/AuthContext';
 import { useWorkspace } from '../features/workspace/WorkspaceContext';
 import { ProjectFormDialog } from '../components/projects/ProjectFormDialog';
@@ -32,6 +35,7 @@ import { TaskFormDialog } from '../components/tasks/TaskFormDialog';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/Card';
+import { ConnectionStatus } from '../components/ui/ConnectionStatus';
 import { EmptyState } from '../components/ui/EmptyState';
 import { Select } from '../components/ui/Select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/Tabs';
@@ -51,6 +55,7 @@ export const ProjectDetailPage: React.FC = () => {
     deleteTask,
   } = useWorkspace();
   const { toast } = useToast();
+  const { getMeta, deleteMeta } = useProjectMeta();
 
   const [editProjectOpen, setEditProjectOpen] = useState(false);
   const [taskDialogOpen, setTaskDialogOpen] = useState(false);
@@ -67,6 +72,7 @@ export const ProjectDetailPage: React.FC = () => {
   };
 
   const project = getProjectById(projectId ?? null);
+  const projectMeta = project ? getMeta(project) : null;
 
   const projectTasks = useMemo(
     () => tasks.filter((t) => t.projectId === projectId),
@@ -86,13 +92,9 @@ export const ProjectDetailPage: React.FC = () => {
     [projectNotes]
   );
 
-  const linkedRepo = useMemo(
-    () =>
-      project?.githubRepo
-        ? SAMPLE_REPOS.find((r) => r.fullName === project.githubRepo)
-        : undefined,
-    [project]
-  );
+  const linkedRepo = project?.githubRepo
+    ? MOCK_IMPORTABLE_REPOS.find((r) => r.fullName === project.githubRepo)
+    : undefined;
 
   const isGitHubConnected =
     user?.app_metadata?.provider === 'github' || Boolean(profile?.github_username);
@@ -129,9 +131,11 @@ export const ProjectDetailPage: React.FC = () => {
   ).length;
 
   const handleDeleteProject = () => {
+    const backTab = projectMeta?.projectType === 'collab' ? 'collab' : 'personal';
     deleteProject(project.id);
+    deleteMeta(project.id);
     toast({ title: 'Project deleted', description: project.name });
-    navigate('/projects');
+    navigate(`/projects?tab=${backTab}`);
   };
 
   return (
@@ -154,6 +158,26 @@ export const ProjectDetailPage: React.FC = () => {
 
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
+                <Link
+                  to={`/projects?tab=${projectMeta?.projectType ?? 'personal'}`}
+                  className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold transition-opacity hover:opacity-85 ${
+                    projectMeta?.projectType === 'collab'
+                      ? 'bg-[var(--ph-sky-soft)] text-[var(--ph-sky-ink)]'
+                      : 'bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]'
+                  }`}
+                >
+                  {projectMeta?.projectType === 'collab' ? (
+                    <>
+                      <Users className="h-3 w-3" />
+                      <span>Collab Project</span>
+                    </>
+                  ) : (
+                    <>
+                      <User className="h-3 w-3" />
+                      <span>Personal Project</span>
+                    </>
+                  )}
+                </Link>
                 <Badge variant={statusMeta.variant}>{statusMeta.label}</Badge>
                 <Badge variant={priorityMeta.variant}>{priorityMeta.label} priority</Badge>
                 <span className="text-xs text-[var(--ph-text-secondary)]">{project.category}</span>
@@ -167,9 +191,15 @@ export const ProjectDetailPage: React.FC = () => {
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-[var(--ph-text-secondary)]">
+                {projectMeta?.startDate && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Calendar className="h-3.5 w-3.5 text-[var(--ph-text-muted)]" />
+                    Started: {formatShortDate(projectMeta.startDate)}
+                  </span>
+                )}
                 <span className="inline-flex items-center gap-1.5">
                   <Calendar className="h-3.5 w-3.5 text-[var(--ph-text-muted)]" />
-                  Target deadline: {formatFullDate(project.targetDate)}
+                  Deadline: {formatFullDate(project.targetDate)}
                 </span>
                 {project.githubRepo && (
                   <span className="inline-flex items-center gap-1.5 rounded-md bg-white/80 px-2 py-0.5 font-mono text-[11px] text-[var(--ph-text-primary)]">
@@ -229,6 +259,42 @@ export const ProjectDetailPage: React.FC = () => {
             />
           </div>
         </div>
+
+        {/* Collaborators Strip (Collab projects only) */}
+        {projectMeta?.projectType === 'collab' && (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#C5DDF9] bg-white/90 px-4 py-3 text-xs">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--ph-sky-ink)]">
+                <Users className="h-3.5 w-3.5" />
+                Collaborators ({projectMeta.collaborators.length})
+              </span>
+              {projectMeta.collaborators.length > 0 ? (
+                <div className="flex flex-wrap items-center gap-2 pl-1">
+                  {projectMeta.collaborators.map((member) => (
+                    <span
+                      key={member.id}
+                      className="rounded-md bg-[var(--ph-sky-soft)]/70 px-2 py-0.5 text-[11px] text-[var(--ph-text-primary)]"
+                    >
+                      <span className="font-medium">{member.name}</span>
+                      <span className="text-[var(--ph-text-muted)]"> · {member.role}</span>
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <span className="text-[var(--ph-text-muted)]">
+                  No collaborators listed yet.
+                </span>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => setEditProjectOpen(true)}
+              className="text-xs font-medium text-[var(--ph-sky-ink)] hover:underline cursor-pointer"
+            >
+              Manage team
+            </button>
+          </div>
+        )}
       </section>
 
       {/* Tabs */}
@@ -470,9 +536,7 @@ export const ProjectDetailPage: React.FC = () => {
                     : 'GitHub OAuth is not connected — showing repository metadata preview only'}
                 </CardDescription>
               </div>
-              <Badge variant={isGitHubConnected ? 'success' : 'neutral'}>
-                {isGitHubConnected ? 'Connected' : 'Not connected'}
-              </Badge>
+              <ConnectionStatus state={isGitHubConnected ? 'connected' : 'not_connected'} />
             </CardHeader>
             <CardContent className="pt-4">
               {!project.githubRepo ? (
