@@ -23,6 +23,8 @@ import type { WorkspaceProject } from '../types/domain';
 import { formatShortDate, isOverdueISO } from '../lib/date';
 import { getProjectVisual } from '../lib/projectVisuals';
 import { PRIORITY_META, PROJECT_STATUS_META } from '../lib/statusMeta';
+import { useAuth } from '../features/auth/AuthContext';
+import { removeCollabWorkspaceForProject } from '../features/collab/collabStore';
 import { type ProjectType, useProjectMeta } from '../features/projects/projectMetaStore';
 import { useWorkspace } from '../features/workspace/WorkspaceContext';
 import { ProjectFormDialog } from '../components/projects/ProjectFormDialog';
@@ -60,6 +62,7 @@ function getMemberInitials(name: string): string {
 }
 
 export const ProjectsPage: React.FC = () => {
+  const { isGuestMode } = useAuth();
   const { projects, getProjectProgress, getProjectTaskStats, deleteProject } = useWorkspace();
   const { getMeta, deleteMeta } = useProjectMeta();
   const { toast } = useToast();
@@ -153,6 +156,10 @@ export const ProjectsPage: React.FC = () => {
   };
 
   const handleDelete = (project: WorkspaceProject) => {
+    const meta = getMeta(project);
+    if (meta.projectType === 'collab') {
+      removeCollabWorkspaceForProject(project.id, isGuestMode);
+    }
     deleteProject(project.id);
     deleteMeta(project.id);
     toast({
@@ -615,6 +622,16 @@ export const ProjectsPage: React.FC = () => {
                         </span>
                       )}
                     </div>
+
+                    {activeTab === 'collab' && (
+                      <Link
+                        to={`/projects/${project.id}`}
+                        className="flex items-center justify-between rounded-lg border border-[#C5DDF9] bg-[#F5FAFF] px-3 py-2 text-xs font-semibold text-[var(--ph-sky-ink)] transition-colors hover:bg-[#E7F2FF]"
+                      >
+                        <span>Open Workspace</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
+                    )}
                   </div>
                 </div>
               </article>
@@ -730,6 +747,14 @@ export const ProjectsPage: React.FC = () => {
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="inline-flex items-center gap-1">
+                      {activeTab === 'collab' && (
+                        <Button asChild variant="outline" size="sm" className="h-8 text-[11px]">
+                          <Link to={`/projects/${project.id}`}>
+                            <span>Open Workspace</span>
+                            <ArrowUpRight className="h-3 w-3" />
+                          </Link>
+                        </Button>
+                      )}
                       <Button
                         variant="ghost"
                         size="icon"
