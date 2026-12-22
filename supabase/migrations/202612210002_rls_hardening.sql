@@ -650,6 +650,7 @@ CREATE POLICY "Workspace owners can delete non-personal workspaces"
 -- ============================================================================
 DROP POLICY IF EXISTS "Workspace owners can manage members" ON public.workspace_members;
 
+DROP POLICY IF EXISTS "Owners and admins can add members" ON public.workspace_members;
 CREATE POLICY "Owners and admins can add members"
   ON public.workspace_members FOR INSERT
   WITH CHECK (
@@ -664,6 +665,7 @@ CREATE POLICY "Owners and admins can add members"
     )
   );
 
+DROP POLICY IF EXISTS "Owners and admins can update member roles" ON public.workspace_members;
 CREATE POLICY "Owners and admins can update member roles"
   ON public.workspace_members FOR UPDATE
   USING (
@@ -685,6 +687,7 @@ CREATE POLICY "Owners and admins can update member roles"
     )
   );
 
+DROP POLICY IF EXISTS "Owners admins or self can remove non-owner memberships" ON public.workspace_members;
 CREATE POLICY "Owners admins or self can remove non-owner memberships"
   ON public.workspace_members FOR DELETE
   USING (
@@ -700,11 +703,13 @@ CREATE POLICY "Owners admins or self can remove non-owner memberships"
 -- 7. Tightened DELETE Policies on Projects, Tasks & Subtasks
 -- ============================================================================
 DROP POLICY IF EXISTS "Workspace writers can delete projects" ON public.projects;
+DROP POLICY IF EXISTS "Workspace owners and admins can delete projects" ON public.projects;
 CREATE POLICY "Workspace owners and admins can delete projects"
   ON public.projects FOR DELETE
   USING (public.is_workspace_admin_or_owner(workspace_id));
 
 DROP POLICY IF EXISTS "Workspace writers can delete tasks" ON public.tasks;
+DROP POLICY IF EXISTS "Owners admins or task creators can delete tasks" ON public.tasks;
 CREATE POLICY "Owners admins or task creators can delete tasks"
   ON public.tasks FOR DELETE
   USING (
@@ -713,6 +718,7 @@ CREATE POLICY "Owners admins or task creators can delete tasks"
   );
 
 DROP POLICY IF EXISTS "Workspace writers can delete subtasks" ON public.subtasks;
+DROP POLICY IF EXISTS "Owners admins or task creators can delete subtasks" ON public.subtasks;
 CREATE POLICY "Owners admins or task creators can delete subtasks"
   ON public.subtasks FOR DELETE
   USING (

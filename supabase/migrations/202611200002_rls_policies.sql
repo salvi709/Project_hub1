@@ -1,4 +1,7 @@
 -- ProjectHub Phase 1: Row Level Security (RLS) Policies & Auth Bootstrap
+-- Safe for re-runs / partial-apply recovery (uses DROP POLICY IF EXISTS and DROP TRIGGER IF EXISTS).
+-- Execution order note: always apply 202612210002_rls_hardening.sql AFTER this file
+-- so the hardened delete and workspace_members policies are in effect.
 
 -- ============================================================================
 -- 1. Enable Row Level Security on All Tables
@@ -59,14 +62,17 @@ $$;
 -- ============================================================================
 -- 3. Profiles Policies
 -- ============================================================================
+DROP POLICY IF EXISTS "Users can view own profile" ON public.profiles;
 CREATE POLICY "Users can view own profile"
   ON public.profiles FOR SELECT
   USING (auth.uid() = id);
 
+DROP POLICY IF EXISTS "Users can insert own profile" ON public.profiles;
 CREATE POLICY "Users can insert own profile"
   ON public.profiles FOR INSERT
   WITH CHECK (auth.uid() = id);
 
+DROP POLICY IF EXISTS "Users can update own profile" ON public.profiles;
 CREATE POLICY "Users can update own profile"
   ON public.profiles FOR UPDATE
   USING (auth.uid() = id)
@@ -75,19 +81,23 @@ CREATE POLICY "Users can update own profile"
 -- ============================================================================
 -- 4. Workspaces Policies
 -- ============================================================================
+DROP POLICY IF EXISTS "Workspace members can view workspaces" ON public.workspaces;
 CREATE POLICY "Workspace members can view workspaces"
   ON public.workspaces FOR SELECT
   USING (public.is_workspace_member(id));
 
+DROP POLICY IF EXISTS "Authenticated users can create personal or owned workspaces" ON public.workspaces;
 CREATE POLICY "Authenticated users can create personal or owned workspaces"
   ON public.workspaces FOR INSERT
   WITH CHECK (auth.uid() = owner_id);
 
+DROP POLICY IF EXISTS "Workspace owners can update workspaces" ON public.workspaces;
 CREATE POLICY "Workspace owners can update workspaces"
   ON public.workspaces FOR UPDATE
   USING (auth.uid() = owner_id)
   WITH CHECK (auth.uid() = owner_id);
 
+DROP POLICY IF EXISTS "Workspace owners can delete non-personal workspaces" ON public.workspaces;
 CREATE POLICY "Workspace owners can delete non-personal workspaces"
   ON public.workspaces FOR DELETE
   USING (auth.uid() = owner_id);
@@ -95,10 +105,12 @@ CREATE POLICY "Workspace owners can delete non-personal workspaces"
 -- ============================================================================
 -- 5. Workspace Members Policies
 -- ============================================================================
+DROP POLICY IF EXISTS "Members can view membership in their workspaces" ON public.workspace_members;
 CREATE POLICY "Members can view membership in their workspaces"
   ON public.workspace_members FOR SELECT
   USING (public.is_workspace_member(workspace_id));
 
+DROP POLICY IF EXISTS "Workspace owners can manage members" ON public.workspace_members;
 CREATE POLICY "Workspace owners can manage members"
   ON public.workspace_members FOR ALL
   USING (
@@ -117,10 +129,12 @@ CREATE POLICY "Workspace owners can manage members"
 -- ============================================================================
 -- 6. Projects Policies
 -- ============================================================================
+DROP POLICY IF EXISTS "Workspace members can view projects" ON public.projects;
 CREATE POLICY "Workspace members can view projects"
   ON public.projects FOR SELECT
   USING (public.is_workspace_member(workspace_id));
 
+DROP POLICY IF EXISTS "Workspace writers can create projects" ON public.projects;
 CREATE POLICY "Workspace writers can create projects"
   ON public.projects FOR INSERT
   WITH CHECK (
@@ -128,11 +142,13 @@ CREATE POLICY "Workspace writers can create projects"
     AND auth.uid() = owner_id
   );
 
+DROP POLICY IF EXISTS "Workspace writers can update projects" ON public.projects;
 CREATE POLICY "Workspace writers can update projects"
   ON public.projects FOR UPDATE
   USING (public.has_workspace_write_access(workspace_id))
   WITH CHECK (public.has_workspace_write_access(workspace_id));
 
+DROP POLICY IF EXISTS "Workspace writers can delete projects" ON public.projects;
 CREATE POLICY "Workspace writers can delete projects"
   ON public.projects FOR DELETE
   USING (public.has_workspace_write_access(workspace_id));
@@ -140,10 +156,12 @@ CREATE POLICY "Workspace writers can delete projects"
 -- ============================================================================
 -- 7. Tasks Policies
 -- ============================================================================
+DROP POLICY IF EXISTS "Workspace members can view tasks" ON public.tasks;
 CREATE POLICY "Workspace members can view tasks"
   ON public.tasks FOR SELECT
   USING (public.is_workspace_member(workspace_id));
 
+DROP POLICY IF EXISTS "Workspace writers can create tasks" ON public.tasks;
 CREATE POLICY "Workspace writers can create tasks"
   ON public.tasks FOR INSERT
   WITH CHECK (
@@ -151,11 +169,13 @@ CREATE POLICY "Workspace writers can create tasks"
     AND auth.uid() = creator_id
   );
 
+DROP POLICY IF EXISTS "Workspace writers can update tasks" ON public.tasks;
 CREATE POLICY "Workspace writers can update tasks"
   ON public.tasks FOR UPDATE
   USING (public.has_workspace_write_access(workspace_id))
   WITH CHECK (public.has_workspace_write_access(workspace_id));
 
+DROP POLICY IF EXISTS "Workspace writers can delete tasks" ON public.tasks;
 CREATE POLICY "Workspace writers can delete tasks"
   ON public.tasks FOR DELETE
   USING (public.has_workspace_write_access(workspace_id));
@@ -163,19 +183,23 @@ CREATE POLICY "Workspace writers can delete tasks"
 -- ============================================================================
 -- 8. Subtasks Policies
 -- ============================================================================
+DROP POLICY IF EXISTS "Workspace members can view subtasks" ON public.subtasks;
 CREATE POLICY "Workspace members can view subtasks"
   ON public.subtasks FOR SELECT
   USING (public.is_workspace_member(workspace_id));
 
+DROP POLICY IF EXISTS "Workspace writers can create subtasks" ON public.subtasks;
 CREATE POLICY "Workspace writers can create subtasks"
   ON public.subtasks FOR INSERT
   WITH CHECK (public.has_workspace_write_access(workspace_id));
 
+DROP POLICY IF EXISTS "Workspace writers can update subtasks" ON public.subtasks;
 CREATE POLICY "Workspace writers can update subtasks"
   ON public.subtasks FOR UPDATE
   USING (public.has_workspace_write_access(workspace_id))
   WITH CHECK (public.has_workspace_write_access(workspace_id));
 
+DROP POLICY IF EXISTS "Workspace writers can delete subtasks" ON public.subtasks;
 CREATE POLICY "Workspace writers can delete subtasks"
   ON public.subtasks FOR DELETE
   USING (public.has_workspace_write_access(workspace_id));

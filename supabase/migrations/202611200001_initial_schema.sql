@@ -1,6 +1,7 @@
 -- ProjectHub Phase 1: Initial Database Schema
 -- Designed for personal productivity first, with workspace membership support
 -- ready for future team collaboration and AI/GitHub extensions.
+-- Safe for re-runs / partial-apply recovery (uses IF NOT EXISTS and DROP TRIGGER IF EXISTS).
 
 -- Enable pgcrypto for gen_random_uuid()
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
@@ -37,6 +38,7 @@ CREATE TABLE IF NOT EXISTS public.profiles (
 CREATE INDEX IF NOT EXISTS idx_profiles_email ON public.profiles(email);
 CREATE INDEX IF NOT EXISTS idx_profiles_github_username ON public.profiles(github_username);
 
+DROP TRIGGER IF EXISTS trg_profiles_updated_at ON public.profiles;
 CREATE TRIGGER trg_profiles_updated_at
   BEFORE UPDATE ON public.profiles
   FOR EACH ROW
@@ -59,6 +61,7 @@ CREATE TABLE IF NOT EXISTS public.workspaces (
 CREATE INDEX IF NOT EXISTS idx_workspaces_owner_id ON public.workspaces(owner_id);
 CREATE INDEX IF NOT EXISTS idx_workspaces_slug ON public.workspaces(slug);
 
+DROP TRIGGER IF EXISTS trg_workspaces_updated_at ON public.workspaces;
 CREATE TRIGGER trg_workspaces_updated_at
   BEFORE UPDATE ON public.workspaces
   FOR EACH ROW
@@ -102,6 +105,7 @@ CREATE INDEX IF NOT EXISTS idx_projects_owner_id ON public.projects(owner_id);
 CREATE INDEX IF NOT EXISTS idx_projects_status ON public.projects(status);
 CREATE INDEX IF NOT EXISTS idx_projects_target_date ON public.projects(target_date);
 
+DROP TRIGGER IF EXISTS trg_projects_updated_at ON public.projects;
 CREATE TRIGGER trg_projects_updated_at
   BEFORE UPDATE ON public.projects
   FOR EACH ROW
@@ -134,6 +138,7 @@ CREATE INDEX IF NOT EXISTS idx_tasks_assignee_id ON public.tasks(assignee_id);
 CREATE INDEX IF NOT EXISTS idx_tasks_status ON public.tasks(status);
 CREATE INDEX IF NOT EXISTS idx_tasks_due_date ON public.tasks(due_date);
 
+DROP TRIGGER IF EXISTS trg_tasks_updated_at ON public.tasks;
 CREATE TRIGGER trg_tasks_updated_at
   BEFORE UPDATE ON public.tasks
   FOR EACH ROW
@@ -156,6 +161,7 @@ CREATE TABLE IF NOT EXISTS public.subtasks (
 CREATE INDEX IF NOT EXISTS idx_subtasks_task_id ON public.subtasks(task_id);
 CREATE INDEX IF NOT EXISTS idx_subtasks_workspace_id ON public.subtasks(workspace_id);
 
+DROP TRIGGER IF EXISTS trg_subtasks_updated_at ON public.subtasks;
 CREATE TRIGGER trg_subtasks_updated_at
   BEFORE UPDATE ON public.subtasks
   FOR EACH ROW
