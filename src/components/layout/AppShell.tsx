@@ -2,9 +2,12 @@ import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ErrorBoundary } from '../ui/ErrorBoundary';
+import { PageLoadingSkeleton } from '../ui/MotionPrimitives';
+import { useWorkspace } from '../../features/workspace/WorkspaceContext';
 import { Header } from './Header';
 import { OfflineBanner } from './OfflineBanner';
 import { Sidebar } from './Sidebar';
+import { WorkspaceStatusBanner } from './WorkspaceStatusBanner';
 
 const SearchCommandModal = lazy(() =>
   import('./SearchCommandModal').then((m) => ({ default: m.SearchCommandModal }))
@@ -24,6 +27,7 @@ export const AppShell: React.FC = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchMounted, setSearchMounted] = useState(false);
   const location = useLocation();
+  const { isLoading: isWorkspaceLoading } = useWorkspace();
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -94,7 +98,12 @@ export const AppShell: React.FC = () => {
               transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
             >
               <ErrorBoundary variant="page" resetKey={location.pathname}>
-                <Outlet />
+                <WorkspaceStatusBanner />
+                {isWorkspaceLoading && location.pathname !== '/settings' ? (
+                  <PageLoadingSkeleton />
+                ) : (
+                  <Outlet />
+                )}
               </ErrorBoundary>
             </motion.div>
           </AnimatePresence>

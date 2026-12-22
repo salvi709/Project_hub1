@@ -37,8 +37,9 @@ export async function getSupabaseClient(): Promise<SupabaseClient<Database> | nu
 export async function requireSupabaseClient(): Promise<SupabaseClient<Database>> {
   const client = await getSupabaseClient();
   if (!client) {
+    const details = env.validationIssues.length > 0 ? ` ${env.validationIssues.join(' ')}` : '';
     throw new Error(
-      'Supabase client is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your environment.'
+      `Supabase client is not configured. Check VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.${details}`
     );
   }
   return client;

@@ -36,8 +36,14 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
 
-  const { isSupabaseConfigured, isDemoModeEnabled, authError, clearAuthError, enterPreviewMode } =
-    useAuth();
+  const {
+    isSupabaseConfigured,
+    isDemoModeEnabled,
+    authError,
+    clearAuthError,
+    enterPreviewMode,
+    applySession,
+  } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -72,6 +78,9 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
         if (result.error) {
           setErrorMessage(result.error);
         } else {
+          if (result.session) {
+            applySession(result.session);
+          }
           navigate(redirectTo, { replace: true });
         }
       } else {
@@ -81,6 +90,9 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
         } else if (result.requiresEmailConfirmation) {
           setInfoMessage('Check your inbox for a confirmation link to activate your account.');
         } else {
+          if (result.session) {
+            applySession(result.session);
+          }
           navigate(redirectTo, { replace: true });
         }
       }

@@ -3,10 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import {
   Bell,
   CheckCircle2,
+  CloudUpload,
   Database,
   Download,
   Github,
   LogOut,
+  RefreshCw,
   RotateCcw,
   ShieldAlert,
   Smartphone,
@@ -16,6 +18,7 @@ import {
 import { env } from '../lib/env';
 import { toISODate } from '../lib/date';
 import { type NotificationPrefs, useNotificationPrefs } from '../lib/notificationPrefs';
+import type { LocalMigrationResult } from '../services/localMigrationService';
 import { profileService } from '../services/profileService';
 import { useAuth } from '../features/auth/AuthContext';
 import { useWorkspace } from '../features/workspace/WorkspaceContext';
@@ -40,8 +43,19 @@ export const SettingsPage: React.FC = () => {
     refreshProfile,
     signOut,
   } = useAuth();
-  const { projects, tasks, notes, hasSampleData, clearWorkspaceData, restoreSampleData } =
-    useWorkspace();
+  const {
+    dataSource,
+    isFetching,
+    refetchWorkspace,
+    localMigrationInspection,
+    runLocalMigration,
+    projects,
+    tasks,
+    notes,
+    hasSampleData,
+    clearWorkspaceData,
+    restoreSampleData,
+  } = useWorkspace();
   const isOnline = useOnlineStatus();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -50,8 +64,42 @@ export const SettingsPage: React.FC = () => {
   const [roleTitle, setRoleTitle] = useState(profile?.role_title ?? 'Builder');
   const [saving, setSaving] = useState(false);
 
+  const [includeSampleInImport, setIncludeSampleInImport] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const [lastImportResult, setLastImportResult] = useState<LocalMigrationResult | null>(null);
+
   const { prefs, updatePref } = useNotificationPrefs();
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
+
+  const handleRunMigration = async () => {
+    setImporting(true);
+    try {
+      const result = await runLocalMigration({ includeSampleData: includeSampleInImport });
+      setLastImportResult(result);
+      if (result.ok) {
+        const importedTotal =
+          result.importedCounts.projects +
+          result.importedCounts.tasks +
+          result.importedCounts.subtasks +
+          result.importedCounts.notes +
+          result.importedCounts.noteLinks +
+          result.importedCounts.activity;
+        toast({
+          title: 'Local data import verified',
+          description: `Imported ${importedTotal} new record(s) into Supabase. Local backup preserved.`,
+          variant: 'success',
+        });
+      } else {
+        toast({
+          title: result.status === 'partial' ? 'Partial import completed' : 'Import failed',
+          description: result.error ?? 'Review the warnings below and retry safely.',
+          variant: result.status === 'partial' ? 'warning' : 'error',
+        });
+      }
+    } finally {
+      setImporting(false);
+    }
+  };
 
   const handleExportWorkspace = () => {
     const payload = {
@@ -385,14 +433,29 @@ export const SettingsPage: React.FC = () => {
           <div className="border-t border-[var(--ph-border)] pt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm font-medium text-[var(--ph-text-primary)]">
-                Sample Starter Workspace
+                {dataSource === 'supabase' ? 'Workspace Data (Supabase Cloud)' : 'Sample Starter Workspace'}
               </p>
               <p className="text-xs text-[var(--ph-text-secondary)] tabular-nums">
                 {projects.length} projects · {tasks.length} tasks · {notes.length} notes{' '}
-                {hasSampleData ? '(includes sample data)' : '(custom workspace)'}
+                {dataSource === 'supabase'
+                  ? '(synced to your personal Supabase workspace)'
+                  : hasSampleData
+                  ? '(includes sample data)'
+                  : '(custom workspace)'}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
+              {dataSource === 'supabase' && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => void refetchWorkspace()}
+                  disabled={isFetching}
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? 'animate-spin' : ''}`} />
+                  Sync now
+                </Button>
+              )}
               <Button
                 variant="outline"
                 size="sm"
@@ -407,11 +470,13 @@ export const SettingsPage: React.FC = () => {
                 size="sm"
                 onClick={() => {
                   restoreSampleData();
-                  toast({ title: 'Sample data restored', variant: 'success' });
+                  if (dataSource !== 'supabase') {
+                    toast({ title: 'Sample data restored', variant: 'success' });
+                  }
                 }}
               >
                 <RotateCcw className="h-3.5 w-3.5" />
-                Restore sample data
+                {dataSource === 'supabase' ? 'Add sample data' : 'Restore sample data'}
               </Button>
               <Button
                 variant="ghost"
@@ -424,6 +489,165 @@ export const SettingsPage: React.FC = () => {
               </Button>
             </div>
           </div>
+
+          {dataSource === 'supabase' && localMigrationInspection && (
+            <div className="border-t border-[var(--ph-border)] pt-4 space-y-3">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="flex items-center gap-1.5 text-sm font-medium text-[var(--ph-text-primary)]">
+                    <CloudUpload className="h-4 w-4 text-[var(--ph-accent)]" />
+                    One-Time Local Browser Import
+                  </p>
+                  <p className="mt-0.5 text-xs text-[var(--ph-text-secondary)]">
+                    Safely copy records from <code className="font-mono text-[11px]">projecthub-workspace-v2</code> into
+                    Supabase. A backup is saved first and local data is never deleted automatically.
+                  </p>
+                </div>
+                <Badge
+                  variant={
+                    localMigrationInspection.ledger?.status === 'completed'
+                      ? 'mint'
+                      : localMigrationInspection.ledger?.status === 'partial'
+                      ? 'peach'
+                      : 'neutral'
+                  }
+                >
+                  {localMigrationInspection.ledger?.status === 'completed'
+                    ? 'Imported & verified'
+                    : localMigrationInspection.ledger?.status === 'partial'
+                    ? 'Partial — retry safe'
+                    : localMigrationInspection.hasLocalData
+                    ? 'Ready to review'
+                    : 'No local data'}
+                </Badge>
+              </div>
+
+              {localMigrationInspection.hasCorruptData ? (
+                <div className="rounded-xl border border-[#F0B4B4] bg-[var(--ph-error-soft)] p-3 text-xs text-[#B53D3D]">
+                  {localMigrationInspection.loadError ?? 'Local workspace snapshot could not be parsed.'}
+                </div>
+              ) : localMigrationInspection.hasLocalData ? (
+                <div className="rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-secondary)] p-3.5 space-y-3 text-xs">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <div className="rounded-lg bg-white p-2.5 border border-[var(--ph-border)]">
+                      <p className="font-semibold text-[var(--ph-text-primary)]">Custom user records</p>
+                      <p className="mt-0.5 text-[var(--ph-text-secondary)] tabular-nums">
+                        {localMigrationInspection.customCounts.projects} projects ·{' '}
+                        {localMigrationInspection.customCounts.tasks} tasks ·{' '}
+                        {localMigrationInspection.customCounts.subtasks} subtasks ·{' '}
+                        {localMigrationInspection.customCounts.notes} notes ·{' '}
+                        {localMigrationInspection.customCounts.noteLinks} links ·{' '}
+                        {localMigrationInspection.customCounts.activity} activity
+                      </p>
+                    </div>
+                    <div className="rounded-lg bg-white p-2.5 border border-[var(--ph-border)]">
+                      <p className="font-semibold text-[var(--ph-text-primary)]">Sample / demo records</p>
+                      <p className="mt-0.5 text-[var(--ph-text-secondary)] tabular-nums">
+                        {localMigrationInspection.sampleCounts.projects} projects ·{' '}
+                        {localMigrationInspection.sampleCounts.tasks} tasks ·{' '}
+                        {localMigrationInspection.sampleCounts.subtasks} subtasks ·{' '}
+                        {localMigrationInspection.sampleCounts.notes} notes ·{' '}
+                        {localMigrationInspection.sampleCounts.noteLinks} links ·{' '}
+                        {localMigrationInspection.sampleCounts.activity} activity
+                      </p>
+                    </div>
+                  </div>
+
+                  {(localMigrationInspection.legacyOnHoldTaskCount > 0 ||
+                    localMigrationInspection.skippedAttachmentNamesCount > 0 ||
+                    localMigrationInspection.invalidRecordCount > 0 ||
+                    localMigrationInspection.invalidLinkCount > 0) && (
+                    <ul className="list-disc space-y-1 pl-4 text-[var(--ph-text-secondary)]">
+                      {localMigrationInspection.legacyOnHoldTaskCount > 0 && (
+                        <li>
+                          {localMigrationInspection.legacyOnHoldTaskCount} legacy{' '}
+                          <code className="font-mono text-[11px]">on_hold</code> task(s) will map to{' '}
+                          <code className="font-mono text-[11px]">backlog</code> with a note preserved in
+                          the task description.
+                        </li>
+                      )}
+                      {localMigrationInspection.skippedAttachmentNamesCount > 0 && (
+                        <li>
+                          {localMigrationInspection.skippedAttachmentNamesCount} filename-only note
+                          attachment reference(s) stay preserved in your local backup until file storage
+                          is added.
+                        </li>
+                      )}
+                      {(localMigrationInspection.invalidRecordCount > 0 ||
+                        localMigrationInspection.invalidLinkCount > 0) && (
+                        <li>
+                          {localMigrationInspection.invalidRecordCount} invalid record(s) and{' '}
+                          {localMigrationInspection.invalidLinkCount} invalid URL(s) will be skipped safely.
+                        </li>
+                      )}
+                    </ul>
+                  )}
+
+                  <label className="flex items-center gap-2 text-xs text-[var(--ph-text-primary)] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={includeSampleInImport}
+                      onChange={(e) => setIncludeSampleInImport(e.target.checked)}
+                      className="h-3.5 w-3.5 rounded border-[var(--ph-border-hover)] accent-[var(--ph-accent)]"
+                    />
+                    Also include sample/demo starter records (off by default)
+                  </label>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <span className="text-[11px] text-[var(--ph-text-muted)]">
+                      {localMigrationInspection.hasBackup
+                        ? 'Immutable backup saved in browser storage.'
+                        : 'A backup will be created automatically before importing.'}
+                    </span>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="primary"
+                      disabled={
+                        importing ||
+                        (localMigrationInspection.totalCustomRecords === 0 && !includeSampleInImport)
+                      }
+                      onClick={() => void handleRunMigration()}
+                    >
+                      <CloudUpload className="h-3.5 w-3.5" />
+                      {importing
+                        ? 'Importing...'
+                        : localMigrationInspection.ledger?.status === 'partial'
+                        ? 'Retry import'
+                        : 'Import to Supabase'}
+                    </Button>
+                  </div>
+
+                  {lastImportResult && (
+                    <div
+                      className={`rounded-lg border p-2.5 text-[11px] ${
+                        lastImportResult.ok
+                          ? 'border-[#B8E6CF] bg-[var(--ph-success-soft)] text-[var(--ph-mint-ink)]'
+                          : 'border-[#F0B4B4] bg-[var(--ph-error-soft)] text-[#B53D3D]'
+                      }`}
+                    >
+                      <p className="font-semibold">
+                        {lastImportResult.ok
+                          ? `Verified ${lastImportResult.verifiedCount} record(s) in Supabase.`
+                          : lastImportResult.error ?? 'Import did not finish completely.'}
+                      </p>
+                      {lastImportResult.warnings.length > 0 && (
+                        <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[var(--ph-text-secondary)]">
+                          {lastImportResult.warnings.slice(0, 5).map((warning, idx) => (
+                            <li key={idx}>{warning}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <p className="text-xs text-[var(--ph-text-muted)]">
+                  No legacy workspace snapshot found in this browser.
+                </p>
+              )}
+            </div>
+          )}
         </CardContent>
       </Card>
 
@@ -431,8 +655,9 @@ export const SettingsPage: React.FC = () => {
         <DialogContent className="max-w-md">
           <DialogTitle>Clear workspace data?</DialogTitle>
           <DialogDescription>
-            This removes all local projects, tasks, notes, and activity items so you can start
-            from clean empty states. Export a JSON backup first if you want to keep a copy.
+            {dataSource === 'supabase'
+              ? 'This removes all projects, tasks, subtasks, notes, and note links in your active Supabase workspace. Append-only activity logs and local browser backups are preserved. Export a JSON backup first if you want a copy.'
+              : 'This removes all local projects, tasks, notes, and activity items so you can start from clean empty states. Export a JSON backup first if you want to keep a copy.'}
           </DialogDescription>
           <div className="mt-5 flex items-center justify-end gap-2">
             <Button variant="ghost" size="sm" onClick={() => setConfirmClearOpen(false)}>
@@ -445,7 +670,9 @@ export const SettingsPage: React.FC = () => {
               onClick={() => {
                 clearWorkspaceData();
                 setConfirmClearOpen(false);
-                toast({ title: 'Workspace cleared', description: 'Showing clean empty states.' });
+                if (dataSource !== 'supabase') {
+                  toast({ title: 'Workspace cleared', description: 'Showing clean empty states.' });
+                }
               }}
             >
               <Trash2 className="h-3.5 w-3.5" />

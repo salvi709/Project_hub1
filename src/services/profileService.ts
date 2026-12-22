@@ -43,6 +43,13 @@ export const profileService = {
       .single();
 
     if (error) {
+      if (error.code === 'PGRST116') {
+        return {
+          profile: null,
+          error:
+            'No profile record exists for this account yet. Sign up again or create the profile row via the auth bootstrap trigger.',
+        };
+      }
       return { profile: null, error: error.message };
     }
     return { profile: data, error: null };

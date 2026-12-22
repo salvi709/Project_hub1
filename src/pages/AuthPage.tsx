@@ -1,6 +1,7 @@
 import React from 'react';
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import { getSafeInternalRedirect } from '../lib/url';
 import { BrandLogo } from '../components/ui/BrandLogo';
 import { AuthForm } from '../features/auth/AuthForm';
 import { useAuth } from '../features/auth/AuthContext';
@@ -9,11 +10,25 @@ interface AuthPageProps {
   initialMode?: 'signin' | 'signup';
 }
 
+interface AuthRedirectState {
+  from?: {
+    pathname?: string;
+    search?: string;
+    hash?: string;
+  };
+}
+
 export const AuthPage: React.FC<AuthPageProps> = ({ initialMode = 'signin' }) => {
   const { session, isSupabaseConfigured } = useAuth();
+  const location = useLocation();
 
   if (isSupabaseConfigured && session) {
-    return <Navigate to="/overview" replace />;
+    const state = location.state as AuthRedirectState | null;
+    const from = state?.from;
+    const rawTarget = from?.pathname
+      ? `${from.pathname}${from.search ?? ''}${from.hash ?? ''}`
+      : null;
+    return <Navigate to={getSafeInternalRedirect(rawTarget, '/overview')} replace />;
   }
 
   return (

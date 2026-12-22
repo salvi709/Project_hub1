@@ -4,6 +4,7 @@ import { AlertCircle } from 'lucide-react';
 import { env } from '../lib/env';
 import { getSafeInternalRedirect } from '../lib/url';
 import { authService } from '../services/authService';
+import { useAuth } from '../features/auth/AuthContext';
 import { Button } from '../components/ui/Button';
 
 function readCallbackParams(search: string, hash: string): {
@@ -33,6 +34,7 @@ function readCallbackParams(search: string, hash: string): {
 export const AuthCallbackPage: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { applySession } = useAuth();
   const [error, setError] = useState<string | null>(() => {
     const { error: oauthError, errorDescription } = readCallbackParams(
       location.search,
@@ -75,6 +77,7 @@ export const AuthCallbackPage: React.FC = () => {
           const fallback = await authService.getSession();
           if (!active) return;
           if (fallback.session) {
+            applySession(fallback.session);
             navigate(next, { replace: true });
             return;
           }
@@ -82,6 +85,7 @@ export const AuthCallbackPage: React.FC = () => {
           return;
         }
         if (session) {
+          applySession(session);
           navigate(next, { replace: true });
           return;
         }
@@ -94,6 +98,7 @@ export const AuthCallbackPage: React.FC = () => {
         return;
       }
       if (session) {
+        applySession(session);
         navigate(next, { replace: true });
         return;
       }
@@ -112,6 +117,7 @@ export const AuthCallbackPage: React.FC = () => {
           resolved = true;
           if (timerId !== null) window.clearTimeout(timerId);
           unsubscribe();
+          applySession(nextSession);
           navigate(next, { replace: true });
         },
         (subErr) => {
@@ -131,7 +137,7 @@ export const AuthCallbackPage: React.FC = () => {
       if (timerId !== null) window.clearTimeout(timerId);
       authUnsubscribe?.();
     };
-  }, [location.hash, location.search, navigate]);
+  }, [applySession, location.hash, location.search, navigate]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[var(--ph-bg-primary)] px-4">

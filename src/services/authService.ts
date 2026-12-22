@@ -9,8 +9,10 @@ export interface AuthResult {
   requiresEmailConfirmation?: boolean;
 }
 
-const NOT_CONFIGURED_MESSAGE =
-  'Supabase is not configured. Supply VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to use live authentication.';
+function getNotConfiguredMessage(): string {
+  const details = env.validationIssues.length > 0 ? ` ${env.validationIssues.join(' ')}` : '';
+  return `Supabase is not configured. Supply valid VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to use live authentication.${details}`;
+}
 
 function formatAuthError(err: unknown, fallback: string): string {
   if (err instanceof Error && err.message) {
@@ -47,7 +49,7 @@ export const authService = {
     try {
       const client = await getSupabaseClient();
       if (!client) {
-        return { error: NOT_CONFIGURED_MESSAGE };
+        return { error: getNotConfiguredMessage() };
       }
       const { data, error } = await client.auth.exchangeCodeForSession(code);
       if (error) {
@@ -63,7 +65,7 @@ export const authService = {
     try {
       const client = await getSupabaseClient();
       if (!client) {
-        return { error: NOT_CONFIGURED_MESSAGE };
+        return { error: getNotConfiguredMessage() };
       }
       const { data, error } = await client.auth.signInWithPassword({
         email: email.trim(),
@@ -82,7 +84,7 @@ export const authService = {
     try {
       const client = await getSupabaseClient();
       if (!client) {
-        return { error: NOT_CONFIGURED_MESSAGE };
+        return { error: getNotConfiguredMessage() };
       }
       const { data, error } = await client.auth.signUp({
         email: email.trim(),
@@ -110,7 +112,7 @@ export const authService = {
     try {
       const client = await getSupabaseClient();
       if (!client) {
-        return { error: NOT_CONFIGURED_MESSAGE };
+        return { error: getNotConfiguredMessage() };
       }
       const callbackUrl = new URL('/auth/callback', window.location.origin);
       if (redirectPath && redirectPath.startsWith('/') && !redirectPath.startsWith('//')) {

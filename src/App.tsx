@@ -1,6 +1,8 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { MotionConfig } from 'motion/react';
+import { queryClient } from './lib/queryClient';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { PageLoadingSkeleton } from './components/ui/MotionPrimitives';
 import { ToastProvider } from './components/ui/ToastProvider';
@@ -64,8 +66,9 @@ export default function App() {
       <MotionConfig reducedMotion="user">
         <TooltipProvider delayDuration={200}>
           <ToastProvider>
-            <AuthProvider>
-              <WorkspaceProvider>
+            <QueryClientProvider client={queryClient}>
+              <AuthProvider>
+                <WorkspaceProvider>
                 <BrowserRouter>
                   <Routes>
                     {/* Public SaaS Landing & Auth Routes */}
@@ -195,8 +198,9 @@ export default function App() {
                   </Route>
                 </Routes>
               </BrowserRouter>
-              </WorkspaceProvider>
-            </AuthProvider>
+                </WorkspaceProvider>
+              </AuthProvider>
+            </QueryClientProvider>
           </ToastProvider>
         </TooltipProvider>
       </MotionConfig>

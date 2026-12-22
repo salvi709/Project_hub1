@@ -23,7 +23,7 @@ import { Textarea } from '../components/ui/Textarea';
 import { useToast } from '../components/ui/ToastProvider';
 
 export const NotesPage: React.FC = () => {
-  const { projects, notes, getProjectById, createNote, updateNote, deleteNote } =
+  const { dataSource, projects, notes, getProjectById, createNote, updateNote, deleteNote } =
     useWorkspace();
   const { toast } = useToast();
 
@@ -531,6 +531,11 @@ export const NotesPage: React.FC = () => {
                     Attach ref
                   </Button>
                 </div>
+                {dataSource === 'supabase' && (
+                  <p className="text-[11px] text-[var(--ph-text-muted)]">
+                    Cloud file uploads are planned for a later phase; notes and resource links save directly to Supabase.
+                  </p>
+                )}
               </div>
 
               <div className="flex items-center justify-between pt-2">

@@ -4,6 +4,7 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
@@ -33,6 +34,7 @@ interface AuthContextValue {
   displayEmail: string;
   signOut: () => Promise<{ error: string | null }>;
   enterPreviewMode: () => boolean;
+  applySession: (nextSession: Session) => void;
   refreshProfile: () => Promise<void>;
 }
 
@@ -53,9 +55,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const isDemoModeEnabled = env.isDemoModeEnabled;
   const isPreviewMode = !isSupabaseConfigured && isDemoModeEnabled && !previewSignedOut;
 
+  const activeUserIdRef = useRef<string | null>(null);
+
   const loadProfile = useCallback(async (userId: string) => {
     try {
       const { profile: fetched, error } = await profileService.getProfile(userId);
+      if (activeUserIdRef.current !== userId) {
+        return;
+      }
       if (error) {
         if (import.meta.env.DEV) {
           console.error('[AuthContext] Failed to load profile:', error);
@@ -86,11 +93,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
         setSession(activeSession);
         setUser(activeSession?.user ?? null);
+        activeUserIdRef.current = activeSession?.user?.id ?? null;
         if (activeSession?.user) {
           loadProfile(activeSession.user.id).finally(() => {
             if (mounted) setIsLoading(false);
           });
         } else {
+          setProfile(null);
           setIsLoading(false);
         }
       })
@@ -103,10 +112,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const { unsubscribe } = authService.onAuthStateChange(
       (_event, nextSession) => {
         if (!mounted) return;
+        const nextUserId = nextSession?.user?.id ?? null;
+        const userChanged = activeUserIdRef.current !== nextUserId;
+        activeUserIdRef.current = nextUserId;
         setSession(nextSession);
         setUser(nextSession?.user ?? null);
         if (nextSession?.user) {
           setAuthError(null);
+          if (userChanged) {
+            setProfile(null);
+          }
           void loadProfile(nextSession.user.id);
         } else {
           setProfile(null);
@@ -132,6 +147,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setAuthError(error);
         return { error };
       }
+      activeUserIdRef.current = null;
       setSession(null);
       setUser(null);
       setProfile(null);
@@ -151,6 +167,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setPreviewSignedOut(false);
     return true;
   }, [isSupabaseConfigured, isDemoModeEnabled]);
+
+  const applySession = useCallback(
+    (nextSession: Session) => {
+      const nextUserId = nextSession.user.id;
+      const userChanged = activeUserIdRef.current !== nextUserId;
+      activeUserIdRef.current = nextUserId;
+      setSession(nextSession);
+      setUser(nextSession.user);
+      setAuthError(null);
+      setIsLoading(false);
+      if (userChanged) {
+        setProfile(null);
+      }
+      void loadProfile(nextUserId);
+    },
+    [loadProfile]
+  );
 
   const clearAuthError = useCallback(() => {
     setAuthError(null);
@@ -191,6 +224,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       displayEmail,
       signOut,
       enterPreviewMode,
+      applySession,
       refreshProfile,
     }),
     [
@@ -208,6 +242,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       displayEmail,
       signOut,
       enterPreviewMode,
+      applySession,
       refreshProfile,
     ]
   );
