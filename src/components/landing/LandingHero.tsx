@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight,
@@ -7,12 +7,16 @@ import {
   Check,
   CheckCircle2,
   Clock,
+  Eye,
   FolderKanban,
   GitBranch,
+  Hash,
   Kanban,
   Layers,
   LayoutDashboard,
+  Users,
 } from 'lucide-react';
+import { useAuth } from '../../features/auth/AuthContext';
 import { Button } from '../ui/Button';
 import { PH_EASE } from '../ui/MotionPrimitives';
 
@@ -20,14 +24,43 @@ interface LandingHeroProps {
   getStartedPath: string;
 }
 
-type HeroOsView = 'overview' | 'kanban' | 'schedule';
+type HeroOsView = 'overview' | 'kanban' | 'schedule' | 'collab';
 
 const OS_VIEWS: { id: HeroOsView; label: string; icon: React.ComponentType<{ className?: string }> }[] =
   [
     { id: 'overview', label: 'Overview', icon: LayoutDashboard },
     { id: 'kanban', label: 'Kanban', icon: Kanban },
+    { id: 'collab', label: 'Collab', icon: Users },
     { id: 'schedule', label: 'Schedule', icon: Calendar },
   ];
+
+const HERO_COLLAB_MEMBERS = [
+  { initials: 'RS', name: 'Riya Sharma', role: 'Backend', bg: '#E2F0FF', ink: '#2A67A8' },
+  { initials: 'AM', name: 'Arjun Mehta', role: 'Reviewer', bg: '#EEE8FF', ink: '#6545C4' },
+  { initials: 'AP', name: 'Ananya Patel', role: 'Design Lead', bg: '#FFE8DC', ink: '#B35A30' },
+  { initials: 'KV', name: 'Kabir Verma', role: 'Frontend', bg: '#DDF5E9', ink: '#277554' },
+];
+
+const HERO_COLLAB_MESSAGES = [
+  {
+    sender: 'Riya',
+    channel: 'development',
+    time: '10:14 AM',
+    text: 'Rate limiter middleware tests are green — ready for review before the release tag.',
+    bg: '#E2F0FF',
+    ink: '#2A67A8',
+    initials: 'RS',
+  },
+  {
+    sender: 'Ananya',
+    channel: 'design',
+    time: '10:28 AM',
+    text: 'Uploaded updated spacing tokens to Design References for the Collab Workspace view.',
+    bg: '#FFE8DC',
+    ink: '#B35A30',
+    initials: 'AP',
+  },
+];
 
 const PREVIEW_PROJECTS = [
   {
@@ -111,10 +144,17 @@ const SCHEDULE_ITEMS = [
 ];
 
 export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
+  const navigate = useNavigate();
+  const { enterGuestMode } = useAuth();
   const [osView, setOsView] = useState<HeroOsView>('overview');
   const [activeNavLabel, setActiveNavLabel] = useState<string>('Overview');
   const [previewTasks, setPreviewTasks] = useState(INITIAL_TODAY_TASKS);
   const [boardTasks, setBoardTasks] = useState(INITIAL_BOARD_TASKS);
+
+  const handleTryGuestPreview = () => {
+    enterGuestMode();
+    navigate('/overview');
+  };
 
   const togglePreviewTask = (id: string) => {
     setPreviewTasks((prev) => prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
@@ -203,8 +243,8 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--ph-text-secondary)] sm:text-[17px]">
-            Plan deliverables, move work across Kanban stages, link GitHub repositories, and stay
-            ahead of every deadline from a single organized workspace.
+            Plan personal milestones, coordinate inside dedicated Collab Workspaces, move work
+            across Kanban stages, and link GitHub repositories from one organized interface.
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -225,6 +265,16 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
               </a>
             </Button>
           </div>
+
+          <button
+            type="button"
+            onClick={handleTryGuestPreview}
+            className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ph-text-secondary)] transition-colors hover:text-[var(--ph-accent-hover)] cursor-pointer"
+          >
+            <Eye className="h-3.5 w-3.5 text-[var(--ph-accent)]" />
+            <span>Try Guest Preview with sample data</span>
+            <ArrowRight className="h-3 w-3 opacity-75" />
+          </button>
         </motion.div>
 
         {/* Interactive ProjectHub OS Deck */}
@@ -268,6 +318,8 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                             ? 'Overview'
                             : view.id === 'kanban'
                             ? 'Tasks Board'
+                            : view.id === 'collab'
+                            ? 'Collab Space'
                             : 'Calendar'
                         );
                       }}
@@ -298,7 +350,9 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                   ? 'Click a task to check it off'
                   : osView === 'kanban'
                     ? 'Click a card to advance stage'
-                    : 'Weekly deadline timeline'}
+                    : osView === 'collab'
+                      ? 'Team roles, channels & files'
+                      : 'Weekly deadline timeline'}
               </span>
             </div>
 
@@ -319,10 +373,10 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                     {[
                       { label: 'Overview', view: 'overview' as HeroOsView },
                       { label: 'My Projects', view: 'overview' as HeroOsView },
+                      { label: 'Collab Space', view: 'collab' as HeroOsView },
                       { label: 'Tasks Board', view: 'kanban' as HeroOsView },
                       { label: 'Calendar', view: 'schedule' as HeroOsView },
                       { label: 'GitHub', view: 'overview' as HeroOsView },
-                      { label: 'Notes', view: 'schedule' as HeroOsView },
                     ].map((item) => {
                       const isActive = activeNavLabel === item.label;
                       return (
@@ -617,6 +671,92 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                           </div>
                         );
                       })}
+                    </motion.div>
+                  )}
+
+                  {osView === 'collab' && (
+                    <motion.div
+                      key="hero-collab"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.16, ease: PH_EASE }}
+                      className="grid grid-cols-1 gap-4 lg:grid-cols-12"
+                    >
+                      <div className="rounded-xl border border-[var(--ph-border)] bg-white p-4 lg:col-span-5">
+                        <div className="flex items-center justify-between border-b border-[var(--ph-border)] pb-2.5">
+                          <span className="font-display text-xs font-bold text-[var(--ph-text-primary)]">
+                            Edge API Gateway · Team
+                          </span>
+                          <span className="font-mono text-[10px] font-medium text-[var(--ph-sky-ink)] tabular-nums">
+                            {HERO_COLLAB_MEMBERS.length} members
+                          </span>
+                        </div>
+                        <div className="mt-3 space-y-2.5">
+                          {HERO_COLLAB_MEMBERS.map((member) => (
+                            <div
+                              key={member.name}
+                              className="flex items-center justify-between gap-2.5 text-xs"
+                            >
+                              <div className="flex min-w-0 items-center gap-2.5">
+                                <span
+                                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-display text-[10px] font-bold"
+                                  style={{ backgroundColor: member.bg, color: member.ink }}
+                                >
+                                  {member.initials}
+                                </span>
+                                <span className="truncate font-medium text-[var(--ph-text-primary)]">
+                                  {member.name}
+                                </span>
+                              </div>
+                              <span className="shrink-0 text-[11px] text-[var(--ph-text-secondary)]">
+                                {member.role}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="rounded-xl border border-[var(--ph-border)] bg-white p-4 lg:col-span-7">
+                        <div className="flex items-center justify-between border-b border-[var(--ph-border)] pb-2.5">
+                          <span className="font-display text-xs font-bold text-[var(--ph-text-primary)]">
+                            Team Discussions
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-[11px] text-[var(--ph-text-muted)]">
+                            <Hash className="h-3 w-3" />
+                            6 channels
+                          </span>
+                        </div>
+                        <div className="mt-3 space-y-3">
+                          {HERO_COLLAB_MESSAGES.map((msg) => (
+                            <div
+                              key={msg.time}
+                              className="flex items-start gap-2.5 rounded-lg bg-[#FAF8FF] p-3"
+                            >
+                              <span
+                                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-display text-[10px] font-bold"
+                                style={{ backgroundColor: msg.bg, color: msg.ink }}
+                              >
+                                {msg.initials}
+                              </span>
+                              <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px]">
+                                  <span className="font-semibold text-[var(--ph-text-primary)]">
+                                    {msg.sender}
+                                  </span>
+                                  <span className="font-mono text-[10px] text-[var(--ph-lavender-ink)]">
+                                    #{msg.channel}
+                                  </span>
+                                  <span className="text-[var(--ph-text-muted)]">· {msg.time}</span>
+                                </div>
+                                <p className="mt-1 text-xs leading-relaxed text-[var(--ph-text-secondary)]">
+                                  {msg.text}
+                                </p>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     </motion.div>
                   )}
 

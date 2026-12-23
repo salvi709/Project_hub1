@@ -1,11 +1,11 @@
 import React from 'react';
 import {
-  BarChart3,
   Calendar,
   FileText,
   FolderKanban,
   GitBranch,
   Kanban,
+  Users,
 } from 'lucide-react';
 import { SectionReveal } from '../ui/MotionPrimitives';
 
@@ -23,27 +23,27 @@ const MARQUEE_CAPABILITIES = [
   },
   {
     number: '02',
-    title: 'Kanban Stages & Subtask Execution',
+    title: 'Dedicated Collab Workspaces',
     description:
-      'Drag tasks across To Do, In Progress, Completed, and On Hold columns or switch cleanly into a sortable list with inline subtask checklists.',
-    detail: 'Drag-and-drop board · List view & subtask rollups',
-    icon: Kanban,
-    bg: '#DDF5E9',
-    ink: '#277554',
-    accent: '#46A77C',
+      'Give every team project its own isolated hub with member roles, permission indicators, discussion channels, file folders, and team activity logs.',
+    detail: '7 predefined roles · Channels, files & activity feed',
+    icon: Users,
+    bg: '#E2F0FF',
+    ink: '#2A67A8',
+    accent: '#4D8CE8',
   },
 ];
 
 const CORE_CAPABILITIES = [
   {
     number: '03',
-    title: 'GitHub Repository Linking',
+    title: 'Kanban & GitHub Linking',
     description:
-      'Connect repositories to active projects so branch context and commit previews sit right next to your roadmap.',
-    icon: GitBranch,
-    bg: '#FFE8DC',
-    ink: '#B35A30',
-    accent: '#E58A5E',
+      'Drag tasks across board stages and connect GitHub repositories so branch context sits next to your roadmap.',
+    icon: Kanban,
+    bg: '#DDF5E9',
+    ink: '#277554',
+    accent: '#46A77C',
   },
   {
     number: '04',
@@ -67,10 +67,10 @@ const CORE_CAPABILITIES = [
   },
   {
     number: '06',
-    title: 'Live Completion Analytics',
+    title: 'Completion & GitHub Analytics',
     description:
-      'Track completion rings, weekly task cadence, and stage distribution derived from real workspace records.',
-    icon: BarChart3,
+      'Track completion rings, weekly task cadence, and linked repository progress from real workspace data.',
+    icon: GitBranch,
     bg: '#EEE8FF',
     ink: '#6545C4',
     accent: '#9272E8',

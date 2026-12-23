@@ -50,10 +50,18 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({
               </li>
               <li>
                 <Link
-                  to="/projects"
+                  to="/projects?tab=personal"
                   className="text-[var(--ph-text-secondary)] transition-colors hover:text-[var(--ph-text-primary)]"
                 >
-                  My Projects
+                  Personal Projects
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/projects?tab=collab"
+                  className="text-[var(--ph-text-secondary)] transition-colors hover:text-[var(--ph-text-primary)]"
+                >
+                  Collab Workspaces
                 </Link>
               </li>
               <li>

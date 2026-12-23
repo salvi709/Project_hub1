@@ -11,7 +11,13 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   const days = useMemo(() => {
-    const buckets: { label: string; iso: string; completed: number; active: number }[] = [];
+    const buckets: {
+      label: string;
+      fullLabel: string;
+      iso: string;
+      completed: number;
+      active: number;
+    }[] = [];
     for (let offset = -3; offset <= 3; offset++) {
       const iso = offsetISODate(offset);
       const [y, m, d] = iso.split('-').map(Number);
@@ -20,11 +26,16 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
         offset === 0
           ? 'Today'
           : date.toLocaleDateString('en-US', { weekday: 'short' });
+      const fullLabel = date.toLocaleDateString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+      });
 
       const matching = tasks.filter((t) => t.dueDate === iso);
       const completed = matching.filter((t) => isTaskDone(t.status)).length;
       const active = matching.filter((t) => !isTaskDone(t.status)).length;
-      buckets.push({ label, iso, completed, active });
+      buckets.push({ label, fullLabel, iso, completed, active });
     }
     return buckets;
   }, [tasks]);
@@ -70,30 +81,47 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
             description="Create tasks with due dates to visualize your weekly completion rhythm."
           />
         ) : (
-          <div className="grid grid-cols-7 gap-3 pt-2">
+          <div className="relative grid grid-cols-7 gap-2.5 pt-3 sm:gap-3">
+            {/* Subtle horizontal reference guides */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-3 h-36 flex flex-col justify-between py-2"
+            >
+              <span className="border-t border-dashed border-[var(--ph-border)]/80" />
+              <span className="border-t border-dashed border-[var(--ph-border)]/65" />
+              <span className="border-t border-dashed border-[var(--ph-border)]/80" />
+            </div>
+
             {days.map((day, index) => {
               const completedHeight = Math.round((day.completed / maxCount) * 116);
               const activeHeight = Math.round((day.active / maxCount) * 116);
               const isHovered = hoveredIndex === index;
+              const isToday = day.label === 'Today';
 
               return (
                 <div
                   key={day.iso}
                   tabIndex={0}
-                  aria-label={`${day.label}: ${day.completed} completed, ${day.active} scheduled`}
+                  aria-label={`${day.fullLabel}: ${day.completed} completed, ${day.active} scheduled`}
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
                   onFocus={() => setHoveredIndex(index)}
                   onBlur={() => setHoveredIndex(null)}
-                  className="relative flex flex-col items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)]"
+                  className="relative z-10 flex flex-col items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)]"
                 >
                   {isHovered && (
-                    <div className="pointer-events-none absolute -top-9 z-10 whitespace-nowrap rounded-lg border border-[var(--ph-border)] bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-md)]">
-                      {day.completed} done · {day.active} open
+                    <div className="pointer-events-none absolute -top-10 z-20 whitespace-nowrap rounded-lg border border-[var(--ph-border)] bg-white px-2.5 py-1 font-mono text-[10px] font-medium text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-md)]">
+                      {day.fullLabel} · {day.completed} done · {day.active} open
                     </div>
                   )}
 
-                  <div className="flex h-36 w-full items-end justify-center gap-1.5 rounded-xl bg-[#FAF8FF] px-1.5 pb-2 transition-colors hover:bg-[var(--ph-bg-secondary)]">
+                  <div
+                    className={`flex h-36 w-full items-end justify-center gap-1.5 rounded-xl px-1.5 pb-2 transition-colors ${
+                      isToday
+                        ? 'bg-[var(--ph-lavender-soft)]/70 ring-1 ring-[#DCD0FA]'
+                        : 'bg-[#FAF8FF]/80 hover:bg-[var(--ph-bg-secondary)]'
+                    }`}
+                  >
                     <div
                       className="w-3.5 rounded-full bg-[var(--ph-accent)] transition-all duration-300 ease-out"
                       style={{
@@ -112,8 +140,8 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
 
                   <span
                     className={`text-[11px] font-medium ${
-                      day.label === 'Today'
-                        ? 'font-semibold text-[var(--ph-accent-hover)]'
+                      isToday
+                        ? 'font-bold text-[var(--ph-accent-hover)]'
                         : 'text-[var(--ph-text-secondary)]'
                     }`}
                   >

@@ -81,9 +81,21 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
     },
   ];
 
+  const ringRadius = 15;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+  const ringOffset = ringCircumference * (1 - completionPct / 100);
+
   return (
-    <section className="overflow-hidden rounded-2xl border border-[var(--ph-border)] bg-[linear-gradient(125deg,#EEE8FF_0%,#FFFFFF_52%,#FFE8DC_100%)] p-5 shadow-[var(--ph-shadow-sm)] sm:p-6">
-      <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+    <section className="relative overflow-hidden rounded-2xl border border-[var(--ph-border)] bg-[linear-gradient(125deg,#EEE8FF_0%,#FFFFFF_52%,#FFE8DC_100%)] p-5 shadow-[var(--ph-shadow-sm)] sm:p-6">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(146,114,232,0.16)_0%,transparent_70%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(77,140,232,0.1)_0%,transparent_70%)]"
+      />
+      <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="text-xs font-medium text-[var(--ph-text-secondary)]">
             {formatTodayBanner()}
@@ -121,21 +133,45 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
       </div>
 
       {/* Compact Balanced Overview Strip */}
-      <div className="mt-6 grid grid-cols-2 gap-3 rounded-xl border border-[var(--ph-border)] bg-white/90 p-3 backdrop-blur-sm sm:grid-cols-4 sm:divide-x sm:divide-[var(--ph-border)] sm:gap-0 sm:p-0">
+      <div className="relative mt-6 grid grid-cols-2 gap-3 rounded-xl border border-[var(--ph-border)] bg-white/92 p-3 backdrop-blur-sm sm:grid-cols-4 sm:divide-x sm:divide-[var(--ph-border)] sm:gap-0 sm:p-0">
         {overviewItems.map((item) => {
           const Icon = item.icon;
+          const isCompletedCard = item.label === 'Completed Tasks';
           return (
             <Link
               key={item.label}
               to={item.to}
               className="group flex items-center gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-[var(--ph-bg-hover)]/75 sm:rounded-none sm:first:rounded-l-xl sm:last:rounded-r-xl sm:px-4 sm:py-3.5"
             >
-              <div
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-transform duration-150 group-hover:scale-105"
-                style={{ backgroundColor: item.bg, color: item.ink }}
-              >
-                <Icon className="h-4 w-4" />
-              </div>
+              {isCompletedCard ? (
+                <div className="relative flex h-9 w-9 shrink-0 items-center justify-center transition-transform duration-150 group-hover:scale-105">
+                  <svg className="h-9 w-9 -rotate-90" viewBox="0 0 38 38" aria-hidden="true">
+                    <circle cx="19" cy="19" r={ringRadius} fill="none" stroke="#DDF5E9" strokeWidth="3.5" />
+                    <circle
+                      cx="19"
+                      cy="19"
+                      r={ringRadius}
+                      fill="none"
+                      stroke="#277554"
+                      strokeWidth="3.5"
+                      strokeLinecap="round"
+                      strokeDasharray={ringCircumference}
+                      strokeDashoffset={ringOffset}
+                      className="transition-all duration-300"
+                    />
+                  </svg>
+                  <span className="absolute font-mono text-[9px] font-bold text-[#277554] tabular-nums">
+                    {completionPct}%
+                  </span>
+                </div>
+              ) : (
+                <div
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-transform duration-150 group-hover:scale-105"
+                  style={{ backgroundColor: item.bg, color: item.ink }}
+                >
+                  <Icon className="h-4 w-4" />
+                </div>
+              )}
               <div className="min-w-0">
                 <p className="text-[11px] font-medium text-[var(--ph-text-secondary)] truncate">
                   {item.label}

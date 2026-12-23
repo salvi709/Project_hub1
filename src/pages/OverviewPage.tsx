@@ -46,6 +46,11 @@ export const OverviewPage: React.FC = () => {
       return Math.round(sum / list.length);
     };
 
+    const collabCollaborators = collab.reduce(
+      (sum, p) => sum + getMeta(p).collaborators.length,
+      0
+    );
+
     return {
       personal: {
         total: personal.length,
@@ -58,6 +63,7 @@ export const OverviewPage: React.FC = () => {
         active: collab.filter((p) => p.status === 'active').length,
         avgProgress: avgProgress(collab),
         repos: collab.filter((p) => Boolean(p.githubRepo)).length,
+        collaborators: collabCollaborators,
       },
     };
   }, [projects, getMeta, getProjectProgress]);
@@ -74,11 +80,15 @@ export const OverviewPage: React.FC = () => {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Link
           to="/projects?tab=personal"
-          className="group rounded-2xl border border-[var(--ph-border)] bg-white p-5 shadow-[var(--ph-shadow-sm)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ph-border-hover)] hover:shadow-[var(--ph-shadow-md)]"
+          className="group relative overflow-hidden rounded-2xl border border-[var(--ph-border)] bg-white p-5 shadow-[var(--ph-shadow-sm)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ph-border-hover)] hover:shadow-[var(--ph-shadow-md)]"
         >
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-1 bg-[var(--ph-accent)] opacity-80 transition-opacity group-hover:opacity-100"
+          />
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)] transition-transform duration-150 group-hover:scale-105">
                 <User className="h-5 w-5" />
               </div>
               <div>
@@ -93,7 +103,7 @@ export const OverviewPage: React.FC = () => {
             <ArrowRight className="h-4 w-4 shrink-0 text-[var(--ph-text-muted)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--ph-accent-hover)]" />
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--ph-text-secondary)] tabular-nums">
+          <div className="mt-4 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-xs text-[var(--ph-text-secondary)] tabular-nums">
             <span>
               <strong className="font-display text-base font-bold text-[var(--ph-text-primary)]">
                 {splitStats.personal.total}
@@ -124,26 +134,30 @@ export const OverviewPage: React.FC = () => {
 
         <Link
           to="/projects?tab=collab"
-          className="group rounded-2xl border border-[var(--ph-border)] bg-white p-5 shadow-[var(--ph-shadow-sm)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ph-border-hover)] hover:shadow-[var(--ph-shadow-md)]"
+          className="group relative overflow-hidden rounded-2xl border border-[var(--ph-border)] bg-white p-5 shadow-[var(--ph-shadow-sm)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ph-border-hover)] hover:shadow-[var(--ph-shadow-md)]"
         >
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-1 bg-[#4D8CE8] opacity-80 transition-opacity group-hover:opacity-100"
+          />
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--ph-sky-soft)] text-[var(--ph-sky-ink)]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--ph-sky-soft)] text-[var(--ph-sky-ink)] transition-transform duration-150 group-hover:scale-105">
                 <Users className="h-5 w-5" />
               </div>
               <div>
                 <h3 className="font-display text-base font-bold text-[var(--ph-text-primary)] group-hover:text-[var(--ph-sky-ink)] transition-colors">
-                  Collab Projects
+                  Collab Workspaces
                 </h3>
                 <p className="text-xs text-[var(--ph-text-secondary)]">
-                  Team work &amp; shared repositories
+                  Team roles, discussions &amp; shared files
                 </p>
               </div>
             </div>
             <ArrowRight className="h-4 w-4 shrink-0 text-[var(--ph-text-muted)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--ph-sky-ink)]" />
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--ph-text-secondary)] tabular-nums">
+          <div className="mt-4 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-xs text-[var(--ph-text-secondary)] tabular-nums">
             <span>
               <strong className="font-display text-base font-bold text-[var(--ph-text-primary)]">
                 {splitStats.collab.total}
@@ -153,7 +167,7 @@ export const OverviewPage: React.FC = () => {
             <span aria-hidden="true" className="text-[var(--ph-border-hover)]">·</span>
             <span>{splitStats.collab.active} active</span>
             <span aria-hidden="true" className="text-[var(--ph-border-hover)]">·</span>
-            <span>{splitStats.collab.repos} linked repos</span>
+            <span>{splitStats.collab.collaborators} collaborators</span>
           </div>
 
           <div className="mt-3 space-y-1">
