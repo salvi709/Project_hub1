@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Layers, LogOut, Settings, User, X } from 'lucide-react';
 import { NAVIGATION_ITEMS, type NavSection } from '../../types/navigation';
 import { useAuth } from '../../features/auth/AuthContext';
+import { useProjectMeta } from '../../features/projects/projectMetaStore';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
 import { prefetchRoute } from '../../lib/routePrefetch';
 import { isTaskDone } from '../../lib/statusMeta';
@@ -17,6 +18,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../ui/DropdownMenu';
+import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/Tooltip';
 import { NavIcon } from './NavIcon';
 
 interface SidebarProps {
@@ -27,9 +29,9 @@ interface SidebarProps {
 }
 
 const SECTION_TITLES: Record<NavSection, string> = {
-  main: 'Main',
   workspace: 'Workspace',
-  preferences: 'Preferences',
+  resources: 'Resources',
+  account: 'Account',
 };
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -39,7 +41,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onCloseMobile,
 }) => {
   const { displayName, displayEmail, isPreviewMode, isGuestMode, signOut } = useAuth();
-  const { projects, tasks } = useWorkspace();
+  const { projects, tasks, getProjectById } = useWorkspace();
+  const { getMeta } = useProjectMeta();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -72,7 +75,31 @@ export const Sidebar: React.FC<SidebarProps> = ({
     [displayName]
   );
 
-  const sections: NavSection[] = ['main', 'workspace', 'preferences'];
+  const sections: NavSection[] = ['workspace', 'resources', 'account'];
+
+  const projectMatch = location.pathname.match(/^\/projects\/([^/]+)$/);
+  const activeDetailProject = projectMatch ? getProjectById(projectMatch[1]) : undefined;
+  const activeDetailType = activeDetailProject ? getMeta(activeDetailProject).projectType : null;
+  const activeTabParam = useMemo(() => {
+    const params = new URLSearchParams(location.search);
+    return params.get('tab') === 'collab' ? 'collab' : 'personal';
+  }, [location.search]);
+
+  const isNavItemActive = (itemId: string, itemPath: string): boolean => {
+    if (itemId === 'personal-projects') {
+      return (
+        (location.pathname === '/projects' && activeTabParam === 'personal') ||
+        (Boolean(projectMatch) && activeDetailType !== 'collab')
+      );
+    }
+    if (itemId === 'collab-projects') {
+      return (
+        (location.pathname === '/projects' && activeTabParam === 'collab') ||
+        (Boolean(projectMatch) && activeDetailType === 'collab')
+      );
+    }
+    return location.pathname === itemPath;
+  };
 
   const renderSidebarBody = (isMobile = false) => {
     const isCollapsed = collapsed && !isMobile;
@@ -126,11 +153,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate font-display text-xs font-semibold text-[var(--ph-text-primary)]">
-                  {isGuestMode ? 'Guest Workspace' : 'Personal Workspace'}
+                  {isGuestMode ? 'Guest Preview' : 'ProjectFlow'}
                 </p>
                 <p className="truncate text-[11px] text-[var(--ph-text-secondary)] tabular-nums">
                   {activeProjectsCount} active · {openTasksCount} open tasks
-                  {isGuestMode ? ' · Preview' : isPreviewMode ? '' : ' · Synced'}
+                  {isGuestMode ? ' · Sample' : isPreviewMode ? '' : ' · Synced'}
                 </p>
               </div>
             </div>
@@ -147,15 +174,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
             return (
               <div key={section}>
                 {!isCollapsed && (
-                  <p className="mb-2 px-2.5 text-[11px] font-semibold text-[var(--ph-text-muted)]">
+                  <p className="mb-2 px-2.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--ph-text-muted)]">
                     {SECTION_TITLES[section]}
                   </p>
                 )}
                 <div className="space-y-1">
                   {items.map((item) => {
-                    const isProjectsRoute =
-                      item.path === '/projects' && location.pathname.startsWith('/projects/');
-                    return (
+                    const active = isNavItemActive(item.id, item.path);
+                    const navLink = (
                       <NavLink
                         key={item.id}
                         to={item.path}
@@ -163,51 +189,51 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         onClick={onCloseMobile}
                         onMouseEnter={() => prefetchRoute(item.path)}
                         onFocus={() => prefetchRoute(item.path)}
-                        title={isCollapsed ? item.label : undefined}
-                        className={({ isActive }) => {
-                          const active = isActive || isProjectsRoute;
-                          return cn(
-                            'group relative flex items-center gap-3 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors duration-150',
-                            isCollapsed && 'justify-center px-2',
-                            active
-                              ? 'text-[var(--ph-lavender-ink)] font-semibold'
-                              : 'text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)]'
-                          );
-                        }}
+                        className={cn(
+                          'group relative flex items-center gap-3 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors duration-150',
+                          isCollapsed && 'justify-center px-2',
+                          active
+                            ? 'text-[var(--ph-lavender-ink)] font-semibold'
+                            : 'text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)]'
+                        )}
                       >
-                        {({ isActive }) => {
-                          const active = isActive || isProjectsRoute;
-                          return (
-                            <>
-                              {active && (
-                                <motion.span
-                                  layoutId={
-                                    isMobile ? 'sidebar-active-mobile' : 'sidebar-active-desktop'
-                                  }
-                                  transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                                  className="absolute inset-0 rounded-lg bg-[var(--ph-lavender-soft)]"
-                                />
-                              )}
-                              <span
-                                className={cn(
-                                  'relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors',
-                                  active
-                                    ? 'bg-white text-[var(--ph-accent-hover)] shadow-[var(--ph-shadow-sm)]'
-                                    : 'text-[var(--ph-text-secondary)] group-hover:text-[var(--ph-text-primary)]'
-                                )}
-                              >
-                                <NavIcon name={item.iconName} className="h-4 w-4" />
-                              </span>
-                              {!isCollapsed && (
-                                <span className="relative z-10 truncate whitespace-nowrap">
-                                  {item.label}
-                                </span>
-                              )}
-                            </>
-                          );
-                        }}
+                        {active && (
+                          <motion.span
+                            layoutId={
+                              isMobile ? 'sidebar-active-mobile' : 'sidebar-active-desktop'
+                            }
+                            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                            className="absolute inset-0 rounded-lg bg-[var(--ph-lavender-soft)]"
+                          />
+                        )}
+                        <span
+                          className={cn(
+                            'relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors',
+                            active
+                              ? 'bg-white text-[var(--ph-accent-hover)] shadow-[var(--ph-shadow-sm)]'
+                              : 'text-[var(--ph-text-secondary)] group-hover:text-[var(--ph-text-primary)]'
+                          )}
+                        >
+                          <NavIcon name={item.iconName} className="h-4 w-4" />
+                        </span>
+                        {!isCollapsed && (
+                          <span className="relative z-10 truncate whitespace-nowrap">
+                            {item.label}
+                          </span>
+                        )}
                       </NavLink>
                     );
+
+                    if (isCollapsed) {
+                      return (
+                        <Tooltip key={item.id} delayDuration={120}>
+                          <TooltipTrigger asChild>{navLink}</TooltipTrigger>
+                          <TooltipContent side="right">{item.label}</TooltipContent>
+                        </Tooltip>
+                      );
+                    }
+
+                    return navLink;
                   })}
                 </div>
               </div>
@@ -241,7 +267,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 )}
               >
                 <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--ph-lavender-soft)] text-xs font-bold text-[var(--ph-lavender-ink)]">
-                  {initials || 'PH'}
+                  {initials || 'PF'}
                 </div>
                 {!isCollapsed && (
                   <div className="min-w-0 flex-1">

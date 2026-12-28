@@ -147,8 +147,8 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({
 
         {/* Bottom Bar */}
         <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[var(--ph-border)] pt-6 text-xs text-[var(--ph-text-muted)] sm:flex-row sm:items-center">
-          <p>&copy; {currentYear} ProjectHub. All rights reserved.</p>
-          <p>Fresh Lavender workspace for personal project management.</p>
+          <p>&copy; {currentYear} ProjectFlow. All rights reserved.</p>
+          <p>Fresh Lavender workspace for personal &amp; collaborative projects.</p>
         </div>
       </div>
     </footer>

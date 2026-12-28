@@ -1,4 +1,4 @@
-export type NavSection = 'main' | 'workspace' | 'preferences';
+export type NavSection = 'workspace' | 'resources' | 'account';
 
 export interface NavItem {
   id: string;
@@ -7,6 +7,7 @@ export interface NavItem {
   iconName:
     | 'LayoutDashboard'
     | 'FolderKanban'
+    | 'Users'
     | 'CheckSquare'
     | 'Calendar'
     | 'GitBranch'
@@ -24,23 +25,31 @@ export const NAVIGATION_ITEMS: NavItem[] = [
     label: 'Overview',
     path: '/overview',
     iconName: 'LayoutDashboard',
-    section: 'main',
-    description: 'Daily focus, active projects, and upcoming deadlines',
+    section: 'workspace',
+    description: 'Daily focus, personal & collab summaries, and upcoming deadlines',
   },
   {
-    id: 'projects',
-    label: 'My Projects',
-    path: '/projects',
+    id: 'personal-projects',
+    label: 'Personal Projects',
+    path: '/projects?tab=personal',
     iconName: 'FolderKanban',
-    section: 'main',
-    description: 'Project portfolio, progress, and linked repositories',
+    section: 'workspace',
+    description: 'Solo projects, progress, milestones, and linked repositories',
+  },
+  {
+    id: 'collab-projects',
+    label: 'Collab Projects',
+    path: '/projects?tab=collab',
+    iconName: 'Users',
+    section: 'workspace',
+    description: 'Team workspaces with roles, discussions, files, and activity',
   },
   {
     id: 'tasks',
     label: 'Tasks',
     path: '/tasks',
     iconName: 'CheckSquare',
-    section: 'main',
+    section: 'workspace',
     description: 'Kanban board, task list, priorities, and subtasks',
   },
   {
@@ -48,39 +57,31 @@ export const NAVIGATION_ITEMS: NavItem[] = [
     label: 'Calendar',
     path: '/calendar',
     iconName: 'Calendar',
-    section: 'main',
-    description: 'Monthly, weekly, and daily schedule of deadlines',
-  },
-  {
-    id: 'github',
-    label: 'GitHub',
-    path: '/github',
-    iconName: 'GitBranch',
     section: 'workspace',
-    description: 'Account status, repositories, branches, and PR activity',
+    description: 'Monthly, weekly, and daily schedule of deadlines',
   },
   {
     id: 'notes',
     label: 'Notes & Resources',
     path: '/notes',
     iconName: 'FileText',
-    section: 'workspace',
-    description: 'Project notes, specifications, and reference links',
+    section: 'resources',
+    description: 'Pinned notes, specifications, categories, and reference links',
   },
   {
-    id: 'analytics',
-    label: 'Analytics',
-    path: '/analytics',
-    iconName: 'BarChart3',
-    section: 'workspace',
-    description: 'Completion breakdown, status distribution, and cadence',
+    id: 'github',
+    label: 'GitHub',
+    path: '/github',
+    iconName: 'GitBranch',
+    section: 'resources',
+    description: 'Account status, repositories, branches, and PR activity',
   },
   {
     id: 'profile',
     label: 'Profile',
     path: '/profile',
     iconName: 'User',
-    section: 'preferences',
+    section: 'account',
     description: 'User profile, project stats, activity, and integrations',
   },
   {
@@ -88,7 +89,18 @@ export const NAVIGATION_ITEMS: NavItem[] = [
     label: 'Settings',
     path: '/settings',
     iconName: 'Settings',
-    section: 'preferences',
+    section: 'account',
     description: 'Profile, account, integrations, notifications, and preferences',
+  },
+];
+
+export const SECONDARY_SEARCH_ITEMS: NavItem[] = [
+  {
+    id: 'analytics',
+    label: 'Analytics',
+    path: '/analytics',
+    iconName: 'BarChart3',
+    section: 'resources',
+    description: 'Completion breakdown, status distribution, and weekly cadence',
   },
 ];

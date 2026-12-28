@@ -64,7 +64,7 @@ const HERO_COLLAB_MESSAGES = [
 
 const PREVIEW_PROJECTS = [
   {
-    name: 'ProjectHub Core',
+    name: 'ProjectFlow Core',
     category: 'Product · High priority',
     progress: 78,
     tasksLabel: '7/9 tasks',
@@ -87,7 +87,7 @@ const INITIAL_TODAY_TASKS = [
   {
     id: 'hero-t1',
     title: 'Finalize milestone timeline',
-    project: 'ProjectHub Core',
+    project: 'ProjectFlow Core',
     priority: 'High',
     bg: '#E2F0FF',
     done: false,
@@ -116,12 +116,12 @@ const INITIAL_BOARD_TASKS: {
   project: string;
   stage: 'todo' | 'in_progress' | 'completed';
 }[] = [
-  { id: 'b1', title: 'Document Supabase RLS rules', project: 'ProjectHub Core', stage: 'todo' },
+  { id: 'b1', title: 'Document Supabase RLS rules', project: 'ProjectFlow Core', stage: 'todo' },
   { id: 'b2', title: 'Verify webhook retry backoff', project: 'Edge API Gateway', stage: 'todo' },
   {
     id: 'b3',
     title: 'Polish weekly productivity chart',
-    project: 'ProjectHub Core',
+    project: 'ProjectFlow Core',
     stage: 'in_progress',
   },
   { id: 'b4', title: 'Sync GitHub branch metadata', project: 'Edge API Gateway', stage: 'in_progress' },
@@ -137,7 +137,7 @@ const CAPSULE_DAYS = [
 ];
 
 const SCHEDULE_ITEMS = [
-  { date: 'Today', title: 'Finalize milestone timeline', project: 'ProjectHub Core', kind: 'Task', tint: '#EEE8FF', ink: '#6545C4' },
+  { date: 'Today', title: 'Finalize milestone timeline', project: 'ProjectFlow Core', kind: 'Task', tint: '#EEE8FF', ink: '#6545C4' },
   { date: 'Tomorrow', title: 'Edge API Gateway beta milestone', project: 'Release 1.4', kind: 'Milestone', tint: '#DDF5E9', ink: '#277554' },
   { date: 'Thu', title: 'Architecture notes & spec review', project: 'Design System', kind: 'Note', tint: '#FFE8DC', ink: '#B35A30' },
   { date: 'Fri', title: 'Repository branch cleanup', project: 'salvi709/project_hub', kind: 'GitHub', tint: '#E2F0FF', ink: '#2A67A8' },
@@ -232,7 +232,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
           className="mx-auto max-w-3xl text-center"
         >
           <p className="text-sm font-medium text-[var(--ph-accent-text)]">
-            Personal project operating system
+            Personal &amp; team project operating system
           </p>
 
           <h1
@@ -277,7 +277,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
           </button>
         </motion.div>
 
-        {/* Interactive ProjectHub OS Deck */}
+        {/* Interactive ProjectFlow OS Deck */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -289,7 +289,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--ph-border)] bg-[#FAF8FF] px-4 py-2.5">
               <div className="flex items-center gap-3">
                 <span className="font-mono text-[11px] font-medium text-[var(--ph-text-primary)]">
-                  ProjectHub OS
+                  ProjectFlow OS
                 </span>
                 <span className="hidden sm:inline text-[var(--ph-text-muted)]">/</span>
                 <span className="hidden sm:inline text-[11px] text-[var(--ph-text-muted)]">

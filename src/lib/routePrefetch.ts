@@ -15,7 +15,8 @@ const ROUTE_LOADERS: Record<string, () => Promise<unknown>> = {
 };
 
 export function prefetchRoute(path: string): void {
-  const normalized = path.startsWith('/projects/') ? '/projects' : path;
+  const basePath = path.split('?')[0];
+  const normalized = basePath.startsWith('/projects/') ? '/projects' : basePath;
   if (prefetched.has(normalized)) return;
 
   const loader = ROUTE_LOADERS[normalized];

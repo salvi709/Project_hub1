@@ -92,7 +92,7 @@ export const LandingFeatures: React.FC = () => {
             Purpose-built tools without feature bloat.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--ph-text-secondary)] sm:text-base">
-            Every module in ProjectHub shares the same data model—so completing a task updates your
+            Every module in ProjectFlow shares the same data model—so completing a task updates your
             project progress, calendar schedule, and analytics immediately.
           </p>
         </SectionReveal>

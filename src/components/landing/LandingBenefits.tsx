@@ -60,7 +60,7 @@ export const LandingBenefits: React.FC = () => {
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--ph-text-secondary)] sm:text-base">
             Most builders split work across disconnected checklists, calendars, code tabs, and
-            notebooks. ProjectHub layers them into one structured system.
+            notebooks. ProjectFlow layers them into one structured system.
           </p>
         </SectionReveal>
 
@@ -72,7 +72,7 @@ export const LandingBenefits: React.FC = () => {
                 {!archImgError ? (
                   <img
                     src={systemArchitectureImg}
-                    alt="Isometric layered architectural diagram representing connected ProjectHub workspace modules"
+                    alt="Isometric layered architectural diagram representing connected ProjectFlow workspace modules"
                     width={960}
                     height={717}
                     loading="lazy"

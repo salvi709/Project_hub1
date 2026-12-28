@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { Suspense, lazy, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -29,7 +29,9 @@ import { MOCK_IMPORTABLE_REPOS } from '../features/github/mockGitHubData';
 import { useProjectMeta } from '../features/projects/projectMetaStore';
 import { useAuth } from '../features/auth/AuthContext';
 import { useWorkspace } from '../features/workspace/WorkspaceContext';
-import { CollabWorkspace } from '../components/collab/CollabWorkspace';
+const CollabWorkspace = lazy(() =>
+  import('../components/collab/CollabWorkspace').then((m) => ({ default: m.CollabWorkspace }))
+);
 import { ProjectFormDialog } from '../components/projects/ProjectFormDialog';
 import { TaskFormDialog } from '../components/tasks/TaskFormDialog';
 import { Badge } from '../components/ui/Badge';
@@ -118,7 +120,23 @@ export const ProjectDetailPage: React.FC = () => {
   }
 
   if (projectMeta?.projectType === 'collab') {
-    return <CollabWorkspace key={project.id} project={project} meta={projectMeta} />;
+    return (
+      <Suspense
+        fallback={
+          <div className="space-y-5 animate-pulse" aria-busy="true" aria-label="Loading Collab Workspace">
+            <div className="h-44 rounded-2xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)]" />
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              <div className="h-28 rounded-2xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)]" />
+              <div className="h-28 rounded-2xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)]" />
+              <div className="h-28 rounded-2xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)]" />
+            </div>
+            <div className="h-64 rounded-2xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)]" />
+          </div>
+        }
+      >
+        <CollabWorkspace key={project.id} project={project} meta={projectMeta} />
+      </Suspense>
+    );
   }
 
   const progress = getProjectProgress(project.id);

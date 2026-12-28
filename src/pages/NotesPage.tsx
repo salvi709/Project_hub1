@@ -1,9 +1,10 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ExternalLink,
   FileText,
   Link2,
   Paperclip,
+  Pin,
   Plus,
   Search,
   Trash2,
@@ -11,7 +12,16 @@ import {
 } from 'lucide-react';
 import { formatShortDate } from '../lib/date';
 import { getProjectVisual } from '../lib/projectVisuals';
+import {
+  safeReadJson,
+  safeReadSessionJson,
+  safeWriteJson,
+  safeWriteSessionJson,
+} from '../lib/storage';
 import { isSafeExternalUrl, normalizeExternalUrl } from '../lib/url';
+import type { WorkspaceNote } from '../types/domain';
+import { useAuth } from '../features/auth/AuthContext';
+import { GUEST_PINNED_NOTES_KEY } from '../features/auth/guestMode';
 import { useProjectMeta } from '../features/projects/projectMetaStore';
 import { useWorkspace } from '../features/workspace/WorkspaceContext';
 import { Badge } from '../components/ui/Badge';
@@ -23,21 +33,76 @@ import { Select } from '../components/ui/Select';
 import { Textarea } from '../components/ui/Textarea';
 import { useToast } from '../components/ui/ToastProvider';
 
+const PINNED_NOTES_STORAGE_KEY = 'projectflow-pinned-notes-v1';
+
+type NoteCategoryTab = 'all' | 'pinned' | 'personal' | 'collab' | 'general';
+
+const CATEGORY_TABS: { id: NoteCategoryTab; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'pinned', label: 'Pinned' },
+  { id: 'personal', label: 'Personal' },
+  { id: 'collab', label: 'Collab' },
+  { id: 'general', label: 'General' },
+];
+
+function readPinnedIds(isGuest: boolean): string[] {
+  const result = isGuest
+    ? safeReadSessionJson<string[]>(GUEST_PINNED_NOTES_KEY)
+    : safeReadJson<string[]>(PINNED_NOTES_STORAGE_KEY);
+  return Array.isArray(result.value) ? result.value : [];
+}
+
+function writePinnedIds(ids: string[], isGuest: boolean): void {
+  if (isGuest) {
+    safeWriteSessionJson(GUEST_PINNED_NOTES_KEY, ids);
+  } else {
+    safeWriteJson(PINNED_NOTES_STORAGE_KEY, ids);
+  }
+}
+
+function areLinksEqual(
+  a: { label: string; url: string }[],
+  b: { label: string; url: string }[]
+): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i += 1) {
+    if (a[i].label !== b[i].label || a[i].url !== b[i].url) return false;
+  }
+  return true;
+}
+
+function areStringsEqual(a: string[], b: string[]): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i += 1) {
+    if (a[i] !== b[i]) return false;
+  }
+  return true;
+}
+
 export const NotesPage: React.FC = () => {
+  const { isGuestMode } = useAuth();
   const { dataSource, projects, notes, getProjectById, createNote, updateNote, deleteNote } =
     useWorkspace();
   const { getMeta } = useProjectMeta();
   const { toast } = useToast();
 
   const [search, setSearch] = useState('');
+  const deferredSearch = useDeferredValue(search);
+  const [categoryTab, setCategoryTab] = useState<NoteCategoryTab>('all');
   const [projectFilter, setProjectFilter] = useState('all');
-  const [selectedNoteId, setSelectedNoteId] = useState<string | null>(notes[0]?.id ?? null);
+  const [pinnedIds, setPinnedIds] = useState<string[]>(() => readPinnedIds(isGuestMode));
 
-  const [title, setTitle] = useState('');
-  const [content, setContent] = useState('');
-  const [projectId, setProjectId] = useState('');
-  const [resourceLinks, setResourceLinks] = useState<{ label: string; url: string }[]>([]);
-  const [attachmentNames, setAttachmentNames] = useState<string[]>([]);
+  const initialNote = notes[0] ?? null;
+  const [selectedNoteId, setSelectedNoteId] = useState<string | null>(initialNote?.id ?? null);
+  const [title, setTitle] = useState(initialNote?.title ?? '');
+  const [content, setContent] = useState(initialNote?.content ?? '');
+  const [projectId, setProjectId] = useState(initialNote?.projectId ?? '');
+  const [resourceLinks, setResourceLinks] = useState<{ label: string; url: string }[]>(
+    initialNote?.resourceLinks ?? []
+  );
+  const [attachmentNames, setAttachmentNames] = useState<string[]>(
+    initialNote?.attachmentNames ?? []
+  );
 
   const [newLinkLabel, setNewLinkLabel] = useState('');
   const [newLinkUrl, setNewLinkUrl] = useState('');
@@ -45,50 +110,90 @@ export const NotesPage: React.FC = () => {
   const [newAttachment, setNewAttachment] = useState('');
   const formRef = useRef<HTMLFormElement | null>(null);
 
+  const pinnedSet = useMemo(() => new Set(pinnedIds), [pinnedIds]);
+
+  const togglePin = useCallback(
+    (noteId: string) => {
+      setPinnedIds((prev) => {
+        const exists = prev.includes(noteId);
+        const next = exists ? prev.filter((id) => id !== noteId) : [noteId, ...prev];
+        writePinnedIds(next, isGuestMode);
+        return next;
+      });
+    },
+    [isGuestMode]
+  );
+
   const filteredNotes = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return notes.filter((n) => {
+    const q = deferredSearch.trim().toLowerCase();
+    const matches = notes.filter((n) => {
+      if (categoryTab === 'pinned' && !pinnedSet.has(n.id)) return false;
+      if (categoryTab === 'general' && n.projectId !== null) return false;
+      if (categoryTab === 'personal' || categoryTab === 'collab') {
+        const proj = getProjectById(n.projectId);
+        if (!proj || getMeta(proj).projectType !== categoryTab) return false;
+      }
+
       if (projectFilter === 'general' && n.projectId !== null) return false;
       if (projectFilter !== 'all' && projectFilter !== 'general' && n.projectId !== projectFilter) {
         return false;
       }
+
       if (
         q &&
         !n.title.toLowerCase().includes(q) &&
-        !n.content.toLowerCase().includes(q)
+        !n.content.toLowerCase().includes(q) &&
+        !n.resourceLinks.some((l) => l.label.toLowerCase().includes(q))
       ) {
         return false;
       }
       return true;
     });
-  }, [notes, search, projectFilter]);
 
-  const activeNote = useMemo(
-    () => notes.find((n) => n.id === selectedNoteId) ?? null,
-    [notes, selectedNoteId]
-  );
+    // Surface pinned notes first, preserving recent order within each group
+    return matches.sort((a, b) => {
+      const aPin = pinnedSet.has(a.id) ? 1 : 0;
+      const bPin = pinnedSet.has(b.id) ? 1 : 0;
+      if (aPin !== bPin) return bPin - aPin;
+      return b.updatedAt.localeCompare(a.updatedAt);
+    });
+  }, [notes, deferredSearch, categoryTab, pinnedSet, projectFilter, getProjectById, getMeta]);
 
-  useEffect(() => {
-    if (!activeNote && filteredNotes.length > 0 && selectedNoteId !== 'new') {
-      setSelectedNoteId(filteredNotes[0].id);
-    }
-  }, [activeNote, filteredNotes, selectedNoteId]);
-
-  useEffect(() => {
-    if (activeNote) {
-      setTitle(activeNote.title);
-      setContent(activeNote.content);
-      setProjectId(activeNote.projectId ?? '');
-      setResourceLinks(activeNote.resourceLinks);
-      setAttachmentNames(activeNote.attachmentNames);
-    } else if (selectedNoteId === 'new') {
+  const loadNoteIntoEditor = useCallback((note: WorkspaceNote | null, nextId: string | null) => {
+    setSelectedNoteId(nextId);
+    setLinkError(null);
+    if (note) {
+      setTitle(note.title);
+      setContent(note.content);
+      setProjectId(note.projectId ?? '');
+      setResourceLinks(note.resourceLinks);
+      setAttachmentNames(note.attachmentNames);
+    } else {
       setTitle('');
       setContent('');
       setProjectId('');
       setResourceLinks([]);
       setAttachmentNames([]);
     }
-  }, [activeNote, selectedNoteId]);
+  }, []);
+
+  const effectiveSelectedId = useMemo(() => {
+    if (selectedNoteId === 'new') return 'new';
+    if (selectedNoteId && notes.some((n) => n.id === selectedNoteId)) return selectedNoteId;
+    return filteredNotes[0]?.id ?? null;
+  }, [selectedNoteId, notes, filteredNotes]);
+
+  const activeNote = useMemo(
+    () =>
+      effectiveSelectedId && effectiveSelectedId !== 'new'
+        ? notes.find((n) => n.id === effectiveSelectedId) ?? null
+        : null,
+    [notes, effectiveSelectedId]
+  );
+
+  const handleSelectNote = (note: WorkspaceNote) => {
+    loadNoteIntoEditor(note, note.id);
+  };
 
   const handleNewNote = () => {
     setSelectedNoteId('new');
@@ -97,6 +202,7 @@ export const NotesPage: React.FC = () => {
     setProjectId(projectFilter !== 'all' && projectFilter !== 'general' ? projectFilter : '');
     setResourceLinks([]);
     setAttachmentNames([]);
+    setLinkError(null);
   };
 
   const handleAddLink = () => {
@@ -140,8 +246,8 @@ export const NotesPage: React.FC = () => {
       title !== activeNote.title ||
       content !== activeNote.content ||
       projectId !== (activeNote.projectId ?? '') ||
-      JSON.stringify(resourceLinks) !== JSON.stringify(activeNote.resourceLinks) ||
-      JSON.stringify(attachmentNames) !== JSON.stringify(activeNote.attachmentNames)
+      !areLinksEqual(resourceLinks, activeNote.resourceLinks) ||
+      !areStringsEqual(attachmentNames, activeNote.attachmentNames)
     );
   }, [activeNote, title, content, projectId, resourceLinks, attachmentNames]);
 
@@ -165,10 +271,21 @@ export const NotesPage: React.FC = () => {
         resourceLinks,
         attachmentNames,
       });
-      setSelectedNoteId(created.id);
+      loadNoteIntoEditor(created, created.id);
       toast({ title: 'Note created', description: created.title, variant: 'success' });
     }
-  }, [activeNote, title, content, projectId, resourceLinks, attachmentNames, updateNote, createNote, toast]);
+  }, [
+    activeNote,
+    title,
+    content,
+    projectId,
+    resourceLinks,
+    attachmentNames,
+    updateNote,
+    createNote,
+    loadNoteIntoEditor,
+    toast,
+  ]);
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
@@ -192,11 +309,26 @@ export const NotesPage: React.FC = () => {
 
   const handleDelete = () => {
     if (!activeNote) return;
+    const deletedId = activeNote.id;
     const deletedTitle = activeNote.title;
-    deleteNote(activeNote.id);
-    setSelectedNoteId(null);
+    deleteNote(deletedId);
+    setPinnedIds((prev) => {
+      if (!prev.includes(deletedId)) return prev;
+      const next = prev.filter((id) => id !== deletedId);
+      writePinnedIds(next, isGuestMode);
+      return next;
+    });
+    const fallback = notes.find((n) => n.id !== deletedId) ?? null;
+    loadNoteIntoEditor(fallback, fallback?.id ?? null);
     toast({ title: 'Note deleted', description: deletedTitle });
   };
+
+  const pinnedCount = useMemo(
+    () => notes.filter((n) => pinnedSet.has(n.id)).length,
+    [notes, pinnedSet]
+  );
+
+  const isActivePinned = activeNote ? pinnedSet.has(activeNote.id) : false;
 
   return (
     <div className="space-y-6">
@@ -206,7 +338,7 @@ export const NotesPage: React.FC = () => {
             Notes &amp; Resources
           </h2>
           <p className="mt-1 text-sm text-[var(--ph-text-secondary)]">
-            Capture specifications, architecture notes, reference links, and attachments.
+            Organize specs, pinned references, project notes, and external resource links.
           </p>
         </div>
 
@@ -214,6 +346,31 @@ export const NotesPage: React.FC = () => {
           <Plus className="h-4 w-4" />
           New Note
         </Button>
+      </div>
+
+      {/* Category Chips */}
+      <div className="flex flex-wrap items-center gap-2">
+        {CATEGORY_TABS.map((tab) => {
+          const active = categoryTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setCategoryTab(tab.id)}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                active
+                  ? 'border-[var(--ph-accent)] bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)] font-semibold'
+                  : 'border-[var(--ph-border)] bg-white text-[var(--ph-text-secondary)] hover:border-[var(--ph-border-hover)] hover:text-[var(--ph-text-primary)]'
+              }`}
+            >
+              {tab.id === 'pinned' && <Pin className="h-3 w-3" />}
+              <span>{tab.label}</span>
+              {tab.id === 'pinned' && pinnedCount > 0 && (
+                <span className="font-mono text-[10px] tabular-nums">{pinnedCount}</span>
+              )}
+            </button>
+          );
+        })}
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -225,7 +382,7 @@ export const NotesPage: React.FC = () => {
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search notes..."
+                placeholder="Search notes & links..."
                 className="pl-8"
               />
             </div>
@@ -259,12 +416,13 @@ export const NotesPage: React.FC = () => {
                 <p className="text-xs text-[var(--ph-text-muted)]">
                   No notes match the current filter.
                 </p>
-                {(search.trim() !== '' || projectFilter !== 'all') && (
+                {(search.trim() !== '' || projectFilter !== 'all' || categoryTab !== 'all') && (
                   <button
                     type="button"
                     onClick={() => {
                       setSearch('');
                       setProjectFilter('all');
+                      setCategoryTab('all');
                     }}
                     className="text-xs font-medium text-[var(--ph-accent-text)] hover:underline cursor-pointer"
                   >
@@ -274,18 +432,17 @@ export const NotesPage: React.FC = () => {
               </div>
             ) : (
               filteredNotes.map((note) => {
-                const selected = selectedNoteId === note.id;
+                const selected = effectiveSelectedId === note.id;
+                const isPinned = pinnedSet.has(note.id);
                 const proj = getProjectById(note.projectId);
                 const visual = proj
                   ? getProjectVisual(proj.category, proj.id)
                   : getProjectVisual('docs', note.id);
 
                 return (
-                  <button
+                  <div
                     key={note.id}
-                    type="button"
-                    onClick={() => setSelectedNoteId(note.id)}
-                    className={`w-full rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
+                    className={`group relative rounded-xl border transition-all ${
                       selected
                         ? 'border-[var(--ph-accent)] shadow-[var(--ph-shadow-sm)]'
                         : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)]'
@@ -294,34 +451,52 @@ export const NotesPage: React.FC = () => {
                       backgroundColor: selected ? visual.surfaceTint : '#FFFFFF',
                     }}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className="rounded-md px-2 py-0.5 text-[10px] font-semibold"
-                        style={{ backgroundColor: visual.softBg, color: visual.inkColor }}
-                      >
-                        {proj?.name ?? 'General'}
-                      </span>
-                      <span className="shrink-0 font-mono text-[10px] text-[var(--ph-text-muted)]">
-                        {formatShortDate(note.updatedAt)}
-                      </span>
-                    </div>
-                    <h4 className="mt-2 truncate font-display text-sm font-semibold text-[var(--ph-text-primary)]">
-                      {note.title}
-                    </h4>
-                    <p className="mt-1 line-clamp-2 text-xs text-[var(--ph-text-secondary)]">
-                      {note.content || 'Empty note'}
-                    </p>
-                    {(note.resourceLinks.length > 0 || note.attachmentNames.length > 0) && (
-                      <div className="mt-2 flex items-center gap-2 text-[10px] text-[var(--ph-text-muted)]">
-                        {note.resourceLinks.length > 0 && (
-                          <span>{note.resourceLinks.length} links</span>
-                        )}
-                        {note.attachmentNames.length > 0 && (
-                          <span>· {note.attachmentNames.length} attachments</span>
-                        )}
+                    <button
+                      type="button"
+                      onClick={() => handleSelectNote(note)}
+                      className="w-full p-3.5 pr-9 text-left cursor-pointer"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className="rounded-md px-2 py-0.5 text-[10px] font-semibold"
+                          style={{ backgroundColor: visual.softBg, color: visual.inkColor }}
+                        >
+                          {proj?.name ?? 'General'}
+                        </span>
+                        <span className="shrink-0 font-mono text-[10px] text-[var(--ph-text-muted)]">
+                          {formatShortDate(note.updatedAt)}
+                        </span>
                       </div>
-                    )}
-                  </button>
+                      <h4 className="mt-2 truncate font-display text-sm font-semibold text-[var(--ph-text-primary)]">
+                        {note.title}
+                      </h4>
+                      <p className="mt-1 line-clamp-2 text-xs text-[var(--ph-text-secondary)]">
+                        {note.content || 'Empty note'}
+                      </p>
+                      {(note.resourceLinks.length > 0 || note.attachmentNames.length > 0) && (
+                        <div className="mt-2 flex items-center gap-2 text-[10px] text-[var(--ph-text-muted)]">
+                          {note.resourceLinks.length > 0 && (
+                            <span>{note.resourceLinks.length} links</span>
+                          )}
+                          {note.attachmentNames.length > 0 && (
+                            <span>· {note.attachmentNames.length} attachments</span>
+                          )}
+                        </div>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => togglePin(note.id)}
+                      aria-label={isPinned ? `Unpin ${note.title}` : `Pin ${note.title}`}
+                      className={`absolute right-2.5 top-3 rounded-md p-1 transition-colors cursor-pointer ${
+                        isPinned
+                          ? 'text-[var(--ph-accent-hover)] bg-[var(--ph-lavender-soft)]'
+                          : 'text-[var(--ph-text-muted)] opacity-0 group-hover:opacity-100 hover:bg-[var(--ph-bg-secondary)] hover:text-[var(--ph-text-primary)]'
+                      }`}
+                    >
+                      <Pin className="h-3 w-3" />
+                    </button>
+                  </div>
                 );
               })
             )}
@@ -330,7 +505,7 @@ export const NotesPage: React.FC = () => {
 
         {/* Note Editor */}
         <Card className="p-5 sm:p-6 lg:col-span-8">
-          {selectedNoteId === null && notes.length === 0 ? (
+          {effectiveSelectedId === null && notes.length === 0 ? (
             <EmptyState
               icon={<FileText className="h-5 w-5" />}
               title="No notes created yet"
@@ -362,6 +537,20 @@ export const NotesPage: React.FC = () => {
                   )}
                 </div>
                 <div className="flex items-center gap-3">
+                  {activeNote && (
+                    <button
+                      type="button"
+                      onClick={() => togglePin(activeNote.id)}
+                      className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                        isActivePinned
+                          ? 'bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]'
+                          : 'text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-secondary)] hover:text-[var(--ph-text-primary)]'
+                      }`}
+                    >
+                      <Pin className="h-3 w-3" />
+                      <span>{isActivePinned ? 'Pinned' : 'Pin'}</span>
+                    </button>
+                  )}
                   <span className="hidden sm:inline text-[11px] text-[var(--ph-text-muted)]">
                     ⌘S / Ctrl+S to save
                   </span>

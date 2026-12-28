@@ -15,9 +15,9 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
         manifest: {
           id: '/',
-          name: 'ProjectHub',
-          short_name: 'ProjectHub',
-          description: 'Centralized personal project management and productivity workspace.',
+          name: 'ProjectFlow',
+          short_name: 'ProjectFlow',
+          description: 'Unified personal and collaborative project management workspace.',
           theme_color: '#F7F5FF',
           background_color: '#F7F5FF',
           display: 'standalone',

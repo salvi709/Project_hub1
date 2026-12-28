@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useDeferredValue, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertCircle,
@@ -53,6 +53,7 @@ export const GitHubPage: React.FC = () => {
   const { toast } = useToast();
 
   const [search, setSearch] = useState('');
+  const deferredSearch = useDeferredValue(search);
   const [selectedRepoId, setSelectedRepoId] = useState<string>(
     MOCK_IMPORTABLE_REPOS[0]?.id ?? ''
   );
@@ -88,7 +89,7 @@ export const GitHubPage: React.FC = () => {
   const contributionDays = useMemo(() => generateMockContributionCalendar(26), []);
 
   const filteredRepos = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const q = deferredSearch.trim().toLowerCase();
     if (!q) return MOCK_IMPORTABLE_REPOS;
     return MOCK_IMPORTABLE_REPOS.filter(
       (r) =>
@@ -96,7 +97,7 @@ export const GitHubPage: React.FC = () => {
         r.description.toLowerCase().includes(q) ||
         r.language.toLowerCase().includes(q)
     );
-  }, [search]);
+  }, [deferredSearch]);
 
   const activeRepo =
     filteredRepos.find((r) => r.id === selectedRepoId) ?? filteredRepos[0] ?? null;

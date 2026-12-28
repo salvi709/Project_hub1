@@ -49,7 +49,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ initialMode = 'signin' }) =>
         className="mt-6 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ph-text-secondary)] transition-colors hover:text-[var(--ph-accent-hover)]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
-        <span>Back to ProjectHub home</span>
+        <span>Back to ProjectFlow home</span>
       </Link>
     </div>
   );

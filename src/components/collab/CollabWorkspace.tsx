@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { Suspense, lazy, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   Activity,
@@ -22,14 +22,29 @@ import type { CollabAccentPreset, CollabSection } from '../../features/collab/ty
 import type { ProjectFrontendMeta } from '../../features/projects/projectMetaStore';
 import { Badge } from '../ui/Badge';
 import { Button } from '../ui/Button';
-import { CollabActivityTab } from './CollabActivityTab';
 import { CollabAvatarGroup } from './CollabAvatar';
-import { CollabDiscussionsTab } from './CollabDiscussionsTab';
-import { CollabFilesTab } from './CollabFilesTab';
-import { CollabMembersTab } from './CollabMembersTab';
-import { CollabOverviewTab } from './CollabOverviewTab';
-import { CollabSettingsTab } from './CollabSettingsTab';
-import { CollabTasksTab } from './CollabTasksTab';
+
+const CollabOverviewTab = lazy(() =>
+  import('./CollabOverviewTab').then((m) => ({ default: m.CollabOverviewTab }))
+);
+const CollabTasksTab = lazy(() =>
+  import('./CollabTasksTab').then((m) => ({ default: m.CollabTasksTab }))
+);
+const CollabMembersTab = lazy(() =>
+  import('./CollabMembersTab').then((m) => ({ default: m.CollabMembersTab }))
+);
+const CollabDiscussionsTab = lazy(() =>
+  import('./CollabDiscussionsTab').then((m) => ({ default: m.CollabDiscussionsTab }))
+);
+const CollabFilesTab = lazy(() =>
+  import('./CollabFilesTab').then((m) => ({ default: m.CollabFilesTab }))
+);
+const CollabActivityTab = lazy(() =>
+  import('./CollabActivityTab').then((m) => ({ default: m.CollabActivityTab }))
+);
+const CollabSettingsTab = lazy(() =>
+  import('./CollabSettingsTab').then((m) => ({ default: m.CollabSettingsTab }))
+);
 
 interface CollabWorkspaceProps {
   project: WorkspaceProject;
@@ -238,36 +253,49 @@ export const CollabWorkspace: React.FC<CollabWorkspaceProps> = ({ project, meta 
       </section>
 
       {/* Active Workspace Section */}
-      {activeSection === 'overview' && (
-        <CollabOverviewTab
-          project={project}
-          data={data}
-          onNavigateSection={setActiveSection}
-        />
-      )}
-      {activeSection === 'tasks' && (
-        <CollabTasksTab data={data} updateWorkspace={updateWorkspace} />
-      )}
-      {activeSection === 'members' && (
-        <CollabMembersTab data={data} updateWorkspace={updateWorkspace} />
-      )}
-      {activeSection === 'discussions' && (
-        <CollabDiscussionsTab data={data} updateWorkspace={updateWorkspace} />
-      )}
-      {activeSection === 'files' && (
-        <CollabFilesTab data={data} updateWorkspace={updateWorkspace} />
-      )}
-      {activeSection === 'activity' && <CollabActivityTab data={data} />}
-      {activeSection === 'settings' && (
-        <CollabSettingsTab
-          project={project}
-          data={data}
-          updateWorkspace={updateWorkspace}
-          resetWorkspace={resetWorkspace}
-          deleteWorkspaceData={deleteWorkspaceData}
-          onNavigateSection={setActiveSection}
-        />
-      )}
+      <Suspense
+        fallback={
+          <div className="space-y-4 animate-pulse" aria-busy="true" aria-label="Loading workspace section">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="h-24 rounded-2xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)]" />
+              <div className="h-24 rounded-2xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)]" />
+              <div className="h-24 rounded-2xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)]" />
+            </div>
+            <div className="h-64 rounded-2xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)]" />
+          </div>
+        }
+      >
+        {activeSection === 'overview' && (
+          <CollabOverviewTab
+            project={project}
+            data={data}
+            onNavigateSection={setActiveSection}
+          />
+        )}
+        {activeSection === 'tasks' && (
+          <CollabTasksTab data={data} updateWorkspace={updateWorkspace} />
+        )}
+        {activeSection === 'members' && (
+          <CollabMembersTab data={data} updateWorkspace={updateWorkspace} />
+        )}
+        {activeSection === 'discussions' && (
+          <CollabDiscussionsTab data={data} updateWorkspace={updateWorkspace} />
+        )}
+        {activeSection === 'files' && (
+          <CollabFilesTab data={data} updateWorkspace={updateWorkspace} />
+        )}
+        {activeSection === 'activity' && <CollabActivityTab data={data} />}
+        {activeSection === 'settings' && (
+          <CollabSettingsTab
+            project={project}
+            data={data}
+            updateWorkspace={updateWorkspace}
+            resetWorkspace={resetWorkspace}
+            deleteWorkspaceData={deleteWorkspaceData}
+            onNavigateSection={setActiveSection}
+          />
+        )}
+      </Suspense>
     </div>
   );
 };

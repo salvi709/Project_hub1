@@ -35,7 +35,7 @@ const SAMPLE_REPOS = [
   {
     name: 'salvi709/project_hub',
     branch: 'main',
-    linkedProject: 'ProjectHub Core',
+    linkedProject: 'ProjectFlow Core',
     commits: 'feat: unify workspace sidebar and overview strip',
   },
   {
@@ -74,7 +74,7 @@ export const LandingShowcase: React.FC = () => {
                 Every workflow unified in one clear surface.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[var(--ph-text-secondary)] sm:text-base">
-                Switch modules below to see how ProjectHub connects project roadmaps, checklists,
+                Switch modules below to see how ProjectFlow connects project roadmaps, checklists,
                 repository links, and schedule views without visual clutter.
               </p>
             </div>
@@ -146,7 +146,7 @@ export const LandingShowcase: React.FC = () => {
                     >
                       {[
                         {
-                          name: 'ProjectHub Web App',
+                          name: 'ProjectFlow Web App',
                           meta: 'Product · Linked to salvi709/project_hub',
                           nextStep: 'Next: Finalize milestone timeline · 7/9 tasks complete',
                           pct: 78,
@@ -242,7 +242,7 @@ export const LandingShowcase: React.FC = () => {
                               Interactive checklist preview
                             </p>
                             <h3 className="mt-0.5 font-display text-base font-semibold text-[var(--ph-text-primary)]">
-                              Ship ProjectHub Landing Redesign
+                              Ship ProjectFlow Landing Redesign
                             </h3>
                           </div>
                           <span className="font-mono text-sm font-bold text-[var(--ph-text-primary)] tabular-nums">

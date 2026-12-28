@@ -39,14 +39,14 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ compact = fa
 
         <Dialog open={showIOSGuide} onOpenChange={setShowIOSGuide}>
           <DialogContent>
-            <DialogTitle>Install ProjectHub on iPhone or iPad</DialogTitle>
+            <DialogTitle>Install ProjectFlow on iPhone or iPad</DialogTitle>
             <DialogDescription>
-              Add ProjectHub to your Home Screen for standalone app launch and offline shell access.
+              Add ProjectFlow to your Home Screen for standalone app launch and offline shell access.
             </DialogDescription>
             <ol className="mt-4 space-y-2.5 text-sm text-[var(--ph-text-secondary)]">
               <li>1. Tap the Share button in the Safari toolbar.</li>
               <li>2. Scroll down and select Add to Home Screen.</li>
-              <li>3. Confirm the name ProjectHub and tap Add.</li>
+              <li>3. Confirm the name ProjectFlow and tap Add.</li>
             </ol>
             <div className="mt-5 flex justify-end">
               <Button variant="secondary" size="sm" onClick={() => setShowIOSGuide(false)}>

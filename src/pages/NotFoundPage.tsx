@@ -17,7 +17,7 @@ export const NotFoundPage: React.FC = () => {
           Page not found
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-[var(--ph-text-secondary)]">
-          The requested workspace route does not exist in ProjectHub. Return to your overview or
+          The requested workspace route does not exist in ProjectFlow. Return to your overview or
           home page.
         </p>
         <div className="mt-6 flex items-center justify-center gap-3">

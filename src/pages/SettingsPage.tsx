@@ -119,7 +119,7 @@ export const SettingsPage: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `projecthub-workspace-${toISODate(new Date())}.json`;
+    link.download = `projectflow-workspace-${toISODate(new Date())}.json`;
     document.body.appendChild(link);
     link.click();
     link.remove();

@@ -2,7 +2,7 @@ import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'r
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, CheckSquare, FileText, FolderKanban, Search } from 'lucide-react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
-import { NAVIGATION_ITEMS } from '../../types/navigation';
+import { NAVIGATION_ITEMS, SECONDARY_SEARCH_ITEMS } from '../../types/navigation';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
 import { NavIcon } from './NavIcon';
 
@@ -42,7 +42,8 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
     if (!open) return [];
     const q = deferredQuery.trim().toLowerCase();
 
-    const navItems: SearchResultItem[] = NAVIGATION_ITEMS.map((item) => ({
+    const navItems: SearchResultItem[] = [...NAVIGATION_ITEMS, ...SECONDARY_SEARCH_ITEMS].map(
+      (item) => ({
       id: `nav-${item.id}`,
       label: item.label,
       subtitle: item.description,
@@ -129,7 +130,7 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
           className="ph-popover-anim fixed left-1/2 top-[14%] z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)] text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-md)] focus:outline-none"
         >
           <DialogPrimitive.Title className="sr-only">
-            Search ProjectHub workspace
+            Search ProjectFlow workspace
           </DialogPrimitive.Title>
           <div className="flex items-center gap-3 border-b border-[var(--ph-border)] px-4 py-3">
             <Search className="h-4 w-4 shrink-0 text-[var(--ph-text-muted)]" />

@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   Settings,
   User,
+  Users,
 } from 'lucide-react';
 import type { NavItem } from '../../types/navigation';
 
@@ -23,6 +24,8 @@ export const NavIcon: React.FC<NavIconProps> = ({ name, className = 'h-4 w-4' })
       return <LayoutDashboard className={className} />;
     case 'FolderKanban':
       return <FolderKanban className={className} />;
+    case 'Users':
+      return <Users className={className} />;
     case 'CheckSquare':
       return <CheckSquare className={className} />;
     case 'Calendar':

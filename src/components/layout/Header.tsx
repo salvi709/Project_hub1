@@ -13,8 +13,9 @@ import {
   Settings,
   User,
 } from 'lucide-react';
-import { NAVIGATION_ITEMS } from '../../types/navigation';
+import { NAVIGATION_ITEMS, SECONDARY_SEARCH_ITEMS } from '../../types/navigation';
 import { useAuth } from '../../features/auth/AuthContext';
+import { useProjectMeta } from '../../features/projects/projectMetaStore';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
 import {
   DropdownMenu,
@@ -37,10 +38,21 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onOpenSearch }
   const navigate = useNavigate();
   const { displayName, isPreviewMode, isGuestMode, exitGuestMode, signOut } = useAuth();
   const { getProjectById } = useWorkspace();
+  const { getMeta } = useProjectMeta();
 
   const projectMatch = location.pathname.match(/^\/projects\/([^/]+)$/);
   const activeProject = projectMatch ? getProjectById(projectMatch[1]) : undefined;
-  const activeNav = NAVIGATION_ITEMS.find((item) => item.path === location.pathname);
+  const activeProjectType = activeProject ? getMeta(activeProject).projectType : null;
+  const tabParam = new URLSearchParams(location.search).get('tab');
+
+  const allNavItems = [...NAVIGATION_ITEMS, ...SECONDARY_SEARCH_ITEMS];
+  const activeNav =
+    location.pathname === '/projects'
+      ? allNavItems.find(
+          (item) =>
+            item.id === (tabParam === 'collab' ? 'collab-projects' : 'personal-projects')
+        )
+      : allNavItems.find((item) => item.path === location.pathname);
 
   const pageTitle = activeProject
     ? activeProject.name
@@ -72,10 +84,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onOpenSearch }
           {projectMatch ? (
             <div className="flex min-w-0 items-center gap-1.5">
               <Link
-                to="/projects"
+                to={
+                  activeProjectType === 'collab'
+                    ? '/projects?tab=collab'
+                    : '/projects?tab=personal'
+                }
                 className="text-xs font-medium text-[var(--ph-text-secondary)] hover:text-[var(--ph-accent-hover)] transition-colors whitespace-nowrap"
               >
-                My Projects
+                {activeProjectType === 'collab' ? 'Collab Projects' : 'Personal Projects'}
               </Link>
               <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[var(--ph-text-muted)]" />
               <h1 className="truncate font-display text-sm sm:text-base font-semibold tracking-tight text-[var(--ph-text-primary)]">
@@ -168,7 +184,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onOpenSearch }
               aria-label="Account menu"
               className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--ph-lavender-soft)] text-xs font-bold text-[var(--ph-lavender-ink)] transition-colors hover:bg-[#E4DBFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] cursor-pointer"
             >
-              {initials || 'PH'}
+              {initials || 'PF'}
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-48">
