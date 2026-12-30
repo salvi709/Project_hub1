@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
+  ArrowRight,
   Bell,
   CheckCircle2,
   CloudUpload,
@@ -198,7 +199,7 @@ export const SettingsPage: React.FC = () => {
           Settings
         </h2>
         <p className="mt-1 text-sm text-[var(--ph-text-secondary)]">
-          Manage your profile, account status, GitHub integration, notifications, and workspace preferences.
+          Manage your profile, notifications, and integrations.
         </p>
       </div>
 
@@ -210,12 +211,16 @@ export const SettingsPage: React.FC = () => {
               <User className="h-4 w-4" />
             </div>
             <div>
-              <CardTitle>Profile Settings</CardTitle>
-              <CardDescription>
-                Identity synced to <code className="font-mono text-[11px]">public.profiles</code> when authenticated.
-              </CardDescription>
+              <CardTitle>Profile</CardTitle>
+              <CardDescription>Update your display name and role</CardDescription>
             </div>
           </div>
+          <Button asChild variant="outline" size="sm" className="bg-white shrink-0">
+            <Link to="/profile">
+              <span>View Profile</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </Button>
         </CardHeader>
         <CardContent className="pt-5">
           <form onSubmit={handleSaveProfile} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -283,7 +288,7 @@ export const SettingsPage: React.FC = () => {
         </CardHeader>
         <CardContent className="space-y-4 pt-5">
           {isGuestMode ? (
-            <div className="flex items-start gap-2.5 rounded-xl border border-[#DCD0FA] bg-[var(--ph-lavender-soft)]/70 p-3.5 text-xs text-[var(--ph-text-secondary)]">
+            <div className="flex items-start gap-2.5 rounded-xl border border-[var(--ph-lavender-border)] bg-[var(--ph-lavender-soft)] p-3.5 text-xs text-[var(--ph-text-secondary)]">
               <Eye className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ph-lavender-ink)]" />
               <div className="space-y-1">
                 <p className="font-semibold text-[var(--ph-lavender-ink)]">
@@ -306,10 +311,10 @@ export const SettingsPage: React.FC = () => {
               </div>
             </div>
           ) : (
-            <div className="flex items-start gap-2.5 rounded-xl bg-[var(--ph-warning-soft)] p-3.5 text-xs text-[var(--ph-text-secondary)]">
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#9B6218]" />
+            <div className="flex items-start gap-2.5 rounded-xl border border-[var(--ph-warning-border)] bg-[var(--ph-warning-soft)] p-3.5 text-xs text-[var(--ph-text-secondary)]">
+              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ph-warning-ink)]" />
               <div className="space-y-1">
-                <p className="font-semibold text-[#9B6218]">
+                <p className="font-semibold text-[var(--ph-warning-ink)]">
                   Supabase Not Configured (Local Preview Mode)
                 </p>
                 <p>{env.validationIssues.join(' ')}</p>
@@ -537,7 +542,7 @@ export const SettingsPage: React.FC = () => {
               </p>
               <p className="text-xs text-[var(--ph-text-secondary)]">
                 Network status:{' '}
-                <span className={isOnline ? 'font-medium text-[var(--ph-mint-ink)]' : 'font-medium text-[#9B6218]'}>
+                <span className={isOnline ? 'font-medium text-[var(--ph-mint-ink)]' : 'font-medium text-[var(--ph-warning-ink)]'}>
                   {isOnline ? 'Online' : 'Offline (shell cached)'}
                 </span>
               </p>
@@ -603,7 +608,7 @@ export const SettingsPage: React.FC = () => {
                 variant="ghost"
                 size="sm"
                 onClick={() => setConfirmClearOpen(true)}
-                className="text-[#B53D3D]"
+                className="text-[var(--ph-error-ink)]"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 Clear all data
@@ -644,7 +649,7 @@ export const SettingsPage: React.FC = () => {
               </div>
 
               {localMigrationInspection.hasCorruptData ? (
-                <div className="rounded-xl border border-[#F0B4B4] bg-[var(--ph-error-soft)] p-3 text-xs text-[#B53D3D]">
+                <div className="rounded-xl border border-[var(--ph-error-border)] bg-[var(--ph-error-soft)] p-3 text-xs text-[var(--ph-error-ink)]">
                   {localMigrationInspection.loadError ?? 'Local workspace snapshot could not be parsed.'}
                 </div>
               ) : localMigrationInspection.hasLocalData ? (
@@ -743,8 +748,8 @@ export const SettingsPage: React.FC = () => {
                     <div
                       className={`rounded-lg border p-2.5 text-[11px] ${
                         lastImportResult.ok
-                          ? 'border-[#B8E6CF] bg-[var(--ph-success-soft)] text-[var(--ph-mint-ink)]'
-                          : 'border-[#F0B4B4] bg-[var(--ph-error-soft)] text-[#B53D3D]'
+                          ? 'border-[var(--ph-success-border)] bg-[var(--ph-success-soft)] text-[var(--ph-mint-ink)]'
+                          : 'border-[var(--ph-error-border)] bg-[var(--ph-error-soft)] text-[var(--ph-error-ink)]'
                       }`}
                     >
                       <p className="font-semibold">
@@ -787,9 +792,8 @@ export const SettingsPage: React.FC = () => {
               Cancel
             </Button>
             <Button
-              variant="outline"
+              variant="destructive"
               size="sm"
-              className="border-[#E47777] bg-[var(--ph-error-soft)] text-[#B53D3D] hover:bg-[#FADADA]"
               onClick={() => {
                 clearWorkspaceData();
                 setConfirmClearOpen(false);

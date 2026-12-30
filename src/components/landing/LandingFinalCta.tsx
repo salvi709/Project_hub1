@@ -21,7 +21,7 @@ export const LandingFinalCta: React.FC<LandingFinalCtaProps> = ({
     <section className="py-16 sm:py-24">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <SectionReveal>
-          <div className="overflow-hidden rounded-3xl border border-[var(--ph-border)] bg-[linear-gradient(130deg,#EEE8FF_0%,#FFFFFF_52%,#FFE8DC_100%)] px-6 py-12 text-center shadow-[var(--ph-shadow-md)] sm:px-12 sm:py-16">
+          <div className="overflow-hidden rounded-3xl border border-[var(--ph-lavender-border)] bg-[var(--ph-lavender-soft)] px-6 py-12 text-center shadow-[var(--ph-shadow-md)] sm:px-12 sm:py-16">
             <p className="text-xs font-semibold tracking-wide text-[var(--ph-accent-text)]">
               Ready when you are
             </p>
@@ -49,7 +49,7 @@ export const LandingFinalCta: React.FC<LandingFinalCtaProps> = ({
                     enterGuestMode();
                     navigate('/overview');
                   }}
-                  className="h-11 w-full bg-white/90 px-6 text-sm hover:bg-white sm:w-auto"
+                  className="h-11 w-full bg-white px-6 text-sm hover:bg-[var(--ph-bg-subtle)] sm:w-auto"
                 >
                   <Eye className="h-4 w-4 text-[var(--ph-accent)]" />
                   <span>Preview as Guest</span>

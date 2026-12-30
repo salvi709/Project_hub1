@@ -17,9 +17,9 @@ const MARQUEE_CAPABILITIES = [
       'Keep project timelines, task progress rollups, priority levels, and linked deliverables organized inside dedicated project workspaces.',
     detail: 'Automatic progress calculation · Target deadline tracking',
     icon: FolderKanban,
-    bg: '#EEE8FF',
-    ink: '#6545C4',
-    accent: '#9272E8',
+    bg: '#E8E1FF',
+    ink: '#4F3AA8',
+    accent: '#6854C7',
   },
   {
     number: '02',
@@ -28,9 +28,9 @@ const MARQUEE_CAPABILITIES = [
       'Give every team project its own isolated hub with member roles, permission indicators, discussion channels, file folders, and team activity logs.',
     detail: '7 predefined roles · Channels, files & activity feed',
     icon: Users,
-    bg: '#E2F0FF',
-    ink: '#2A67A8',
-    accent: '#4D8CE8',
+    bg: '#DCEBFF',
+    ink: '#1F5796',
+    accent: '#3975B9',
   },
 ];
 
@@ -41,9 +41,9 @@ const CORE_CAPABILITIES = [
     description:
       'Drag tasks across board stages and connect GitHub repositories so branch context sits next to your roadmap.',
     icon: Kanban,
-    bg: '#DDF5E9',
-    ink: '#277554',
-    accent: '#46A77C',
+    bg: '#D3F0E2',
+    ink: '#1A6342',
+    accent: '#27865B',
   },
   {
     number: '04',
@@ -51,9 +51,9 @@ const CORE_CAPABILITIES = [
     description:
       'Inspect upcoming milestones and task due dates across Month, Week, and Day schedules.',
     icon: Calendar,
-    bg: '#E2F0FF',
-    ink: '#2A67A8',
-    accent: '#4D8CE8',
+    bg: '#DCEBFF',
+    ink: '#1F5796',
+    accent: '#3975B9',
   },
   {
     number: '05',
@@ -61,9 +61,9 @@ const CORE_CAPABILITIES = [
     description:
       'Write project specs with live word counts, attach reference URLs, and link notes directly to projects.',
     icon: FileText,
-    bg: '#FFE8DC',
-    ink: '#B35A30',
-    accent: '#E58A5E',
+    bg: '#FDE0CF',
+    ink: '#9A411A',
+    accent: '#C96234',
   },
   {
     number: '06',
@@ -71,9 +71,9 @@ const CORE_CAPABILITIES = [
     description:
       'Track completion rings, weekly task cadence, and linked repository progress from real workspace data.',
     icon: GitBranch,
-    bg: '#EEE8FF',
-    ink: '#6545C4',
-    accent: '#9272E8',
+    bg: '#E8E1FF',
+    ink: '#4F3AA8',
+    accent: '#6854C7',
   },
 ];
 

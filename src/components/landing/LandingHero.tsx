@@ -35,10 +35,10 @@ const OS_VIEWS: { id: HeroOsView; label: string; icon: React.ComponentType<{ cla
   ];
 
 const HERO_COLLAB_MEMBERS = [
-  { initials: 'RS', name: 'Riya Sharma', role: 'Backend', bg: '#E2F0FF', ink: '#2A67A8' },
-  { initials: 'AM', name: 'Arjun Mehta', role: 'Reviewer', bg: '#EEE8FF', ink: '#6545C4' },
-  { initials: 'AP', name: 'Ananya Patel', role: 'Design Lead', bg: '#FFE8DC', ink: '#B35A30' },
-  { initials: 'KV', name: 'Kabir Verma', role: 'Frontend', bg: '#DDF5E9', ink: '#277554' },
+  { initials: 'RS', name: 'Riya Sharma', role: 'Backend', bg: '#DCEBFF', ink: '#1F5796' },
+  { initials: 'AM', name: 'Arjun Mehta', role: 'Reviewer', bg: '#E8E1FF', ink: '#4F3AA8' },
+  { initials: 'AP', name: 'Ananya Patel', role: 'Design Lead', bg: '#FDE0CF', ink: '#9A411A' },
+  { initials: 'KV', name: 'Kabir Verma', role: 'Frontend', bg: '#D3F0E2', ink: '#1A6342' },
 ];
 
 const HERO_COLLAB_MESSAGES = [
@@ -47,8 +47,8 @@ const HERO_COLLAB_MESSAGES = [
     channel: 'development',
     time: '10:14 AM',
     text: 'Rate limiter middleware tests are green — ready for review before the release tag.',
-    bg: '#E2F0FF',
-    ink: '#2A67A8',
+    bg: '#DCEBFF',
+    ink: '#1F5796',
     initials: 'RS',
   },
   {
@@ -56,8 +56,8 @@ const HERO_COLLAB_MESSAGES = [
     channel: 'design',
     time: '10:28 AM',
     text: 'Uploaded updated spacing tokens to Design References for the Collab Workspace view.',
-    bg: '#FFE8DC',
-    ink: '#B35A30',
+    bg: '#FDE0CF',
+    ink: '#9A411A',
     initials: 'AP',
   },
 ];
@@ -69,8 +69,8 @@ const PREVIEW_PROJECTS = [
     progress: 78,
     tasksLabel: '7/9 tasks',
     repo: 'project_hub',
-    bar: '#9272E8',
-    soft: '#EEE8FF',
+    bar: '#6854C7',
+    soft: '#E8E1FF',
   },
   {
     name: 'Edge API Gateway',
@@ -78,8 +78,8 @@ const PREVIEW_PROJECTS = [
     progress: 54,
     tasksLabel: '4/7 tasks',
     repo: 'edge-gateway',
-    bar: '#4D8CE8',
-    soft: '#E2F0FF',
+    bar: '#3975B9',
+    soft: '#DCEBFF',
   },
 ];
 
@@ -89,7 +89,7 @@ const INITIAL_TODAY_TASKS = [
     title: 'Finalize milestone timeline',
     project: 'ProjectFlow Core',
     priority: 'High',
-    bg: '#E2F0FF',
+    bg: '#DCEBFF',
     done: false,
   },
   {
@@ -97,7 +97,7 @@ const INITIAL_TODAY_TASKS = [
     title: 'Review API gateway rate limits',
     project: 'Edge API Gateway',
     priority: 'Urgent',
-    bg: '#EEE8FF',
+    bg: '#E8E1FF',
     done: false,
   },
   {
@@ -105,7 +105,7 @@ const INITIAL_TODAY_TASKS = [
     title: 'Ship release checklist notes',
     project: 'Design System',
     priority: 'Medium',
-    bg: '#DDF5E9',
+    bg: '#D3F0E2',
     done: true,
   },
 ];
@@ -137,10 +137,10 @@ const CAPSULE_DAYS = [
 ];
 
 const SCHEDULE_ITEMS = [
-  { date: 'Today', title: 'Finalize milestone timeline', project: 'ProjectFlow Core', kind: 'Task', tint: '#EEE8FF', ink: '#6545C4' },
-  { date: 'Tomorrow', title: 'Edge API Gateway beta milestone', project: 'Release 1.4', kind: 'Milestone', tint: '#DDF5E9', ink: '#277554' },
-  { date: 'Thu', title: 'Architecture notes & spec review', project: 'Design System', kind: 'Note', tint: '#FFE8DC', ink: '#B35A30' },
-  { date: 'Fri', title: 'Repository branch cleanup', project: 'salvi709/project_hub', kind: 'GitHub', tint: '#E2F0FF', ink: '#2A67A8' },
+  { date: 'Today', title: 'Finalize milestone timeline', project: 'ProjectFlow Core', kind: 'Task', tint: '#E8E1FF', ink: '#4F3AA8' },
+  { date: 'Tomorrow', title: 'Edge API Gateway beta milestone', project: 'Release 1.4', kind: 'Milestone', tint: '#D3F0E2', ink: '#1A6342' },
+  { date: 'Thu', title: 'Architecture notes & spec review', project: 'Design System', kind: 'Note', tint: '#FDE0CF', ink: '#9A411A' },
+  { date: 'Fri', title: 'Repository branch cleanup', project: 'salvi709/project_hub', kind: 'GitHub', tint: '#DCEBFF', ink: '#1F5796' },
 ];
 
 export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
@@ -180,21 +180,21 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
     INITIAL_TODAY_TASKS.filter((t) => t.done).length;
 
   const previewMetrics = [
-    { label: 'Projects', value: 4, icon: Layers, bg: '#EEE8FF', ink: '#6545C4' },
-    { label: 'Active', value: 2, icon: FolderKanban, bg: '#E2F0FF', ink: '#2A67A8' },
+    { label: 'Projects', value: 4, icon: Layers, bg: '#E8E1FF', ink: '#4F3AA8' },
+    { label: 'Active', value: 2, icon: FolderKanban, bg: '#DCEBFF', ink: '#1F5796' },
     {
       label: 'Completed',
       value: 12 + completedDelta,
       icon: CheckCircle2,
-      bg: '#DDF5E9',
-      ink: '#277554',
+      bg: '#D3F0E2',
+      ink: '#1A6342',
     },
     {
       label: 'Upcoming',
       value: 5 - completedDelta,
       icon: Clock,
-      bg: '#FFE8DC',
-      ink: '#B35A30',
+      bg: '#FDE0CF',
+      ink: '#9A411A',
     },
   ];
 
@@ -209,15 +209,15 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b border-[var(--ph-border)] bg-[linear-gradient(155deg,#EEE8FF_0%,#F7F5FF_48%,#FFE8DC_100%)] pt-12 pb-16 sm:pt-16 sm:pb-24"
+      className="relative overflow-hidden border-b border-[var(--ph-border-strong)] bg-[var(--ph-bg-sidebar)] pt-12 pb-16 sm:pt-16 sm:pb-24"
     >
       {/* Subtle architectural hairline grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.35]"
+        className="pointer-events-none absolute inset-0 opacity-[0.45]"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(146, 114, 232, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(146, 114, 232, 0.08) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(104, 84, 199, 0.09) 1px, transparent 1px), linear-gradient(to bottom, rgba(104, 84, 199, 0.09) 1px, transparent 1px)',
           backgroundSize: '44px 44px',
           maskImage: 'radial-gradient(ellipse 80% 70% at 50% 25%, #000 45%, transparent 100%)',
         }}
@@ -286,7 +286,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
         >
           <div className="overflow-hidden rounded-2xl border border-[var(--ph-border)] bg-white shadow-[0_22px_54px_rgba(41,36,58,0.08),0_4px_16px_rgba(146,114,232,0.08)]">
             {/* OS Window Chrome with Interactive Mode Switcher */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--ph-border)] bg-[#FAF8FF] px-4 py-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--ph-border)] bg-[#F7F5FC] px-4 py-2.5">
               <div className="flex items-center gap-3">
                 <span className="font-mono text-[11px] font-medium text-[var(--ph-text-primary)]">
                   ProjectFlow OS
@@ -361,7 +361,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
               {/* Mini Sidebar */}
               <div className="hidden border-r border-[var(--ph-border)] bg-white p-4 md:col-span-3 md:flex md:flex-col md:justify-between">
                 <div className="space-y-4">
-                  <div className="rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] px-3 py-2.5">
+                  <div className="rounded-xl border border-[var(--ph-border)] bg-[#F7F5FC] px-3 py-2.5">
                     <p className="font-display text-xs font-semibold text-[var(--ph-text-primary)]">
                       Personal Workspace
                     </p>
@@ -401,7 +401,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                 </div>
 
                 {/* Mini 5-day Cadence Strip */}
-                <div className="rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] p-3">
+                <div className="rounded-xl border border-[var(--ph-border)] bg-[#F7F5FC] p-3">
                   <p className="text-[10px] font-semibold text-[var(--ph-text-secondary)]">
                     Weekly Cadence
                   </p>
@@ -414,7 +414,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                             style={{ height: `${d.done}px` }}
                           />
                           <div
-                            className="w-1.5 rounded-full bg-[#B9D9FC]"
+                            className="w-1.5 rounded-full bg-[#3975B9]"
                             style={{ height: `${d.open}px` }}
                           />
                         </div>
@@ -564,7 +564,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                                     className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
                                       task.done
                                         ? 'border-[var(--ph-accent)] bg-[var(--ph-accent)] text-white'
-                                        : 'border-[#29243A]/20 bg-white'
+                                        : 'border-[#252238]/20 bg-white'
                                     }`}
                                   >
                                     {task.done && <Check className="h-2.5 w-2.5" />}
@@ -609,23 +609,23 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                           {
                             stage: 'todo' as const,
                             title: 'To Do',
-                            surface: '#F8F6FF',
-                            head: '#EEE8FF',
-                            ink: '#6545C4',
+                            surface: '#F3EFFC',
+                            head: '#E8E1FF',
+                            ink: '#4F3AA8',
                           },
                           {
                             stage: 'in_progress' as const,
                             title: 'In Progress',
-                            surface: '#F4F9FF',
-                            head: '#E2F0FF',
-                            ink: '#2A67A8',
+                            surface: '#ECF4FE',
+                            head: '#DCEBFF',
+                            ink: '#1F5796',
                           },
                           {
                             stage: 'completed' as const,
                             title: 'Completed',
-                            surface: '#F3FBF7',
-                            head: '#DDF5E9',
-                            ink: '#277554',
+                            surface: '#EAF7F1',
+                            head: '#D3F0E2',
+                            ink: '#1A6342',
                           },
                         ] as const
                       ).map((col) => {
@@ -731,7 +731,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                           {HERO_COLLAB_MESSAGES.map((msg) => (
                             <div
                               key={msg.time}
-                              className="flex items-start gap-2.5 rounded-lg bg-[#FAF8FF] p-3"
+                              className="flex items-start gap-2.5 rounded-lg bg-[#F7F5FC] p-3"
                             >
                               <span
                                 className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-display text-[10px] font-bold"

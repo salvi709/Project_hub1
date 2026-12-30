@@ -190,7 +190,7 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
                 className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
                   projectType === 'personal'
                     ? 'border-[var(--ph-accent)] bg-[var(--ph-lavender-soft)]/55 ring-1 ring-[var(--ph-accent)]'
-                    : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)] hover:bg-[#FAF8FF]'
+                    : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)] hover:bg-[var(--ph-bg-subtle)]'
                 }`}
               >
                 <span
@@ -219,14 +219,14 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
                 onClick={() => setProjectType('collab')}
                 className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
                   projectType === 'collab'
-                    ? 'border-[#4D8CE8] bg-[var(--ph-sky-soft)]/60 ring-1 ring-[#4D8CE8]'
-                    : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)] hover:bg-[#F5FAFF]'
+                    ? 'border-[var(--ph-sky-solid)] bg-[var(--ph-sky-soft)]/70 ring-1 ring-[var(--ph-sky-solid)]'
+                    : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)] hover:bg-[var(--ph-bg-subtle)]'
                 }`}
               >
                 <span
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
                     projectType === 'collab'
-                      ? 'bg-[#4D8CE8] text-white'
+                      ? 'bg-[var(--ph-sky-solid)] text-white'
                       : 'bg-[var(--ph-sky-soft)] text-[var(--ph-sky-ink)]'
                   }`}
                 >
@@ -350,7 +350,7 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
 
           {/* Collaborators / Team Members (Collab only) */}
           {projectType === 'collab' && (
-            <div className="space-y-3 rounded-xl border border-[#C5DDF9] bg-[#F5FAFF] p-3.5">
+            <div className="space-y-3 rounded-xl border border-[var(--ph-sky-border)] bg-[#EFF6FE] p-3.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ph-sky-ink)]">
                   <Users className="h-3.5 w-3.5" />
@@ -376,7 +376,7 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
                         type="button"
                         onClick={() => handleRemoveCollaborator(member.id)}
                         aria-label={`Remove ${member.name}`}
-                        className="rounded p-0.5 text-[var(--ph-text-muted)] hover:text-[#B53D3D] cursor-pointer"
+                        className="rounded p-0.5 text-[var(--ph-text-muted)] hover:text-[var(--ph-error-ink)] cursor-pointer"
                       >
                         <X className="h-3 w-3" />
                       </button>

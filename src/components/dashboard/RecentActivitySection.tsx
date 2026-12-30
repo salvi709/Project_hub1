@@ -21,20 +21,20 @@ export const RecentActivitySection: React.FC = React.memo(() => {
       case 'project':
         return {
           icon: <FolderKanban className="h-3.5 w-3.5" />,
-          bg: '#EEE8FF',
-          ink: '#6545C4',
+          bg: '#E8E1FF',
+          ink: '#4F3AA8',
         };
       case 'task':
         return {
           icon: <CheckSquare className="h-3.5 w-3.5" />,
-          bg: '#DDF5E9',
-          ink: '#277554',
+          bg: '#D3F0E2',
+          ink: '#1A6342',
         };
       case 'note':
         return {
           icon: <FileText className="h-3.5 w-3.5" />,
-          bg: '#FFE8DC',
-          ink: '#B35A30',
+          bg: '#FDE0CF',
+          ink: '#9A411A',
         };
     }
   };
@@ -55,7 +55,7 @@ export const RecentActivitySection: React.FC = React.memo(() => {
       <CardHeader className="flex-col gap-3 border-b border-[var(--ph-border)] pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <CardTitle>Recent Activity</CardTitle>
-          <CardDescription>Updates across your projects, tasks, and notes</CardDescription>
+          <CardDescription>Latest updates</CardDescription>
         </div>
 
         <div className="inline-flex rounded-lg border border-[var(--ph-border)] bg-[var(--ph-bg-secondary)] p-0.5">
@@ -90,8 +90,8 @@ export const RecentActivitySection: React.FC = React.memo(() => {
         {items.length === 0 ? (
           <EmptyState
             icon={<History className="h-5 w-5" />}
-            title="No activity recorded"
-            description="Creating or updating projects, tasks, and notes will appear here."
+            title="No activity yet."
+            description="Updates will appear here."
           />
         ) : (
           <div className="space-y-1.5">
@@ -101,7 +101,7 @@ export const RecentActivitySection: React.FC = React.memo(() => {
                 <Link
                   key={item.id}
                   to={getDestination(item.category)}
-                  className="group flex items-start gap-3 rounded-xl px-2.5 py-2 transition-colors hover:bg-[#FAF8FF]"
+                  className="group flex items-start gap-3 rounded-xl px-2.5 py-2 transition-colors hover:bg-[var(--ph-bg-subtle)]"
                 >
                   <div
                     className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
@@ -110,7 +110,7 @@ export const RecentActivitySection: React.FC = React.memo(() => {
                     {v.icon}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs leading-relaxed text-[var(--ph-text-secondary)]">
+                    <p className="text-[13px] leading-relaxed text-[var(--ph-text-secondary)]">
                       <span className="font-semibold text-[var(--ph-text-primary)]">
                         {item.actor}
                       </span>{' '}
@@ -119,7 +119,7 @@ export const RecentActivitySection: React.FC = React.memo(() => {
                         {item.target}
                       </span>
                     </p>
-                    <p className="mt-0.5 text-[11px] text-[var(--ph-text-muted)]">
+                    <p className="mt-0.5 text-xs text-[var(--ph-text-muted)]">
                       {item.context} · {item.timestamp}
                     </p>
                   </div>

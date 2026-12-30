@@ -33,7 +33,7 @@ export const WorkspaceStatusBanner: React.FC = () => {
       {error && (
         <div
           role="alert"
-          className="flex flex-col gap-3 rounded-xl border border-[#F0B4B4] bg-[var(--ph-error-soft)] px-4 py-3 text-xs text-[#B53D3D] sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 rounded-xl border border-[var(--ph-error-border)] bg-[var(--ph-error-soft)] px-4 py-3 text-xs text-[var(--ph-error-ink)] sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-start gap-2.5">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -59,7 +59,7 @@ export const WorkspaceStatusBanner: React.FC = () => {
       {showMigrationPrompt && localMigrationInspection && (
         <div
           role="status"
-          className="flex flex-col gap-3 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-lavender-soft)] px-4 py-3 text-xs text-[var(--ph-text-primary)] sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 rounded-xl border border-[var(--ph-lavender-border)] bg-[var(--ph-lavender-soft)] px-4 py-3 text-xs text-[var(--ph-text-primary)] sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-start gap-2.5">
             <CloudUpload className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ph-lavender-ink)]" />

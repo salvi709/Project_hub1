@@ -10,8 +10,8 @@ const STEPS = [
     description:
       'Sign in or open your local workspace immediately—with Supabase authentication and profile settings ready whenever you want cloud sync.',
     icon: UserCheck,
-    bg: '#EEE8FF',
-    ink: '#6545C4',
+    bg: '#E8E1FF',
+    ink: '#4F3AA8',
   },
   {
     number: '02',
@@ -19,8 +19,8 @@ const STEPS = [
     description:
       'Create projects with target dates, break work into tasks and subtasks, link GitHub repositories, and store architecture notes.',
     icon: FolderPlus,
-    bg: '#E2F0FF',
-    ink: '#2A67A8',
+    bg: '#DCEBFF',
+    ink: '#1F5796',
   },
   {
     number: '03',
@@ -28,8 +28,8 @@ const STEPS = [
     description:
       'Move tasks across Kanban stages, review upcoming deadlines on the calendar, and monitor real completion rings in Analytics.',
     icon: LineChart,
-    bg: '#DDF5E9',
-    ink: '#277554',
+    bg: '#D3F0E2',
+    ink: '#1A6342',
   },
 ];
 

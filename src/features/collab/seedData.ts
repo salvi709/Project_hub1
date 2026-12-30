@@ -45,12 +45,12 @@ export const DEFAULT_CHANNELS: CollabChannel[] = [
 ];
 
 const AVATAR_SWATCHES = [
-  { bg: '#EEE8FF', ink: '#5B3EC8' },
-  { bg: '#E2F0FF', ink: '#245B99' },
-  { bg: '#DDF5E9', ink: '#216A4B' },
-  { bg: '#FFE8DC', ink: '#A94F27' },
+  { bg: '#E8E1FF', ink: '#4F3AA8' },
+  { bg: '#DCEBFF', ink: '#1F5796' },
+  { bg: '#D3F0E2', ink: '#1A6342' },
+  { bg: '#FDE0CF', ink: '#9A411A' },
   { bg: '#F4EBFF', ink: '#6B3FA0' },
-  { bg: '#FFF1DB', ink: '#8F5B12' },
+  { bg: '#FBECC9', ink: '#80500D' },
 ];
 
 export function cloneDefaultRolePermissions(): Record<CollabRole, CollabPermissionKey[]> {
@@ -104,8 +104,8 @@ function buildEdgeGatewaySeed(projectId: string): CollabWorkspaceData {
         status: 'online',
         title: 'Tech Lead',
         joinedAt: offsetISODate(-28),
-        avatarBg: '#EEE8FF',
-        avatarInk: '#5B3EC8',
+        avatarBg: '#E8E1FF',
+        avatarInk: '#4F3AA8',
         isCurrentUser: true,
       },
       {
@@ -116,8 +116,8 @@ function buildEdgeGatewaySeed(projectId: string): CollabWorkspaceData {
         status: 'online',
         title: 'Backend Architect',
         joinedAt: offsetISODate(-25),
-        avatarBg: '#E2F0FF',
-        avatarInk: '#245B99',
+        avatarBg: '#DCEBFF',
+        avatarInk: '#1F5796',
       },
       {
         id: 'mem-edge-arjun',
@@ -127,8 +127,8 @@ function buildEdgeGatewaySeed(projectId: string): CollabWorkspaceData {
         status: 'away',
         title: 'Delivery Manager',
         joinedAt: offsetISODate(-22),
-        avatarBg: '#DDF5E9',
-        avatarInk: '#216A4B',
+        avatarBg: '#D3F0E2',
+        avatarInk: '#1A6342',
       },
       {
         id: 'mem-edge-vikram',
@@ -138,8 +138,8 @@ function buildEdgeGatewaySeed(projectId: string): CollabWorkspaceData {
         status: 'online',
         title: 'Distributed Systems Engineer',
         joinedAt: offsetISODate(-18),
-        avatarBg: '#FFF1DB',
-        avatarInk: '#8F5B12',
+        avatarBg: '#FBECC9',
+        avatarInk: '#80500D',
       },
       {
         id: 'mem-edge-meera',
@@ -149,8 +149,8 @@ function buildEdgeGatewaySeed(projectId: string): CollabWorkspaceData {
         status: 'busy',
         title: 'Product Designer',
         joinedAt: offsetISODate(-14),
-        avatarBg: '#FFE8DC',
-        avatarInk: '#A94F27',
+        avatarBg: '#FDE0CF',
+        avatarInk: '#9A411A',
       },
       {
         id: 'mem-edge-priya',
@@ -160,7 +160,7 @@ function buildEdgeGatewaySeed(projectId: string): CollabWorkspaceData {
         status: 'offline',
         title: 'Security Reviewer',
         joinedAt: offsetISODate(-9),
-        avatarBg: '#F4F3F8',
+        avatarBg: '#ECE8F5',
         avatarInk: '#6C687D',
       },
     ],
@@ -573,8 +573,8 @@ function buildDesignSystemSeed(projectId: string): CollabWorkspaceData {
         status: 'online',
         title: 'Product Lead',
         joinedAt: offsetISODate(-30),
-        avatarBg: '#EEE8FF',
-        avatarInk: '#5B3EC8',
+        avatarBg: '#E8E1FF',
+        avatarInk: '#4F3AA8',
         isCurrentUser: true,
       },
       {
@@ -585,8 +585,8 @@ function buildDesignSystemSeed(projectId: string): CollabWorkspaceData {
         status: 'online',
         title: 'Design Lead',
         joinedAt: offsetISODate(-29),
-        avatarBg: '#FFE8DC',
-        avatarInk: '#A94F27',
+        avatarBg: '#FDE0CF',
+        avatarInk: '#9A411A',
       },
       {
         id: 'mem-ds-kabir',
@@ -596,8 +596,8 @@ function buildDesignSystemSeed(projectId: string): CollabWorkspaceData {
         status: 'online',
         title: 'Frontend Engineer',
         joinedAt: offsetISODate(-27),
-        avatarBg: '#E2F0FF',
-        avatarInk: '#245B99',
+        avatarBg: '#DCEBFF',
+        avatarInk: '#1F5796',
       },
       {
         id: 'mem-ds-tara',
@@ -607,8 +607,8 @@ function buildDesignSystemSeed(projectId: string): CollabWorkspaceData {
         status: 'away',
         title: 'UI Systems Designer',
         joinedAt: offsetISODate(-20),
-        avatarBg: '#DDF5E9',
-        avatarInk: '#216A4B',
+        avatarBg: '#D3F0E2',
+        avatarInk: '#1A6342',
       },
       {
         id: 'mem-ds-sanya',
@@ -618,8 +618,8 @@ function buildDesignSystemSeed(projectId: string): CollabWorkspaceData {
         status: 'offline',
         title: 'Documentation Writer',
         joinedAt: offsetISODate(-12),
-        avatarBg: '#FFF1DB',
-        avatarInk: '#8F5B12',
+        avatarBg: '#FBECC9',
+        avatarInk: '#80500D',
       },
     ],
     tasks: [
@@ -801,8 +801,8 @@ export function createCollabWorkspaceSeed(
     status: 'online' as const,
     title: 'Project Owner',
     joinedAt: project.createdAt || today,
-    avatarBg: '#EEE8FF',
-    avatarInk: '#5B3EC8',
+    avatarBg: '#E8E1FF',
+    avatarInk: '#4F3AA8',
     isCurrentUser: true,
   };
 

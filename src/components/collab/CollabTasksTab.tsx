@@ -46,10 +46,10 @@ interface CollabTasksTabProps {
 type TaskScopeFilter = 'all' | 'mine' | 'others' | 'completed' | 'overdue';
 
 const BOARD_COLUMNS: { id: WorkspaceTaskStatus; label: string; tint: string }[] = [
-  { id: 'todo', label: 'To Do', tint: '#F1EDFC' },
-  { id: 'in_progress', label: 'In Progress', tint: '#E2F0FF' },
-  { id: 'review', label: 'In Review', tint: '#FFE8DC' },
-  { id: 'done', label: 'Done', tint: '#DDF5E9' },
+  { id: 'todo', label: 'To Do', tint: '#ECE8F5' },
+  { id: 'in_progress', label: 'In Progress', tint: '#DCEBFF' },
+  { id: 'review', label: 'In Review', tint: '#FDE0CF' },
+  { id: 'done', label: 'Done', tint: '#D3F0E2' },
 ];
 
 function createCollabId(prefix: string): string {
@@ -598,7 +598,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
                                 <span
                                   className={`inline-flex items-center gap-1 font-mono text-[10px] tabular-nums ${
                                     overdue
-                                      ? 'font-semibold text-[#B53D3D]'
+                                      ? 'font-semibold text-[var(--ph-error-ink)]'
                                       : isTodayISO(task.dueDate)
                                       ? 'font-semibold text-[var(--ph-lavender-ink)]'
                                       : 'text-[var(--ph-text-muted)]'
@@ -679,7 +679,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
                   return (
                     <div
                       key={task.id}
-                      className="flex flex-col gap-3 p-4 transition-colors hover:bg-[#FAF8FF] sm:flex-row sm:items-center sm:justify-between"
+                      className="flex flex-col gap-3 p-4 transition-colors hover:bg-[var(--ph-bg-subtle)] sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="flex min-w-0 items-start gap-3">
                         <button
@@ -743,7 +743,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
                         </Select>
                         <span
                           className={`font-mono text-xs tabular-nums ${
-                            overdue ? 'font-semibold text-[#B53D3D]' : 'text-[var(--ph-text-secondary)]'
+                            overdue ? 'font-semibold text-[var(--ph-error-ink)]' : 'text-[var(--ph-text-secondary)]'
                           }`}
                         >
                           {overdue ? `Overdue · ${formatShortDate(task.dueDate)}` : formatShortDate(task.dueDate)}
@@ -769,13 +769,13 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
             <div className="my-5 flex justify-center">
               <div className="relative flex h-28 w-28 items-center justify-center">
                 <svg className="h-28 w-28 -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
-                  <circle cx="50" cy="50" r={donutR} fill="none" stroke="#F1EDFC" strokeWidth="10" />
+                  <circle cx="50" cy="50" r={donutR} fill="none" stroke="#ECE8F5" strokeWidth="10" />
                   <circle
                     cx="50"
                     cy="50"
                     r={donutR}
                     fill="none"
-                    stroke="#9272E8"
+                    stroke="#6854C7"
                     strokeWidth="10"
                     strokeLinecap="round"
                     strokeDasharray={donutC}
@@ -943,7 +943,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
             </div>
 
             {/* Subtasks / Checklists */}
-            <div className="space-y-2 rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] p-3.5">
+            <div className="space-y-2 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-subtle)] p-3.5">
               <p className="text-xs font-semibold text-[var(--ph-text-primary)]">
                 Subtasks &amp; Checklist ({subtasks.filter((s) => s.completed).length}/{subtasks.length})
               </p>
@@ -977,7 +977,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
                       type="button"
                       onClick={() => setSubtasks((prev) => prev.filter((item) => item.id !== sub.id))}
                       aria-label={`Remove subtask ${sub.title}`}
-                      className="text-[var(--ph-text-muted)] hover:text-[#B53D3D] cursor-pointer"
+                      className="text-[var(--ph-text-muted)] hover:text-[var(--ph-error-ink)] cursor-pointer"
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -1017,7 +1017,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
                       editingTask.comments.map((c) => {
                         const author = membersById.get(c.memberId);
                         return (
-                          <div key={c.id} className="rounded-lg bg-[#FAF8FF] p-2 text-xs">
+                          <div key={c.id} className="rounded-lg bg-[var(--ph-bg-subtle)] p-2 text-xs">
                             <div className="flex items-center justify-between gap-2">
                               <span className="font-semibold text-[var(--ph-text-primary)]">
                                 {author?.name.replace(/\s*\(.*?\)/, '') ?? 'Member'}
@@ -1059,7 +1059,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
                       {editingTask.attachments.map((att) => (
                         <div
                           key={att.id}
-                          className="flex items-center justify-between gap-2 rounded-lg bg-[#FAF8FF] px-2.5 py-1.5 text-[11px]"
+                          className="flex items-center justify-between gap-2 rounded-lg bg-[var(--ph-bg-subtle)] px-2.5 py-1.5 text-[11px]"
                         >
                           <span className="inline-flex min-w-0 items-center gap-1.5">
                             <Paperclip className="h-3 w-3 shrink-0 text-[var(--ph-accent)]" />
@@ -1113,7 +1113,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
                   variant="ghost"
                   size="sm"
                   onClick={() => handleDeleteTask(editingTask)}
-                  className="text-[#B53D3D] hover:bg-[var(--ph-error-soft)]"
+                  className="text-[var(--ph-error-ink)] hover:bg-[var(--ph-error-soft)]"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   Delete Task

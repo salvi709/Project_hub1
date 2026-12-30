@@ -36,11 +36,11 @@ interface CollabMembersTabProps {
 }
 
 const AVATAR_SWATCHES = [
-  { bg: '#EEE8FF', ink: '#5B3EC8' },
-  { bg: '#E2F0FF', ink: '#245B99' },
-  { bg: '#DDF5E9', ink: '#216A4B' },
-  { bg: '#FFE8DC', ink: '#A94F27' },
-  { bg: '#FFF1DB', ink: '#8F5B12' },
+  { bg: '#E8E1FF', ink: '#4F3AA8' },
+  { bg: '#DCEBFF', ink: '#1F5796' },
+  { bg: '#D3F0E2', ink: '#1A6342' },
+  { bg: '#FDE0CF', ink: '#9A411A' },
+  { bg: '#FBECC9', ink: '#80500D' },
 ];
 
 export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
@@ -411,7 +411,7 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
           <CardContent className="p-0 overflow-x-auto">
             <table className="w-full min-w-[780px] text-left text-xs">
               <thead>
-                <tr className="border-b border-[var(--ph-border)] bg-[#FAF8FF]">
+                <tr className="border-b border-[var(--ph-border-strong)] bg-[var(--ph-bg-secondary)]">
                   <th className="px-4 py-3 font-semibold text-[var(--ph-text-primary)] w-64">
                     Permission
                   </th>
@@ -432,7 +432,7 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
               </thead>
               <tbody className="divide-y divide-[var(--ph-border)]">
                 {COLLAB_PERMISSIONS.map((perm) => (
-                  <tr key={perm.key} className="hover:bg-[#FAF8FF]/60">
+                  <tr key={perm.key} className="hover:bg-[var(--ph-bg-subtle)]">
                     <td className="px-4 py-3">
                       <p className="font-semibold text-[var(--ph-text-primary)]">{perm.label}</p>
                       <p className="text-[11px] text-[var(--ph-text-muted)]">{perm.description}</p>
@@ -530,7 +530,7 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
               </div>
             </div>
 
-            <div className="mt-4 rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] p-3.5">
+            <div className="mt-4 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-subtle)] p-3.5">
               <p className="text-xs font-semibold text-[var(--ph-text-primary)]">
                 {COLLAB_ROLE_META[selectedMember.role].label} Permissions Preview
               </p>
@@ -566,7 +566,7 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
                   variant="ghost"
                   size="sm"
                   onClick={() => handleRemoveMember(selectedMember)}
-                  className="text-[#B53D3D] hover:bg-[var(--ph-error-soft)]"
+                  className="text-[var(--ph-error-ink)] hover:bg-[var(--ph-error-soft)]"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   Remove from workspace

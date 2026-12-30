@@ -4,6 +4,7 @@ import {
   ChevronDown,
   ChevronRight,
   Eye,
+  GitBranch,
   Globe,
   LogIn,
   LogOut,
@@ -13,7 +14,11 @@ import {
   Settings,
   User,
 } from 'lucide-react';
-import { NAVIGATION_ITEMS, SECONDARY_SEARCH_ITEMS } from '../../types/navigation';
+import {
+  flattenNavItems,
+  NAVIGATION_ITEMS,
+  SECONDARY_SEARCH_ITEMS,
+} from '../../types/navigation';
 import { useAuth } from '../../features/auth/AuthContext';
 import { useProjectMeta } from '../../features/projects/projectMetaStore';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
@@ -45,7 +50,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onOpenSearch }
   const activeProjectType = activeProject ? getMeta(activeProject).projectType : null;
   const tabParam = new URLSearchParams(location.search).get('tab');
 
-  const allNavItems = [...NAVIGATION_ITEMS, ...SECONDARY_SEARCH_ITEMS];
+  const allNavItems = [...flattenNavItems(NAVIGATION_ITEMS), ...SECONDARY_SEARCH_ITEMS];
   const activeNav =
     location.pathname === '/projects'
       ? allNavItems.find(
@@ -68,14 +73,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onOpenSearch }
     .toUpperCase();
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[var(--ph-border)] bg-[var(--ph-bg-primary)]/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[var(--ph-border)] bg-[var(--ph-bg-card)] px-4 shadow-[0_1px_2px_rgba(37,34,56,0.03)] sm:px-6 lg:px-8">
       {/* Left: Mobile Menu + Breadcrumb / Title */}
       <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
           onClick={onOpenMobileMenu}
           aria-label="Open navigation menu"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--ph-border)] bg-[var(--ph-bg-card)] text-[var(--ph-text-secondary)] hover:text-[var(--ph-text-primary)] lg:hidden cursor-pointer"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--ph-border-strong)] bg-[var(--ph-bg-card)] text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)] lg:hidden cursor-pointer"
         >
           <Menu className="h-4 w-4" />
         </button>
@@ -94,12 +99,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onOpenSearch }
                 {activeProjectType === 'collab' ? 'Collab Projects' : 'Personal Projects'}
               </Link>
               <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[var(--ph-text-muted)]" />
-              <h1 className="truncate font-display text-sm sm:text-base font-semibold tracking-tight text-[var(--ph-text-primary)]">
+              <h1 className="truncate font-display text-base sm:text-lg font-semibold tracking-tight text-[var(--ph-text-primary)]">
                 {pageTitle}
               </h1>
             </div>
           ) : (
-            <h1 className="truncate font-display text-sm sm:text-base font-semibold tracking-tight text-[var(--ph-text-primary)]">
+            <h1 className="truncate font-display text-base sm:text-lg font-semibold tracking-tight text-[var(--ph-text-primary)]">
               {pageTitle}
             </h1>
           )}
@@ -114,7 +119,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onOpenSearch }
               <button
                 type="button"
                 aria-label="Guest preview options"
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#DCD0FA] bg-[var(--ph-lavender-soft)] px-2.5 text-xs font-semibold text-[var(--ph-lavender-ink)] transition-colors hover:bg-[#E4DBFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] cursor-pointer whitespace-nowrap"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--ph-lavender-border)] bg-[var(--ph-lavender-soft)] px-2.5 text-xs font-semibold text-[var(--ph-lavender-ink)] transition-colors hover:bg-[#DDD4FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] cursor-pointer whitespace-nowrap"
               >
                 <Eye className="h-3.5 w-3.5 shrink-0" />
                 <span className="hidden sm:inline">Guest Preview</span>
@@ -164,13 +169,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onOpenSearch }
         <button
           type="button"
           onClick={onOpenSearch}
-          className="flex h-9 items-center justify-between gap-2.5 rounded-lg border border-[var(--ph-border)] bg-[var(--ph-bg-card)] px-3 text-xs text-[var(--ph-text-secondary)] shadow-[var(--ph-shadow-sm)] transition-colors hover:border-[var(--ph-border-hover)] hover:text-[var(--ph-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] cursor-pointer sm:w-56"
+          className="flex h-9 items-center justify-between gap-2.5 rounded-lg border border-[var(--ph-border-strong)] bg-[var(--ph-bg-subtle)] px-3 text-xs text-[var(--ph-text-secondary)] transition-colors hover:border-[var(--ph-accent-border)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] cursor-pointer sm:w-56"
         >
           <span className="flex items-center gap-2">
             <Search className="h-3.5 w-3.5 text-[var(--ph-text-muted)]" />
             <span className="hidden sm:inline">Search workspace...</span>
           </span>
-          <kbd className="hidden sm:inline-block rounded bg-[var(--ph-bg-secondary)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ph-text-secondary)]">
+          <kbd className="hidden sm:inline-block rounded border border-[var(--ph-border)] bg-[var(--ph-bg-card)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--ph-text-secondary)]">
             ⌘K
           </kbd>
         </button>
@@ -182,35 +187,40 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onOpenSearch }
             <button
               type="button"
               aria-label="Account menu"
-              className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--ph-lavender-soft)] text-xs font-bold text-[var(--ph-lavender-ink)] transition-colors hover:bg-[#E4DBFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--ph-lavender-border)] bg-[var(--ph-lavender-soft)] text-xs font-bold text-[var(--ph-lavender-ink)] transition-colors hover:bg-[#DDD4FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] cursor-pointer"
             >
               {initials || 'PF'}
             </button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-48">
-            <DropdownMenuLabel className="truncate">{displayName}</DropdownMenuLabel>
+          <DropdownMenuContent align="end" className="w-52 max-w-[calc(100vw-2rem)]">
+            <DropdownMenuLabel className="truncate text-[13px]">{displayName}</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onSelect={() => navigate('/profile')}>
-              <User className="h-3.5 w-3.5" />
+            <DropdownMenuItem onSelect={() => navigate('/profile')} className="text-sm">
+              <User className="h-4 w-4" />
               <span>Profile</span>
             </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => navigate('/settings')}>
-              <Settings className="h-3.5 w-3.5" />
+            <DropdownMenuItem onSelect={() => navigate('/github')} className="text-sm">
+              <GitBranch className="h-4 w-4" />
+              <span>GitHub</span>
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => navigate('/settings')} className="text-sm">
+              <Settings className="h-4 w-4" />
               <span>Settings</span>
             </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => navigate('/')}>
-              <Globe className="h-3.5 w-3.5" />
-              <span>Landing page</span>
+            <DropdownMenuItem onSelect={() => navigate('/')} className="text-sm">
+              <Globe className="h-4 w-4" />
+              <span>Landing Page</span>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
+              className="text-sm"
               onSelect={async () => {
                 await signOut();
                 navigate('/login');
               }}
             >
-              <LogOut className="h-3.5 w-3.5" />
-              <span>{isGuestMode || isPreviewMode ? 'Exit preview' : 'Sign out'}</span>
+              <LogOut className="h-4 w-4" />
+              <span>{isGuestMode || isPreviewMode ? 'Exit preview' : 'Sign Out'}</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

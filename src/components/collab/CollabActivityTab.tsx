@@ -30,15 +30,15 @@ const ACTIVITY_META: Record<
     Icon: React.ComponentType<{ className?: string }>;
   }
 > = {
-  member_joined: { label: 'Member Joined', bg: '#E2F0FF', ink: '#245B99', Icon: UserPlus },
-  role_changed: { label: 'Role Changed', bg: '#EEE8FF', ink: '#5B3EC8', Icon: ShieldCheck },
-  task_created: { label: 'Task Created', bg: '#F1EDFC', ink: '#5E5378', Icon: PlusCircle },
-  task_assigned: { label: 'Task Assigned', bg: '#E2F0FF', ink: '#2A67A8', Icon: Users },
-  task_completed: { label: 'Task Completed', bg: '#DDF5E9', ink: '#216A4B', Icon: CheckCircle2 },
-  deadline_updated: { label: 'Deadline Updated', bg: '#FFE8DC', ink: '#A94F27', Icon: CalendarClock },
-  file_uploaded: { label: 'File Uploaded', bg: '#EEE8FF', ink: '#5B3EC8', Icon: FileUp },
-  discussion_posted: { label: 'Discussion', bg: '#E6F2FF', ink: '#245B99', Icon: MessageSquare },
-  project_updated: { label: 'Project Updated', bg: '#F4F3F8', ink: '#5E5378', Icon: Edit3 },
+  member_joined: { label: 'Member Joined', bg: '#DCEBFF', ink: '#1F5796', Icon: UserPlus },
+  role_changed: { label: 'Role Changed', bg: '#E8E1FF', ink: '#4F3AA8', Icon: ShieldCheck },
+  task_created: { label: 'Task Created', bg: '#ECE8F5', ink: '#4A4361', Icon: PlusCircle },
+  task_assigned: { label: 'Task Assigned', bg: '#DCEBFF', ink: '#1F5796', Icon: Users },
+  task_completed: { label: 'Task Completed', bg: '#D3F0E2', ink: '#1A6342', Icon: CheckCircle2 },
+  deadline_updated: { label: 'Deadline Updated', bg: '#FDE0CF', ink: '#9A411A', Icon: CalendarClock },
+  file_uploaded: { label: 'File Uploaded', bg: '#E8E1FF', ink: '#4F3AA8', Icon: FileUp },
+  discussion_posted: { label: 'Discussion', bg: '#DCEBFF', ink: '#1F5796', Icon: MessageSquare },
+  project_updated: { label: 'Project Updated', bg: '#ECE8F5', ink: '#5B566D', Icon: Edit3 },
 };
 
 const FILTER_OPTIONS: { value: 'all' | CollabActivityType; label: string }[] = [

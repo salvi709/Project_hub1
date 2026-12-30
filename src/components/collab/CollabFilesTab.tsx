@@ -58,13 +58,13 @@ const FILE_KIND_META: Record<
     Icon: React.ComponentType<{ className?: string }>;
   }
 > = {
-  pdf: { label: 'PDF', bg: '#FFE8DC', ink: '#A94F27', Icon: FileText },
-  doc: { label: 'Document', bg: '#E2F0FF', ink: '#245B99', Icon: FileText },
-  ppt: { label: 'Slides', bg: '#EEE8FF', ink: '#5B3EC8', Icon: Presentation },
-  excel: { label: 'Spreadsheet', bg: '#DDF5E9', ink: '#216A4B', Icon: FileSpreadsheet },
-  image: { label: 'Image', bg: '#FCE7F3', ink: '#9D174D', Icon: ImageIcon },
-  archive: { label: 'Archive', bg: '#F4F3F8', ink: '#5E5378', Icon: Archive },
-  other: { label: 'Other', bg: '#F1EDFC', ink: '#6C687D', Icon: FileGenericIcon },
+  pdf: { label: 'PDF', bg: '#FDE0CF', ink: '#9A411A', Icon: FileText },
+  doc: { label: 'Document', bg: '#DCEBFF', ink: '#1F5796', Icon: FileText },
+  ppt: { label: 'Slides', bg: '#E8E1FF', ink: '#4F3AA8', Icon: Presentation },
+  excel: { label: 'Spreadsheet', bg: '#D3F0E2', ink: '#1A6342', Icon: FileSpreadsheet },
+  image: { label: 'Image', bg: '#FBDCEB', ink: '#8F1949', Icon: ImageIcon },
+  archive: { label: 'Archive', bg: '#ECE8F5', ink: '#4A4361', Icon: Archive },
+  other: { label: 'Other', bg: '#ECE8F5', ink: '#5B566D', Icon: FileGenericIcon },
 };
 
 const FILE_KIND_FILTERS: { value: 'all' | CollabFileKind; label: string }[] = [
@@ -356,7 +356,7 @@ export const CollabFilesTab: React.FC<CollabFilesTabProps> = ({ data, updateWork
           <p className="mt-0.5 text-[11px] text-[var(--ph-text-muted)]">
             Across {data.files.length} metadata {data.files.length === 1 ? 'entry' : 'entries'}
           </p>
-          <div className="mt-3 flex items-start gap-2 rounded-xl border border-[#DCD0FA] bg-[var(--ph-lavender-soft)]/50 p-2.5 text-[11px] leading-relaxed text-[var(--ph-lavender-ink)]">
+          <div className="mt-3 flex items-start gap-2 rounded-xl border border-[var(--ph-lavender-border)] bg-[var(--ph-lavender-soft)]/70 p-2.5 text-[11px] leading-relaxed text-[var(--ph-lavender-ink)]">
             <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             <span>
               Temporary frontend preview only. Uploaded files are not sent to any server or cloud bucket.
@@ -378,7 +378,7 @@ export const CollabFilesTab: React.FC<CollabFilesTabProps> = ({ data, updateWork
           className={`flex flex-col gap-3 rounded-2xl border-2 border-dashed p-5 transition-colors sm:flex-row sm:items-center sm:justify-between ${
             isDragging
               ? 'border-[var(--ph-accent)] bg-[var(--ph-lavender-soft)]/60'
-              : 'border-[#D9CEF2] bg-[#FAF8FF]'
+              : 'border-[var(--ph-border-strong)] bg-[var(--ph-bg-subtle)]'
           }`}
         >
           <div className="flex items-start gap-3.5">
@@ -608,7 +608,7 @@ export const CollabFilesTab: React.FC<CollabFilesTabProps> = ({ data, updateWork
                         type="button"
                         onClick={() => setDeleteTarget(file)}
                         aria-label={`Delete ${file.name}`}
-                        className="rounded-md p-1.5 text-[var(--ph-text-muted)] hover:bg-[var(--ph-error-soft)] hover:text-[#B53D3D] cursor-pointer"
+                        className="rounded-md p-1.5 text-[var(--ph-text-muted)] hover:bg-[var(--ph-error-soft)] hover:text-[var(--ph-error-ink)] cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -621,7 +621,7 @@ export const CollabFilesTab: React.FC<CollabFilesTabProps> = ({ data, updateWork
         ) : (
           <div className="overflow-x-auto rounded-2xl border border-[var(--ph-border)] bg-white shadow-[var(--ph-shadow-sm)]">
             <table className="w-full min-w-[600px] text-left text-xs">
-              <thead className="border-b border-[var(--ph-border)] bg-[#FAF8FF] text-[11px] font-semibold text-[var(--ph-text-secondary)]">
+              <thead className="border-b border-[var(--ph-border-strong)] bg-[var(--ph-bg-secondary)] text-[11px] font-semibold text-[var(--ph-text-secondary)]">
                 <tr>
                   <th className="px-4 py-3">File Name</th>
                   <th className="px-3 py-3">Folder</th>
@@ -638,7 +638,7 @@ export const CollabFilesTab: React.FC<CollabFilesTabProps> = ({ data, updateWork
                   const uploader = membersById.get(file.uploadedById);
 
                   return (
-                    <tr key={file.id} className="hover:bg-[#FAF8FF]/60">
+                    <tr key={file.id} className="hover:bg-[var(--ph-bg-subtle)]">
                       <td className="px-4 py-3">
                         <button
                           type="button"
@@ -699,7 +699,7 @@ export const CollabFilesTab: React.FC<CollabFilesTabProps> = ({ data, updateWork
                             type="button"
                             onClick={() => setDeleteTarget(file)}
                             aria-label={`Delete ${file.name}`}
-                            className="rounded-md p-1.5 text-[var(--ph-text-muted)] hover:bg-[var(--ph-error-soft)] hover:text-[#B53D3D] cursor-pointer"
+                            className="rounded-md p-1.5 text-[var(--ph-text-muted)] hover:bg-[var(--ph-error-soft)] hover:text-[var(--ph-error-ink)] cursor-pointer"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -741,7 +741,7 @@ export const CollabFilesTab: React.FC<CollabFilesTabProps> = ({ data, updateWork
                     </p>
                   </div>
 
-                  <dl className="grid grid-cols-2 gap-3 rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] p-3 text-xs">
+                  <dl className="grid grid-cols-2 gap-3 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-subtle)] p-3 text-xs">
                     <div>
                       <dt className="text-[10px] font-medium text-[var(--ph-text-muted)]">Folder</dt>
                       <dd className="font-semibold text-[var(--ph-text-primary)]">{previewFile.folder}</dd>
@@ -829,7 +829,7 @@ export const CollabFilesTab: React.FC<CollabFilesTabProps> = ({ data, updateWork
               variant="outline"
               size="sm"
               onClick={handleConfirmDelete}
-              className="border-[#F2C3C3] bg-[var(--ph-error-soft)] text-[#B53D3D] hover:bg-[#FADADA]"
+              className="border-[var(--ph-error-border)] bg-[var(--ph-error-soft)] text-[var(--ph-error-ink)] hover:bg-[#F5C6CC]"
             >
               Delete File
             </Button>

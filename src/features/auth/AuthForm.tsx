@@ -170,9 +170,9 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
         isDemoModeEnabled ? (
           <div className="mb-5 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-warning-soft)] p-3.5 text-xs text-[var(--ph-text-secondary)]">
             <div className="flex items-start gap-2.5">
-              <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-[#9B6218]" />
+              <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ph-warning-ink)]" />
               <div className="space-y-1">
-                <p className="font-semibold text-[#9B6218]">
+                <p className="font-semibold text-[var(--ph-warning-ink)]">
                   Email authentication not configured · Guest preview available
                 </p>
                 <p className="leading-relaxed">
@@ -185,7 +185,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
         ) : (
           <div
             role="alert"
-            className="mb-5 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-error-soft)] p-3.5 text-xs text-[#B53D3D]"
+            className="mb-5 rounded-xl border border-[var(--ph-error-border)] bg-[var(--ph-error-soft)] p-3.5 text-xs text-[var(--ph-error-ink)]"
           >
             <div className="flex items-start gap-2.5">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
@@ -205,7 +205,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
             <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
             <span>Email authentication ready</span>
           </span>
-          <ConnectionStatus state="connected" label="Configured" className="border-[#B5DFCB]" />
+          <ConnectionStatus state="connected" label="Configured" className="border-[var(--ph-success-border)]" />
         </div>
       )}
 
@@ -214,7 +214,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
         <button
           type="button"
           onClick={handleGooglePlannedClick}
-          className="flex w-full items-center justify-between gap-3 rounded-lg border border-[var(--ph-border)] bg-white px-4 py-2.5 text-sm font-medium text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-sm)] transition-all duration-150 hover:border-[var(--ph-border-hover)] hover:bg-[#FAF8FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] cursor-pointer"
+          className="flex w-full items-center justify-between gap-3 rounded-lg border border-[var(--ph-border-strong)] bg-white px-4 py-2.5 text-sm font-medium text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-sm)] transition-all duration-150 hover:border-[var(--ph-border-hover)] hover:bg-[var(--ph-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] cursor-pointer"
         >
           <span className="inline-flex items-center gap-2.5 whitespace-nowrap">
             <GoogleGlyph className="h-4 w-4 shrink-0" />
@@ -226,7 +226,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
         {googleNoticeVisible && (
           <div
             role="status"
-            className="rounded-xl border border-[#DCD0FA] bg-[var(--ph-lavender-soft)]/70 px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ph-text-secondary)]"
+            className="rounded-xl border border-[var(--ph-lavender-border)] bg-[var(--ph-lavender-soft)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ph-text-secondary)]"
           >
             <p className="font-semibold text-[var(--ph-lavender-ink)]">
               Google Sign-In (Firebase) is coming soon
@@ -255,7 +255,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
       {displayedError && (
         <div
           role="alert"
-          className="mb-4 flex items-start gap-2 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-error-soft)] px-3.5 py-2.5 text-xs text-[#B53D3D]"
+          className="mb-4 flex items-start gap-2 rounded-xl border border-[var(--ph-error-border)] bg-[var(--ph-error-soft)] px-3.5 py-2.5 text-xs text-[var(--ph-error-ink)]"
         >
           <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span>{displayedError}</span>
@@ -339,7 +339,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
         <button
           type="button"
           onClick={handlePreviewAsGuest}
-          className="group flex w-full items-center justify-center gap-2 rounded-lg border border-[#DCD0FA] bg-[var(--ph-lavender-soft)]/70 px-4 py-2.5 text-sm font-semibold text-[var(--ph-lavender-ink)] shadow-[var(--ph-shadow-sm)] transition-all duration-150 hover:border-[var(--ph-accent)] hover:bg-[var(--ph-lavender-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] cursor-pointer"
+          className="group flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--ph-lavender-border)] bg-[var(--ph-lavender-soft)] px-4 py-2.5 text-sm font-semibold text-[var(--ph-lavender-ink)] shadow-[var(--ph-shadow-sm)] transition-all duration-150 hover:border-[var(--ph-accent)] hover:bg-[#DDD4FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] cursor-pointer"
         >
           <Eye className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:scale-105" />
           <span>Preview as Guest</span>
@@ -350,7 +350,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
       </div>
 
       {/* Optional GitHub explanation note (not mandatory at sign-in) */}
-      <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] p-3.5 text-xs text-[var(--ph-text-secondary)]">
+      <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-subtle)] p-3.5 text-xs text-[var(--ph-text-secondary)]">
         <GitBranch className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ph-accent)]" />
         <p className="leading-relaxed">
           <span className="font-semibold text-[var(--ph-text-primary)]">GitHub is optional.</span>{' '}

@@ -10,6 +10,7 @@
 
   html {
     font-family: var(--font-sans);
+    font-size: 16px;
     background-color: var(--ph-bg-primary);
     color: var(--ph-text-primary);
     color-scheme: light;
@@ -18,9 +19,16 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  @media (min-width: 1024px) {
+    html {
+      font-size: 16.5px;
+    }
+  }
+
   body {
     background-color: var(--ph-bg-primary);
     color: var(--ph-text-primary);
+    line-height: 1.5;
     min-height: 100vh;
     overflow-x: hidden;
   }
@@ -40,7 +48,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid rgba(146, 114, 232, 0.55);
+    outline: 2px solid rgba(104, 84, 199, 0.65);
     outline-offset: 2px;
   }
 }
@@ -121,7 +129,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(119, 115, 138, 0.24);
+  background: rgba(91, 86, 109, 0.34);
   border-radius: 3px;
 }
 

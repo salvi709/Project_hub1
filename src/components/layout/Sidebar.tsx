@@ -1,8 +1,14 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronLeft, ChevronRight, Layers, LogOut, Settings, User, X } from 'lucide-react';
-import { NAVIGATION_ITEMS, type NavSection } from '../../types/navigation';
+import {
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Layers,
+  X,
+} from 'lucide-react';
+import { NAVIGATION_ITEMS, type NavItem, type NavSection } from '../../types/navigation';
 import { useAuth } from '../../features/auth/AuthContext';
 import { useProjectMeta } from '../../features/projects/projectMetaStore';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
@@ -29,8 +35,7 @@ interface SidebarProps {
 }
 
 const SECTION_TITLES: Record<NavSection, string> = {
-  workspace: 'Workspace',
-  resources: 'Resources',
+  main: 'Main',
   account: 'Account',
 };
 
@@ -40,11 +45,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
   mobileOpen,
   onCloseMobile,
 }) => {
-  const { displayName, displayEmail, isPreviewMode, isGuestMode, signOut } = useAuth();
+  const { displayName, displayEmail, isGuestMode } = useAuth();
   const { projects, tasks, getProjectById } = useWorkspace();
   const { getMeta } = useProjectMeta();
   const navigate = useNavigate();
   const location = useLocation();
+
+  const isOnProjectsRoute =
+    location.pathname === '/projects' || location.pathname.startsWith('/projects/');
+
+  const [projectsExpanded, setProjectsExpanded] = useState<boolean>(isOnProjectsRoute);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -75,7 +85,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     [displayName]
   );
 
-  const sections: NavSection[] = ['workspace', 'resources', 'account'];
+  const sections: NavSection[] = ['main', 'account'];
 
   const projectMatch = location.pathname.match(/^\/projects\/([^/]+)$/);
   const activeDetailProject = projectMatch ? getProjectById(projectMatch[1]) : undefined;
@@ -85,7 +95,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     return params.get('tab') === 'collab' ? 'collab' : 'personal';
   }, [location.search]);
 
-  const isNavItemActive = (itemId: string, itemPath: string): boolean => {
+  const isChildActive = (itemId: string): boolean => {
     if (itemId === 'personal-projects') {
       return (
         (location.pathname === '/projects' && activeTabParam === 'personal') ||
@@ -98,14 +108,182 @@ export const Sidebar: React.FC<SidebarProps> = ({
         (Boolean(projectMatch) && activeDetailType === 'collab')
       );
     }
-    return location.pathname === itemPath;
+    return false;
+  };
+
+  const isNavItemActive = (item: NavItem): boolean => {
+    if (item.children && item.children.length > 0) {
+      return isOnProjectsRoute;
+    }
+    return location.pathname === item.path;
+  };
+
+  const renderProjectsGroup = (item: NavItem, isMobile: boolean, isCollapsed: boolean) => {
+    const children = item.children ?? [];
+    const groupActive = isNavItemActive(item);
+
+    if (isCollapsed) {
+      return (
+        <DropdownMenu key={item.id}>
+          <Tooltip delayDuration={120}>
+            <TooltipTrigger asChild>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  aria-label={item.label}
+                  className={cn(
+                    'group relative flex w-full items-center justify-center rounded-lg px-2 py-2 text-sm font-medium transition-colors duration-150 cursor-pointer',
+                    groupActive
+                      ? 'bg-[var(--ph-accent)] text-white shadow-[var(--ph-shadow-sm)]'
+                      : 'text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)]'
+                  )}
+                >
+                  <span
+                    className={cn(
+                      'flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors',
+                      groupActive
+                        ? 'bg-white/15 text-white'
+                        : 'text-[var(--ph-text-secondary)] group-hover:text-[var(--ph-text-primary)]'
+                    )}
+                  >
+                    <NavIcon name={item.iconName} className="h-[18px] w-[18px]" />
+                  </span>
+                </button>
+              </DropdownMenuTrigger>
+            </TooltipTrigger>
+            <TooltipContent side="right">{item.label}</TooltipContent>
+          </Tooltip>
+          <DropdownMenuContent side="right" align="start" className="w-52 ml-1">
+            <DropdownMenuLabel className="text-xs text-[var(--ph-text-muted)]">
+              Projects
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            {children.map((child) => {
+              const active = isChildActive(child.id);
+              return (
+                <DropdownMenuItem
+                  key={child.id}
+                  onSelect={() => {
+                    navigate(child.path);
+                    onCloseMobile();
+                  }}
+                  className={cn(
+                    'gap-2.5 text-sm',
+                    active && 'bg-[var(--ph-lavender-soft)] font-semibold text-[var(--ph-lavender-ink)]'
+                  )}
+                >
+                  <NavIcon name={child.iconName} className="h-4 w-4" />
+                  <span>{child.label}</span>
+                </DropdownMenuItem>
+              );
+            })}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      );
+    }
+
+    return (
+      <div key={item.id} className="space-y-1">
+        <button
+          type="button"
+          onClick={() => setProjectsExpanded((prev) => !prev)}
+          aria-expanded={projectsExpanded}
+          className={cn(
+            'group relative flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors duration-150 cursor-pointer',
+            groupActive && !projectsExpanded
+              ? 'bg-[var(--ph-accent)] text-white font-semibold shadow-[var(--ph-shadow-sm)]'
+              : groupActive
+              ? 'text-[var(--ph-text-primary)] font-semibold hover:bg-[var(--ph-bg-hover)]'
+              : 'text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)]'
+          )}
+        >
+          <span
+            className={cn(
+              'relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors',
+              groupActive && !projectsExpanded
+                ? 'bg-white/15 text-white'
+                : groupActive
+                ? 'bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]'
+                : 'text-[var(--ph-text-secondary)] group-hover:text-[var(--ph-text-primary)]'
+            )}
+          >
+            <NavIcon name={item.iconName} className="h-[18px] w-[18px]" />
+          </span>
+          <span className="relative z-10 flex-1 truncate whitespace-nowrap text-left">
+            {item.label}
+          </span>
+          <ChevronDown
+            className={cn(
+              'h-4 w-4 shrink-0 transition-transform duration-150',
+              groupActive && !projectsExpanded
+                ? 'text-white/80'
+                : 'text-[var(--ph-text-muted)]',
+              projectsExpanded && 'rotate-180'
+            )}
+          />
+        </button>
+
+        <AnimatePresence initial={false}>
+          {projectsExpanded && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="ml-5 border-l border-[var(--ph-border-strong)] pl-2.5 pt-0.5 pb-1 space-y-0.5">
+                {children.map((child) => {
+                  const childActive = isChildActive(child.id);
+                  return (
+                    <NavLink
+                      key={child.id}
+                      to={child.path}
+                      onClick={onCloseMobile}
+                      onMouseEnter={() => prefetchRoute(child.path)}
+                      onFocus={() => prefetchRoute(child.path)}
+                      className={cn(
+                        'relative flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] font-medium transition-colors duration-150',
+                        childActive
+                          ? 'text-white font-semibold'
+                          : 'text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)]'
+                      )}
+                    >
+                      {childActive && (
+                        <motion.span
+                          layoutId={
+                            isMobile ? 'sidebar-active-mobile' : 'sidebar-active-desktop'
+                          }
+                          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                          className="absolute inset-0 rounded-lg bg-[var(--ph-accent)] shadow-[var(--ph-shadow-sm)]"
+                        />
+                      )}
+                      <NavIcon
+                        name={child.iconName}
+                        className={cn(
+                          'relative z-10 h-4 w-4 shrink-0',
+                          childActive ? 'text-white' : 'text-[var(--ph-text-secondary)]'
+                        )}
+                      />
+                      <span className="relative z-10 truncate whitespace-nowrap">
+                        {child.label}
+                      </span>
+                    </NavLink>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    );
   };
 
   const renderSidebarBody = (isMobile = false) => {
     const isCollapsed = collapsed && !isMobile;
 
     return (
-      <div className="flex h-full flex-col border-r border-[var(--ph-border)] bg-[var(--ph-bg-card)]">
+      <div className="flex h-full flex-col border-r border-[var(--ph-border-strong)] bg-[var(--ph-bg-sidebar)]">
         {/* Brand Header */}
         <div
           className={cn(
@@ -144,20 +322,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
           )}
         </div>
 
-        {/* Workspace Card */}
+        {/* Workspace Summary Chip */}
         {!isCollapsed && (
-          <div className="px-3.5 pb-2">
-            <div className="flex items-center gap-2.5 rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] px-3 py-2.5">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]">
+          <div className="px-3.5 pb-1">
+            <div className="flex items-center gap-2.5 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)] px-3 py-2.5 shadow-[var(--ph-shadow-sm)]">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--ph-accent)] text-white">
                 <Layers className="h-4 w-4" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate font-display text-xs font-semibold text-[var(--ph-text-primary)]">
+                <p className="truncate font-display text-[13px] font-semibold text-[var(--ph-text-primary)]">
                   {isGuestMode ? 'Guest Preview' : 'ProjectFlow'}
                 </p>
-                <p className="truncate text-[11px] text-[var(--ph-text-secondary)] tabular-nums">
-                  {activeProjectsCount} active · {openTasksCount} open tasks
-                  {isGuestMode ? ' · Sample' : isPreviewMode ? '' : ' · Synced'}
+                <p className="truncate text-xs text-[var(--ph-text-secondary)] tabular-nums">
+                  {activeProjectsCount} active · {openTasksCount} open
                 </p>
               </div>
             </div>
@@ -174,13 +351,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
             return (
               <div key={section}>
                 {!isCollapsed && (
-                  <p className="mb-2 px-2.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--ph-text-muted)]">
+                  <p className="mb-2 px-2.5 text-[11px] font-semibold uppercase tracking-[0.07em] text-[var(--ph-text-muted)]">
                     {SECTION_TITLES[section]}
                   </p>
                 )}
                 <div className="space-y-1">
                   {items.map((item) => {
-                    const active = isNavItemActive(item.id, item.path);
+                    if (item.children && item.children.length > 0) {
+                      return renderProjectsGroup(item, isMobile, isCollapsed);
+                    }
+
+                    const active = isNavItemActive(item);
                     const navLink = (
                       <NavLink
                         key={item.id}
@@ -190,10 +371,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         onMouseEnter={() => prefetchRoute(item.path)}
                         onFocus={() => prefetchRoute(item.path)}
                         className={cn(
-                          'group relative flex items-center gap-3 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors duration-150',
+                          'group relative flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors duration-150',
                           isCollapsed && 'justify-center px-2',
                           active
-                            ? 'text-[var(--ph-lavender-ink)] font-semibold'
+                            ? 'text-white font-semibold'
                             : 'text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)]'
                         )}
                       >
@@ -203,18 +384,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
                               isMobile ? 'sidebar-active-mobile' : 'sidebar-active-desktop'
                             }
                             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                            className="absolute inset-0 rounded-lg bg-[var(--ph-lavender-soft)]"
+                            className="absolute inset-0 rounded-lg bg-[var(--ph-accent)] shadow-[var(--ph-shadow-sm)]"
                           />
                         )}
                         <span
                           className={cn(
                             'relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors',
                             active
-                              ? 'bg-white text-[var(--ph-accent-hover)] shadow-[var(--ph-shadow-sm)]'
+                              ? 'bg-white/15 text-white'
                               : 'text-[var(--ph-text-secondary)] group-hover:text-[var(--ph-text-primary)]'
                           )}
                         >
-                          <NavIcon name={item.iconName} className="h-4 w-4" />
+                          <NavIcon name={item.iconName} className="h-[18px] w-[18px]" />
                         </span>
                         {!isCollapsed && (
                           <span className="relative z-10 truncate whitespace-nowrap">
@@ -243,7 +424,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Expand Toggle when Collapsed */}
         {!isMobile && isCollapsed && (
-          <div className="flex justify-center border-t border-[var(--ph-border)] py-2.5">
+          <div className="flex justify-center border-t border-[var(--ph-border-strong)] py-2.5">
             <button
               type="button"
               onClick={onToggleCollapse}
@@ -255,73 +436,31 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
         )}
 
-        {/* User Profile Footer */}
+        {/* Compact Account Chip (menu lives in top-right header) */}
         <div className="border-t border-[var(--ph-border)] p-3">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                className={cn(
-                  'flex w-full items-center gap-2.5 rounded-xl p-1.5 text-left transition-colors hover:bg-[var(--ph-bg-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] cursor-pointer',
-                  isCollapsed && 'justify-center'
-                )}
-              >
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--ph-lavender-soft)] text-xs font-bold text-[var(--ph-lavender-ink)]">
-                  {initials || 'PF'}
-                </div>
-                {!isCollapsed && (
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-semibold text-[var(--ph-text-primary)]">
-                      {displayName}
-                    </p>
-                    <p className="truncate text-[11px] text-[var(--ph-text-muted)]">
-                      {displayEmail}
-                    </p>
-                  </div>
-                )}
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" side="top" className="w-56">
-              <DropdownMenuLabel>
-                <div className="truncate text-xs font-semibold text-[var(--ph-text-primary)]">
+          <NavLink
+            to="/settings"
+            onClick={onCloseMobile}
+            title={isCollapsed ? displayName : undefined}
+            className={cn(
+              'flex w-full items-center gap-2.5 rounded-xl p-1.5 text-left transition-colors hover:bg-[var(--ph-bg-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)]',
+              isCollapsed && 'justify-center'
+            )}
+          >
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--ph-lavender-soft)] text-xs font-bold text-[var(--ph-lavender-ink)]">
+              {initials || 'PF'}
+            </div>
+            {!isCollapsed && (
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[13px] font-semibold text-[var(--ph-text-primary)]">
                   {displayName}
-                </div>
-                <div className="truncate text-[11px] font-normal text-[var(--ph-text-muted)]">
+                </p>
+                <p className="truncate text-xs text-[var(--ph-text-muted)]">
                   {displayEmail}
-                </div>
-              </DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem
-                onSelect={() => {
-                  onCloseMobile();
-                  navigate('/profile');
-                }}
-              >
-                <User className="h-3.5 w-3.5" />
-                <span>Profile</span>
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onSelect={() => {
-                  onCloseMobile();
-                  navigate('/settings');
-                }}
-              >
-                <Settings className="h-3.5 w-3.5" />
-                <span>Settings</span>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem
-                onSelect={async () => {
-                  onCloseMobile();
-                  await signOut();
-                  navigate('/login');
-                }}
-              >
-                <LogOut className="h-3.5 w-3.5" />
-                <span>{isGuestMode || isPreviewMode ? 'Exit preview' : 'Sign out'}</span>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+                </p>
+              </div>
+            )}
+          </NavLink>
         </div>
       </div>
     );
@@ -332,7 +471,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <aside
         className={cn(
           'hidden lg:block shrink-0 transition-[width] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]',
-          collapsed ? 'w-[72px]' : 'w-[252px]'
+          collapsed ? 'w-[72px]' : 'w-[256px]'
         )}
       >
         <div className="sticky top-0 h-screen">{renderSidebarBody(false)}</div>
@@ -346,7 +485,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.16 }}
-              className="fixed inset-0 bg-[#29243A]/25 backdrop-blur-[2px]"
+              className="fixed inset-0 bg-[#252238]/40 backdrop-blur-[2px]"
               onClick={onCloseMobile}
               aria-hidden="true"
             />

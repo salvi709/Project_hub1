@@ -9,22 +9,22 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          'bg-[var(--ph-accent)] text-[var(--ph-accent-foreground)] hover:bg-[var(--ph-accent-hover)] font-medium shadow-[var(--ph-shadow-sm)] hover:shadow-[var(--ph-shadow-md)]',
+          'bg-[var(--ph-accent)] text-[var(--ph-accent-foreground)] border border-[var(--ph-accent-hover)] hover:bg-[var(--ph-accent-hover)] active:bg-[var(--ph-accent-active)] font-semibold shadow-[var(--ph-shadow-sm)] hover:shadow-[var(--ph-shadow-md)]',
         secondary:
-          'bg-[var(--ph-bg-secondary)] text-[var(--ph-text-primary)] border border-[var(--ph-border)] hover:border-[var(--ph-border-hover)] hover:bg-[var(--ph-bg-hover)]',
+          'bg-[var(--ph-bg-secondary)] text-[var(--ph-text-primary)] border border-[var(--ph-border-strong)] hover:border-[var(--ph-border-hover)] hover:bg-[var(--ph-bg-hover)] font-medium',
         outline:
-          'border border-[var(--ph-border)] bg-[var(--ph-bg-card)] text-[var(--ph-text-primary)] hover:bg-[var(--ph-bg-hover)] hover:border-[var(--ph-border-hover)]',
+          'border border-[var(--ph-border-strong)] bg-[var(--ph-bg-card)] text-[var(--ph-text-primary)] hover:bg-[var(--ph-bg-hover)] hover:border-[var(--ph-accent-border)] font-medium shadow-[0_1px_1px_rgba(37,34,56,0.03)]',
         ghost:
-          'bg-transparent text-[var(--ph-text-secondary)] hover:text-[var(--ph-text-primary)] hover:bg-[var(--ph-bg-secondary)]',
+          'bg-transparent text-[var(--ph-text-secondary)] hover:text-[var(--ph-text-primary)] hover:bg-[var(--ph-bg-secondary)] font-medium',
         subtle:
-          'bg-[var(--ph-accent-soft)] text-[var(--ph-accent-text)] hover:opacity-90',
+          'bg-[var(--ph-accent-soft)] text-[var(--ph-accent-text)] border border-[var(--ph-accent-border)] hover:bg-[#DDD4FC] font-semibold',
         destructive:
-          'bg-[var(--ph-error)] text-white hover:opacity-90',
+          'bg-[var(--ph-error)] text-white border border-[var(--ph-error-hover)] hover:bg-[var(--ph-error-hover)] font-semibold shadow-[var(--ph-shadow-sm)]',
       },
       size: {
-        sm: 'h-8 px-3 text-xs',
-        md: 'h-9 px-4 py-2 text-sm',
-        lg: 'h-10 px-5 text-sm',
+        sm: 'h-8.5 px-3 text-[13px]',
+        md: 'h-10 px-4 py-2 text-sm',
+        lg: 'h-11 px-5 text-sm',
         icon: 'h-9 w-9 p-0',
       },
     },

@@ -338,7 +338,7 @@ export const NotesPage: React.FC = () => {
             Notes &amp; Resources
           </h2>
           <p className="mt-1 text-sm text-[var(--ph-text-secondary)]">
-            Organize specs, pinned references, project notes, and external resource links.
+            Specs, notes, and saved reference links.
           </p>
         </div>
 
@@ -508,8 +508,8 @@ export const NotesPage: React.FC = () => {
           {effectiveSelectedId === null && notes.length === 0 ? (
             <EmptyState
               icon={<FileText className="h-5 w-5" />}
-              title="No notes created yet"
-              description="Capture architectural notes, meeting takeaways, and reference links."
+              title="No notes yet."
+              description="Create your first note or save a link."
               action={
                 <Button size="sm" onClick={handleNewNote}>
                   <Plus className="h-3.5 w-3.5" />
@@ -531,7 +531,7 @@ export const NotesPage: React.FC = () => {
                       : 'Not saved yet'}
                   </span>
                   {isDirty && (
-                    <span className="rounded-md bg-[var(--ph-warning-soft)] px-2 py-0.5 text-[11px] font-medium text-[#9B6218]">
+                    <span className="rounded-md bg-[var(--ph-warning-soft)] px-2 py-0.5 text-[11px] font-medium text-[#80500D]">
                       Unsaved changes
                     </span>
                   )}
@@ -594,7 +594,7 @@ export const NotesPage: React.FC = () => {
               />
 
               {/* Resource Links */}
-              <div className="space-y-3 rounded-xl border border-[var(--ph-border)] bg-[#F5FAFF] p-4">
+              <div className="space-y-3 rounded-xl border border-[var(--ph-border)] bg-[#EFF6FE] p-4">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ph-sky-ink)]">
                   <Link2 className="h-3.5 w-3.5" />
                   Resource Links ({resourceLinks.length})
@@ -622,7 +622,7 @@ export const NotesPage: React.FC = () => {
                           ) : (
                             <span className="inline-flex min-w-0 items-center gap-1.5 text-[var(--ph-text-muted)]">
                               <span className="truncate">{link.label}</span>
-                              <span className="shrink-0 rounded bg-[var(--ph-error-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[#B53D3D]">
+                              <span className="shrink-0 rounded bg-[var(--ph-error-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[#962936]">
                                 Unsupported URL scheme
                               </span>
                             </span>
@@ -633,7 +633,7 @@ export const NotesPage: React.FC = () => {
                               setResourceLinks((prev) => prev.filter((_, i) => i !== idx))
                             }
                             aria-label="Remove link"
-                            className="text-[var(--ph-text-muted)] hover:text-[#B53D3D] cursor-pointer"
+                            className="text-[var(--ph-text-muted)] hover:text-[#962936] cursor-pointer"
                           >
                             <X className="h-3.5 w-3.5" />
                           </button>
@@ -674,14 +674,14 @@ export const NotesPage: React.FC = () => {
                   </Button>
                 </div>
                 {linkError && (
-                  <p role="alert" className="text-[11px] font-medium text-[#B53D3D]">
+                  <p role="alert" className="text-[11px] font-medium text-[#962936]">
                     {linkError}
                   </p>
                 )}
               </div>
 
               {/* Attachment Metadata */}
-              <div className="space-y-3 rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] p-4">
+              <div className="space-y-3 rounded-xl border border-[var(--ph-border)] bg-[#F7F5FC] p-4">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ph-lavender-ink)]">
                   <Paperclip className="h-3.5 w-3.5" />
                   Attachment Metadata ({attachmentNames.length})
@@ -698,7 +698,7 @@ export const NotesPage: React.FC = () => {
                             setAttachmentNames((prev) => prev.filter((_, i) => i !== idx))
                           }
                           aria-label={`Remove ${file}`}
-                          className="text-[var(--ph-text-muted)] hover:text-[#B53D3D] cursor-pointer"
+                          className="text-[var(--ph-text-muted)] hover:text-[#962936] cursor-pointer"
                         >
                           <X className="h-3 w-3" />
                         </button>
@@ -744,7 +744,7 @@ export const NotesPage: React.FC = () => {
                     variant="ghost"
                     size="sm"
                     onClick={handleDelete}
-                    className="text-[#B53D3D]"
+                    className="text-[#962936]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Delete note

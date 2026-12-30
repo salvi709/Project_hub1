@@ -62,17 +62,17 @@ const VALID_SECTIONS: CollabSection[] = [
 ];
 
 const HEADER_GRADIENTS: Record<CollabAccentPreset, string> = {
-  lavender: 'linear-gradient(120deg, #EEE8FF 0%, #FFFFFF 58%, #F7F5FF 100%)',
-  sky: 'linear-gradient(120deg, #E2F0FF 0%, #FFFFFF 58%, #F2F7FF 100%)',
-  mint: 'linear-gradient(120deg, #DDF5E9 0%, #FFFFFF 58%, #F4FCF8 100%)',
-  peach: 'linear-gradient(120deg, #FFE8DC 0%, #FFFFFF 58%, #FFF7F2 100%)',
+  lavender: '#EFEBF8',
+  sky: '#E8F2FD',
+  mint: '#E3F4EC',
+  peach: '#FDECE2',
 };
 
 const ACTIVE_PILL_STYLES: Record<CollabAccentPreset, string> = {
   lavender: 'bg-[var(--ph-accent)] text-white shadow-[var(--ph-shadow-sm)]',
-  sky: 'bg-[#4D8CE8] text-white shadow-[var(--ph-shadow-sm)]',
-  mint: 'bg-[#3BA174] text-white shadow-[var(--ph-shadow-sm)]',
-  peach: 'bg-[#DE7D53] text-white shadow-[var(--ph-shadow-sm)]',
+  sky: 'bg-[var(--ph-sky-solid)] text-white shadow-[var(--ph-shadow-sm)]',
+  mint: 'bg-[var(--ph-mint-solid)] text-white shadow-[var(--ph-shadow-sm)]',
+  peach: 'bg-[var(--ph-peach-solid)] text-white shadow-[var(--ph-shadow-sm)]',
 };
 
 export const CollabWorkspace: React.FC<CollabWorkspaceProps> = ({ project, meta }) => {
@@ -118,7 +118,7 @@ export const CollabWorkspace: React.FC<CollabWorkspaceProps> = ({ project, meta 
     { id: 'tasks', label: 'Tasks', Icon: CheckSquare, count: data.tasks.length },
     { id: 'members', label: 'Members', Icon: Users, count: data.members.length },
     { id: 'discussions', label: 'Discussions', Icon: MessageSquare, count: data.messages.length },
-    { id: 'files', label: 'Files & Documents', Icon: FolderOpen, count: data.files.length },
+    { id: 'files', label: 'Files', Icon: FolderOpen, count: data.files.length },
     { id: 'activity', label: 'Activity', Icon: Activity, count: data.activity.length },
     { id: 'settings', label: 'Settings', Icon: Settings },
   ];
@@ -127,7 +127,7 @@ export const CollabWorkspace: React.FC<CollabWorkspaceProps> = ({ project, meta 
     <div className="space-y-5">
       {/* Dedicated Collab Workspace Header */}
       <section
-        className="rounded-2xl border border-[var(--ph-border)] p-5 shadow-[var(--ph-shadow-sm)] sm:p-6"
+        className="rounded-2xl border border-[var(--ph-border-strong)] p-5 shadow-[var(--ph-shadow-sm)] sm:p-6"
         style={{ background: HEADER_GRADIENTS[accent] }}
       >
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
@@ -143,21 +143,17 @@ export const CollabWorkspace: React.FC<CollabWorkspaceProps> = ({ project, meta 
               <div className="flex flex-wrap items-center gap-2">
                 <Link
                   to="/projects?tab=collab"
-                  className="inline-flex items-center gap-1 rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-semibold text-[var(--ph-sky-ink)] shadow-[var(--ph-shadow-sm)] hover:bg-white transition-colors"
+                  className="inline-flex items-center gap-1 rounded-md border border-[var(--ph-border)] bg-white px-2.5 py-1 text-xs font-semibold text-[var(--ph-sky-ink)] shadow-[var(--ph-shadow-sm)] hover:bg-[var(--ph-bg-subtle)] transition-colors"
                 >
-                  <ArrowLeft className="h-3 w-3" />
+                  <ArrowLeft className="h-3.5 w-3.5" />
                   <span>Collab Projects</span>
                 </Link>
-                <span className="inline-flex items-center gap-1 rounded-md bg-[var(--ph-sky-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--ph-sky-ink)]">
-                  <Users className="h-3 w-3" />
-                  <span>Dedicated Workspace</span>
-                </span>
                 <Badge variant={statusMeta.variant}>{statusMeta.label}</Badge>
-                <Badge variant={priorityMeta.variant}>{priorityMeta.label} priority</Badge>
+                <Badge variant={priorityMeta.variant}>{priorityMeta.label}</Badge>
                 {isGuestMode && (
-                  <span className="inline-flex items-center gap-1 rounded-md bg-[var(--ph-lavender-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--ph-lavender-ink)]">
+                  <span className="inline-flex items-center gap-1 rounded-md border border-[var(--ph-lavender-border)] bg-[var(--ph-lavender-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--ph-lavender-ink)]">
                     <Eye className="h-3 w-3" />
-                    <span>Guest Preview</span>
+                    <span>Guest</span>
                   </span>
                 )}
               </div>
@@ -165,21 +161,19 @@ export const CollabWorkspace: React.FC<CollabWorkspaceProps> = ({ project, meta 
               <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--ph-text-primary)]">
                 {project.name}
               </h2>
-              <p className="max-w-2xl text-sm leading-relaxed text-[var(--ph-text-secondary)]">
-                {project.description || 'Collaborative workspace for team planning, discussions, and files.'}
-              </p>
+              {project.description && (
+                <p className="max-w-2xl text-sm leading-relaxed text-[var(--ph-text-secondary)]">
+                  {project.description}
+                </p>
+              )}
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs text-[var(--ph-text-secondary)]">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[var(--ph-text-secondary)]">
                 <span className="inline-flex items-center gap-1.5">
                   <Calendar className="h-3.5 w-3.5 text-[var(--ph-text-muted)]" />
-                  Deadline: {formatFullDate(project.targetDate)}
+                  Due {formatFullDate(project.targetDate)}
                 </span>
                 <span className="text-[var(--ph-text-muted)]">·</span>
                 <span>{project.category}</span>
-                <span className="text-[var(--ph-text-muted)]">·</span>
-                <span className="text-[11px] text-[var(--ph-text-muted)]">
-                  Frontend preview · Isolated workspace state
-                </span>
               </div>
             </div>
           </div>
@@ -229,17 +223,17 @@ export const CollabWorkspace: React.FC<CollabWorkspaceProps> = ({ project, meta 
                 type="button"
                 aria-current={active ? 'page' : undefined}
                 onClick={() => setActiveSection(item.id)}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-[13px] font-semibold transition-all whitespace-nowrap cursor-pointer ${
                   active
                     ? ACTIVE_PILL_STYLES[accent]
-                    : 'border border-[var(--ph-border)] bg-white/85 text-[var(--ph-text-secondary)] hover:bg-white hover:text-[var(--ph-text-primary)]'
+                    : 'border border-[var(--ph-border-strong)] bg-white text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-subtle)] hover:text-[var(--ph-text-primary)]'
                 }`}
               >
-                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <Icon className="h-4 w-4 shrink-0" />
                 <span>{item.label}</span>
                 {typeof item.count === 'number' && (
                   <span
-                    className={`font-mono text-[10px] tabular-nums ${
+                    className={`font-mono text-[11px] tabular-nums ${
                       active ? 'text-white/90' : 'text-[var(--ph-text-muted)]'
                     }`}
                   >

@@ -2,7 +2,11 @@ import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'r
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, CheckSquare, FileText, FolderKanban, Search } from 'lucide-react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
-import { NAVIGATION_ITEMS, SECONDARY_SEARCH_ITEMS } from '../../types/navigation';
+import {
+  flattenNavItems,
+  NAVIGATION_ITEMS,
+  SECONDARY_SEARCH_ITEMS,
+} from '../../types/navigation';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
 import { NavIcon } from './NavIcon';
 
@@ -42,8 +46,10 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
     if (!open) return [];
     const q = deferredQuery.trim().toLowerCase();
 
-    const navItems: SearchResultItem[] = [...NAVIGATION_ITEMS, ...SECONDARY_SEARCH_ITEMS].map(
-      (item) => ({
+    const navItems: SearchResultItem[] = [
+      ...flattenNavItems(NAVIGATION_ITEMS),
+      ...SECONDARY_SEARCH_ITEMS,
+    ].map((item) => ({
       id: `nav-${item.id}`,
       label: item.label,
       subtitle: item.description,
@@ -123,11 +129,11 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="ph-overlay-anim fixed inset-0 z-50 bg-[#29243A]/25 backdrop-blur-[3px]" />
+        <DialogPrimitive.Overlay className="ph-overlay-anim fixed inset-0 z-50 bg-[#252238]/40 backdrop-blur-[2px]" />
         <DialogPrimitive.Content
           onKeyDown={handleKeyDown}
           aria-label="Global workspace search"
-          className="ph-popover-anim fixed left-1/2 top-[14%] z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)] text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-md)] focus:outline-none"
+          className="ph-popover-anim fixed left-1/2 top-[14%] z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border border-[var(--ph-border-strong)] bg-[var(--ph-bg-card)] text-[var(--ph-text-primary)] shadow-[0_18px_48px_rgba(37,34,56,0.18)] focus:outline-none"
         >
           <DialogPrimitive.Title className="sr-only">
             Search ProjectFlow workspace
@@ -164,7 +170,7 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
                       onMouseEnter={() => setSelectedIndex(idx)}
                       className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-[var(--ph-accent-soft)] text-[var(--ph-accent-text)]'
+                          ? 'bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]'
                           : 'hover:bg-[var(--ph-bg-hover)]'
                       }`}
                     >

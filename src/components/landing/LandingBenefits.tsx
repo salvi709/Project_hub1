@@ -7,38 +7,38 @@ const ARCHITECTURE_POINTS = [
   {
     title: 'One unified workspace',
     detail: 'Projects, tasks, calendar dates, GitHub links, and notes share one cohesive model.',
-    bg: '#EEE8FF',
-    ink: '#6545C4',
+    bg: '#E8E1FF',
+    ink: '#4F3AA8',
   },
   {
     title: 'Clear project visibility',
     detail: 'See active priorities, completion percentages, and due dates at a glance.',
-    bg: '#E2F0FF',
-    ink: '#2A67A8',
+    bg: '#DCEBFF',
+    ink: '#1F5796',
   },
   {
     title: 'Flexible execution views',
     detail: 'Switch smoothly between Kanban boards, sortable tables, and subtask checklists.',
-    bg: '#DDF5E9',
-    ink: '#277554',
+    bg: '#D3F0E2',
+    ink: '#1A6342',
   },
   {
     title: 'Deadline-first scheduling',
     detail: 'Review due-today priorities alongside Month, Week, and Day calendar horizons.',
-    bg: '#FFE8DC',
-    ink: '#B35A30',
+    bg: '#FDE0CF',
+    ink: '#9A411A',
   },
   {
     title: 'Code context alongside roadmaps',
     detail: 'Link GitHub repositories directly to deliverables so specs and branches stay connected.',
-    bg: '#E2F0FF',
-    ink: '#2A67A8',
+    bg: '#DCEBFF',
+    ink: '#1F5796',
   },
   {
     title: 'Calm Fresh Lavender surfaces',
     detail: 'Designed for sustained daily clarity with crisp typography and zero dark clutter.',
-    bg: '#EEE8FF',
-    ink: '#6545C4',
+    bg: '#E8E1FF',
+    ink: '#4F3AA8',
   },
 ];
 
@@ -67,7 +67,7 @@ export const LandingBenefits: React.FC = () => {
         <div className="mt-10 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
           {/* Left Architectural Visual */}
           <SectionReveal className="lg:col-span-6">
-            <div className="relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-2xl border border-[var(--ph-border)] bg-[linear-gradient(145deg,#FAF8FF_0%,#FFFFFF_55%,#EEE8FF_100%)] shadow-[var(--ph-shadow-sm)]">
+            <div className="relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-2xl border border-[var(--ph-border)] bg-[linear-gradient(145deg,#F7F5FC_0%,#FFFFFF_55%,#E8E1FF_100%)] shadow-[var(--ph-shadow-sm)]">
               <div className="relative flex-1 overflow-hidden">
                 {!archImgError ? (
                   <img

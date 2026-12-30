@@ -63,11 +63,11 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
             const iconColor =
               item.variant === 'success'
-                ? 'text-[var(--ph-mint-ink)]'
+                ? 'text-[var(--ph-success-ink)]'
                 : item.variant === 'warning'
-                ? 'text-[#9B6218]'
+                ? 'text-[var(--ph-warning-ink)]'
                 : item.variant === 'error'
-                ? 'text-[#B53D3D]'
+                ? 'text-[var(--ph-error-ink)]'
                 : 'text-[var(--ph-accent-text)]';
 
             return (
@@ -77,7 +77,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.98 }}
                 transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                className="pointer-events-auto flex items-start gap-3 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)] p-3.5 text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-md)]"
+                className="pointer-events-auto flex items-start gap-3 rounded-xl border border-[var(--ph-border-strong)] bg-[var(--ph-bg-card)] p-3.5 text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-md)]"
               >
                 <Icon className={cn('mt-0.5 h-4 w-4 shrink-0', iconColor)} />
                 <div className="min-w-0 flex-1">

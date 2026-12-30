@@ -105,8 +105,8 @@ export const ProjectDetailPage: React.FC = () => {
     return (
       <EmptyState
         icon={<FolderKanban className="h-5 w-5" />}
-        title="Project not found"
-        description="This project may have been deleted or does not exist in your current workspace."
+        title="Project not found."
+        description="It may have been deleted."
         action={
           <Button asChild variant="outline" size="sm">
             <Link to="/projects">
@@ -282,8 +282,8 @@ export const ProjectDetailPage: React.FC = () => {
           {projectTasks.length === 0 ? (
             <EmptyState
               icon={<CheckSquare className="h-5 w-5" />}
-              title="No tasks in this project"
-              description="Break this project into actionable tasks with deadlines and subtasks."
+              title="No tasks yet."
+              description="Add the first task for this project."
               action={
                 <Button size="sm" onClick={openNewTask}>
                   <Plus className="h-3.5 w-3.5" />
@@ -305,7 +305,7 @@ export const ProjectDetailPage: React.FC = () => {
                   return (
                     <div
                       key={task.id}
-                      className="flex flex-col gap-3 p-4 transition-colors hover:bg-[#FAF8FF] sm:flex-row sm:items-center sm:justify-between"
+                      className="flex flex-col gap-3 p-4 transition-colors hover:bg-[#F7F5FC] sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="flex min-w-0 items-start gap-3">
                         <button
@@ -370,7 +370,7 @@ export const ProjectDetailPage: React.FC = () => {
                         <span
                           className={`font-mono text-xs tabular-nums ${
                             overdue
-                              ? 'font-semibold text-[#B53D3D]'
+                              ? 'font-semibold text-[#962936]'
                               : dueToday
                               ? 'font-semibold text-[var(--ph-accent-hover)]'
                               : 'text-[var(--ph-text-secondary)]'
@@ -418,8 +418,8 @@ export const ProjectDetailPage: React.FC = () => {
               {projectNotes.length === 0 ? (
                 <EmptyState
                   icon={<FileText className="h-5 w-5" />}
-                  title="No project notes yet"
-                  description="Create notes linked to this project in Notes & Resources."
+                  title="No notes yet."
+                  description="Save specs or links in Notes & Resources."
                   action={
                     <Button asChild variant="outline" size="sm">
                       <Link to="/notes">Go to Notes &amp; Resources</Link>
@@ -514,8 +514,8 @@ export const ProjectDetailPage: React.FC = () => {
               {!project.githubRepo ? (
                 <EmptyState
                   icon={<GitBranch className="h-5 w-5" />}
-                  title="No repository linked"
-                  description="Edit this project or visit the GitHub page to link a repository."
+                  title="No repository linked."
+                  description="Link a repository from GitHub settings."
                   action={
                     <Button variant="outline" size="sm" onClick={() => setEditProjectOpen(true)}>
                       Link repository
@@ -524,7 +524,7 @@ export const ProjectDetailPage: React.FC = () => {
                 />
               ) : linkedRepo ? (
                 <div className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--ph-border)] bg-[#F7F5FC] p-4">
                     <div>
                       <p className="font-mono text-sm font-semibold text-[var(--ph-text-primary)]">
                         {linkedRepo.fullName}
@@ -551,7 +551,7 @@ export const ProjectDetailPage: React.FC = () => {
                     {linkedRepo.recentCommits.map((commit) => (
                       <div
                         key={commit.sha}
-                        className="flex items-center justify-between gap-3 rounded-lg border border-[var(--ph-border)] px-3 py-2 text-xs transition-colors hover:border-[var(--ph-border-hover)] hover:bg-[#FAF8FF]"
+                        className="flex items-center justify-between gap-3 rounded-lg border border-[var(--ph-border)] px-3 py-2 text-xs transition-colors hover:border-[var(--ph-border-hover)] hover:bg-[#F7F5FC]"
                       >
                         <div className="flex min-w-0 items-center gap-2">
                           <GitCommit className="h-3.5 w-3.5 shrink-0 text-[var(--ph-accent)]" />
@@ -609,7 +609,7 @@ export const ProjectDetailPage: React.FC = () => {
                       key={task.id}
                       type="button"
                       onClick={() => openEditTask(task)}
-                      className="flex w-full items-center justify-between gap-2 py-3 text-left transition-colors hover:bg-[#FAF8FF] cursor-pointer"
+                      className="flex w-full items-center justify-between gap-2 py-3 text-left transition-colors hover:bg-[#F7F5FC] cursor-pointer"
                     >
                       <div className="min-w-0">
                         <p
@@ -627,7 +627,7 @@ export const ProjectDetailPage: React.FC = () => {
                       </div>
                       <span
                         className={`shrink-0 font-mono text-[11px] tabular-nums ${
-                          overdue ? 'font-semibold text-[#B53D3D]' : 'text-[var(--ph-text-secondary)]'
+                          overdue ? 'font-semibold text-[#962936]' : 'text-[var(--ph-text-secondary)]'
                         }`}
                       >
                         {formatShortDate(task.dueDate)}

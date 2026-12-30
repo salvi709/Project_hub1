@@ -50,10 +50,10 @@ const ACCENT_PRESETS: {
   soft: string;
   border: string;
 }[] = [
-  { id: 'lavender', label: 'Lavender', swatch: '#9272E8', soft: '#EEE8FF', border: '#D5C7FA' },
-  { id: 'sky', label: 'Sky Blue', swatch: '#4D8CE8', soft: '#E2F0FF', border: '#C2DCFA' },
-  { id: 'mint', label: 'Mint Leaf', swatch: '#3BA174', soft: '#DDF5E9', border: '#B5E3CC' },
-  { id: 'peach', label: 'Soft Peach', swatch: '#DE7D53', soft: '#FFE8DC', border: '#F7C9B0' },
+  { id: 'lavender', label: 'Lavender', swatch: '#6854C7', soft: '#E8E1FF', border: '#C4B7EE' },
+  { id: 'sky', label: 'Sky Blue', swatch: '#3975B9', soft: '#DCEBFF', border: '#A8CCF4' },
+  { id: 'mint', label: 'Mint Leaf', swatch: '#27865B', soft: '#D3F0E2', border: '#9BD9BA' },
+  { id: 'peach', label: 'Soft Peach', swatch: '#C96234', soft: '#FDE0CF', border: '#F0B697' },
 ];
 
 const VISIBILITY_OPTIONS: {
@@ -325,7 +325,7 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
               })}
             </div>
 
-            <div className="flex flex-col gap-3 rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] p-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-subtle)] p-3.5 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-xs font-semibold text-[var(--ph-text-primary)]">
                   Default role for new members
@@ -462,10 +462,10 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
         </Card>
 
         {/* Danger Zone */}
-        <Card className="border-[#F2C3C3] bg-[#FFF9F9]">
-          <CardHeader className="border-b border-[#F2C3C3]/70 pb-3">
+        <Card className="border-[var(--ph-error-border)] bg-[#FDF5F6]">
+          <CardHeader className="border-b border-[var(--ph-error-border)] pb-3">
             <div>
-              <CardTitle className="inline-flex items-center gap-2 text-[#A63A3A]">
+              <CardTitle className="inline-flex items-center gap-2 text-[var(--ph-error-ink)]">
                 <AlertTriangle className="h-4 w-4" />
                 <span>Danger Zone</span>
               </CardTitle>
@@ -475,7 +475,7 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
             </div>
           </CardHeader>
           <CardContent className="space-y-3 pt-4">
-            <div className="flex flex-col gap-2.5 rounded-xl border border-[#F2C3C3]/70 bg-white p-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-2.5 rounded-xl border border-[var(--ph-error-border)] bg-white p-3.5 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-xs font-semibold text-[var(--ph-text-primary)]">
                   Reset Sample Data
@@ -496,9 +496,9 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
               </Button>
             </div>
 
-            <div className="flex flex-col gap-2.5 rounded-xl border border-[#F2C3C3] bg-white p-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-2.5 rounded-xl border border-[var(--ph-error-border)] bg-white p-3.5 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs font-semibold text-[#A63A3A]">
+                <p className="text-xs font-semibold text-[var(--ph-error-ink)]">
                   Delete Collab Workspace
                 </p>
                 <p className="text-[11px] text-[var(--ph-text-muted)]">
@@ -507,10 +507,10 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
               </div>
               <Button
                 type="button"
-                variant="outline"
+                variant="destructive"
                 size="sm"
                 onClick={() => setDeleteDialogOpen(true)}
-                className="shrink-0 border-[#F2C3C3] bg-[var(--ph-error-soft)] text-[#B53D3D] hover:bg-[#FADADA]"
+                className="shrink-0"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>Delete</span>
@@ -553,10 +553,9 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
               Cancel
             </Button>
             <Button
-              variant="outline"
+              variant="destructive"
               size="sm"
               onClick={handleDeleteWorkspace}
-              className="border-[#F2C3C3] bg-[var(--ph-error-soft)] text-[#B53D3D] hover:bg-[#FADADA]"
             >
               Delete Workspace
             </Button>

@@ -57,41 +57,41 @@ const COLUMNS: {
   {
     status: 'backlog',
     title: 'Backlog',
-    surfaceBg: '#F6F5F9',
-    headerBg: '#EDEAF4',
-    headerInk: '#5F5B72',
+    surfaceBg: '#F1EEF7',
+    headerBg: '#E3DDF0',
+    headerInk: '#4A4361',
     Icon: Inbox,
   },
   {
     status: 'todo',
     title: 'To Do',
-    surfaceBg: '#F8F6FF',
-    headerBg: '#EEE8FF',
-    headerInk: '#6545C4',
+    surfaceBg: '#F3EFFC',
+    headerBg: '#E8E1FF',
+    headerInk: '#4F3AA8',
     Icon: Circle,
   },
   {
     status: 'in_progress',
     title: 'In Progress',
-    surfaceBg: '#F4F9FF',
-    headerBg: '#E2F0FF',
-    headerInk: '#2A67A8',
+    surfaceBg: '#ECF4FE',
+    headerBg: '#DCEBFF',
+    headerInk: '#1F5796',
     Icon: Clock,
   },
   {
     status: 'review',
     title: 'Review',
-    surfaceBg: '#FFF8F4',
-    headerBg: '#FFE8DC',
-    headerInk: '#B35A30',
+    surfaceBg: '#FCF2EC',
+    headerBg: '#FDE0CF',
+    headerInk: '#9A411A',
     Icon: Eye,
   },
   {
     status: 'done',
     title: 'Done',
-    surfaceBg: '#F3FBF7',
-    headerBg: '#DDF5E9',
-    headerInk: '#277554',
+    surfaceBg: '#EAF7F1',
+    headerBg: '#D3F0E2',
+    headerInk: '#1A6342',
     Icon: CheckCircle2,
   },
 ];
@@ -176,10 +176,10 @@ export const TasksPage: React.FC = () => {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--ph-text-primary)]">
-            Tasks Board
+            Tasks
           </h2>
           <p className="mt-1 text-sm text-[var(--ph-text-secondary)]">
-            Organize priorities, drag tasks across workflow stages, and check off subtasks.
+            Track priorities, progress, and deadlines.
           </p>
         </div>
 
@@ -298,23 +298,23 @@ export const TasksPage: React.FC = () => {
       {tasks.length === 0 ? (
         <EmptyState
           icon={<CheckSquare className="h-5 w-5" />}
-          title="No tasks yet"
-          description="Create your first task with priorities, due dates, and subtasks."
+          title="No tasks yet."
+          description="Create your first task."
           action={
             <Button size="sm" onClick={() => openCreateModal('todo')}>
               <Plus className="h-3.5 w-3.5" />
-              Create task
+              New Task
             </Button>
           }
         />
       ) : filteredTasks.length === 0 && hasActiveFilters ? (
         <EmptyState
           icon={<Search className="h-5 w-5" />}
-          title="No matching tasks"
-          description="Try clearing or adjusting your search query, project filter, or priority filter."
+          title="No matching tasks."
+          description="Try adjusting your filters."
           action={
             <Button variant="outline" size="sm" onClick={resetFilters}>
-              Reset filters
+              Reset Filters
             </Button>
           }
         />
@@ -429,7 +429,7 @@ export const TasksPage: React.FC = () => {
                               type="button"
                               onClick={() => handleDelete(task)}
                               aria-label={`Delete ${task.title}`}
-                              className="rounded-md p-1 text-[var(--ph-text-muted)] hover:bg-[var(--ph-error-soft)] hover:text-[#B53D3D] cursor-pointer"
+                              className="rounded-md p-1 text-[var(--ph-text-muted)] hover:bg-[var(--ph-error-soft)] hover:text-[var(--ph-error-ink)] cursor-pointer"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -526,7 +526,7 @@ export const TasksPage: React.FC = () => {
                             >
                               <span
                                 className="h-2 w-2 shrink-0 rounded-[3px]"
-                                style={{ backgroundColor: visual?.barColor ?? '#9272E8' }}
+                                style={{ backgroundColor: visual?.barColor ?? '#6854C7' }}
                               />
                               <span className="truncate font-medium">{project.name}</span>
                             </Link>
@@ -537,7 +537,7 @@ export const TasksPage: React.FC = () => {
                           <span
                             className={`inline-flex shrink-0 items-center gap-1 font-mono ${
                               overdue
-                                ? 'font-semibold text-[#B53D3D]'
+                                ? 'font-semibold text-[var(--ph-error-ink)]'
                                 : dueToday
                                 ? 'font-semibold text-[var(--ph-accent-hover)]'
                                 : 'text-[var(--ph-text-muted)]'
@@ -679,7 +679,7 @@ export const TasksPage: React.FC = () => {
                   <TableCell
                     className={`font-mono text-xs tabular-nums ${
                       overdue
-                        ? 'font-semibold text-[#B53D3D]'
+                        ? 'font-semibold text-[var(--ph-error-ink)]'
                         : dueToday
                         ? 'font-semibold text-[var(--ph-accent-hover)]'
                         : 'text-[var(--ph-text-secondary)]'

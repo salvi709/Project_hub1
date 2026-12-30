@@ -23,28 +23,28 @@ export interface ProjectVisualTheme {
 
 const TONE_MAP: Record<PastelTone, Omit<ProjectVisualTheme, 'tone' | 'Icon'>> = {
   lavender: {
-    softBg: '#EEE8FF',
-    inkColor: '#6545C4',
-    barColor: '#9272E8',
-    surfaceTint: '#FAF8FF',
+    softBg: '#E8E1FF',
+    inkColor: '#4F3AA8',
+    barColor: '#6854C7',
+    surfaceTint: '#F7F5FC',
   },
   sky: {
-    softBg: '#E2F0FF',
-    inkColor: '#2A67A8',
-    barColor: '#4D8CE8',
-    surfaceTint: '#F5FAFF',
+    softBg: '#DCEBFF',
+    inkColor: '#1F5796',
+    barColor: '#3975B9',
+    surfaceTint: '#F1F6FE',
   },
   peach: {
-    softBg: '#FFE8DC',
-    inkColor: '#B35A30',
-    barColor: '#E58A5E',
-    surfaceTint: '#FFF9F5',
+    softBg: '#FDE0CF',
+    inkColor: '#9A411A',
+    barColor: '#C96234',
+    surfaceTint: '#FDF4EE',
   },
   mint: {
-    softBg: '#DDF5E9',
-    inkColor: '#277554',
-    barColor: '#46A77C',
-    surfaceTint: '#F4FCF8',
+    softBg: '#D3F0E2',
+    inkColor: '#1A6342',
+    barColor: '#27865B',
+    surfaceTint: '#EFF9F4',
   },
 };
 

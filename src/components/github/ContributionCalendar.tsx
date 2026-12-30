@@ -8,11 +8,11 @@ interface ContributionCalendarProps {
 }
 
 const LEVEL_COLORS: Record<0 | 1 | 2 | 3 | 4, string> = {
-  0: '#F1EDFC',
-  1: '#DCD0FA',
-  2: '#BAA6F3',
-  3: '#9272E8',
-  4: '#6545C4',
+  0: '#ECE8F5',
+  1: '#C4B7EE',
+  2: '#9681DF',
+  3: '#6854C7',
+  4: '#4B36A3',
 };
 
 const WEEKDAY_LABELS = ['', 'Mon', '', 'Wed', '', 'Fri', ''];
@@ -156,7 +156,7 @@ export const ContributionCalendar: React.FC<ContributionCalendarProps> = ({
                         className="h-[13px] w-[13px] rounded-[3px] transition-transform duration-100 hover:scale-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] cursor-pointer"
                         style={{
                           backgroundColor: LEVEL_COLORS[day.level],
-                          boxShadow: isHovered ? '0 0 0 1px #29243A' : undefined,
+                          boxShadow: isHovered ? '0 0 0 1px #252238' : undefined,
                         }}
                       />
                     );

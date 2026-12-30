@@ -16,10 +16,10 @@ export function getCollabInitials(name: string): string {
 }
 
 const STATUS_DOT_CLASS: Record<CollabMemberStatus, string> = {
-  online: 'bg-[#46A77C]',
-  away: 'bg-[#E5A34D]',
-  busy: 'bg-[#E47777]',
-  offline: 'bg-[#B8B3C7]',
+  online: 'bg-[var(--ph-success)]',
+  away: 'bg-[var(--ph-warning)]',
+  busy: 'bg-[var(--ph-error)]',
+  offline: 'bg-[#948CA8]',
 };
 
 export const STATUS_LABEL: Record<CollabMemberStatus, string> = {

@@ -20,7 +20,11 @@ interface UpcomingTasksSectionProps {
   onNewTask: () => void;
 }
 
-const PRIORITY_CARD_TINTS = ['#E2F0FF', '#EEE8FF', '#FFE8DC'];
+const PRIORITY_CARD_TINTS = [
+  { bg: '#DCEBFF', border: '#A8CCF4' },
+  { bg: '#E8E1FF', border: '#C4B7EE' },
+  { bg: '#FDE0CF', border: '#F0B697' },
+];
 
 export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.memo(({ onNewTask }) => {
   const { tasks, getProjectById, moveTaskStatus, createTask } = useWorkspace();
@@ -75,16 +79,16 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
       <div>
         <CardHeader className="border-b border-[var(--ph-border)] pb-4">
           <div>
-            <CardTitle>Today&apos;s Priorities &amp; Quick Tasks</CardTitle>
-            <CardDescription>Focus items, deadlines, and fast task capture</CardDescription>
+            <CardTitle>Tasks &amp; Deadlines</CardTitle>
+            <CardDescription>Items that need attention soon</CardDescription>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <span className="font-mono text-[11px] font-medium text-[var(--ph-text-muted)] tabular-nums">
+            <span className="font-mono text-xs font-medium text-[var(--ph-text-muted)] tabular-nums">
               {openTasks.length} open
             </span>
             <Button asChild variant="ghost" size="sm">
               <Link to="/tasks">
-                Board
+                All
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </Button>
@@ -97,22 +101,22 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
             <Input
               value={quickTitle}
               onChange={(e) => setQuickTitle(e.target.value)}
-              placeholder="Quick add a task for today..."
-              className="h-9 flex-1 bg-[#FAF8FF]"
+              placeholder="Add a task..."
+              className="flex-1 bg-[var(--ph-bg-subtle)]"
             />
             <Select
               aria-label="Quick task priority"
               value={quickPriority}
               onChange={(e) => setQuickPriority(e.target.value as PriorityLevel)}
-              className="h-9 w-24 shrink-0 bg-[#FAF8FF] text-xs"
+              className="w-28 shrink-0 bg-[var(--ph-bg-subtle)] text-[13px]"
             >
               <option value="low">Low</option>
               <option value="medium">Medium</option>
               <option value="high">High</option>
               <option value="urgent">Urgent</option>
             </Select>
-            <Button type="submit" size="sm" variant="subtle" disabled={!quickTitle.trim()}>
-              <Plus className="h-3.5 w-3.5" />
+            <Button type="submit" size="md" variant="subtle" disabled={!quickTitle.trim()}>
+              <Plus className="h-4 w-4" />
               Add
             </Button>
           </form>
@@ -120,11 +124,11 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
           {openTasks.length === 0 ? (
             <EmptyState
               icon={<CheckSquare className="h-5 w-5" />}
-              title="All tasks completed"
-              description="Add a task above or open the detailed task dialog."
+              title="No upcoming tasks."
+              description="You're all caught up."
               action={
                 <Button variant="outline" size="sm" onClick={onNewTask}>
-                  Open task modal
+                  Add Task
                 </Button>
               }
             />
@@ -137,7 +141,7 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
                     const project = getProjectById(task.projectId);
                     const priorityMeta = PRIORITY_META[task.priority];
                     const doneSubs = task.subtasks.filter((s) => s.completed).length;
-                    const cardBg = PRIORITY_CARD_TINTS[idx % PRIORITY_CARD_TINTS.length];
+                    const cardTone = PRIORITY_CARD_TINTS[idx % PRIORITY_CARD_TINTS.length];
                     const overdue = isOverdueISO(task.dueDate);
                     const dueToday = isTodayISO(task.dueDate);
 
@@ -149,8 +153,8 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, x: 10 }}
                         transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                        className="flex items-start justify-between gap-3 rounded-xl p-3.5 transition-transform duration-150 hover:-translate-y-0.5"
-                        style={{ backgroundColor: cardBg }}
+                        className="flex items-start justify-between gap-3 rounded-xl border p-3.5 transition-transform duration-150 hover:-translate-y-0.5"
+                        style={{ backgroundColor: cardTone.bg, borderColor: cardTone.border }}
                       >
                         <div className="flex min-w-0 items-start gap-3">
                           <button
@@ -164,7 +168,7 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
                               });
                             }}
                             aria-label={`Complete ${task.title}`}
-                            className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[#29243A]/20 bg-white text-transparent transition-colors hover:border-[var(--ph-accent)] hover:text-[var(--ph-accent)] cursor-pointer"
+                            className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[var(--ph-text-primary)]/25 bg-white text-transparent transition-colors hover:border-[var(--ph-accent)] hover:text-[var(--ph-accent)] cursor-pointer"
                           >
                             <Check className="h-3 w-3" />
                           </button>
@@ -192,7 +196,7 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
                           <span
                             className={`font-mono text-[11px] font-medium ${
                               overdue
-                                ? 'text-[#B53D3D]'
+                                ? 'text-[var(--ph-error-ink)]'
                                 : dueToday
                                 ? 'text-[var(--ph-accent-hover)]'
                                 : 'text-[var(--ph-text-secondary)]'
@@ -219,7 +223,7 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
                       return (
                         <div
                           key={task.id}
-                          className="flex items-center justify-between gap-2 px-3 py-2.5 text-xs transition-colors hover:bg-[#FAF8FF]"
+                          className="flex items-center justify-between gap-2 px-3 py-2.5 text-[13px] transition-colors hover:bg-[var(--ph-bg-subtle)]"
                         >
                           <div className="flex min-w-0 items-center gap-2.5">
                             <button
@@ -238,13 +242,13 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
                               >
                                 {task.title}
                               </button>
-                              <p className="truncate text-[11px] text-[var(--ph-text-muted)]">
+                              <p className="truncate text-xs text-[var(--ph-text-muted)]">
                                 {project?.name ?? 'Personal'}
                               </p>
                             </div>
                           </div>
 
-                          <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] text-[var(--ph-text-secondary)]">
+                          <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-[var(--ph-text-secondary)]">
                             <Calendar className="h-3 w-3 text-[var(--ph-text-muted)]" />
                             {formatShortDate(task.dueDate)}
                           </span>

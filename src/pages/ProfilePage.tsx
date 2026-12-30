@@ -84,7 +84,7 @@ export const ProfilePage: React.FC = () => {
   return (
     <div className="max-w-5xl space-y-6">
       {/* Profile Hero */}
-      <section className="rounded-2xl border border-[var(--ph-border)] bg-[linear-gradient(125deg,#EEE8FF_0%,#FFFFFF_55%,#E2F0FF_100%)] p-5 shadow-[var(--ph-shadow-sm)] sm:p-6">
+      <section className="rounded-2xl border border-[var(--ph-border-strong)] bg-[var(--ph-bg-sidebar)] p-5 shadow-[var(--ph-shadow-sm)] sm:p-6">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
             <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[var(--ph-accent)] font-display text-xl font-bold text-white shadow-[var(--ph-shadow-sm)]">
@@ -108,10 +108,10 @@ export const ProfilePage: React.FC = () => {
             </div>
           </div>
 
-          <Button asChild variant="outline" size="sm" className="bg-white/90 hover:bg-white shrink-0">
+          <Button asChild variant="outline" size="sm" className="bg-white hover:bg-[var(--ph-bg-subtle)] shrink-0">
             <Link to="/settings">
               <Settings className="h-3.5 w-3.5" />
-              <span>Edit Profile &amp; Settings</span>
+              <span>Settings</span>
             </Link>
           </Button>
         </div>

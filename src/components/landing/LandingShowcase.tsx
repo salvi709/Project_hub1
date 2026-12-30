@@ -150,9 +150,9 @@ export const LandingShowcase: React.FC = () => {
                           meta: 'Product · Linked to salvi709/project_hub',
                           nextStep: 'Next: Finalize milestone timeline · 7/9 tasks complete',
                           pct: 78,
-                          bar: '#9272E8',
-                          tint: '#EEE8FF',
-                          ink: '#6545C4',
+                          bar: '#6854C7',
+                          tint: '#E8E1FF',
+                          ink: '#4F3AA8',
                           status: 'Active',
                         },
                         {
@@ -160,9 +160,9 @@ export const LandingShowcase: React.FC = () => {
                           meta: 'Infrastructure · Target date in 5 days',
                           nextStep: 'Next: Verify webhook retry backoff · 4/7 tasks complete',
                           pct: 54,
-                          bar: '#4D8CE8',
-                          tint: '#E2F0FF',
-                          ink: '#2A67A8',
+                          bar: '#3975B9',
+                          tint: '#DCEBFF',
+                          ink: '#1F5796',
                           status: 'In Progress',
                         },
                         {
@@ -170,9 +170,9 @@ export const LandingShowcase: React.FC = () => {
                           meta: 'Design · All milestone deliverables complete',
                           nextStep: 'Completed: Fresh Lavender color & type tokens shipped',
                           pct: 100,
-                          bar: '#46A77C',
-                          tint: '#DDF5E9',
-                          ink: '#277554',
+                          bar: '#27865B',
+                          tint: '#D3F0E2',
+                          ink: '#1A6342',
                           status: 'Completed',
                         },
                       ].map((item, idx) => {
@@ -184,8 +184,8 @@ export const LandingShowcase: React.FC = () => {
                             onClick={() => setSelectedProjectIdx(idx)}
                             className={`w-full rounded-xl border p-4 text-left transition-all cursor-pointer ${
                               isSelected
-                                ? 'border-[var(--ph-accent)] bg-[#FAF8FF] shadow-[var(--ph-shadow-sm)]'
-                                : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)] hover:bg-[#FAF8FF]'
+                                ? 'border-[var(--ph-accent)] bg-[#F7F5FC] shadow-[var(--ph-shadow-sm)]'
+                                : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)] hover:bg-[#F7F5FC]'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-3">
@@ -235,7 +235,7 @@ export const LandingShowcase: React.FC = () => {
                       transition={{ duration: 0.16, ease: PH_EASE }}
                       className="space-y-4"
                     >
-                      <div className="rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] p-4">
+                      <div className="rounded-xl border border-[var(--ph-border)] bg-[#F7F5FC] p-4">
                         <div className="flex items-center justify-between gap-2">
                           <div>
                             <p className="text-xs font-medium text-[var(--ph-accent-text)]">
@@ -288,9 +288,9 @@ export const LandingShowcase: React.FC = () => {
 
                       <div className="grid grid-cols-3 gap-2.5 text-xs">
                         {[
-                          { label: 'To Do', count: 4, bg: '#EEE8FF', ink: '#6545C4' },
-                          { label: 'In Progress', count: 3, bg: '#E2F0FF', ink: '#2A67A8' },
-                          { label: 'Completed', count: 9 + (completedSubtasks === 3 ? 1 : 0), bg: '#DDF5E9', ink: '#277554' },
+                          { label: 'To Do', count: 4, bg: '#E8E1FF', ink: '#4F3AA8' },
+                          { label: 'In Progress', count: 3, bg: '#DCEBFF', ink: '#1F5796' },
+                          { label: 'Completed', count: 9 + (completedSubtasks === 3 ? 1 : 0), bg: '#D3F0E2', ink: '#1A6342' },
                         ].map((stage) => (
                           <div
                             key={stage.label}
@@ -339,7 +339,7 @@ export const LandingShowcase: React.FC = () => {
                         })}
                       </div>
 
-                      <div className="rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] p-4 space-y-2.5">
+                      <div className="rounded-xl border border-[var(--ph-border)] bg-[#F7F5FC] p-4 space-y-2.5">
                         <div className="flex items-center justify-between text-xs">
                           <span className="font-semibold text-[var(--ph-text-primary)]">
                             {SAMPLE_REPOS[selectedRepoIdx].name}
@@ -368,7 +368,7 @@ export const LandingShowcase: React.FC = () => {
                       transition={{ duration: 0.16, ease: PH_EASE }}
                       className="space-y-4"
                     >
-                      <div className="rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] p-4">
+                      <div className="rounded-xl border border-[var(--ph-border)] bg-[#F7F5FC] p-4">
                         <div className="flex items-center justify-between">
                           <span className="font-display text-sm font-semibold text-[var(--ph-text-primary)]">
                             7-Day Completion Rhythm
@@ -405,7 +405,7 @@ export const LandingShowcase: React.FC = () => {
                                   style={{ height: `${col.h1}px` }}
                                 />
                                 <div
-                                  className="w-2 rounded-full bg-[#B9D9FC]"
+                                  className="w-2 rounded-full bg-[#3975B9]"
                                   style={{ height: `${col.h2}px` }}
                                 />
                               </div>
@@ -433,7 +433,7 @@ export const LandingShowcase: React.FC = () => {
             </div>
 
             {/* Right Editorial Studio Card */}
-            <div className="relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl border border-[var(--ph-border)] bg-[linear-gradient(145deg,#EEE8FF_0%,#F7F5FF_55%,#FFE8DC_100%)] shadow-[var(--ph-shadow-md)] lg:col-span-5 lg:h-full">
+            <div className="relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl border border-[var(--ph-border-strong)] bg-[var(--ph-bg-sidebar)] shadow-[var(--ph-shadow-md)] lg:col-span-5 lg:h-full">
               {!studioImgError ? (
                 <img
                   src={workspaceStudioImg}
@@ -454,11 +454,11 @@ export const LandingShowcase: React.FC = () => {
 
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#29243A]/85 via-[#29243A]/30 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[#252238]/85 via-[#252238]/30 to-transparent"
               />
 
               <div className="relative z-10 p-6 text-white">
-                <p className="text-xs font-medium text-[#EEE8FF]">
+                <p className="text-xs font-medium text-[#E8E1FF]">
                   Built for calm focus
                 </p>
                 <h3 className="mt-1.5 font-display text-xl font-bold tracking-tight">

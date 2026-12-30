@@ -1,8 +1,10 @@
 import React, { useMemo, useState } from 'react';
-import { BarChart3 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, BarChart3 } from 'lucide-react';
 import { offsetISODate } from '../../lib/date';
 import { isTaskDone } from '../../lib/statusMeta';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
+import { Button } from '../ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/Card';
 import { EmptyState } from '../ui/EmptyState';
 
@@ -52,24 +54,20 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
         <div>
           <CardTitle>Weekly Productivity</CardTitle>
           <CardDescription>
-            {totalCompleted} completed of {totalScheduled} scheduled across this 7-day window
+            {totalCompleted} of {totalScheduled} done this week
           </CardDescription>
         </div>
 
-        <div className="flex items-center gap-4">
-          <div className="hidden sm:flex items-center gap-3 text-[11px] text-[var(--ph-text-secondary)]">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--ph-accent)]" />
-              Completed
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-[3px] bg-[#B9D9FC]" />
-              Scheduled
-            </span>
-          </div>
+        <div className="flex items-center gap-2.5">
           <span className="rounded-lg bg-[var(--ph-lavender-soft)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--ph-lavender-ink)] tabular-nums">
             {ratio}%
           </span>
+          <Button asChild variant="ghost" size="sm" className="group">
+            <Link to="/analytics">
+              Analytics
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
+            </Link>
+          </Button>
         </div>
       </CardHeader>
 
@@ -77,8 +75,8 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
         {tasks.length === 0 ? (
           <EmptyState
             icon={<BarChart3 className="h-5 w-5" />}
-            title="No task cadence yet"
-            description="Create tasks with due dates to visualize your weekly completion rhythm."
+            title="No tasks scheduled."
+            description="Add due dates to see your weekly pace."
           />
         ) : (
           <div className="relative grid grid-cols-7 gap-2.5 pt-3 sm:gap-3">
@@ -118,8 +116,8 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
                   <div
                     className={`flex h-36 w-full items-end justify-center gap-1.5 rounded-xl px-1.5 pb-2 transition-colors ${
                       isToday
-                        ? 'bg-[var(--ph-lavender-soft)]/70 ring-1 ring-[#DCD0FA]'
-                        : 'bg-[#FAF8FF]/80 hover:bg-[var(--ph-bg-secondary)]'
+                        ? 'bg-[var(--ph-lavender-soft)] ring-1 ring-[var(--ph-lavender-border)]'
+                        : 'bg-[var(--ph-bg-subtle)] hover:bg-[var(--ph-bg-secondary)]'
                     }`}
                   >
                     <div
@@ -130,10 +128,10 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
                       }}
                     />
                     <div
-                      className="w-3.5 rounded-full bg-[#B9D9FC] transition-all duration-300 ease-out"
+                      className="w-3.5 rounded-full bg-[var(--ph-sky-solid)] transition-all duration-300 ease-out"
                       style={{
                         height: `${day.active > 0 ? Math.max(14, activeHeight) : 6}px`,
-                        opacity: day.active > 0 ? 1 : 0.35,
+                        opacity: day.active > 0 ? 0.92 : 0.25,
                       }}
                     />
                   </div>

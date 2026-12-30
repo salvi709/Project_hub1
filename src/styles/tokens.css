@@ -1,46 +1,78 @@
-/* ProjectFlow Design Tokens — Fresh Lavender (Light Only) */
+/* ProjectFlow Design Tokens — Rich Lavender (Light Only) */
 
 :root {
-  --ph-bg-primary: #F7F5FF;
-  --ph-bg-secondary: #F1EDFC;
+  /* Surfaces */
+  --ph-bg-primary: #F4F2FA;
+  --ph-bg-secondary: #ECE8F5;
+  --ph-bg-sidebar: #EFEBF8;
   --ph-bg-card: #FFFFFF;
-  --ph-bg-hover: #F5F2FF;
+  --ph-bg-hover: #E5E0F2;
+  --ph-bg-subtle: #F7F5FC;
 
-  --ph-accent: #9272E8;
-  --ph-accent-hover: #7958D0;
+  /* Primary Brand — Rich Lavender */
+  --ph-accent: #6854C7;
+  --ph-accent-hover: #5742B5;
+  --ph-accent-active: #4B36A3;
   --ph-accent-foreground: #FFFFFF;
-  --ph-accent-soft: #EEE8FF;
-  --ph-accent-text: #6545C4;
+  --ph-accent-soft: #E8E1FF;
+  --ph-accent-border: #C4B7EE;
+  --ph-accent-text: #4F3AA8;
 
-  /* Supporting Pastel Palette */
-  --ph-lavender-soft: #EEE8FF;
-  --ph-lavender-ink: #6545C4;
-  --ph-peach-soft: #FFE8DC;
-  --ph-peach-ink: #B35A30;
-  --ph-mint-soft: #DDF5E9;
-  --ph-mint-ink: #277554;
-  --ph-sky-soft: #E2F0FF;
-  --ph-sky-ink: #2A67A8;
+  /* Supporting Tonal Palette (Solid, Balanced Contrast) */
+  --ph-lavender-soft: #E8E1FF;
+  --ph-lavender-ink: #4F3AA8;
+  --ph-lavender-border: #C4B7EE;
+
+  --ph-peach-soft: #FDE0CF;
+  --ph-peach-ink: #9A411A;
+  --ph-peach-border: #F0B697;
+  --ph-peach-solid: #C96234;
+
+  --ph-mint-soft: #D3F0E2;
+  --ph-mint-ink: #1A6342;
+  --ph-mint-border: #9BD9BA;
+  --ph-mint-solid: #27865B;
+
+  --ph-sky-soft: #DCEBFF;
+  --ph-sky-ink: #1F5796;
+  --ph-sky-border: #A8CCF4;
+  --ph-sky-solid: #3975B9;
 
   /* Typography & Borders */
-  --ph-text-primary: #29243A;
-  --ph-text-secondary: #77738A;
-  --ph-text-muted: #9A95AC;
+  --ph-text-primary: #252238;
+  --ph-text-secondary: #5B566D;
+  --ph-text-muted: #76708A;
 
-  --ph-border: #EBE6F4;
-  --ph-border-hover: #D6CEEC;
+  --ph-border: #D5CFE2;
+  --ph-border-strong: #C2BAD4;
+  --ph-border-hover: #B8AED0;
 
-  /* Semantic Colors */
-  --ph-success: #46A77C;
-  --ph-success-soft: #DDF5E9;
-  --ph-warning: #E5A34D;
-  --ph-warning-soft: #FFF1DB;
-  --ph-error: #E47777;
-  --ph-error-soft: #FDEAEA;
-  --ph-info: #4D8CE8;
-  --ph-info-soft: #E2F0FF;
+  /* Semantic Status Colors */
+  --ph-success: #27865B;
+  --ph-success-hover: #1F6E4A;
+  --ph-success-soft: #D3F0E2;
+  --ph-success-ink: #1A6342;
+  --ph-success-border: #9BD9BA;
 
-  /* Light Elevation Shadows */
-  --ph-shadow-sm: 0 1px 2px rgba(41, 36, 58, 0.04), 0 1px 3px rgba(146, 114, 232, 0.04);
-  --ph-shadow-md: 0 8px 24px rgba(41, 36, 58, 0.06), 0 2px 8px rgba(146, 114, 232, 0.06);
+  --ph-warning: #B7791F;
+  --ph-warning-hover: #996417;
+  --ph-warning-soft: #FBECC9;
+  --ph-warning-ink: #80500D;
+  --ph-warning-border: #E5C277;
+
+  --ph-error: #C44855;
+  --ph-error-hover: #A83743;
+  --ph-error-soft: #FBE0E3;
+  --ph-error-ink: #962936;
+  --ph-error-border: #E5A9B0;
+
+  --ph-info: #3975B9;
+  --ph-info-hover: #2C5F99;
+  --ph-info-soft: #DCEBFF;
+  --ph-info-ink: #1F5796;
+  --ph-info-border: #A8CCF4;
+
+  /* Crisp Light Elevation Shadows */
+  --ph-shadow-sm: 0 1px 2px rgba(37, 34, 56, 0.06), 0 1px 3px rgba(104, 84, 199, 0.05);
+  --ph-shadow-md: 0 10px 26px rgba(37, 34, 56, 0.1), 0 3px 8px rgba(104, 84, 199, 0.08);
 }

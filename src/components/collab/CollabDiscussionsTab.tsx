@@ -293,7 +293,7 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
           })}
         </div>
 
-        <div className="mt-5 rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] p-3 text-[11px] text-[var(--ph-text-secondary)]">
+        <div className="mt-5 rounded-xl border border-[var(--ph-border)] bg-[#F7F5FC] p-3 text-[11px] text-[var(--ph-text-secondary)]">
           <p className="font-semibold text-[var(--ph-text-primary)]">Preview Mode</p>
           <p className="mt-0.5 leading-relaxed">
             Messages, reactions, and threads are interactive mock previews stored locally for this workspace.
@@ -368,8 +368,8 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
                   key={msg.id}
                   className={`group rounded-xl border p-3.5 transition-colors ${
                     msg.pinned
-                      ? 'border-[#DCD0FA] bg-[var(--ph-lavender-soft)]/35'
-                      : 'border-[var(--ph-border)] bg-white hover:bg-[#FAF8FF]/60'
+                      ? 'border-[#C4B7EE] bg-[var(--ph-lavender-soft)]/35'
+                      : 'border-[var(--ph-border)] bg-white hover:bg-[#F7F5FC]/60'
                   }`}
                 >
                   <div className="flex items-start gap-3">
@@ -424,7 +424,7 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
                             type="button"
                             onClick={() => handleDeleteMessage(msg.id)}
                             title="Delete message"
-                            className="rounded p-1 text-[var(--ph-text-muted)] hover:bg-[var(--ph-error-soft)] hover:text-[#B53D3D] cursor-pointer"
+                            className="rounded p-1 text-[var(--ph-text-muted)] hover:bg-[var(--ph-error-soft)] hover:text-[var(--ph-error-ink)] cursor-pointer"
                           >
                             <Trash2 className="h-3 w-3" />
                           </button>
@@ -575,7 +575,7 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
         {/* Message Composer */}
         <form
           onSubmit={handleSendMessage}
-          className="border-t border-[var(--ph-border)] bg-[#FAF8FF]/70 p-3.5 rounded-b-2xl space-y-2"
+          className="border-t border-[var(--ph-border)] bg-[var(--ph-bg-subtle)] p-3.5 rounded-b-2xl space-y-2"
         >
           {attachInputOpen && (
             <div className="flex items-center gap-2">

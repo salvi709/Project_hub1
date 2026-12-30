@@ -33,7 +33,7 @@ export const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      'font-display text-[15px] font-semibold tracking-tight text-[var(--ph-text-primary)]',
+      'font-display text-base font-semibold tracking-tight text-[var(--ph-text-primary)]',
       className
     )}
     {...props}
@@ -47,7 +47,7 @@ export const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn('text-xs text-[var(--ph-text-secondary)]', className)}
+    className={cn('mt-0.5 text-[13px] text-[var(--ph-text-secondary)]', className)}
     {...props}
   />
 ));

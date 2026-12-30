@@ -240,7 +240,7 @@ export const GitHubPage: React.FC = () => {
       </div>
 
       {/* Honest Connection Banner */}
-      <section className="rounded-2xl border border-[var(--ph-border)] bg-[linear-gradient(125deg,#EEE8FF_0%,#FFFFFF_55%,#E2F0FF_100%)] p-5 shadow-[var(--ph-shadow-sm)]">
+      <section className="rounded-2xl border border-[var(--ph-border)] bg-[linear-gradient(125deg,#E8E1FF_0%,#FFFFFF_55%,#DCEBFF_100%)] p-5 shadow-[var(--ph-shadow-sm)]">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-3.5">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-sm)]">
@@ -354,7 +354,7 @@ export const GitHubPage: React.FC = () => {
                     type="button"
                     onClick={() => handleUnlinkRepoFromProject(proj.id, proj.name)}
                     aria-label={`Unlink repository from ${proj.name}`}
-                    className="rounded-md p-1 text-[var(--ph-text-muted)] hover:bg-[var(--ph-error-soft)] hover:text-[#B53D3D] cursor-pointer"
+                    className="rounded-md p-1 text-[var(--ph-text-muted)] hover:bg-[var(--ph-error-soft)] hover:text-[#962936] cursor-pointer"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -408,7 +408,7 @@ export const GitHubPage: React.FC = () => {
                     type="button"
                     onClick={() => handleUnlinkRepoFromProject(proj.id, proj.name)}
                     aria-label={`Unlink repository from ${proj.name}`}
-                    className="rounded-md p-1 text-[var(--ph-text-muted)] hover:bg-[var(--ph-error-soft)] hover:text-[#B53D3D] cursor-pointer"
+                    className="rounded-md p-1 text-[var(--ph-text-muted)] hover:bg-[var(--ph-error-soft)] hover:text-[#962936] cursor-pointer"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -458,7 +458,7 @@ export const GitHubPage: React.FC = () => {
                     className={`w-full rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
                       selected
                         ? 'border-[var(--ph-accent)] bg-[var(--ph-lavender-soft)]/50 shadow-[var(--ph-shadow-sm)]'
-                        : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)] hover:bg-[#FAF8FF]'
+                        : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)] hover:bg-[#F7F5FC]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -557,7 +557,7 @@ export const GitHubPage: React.FC = () => {
                         key={branch}
                         className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[11px] ${
                           branch === activeRepo.branch
-                            ? 'border-[#DCD0FA] bg-[var(--ph-lavender-soft)] font-semibold text-[var(--ph-lavender-ink)]'
+                            ? 'border-[#C4B7EE] bg-[var(--ph-lavender-soft)] font-semibold text-[var(--ph-lavender-ink)]'
                             : 'border-[var(--ph-border)] bg-white text-[var(--ph-text-secondary)]'
                         }`}
                       >
@@ -569,7 +569,7 @@ export const GitHubPage: React.FC = () => {
                 </div>
 
                 {/* Link to Existing Project */}
-                <div className="rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] p-4">
+                <div className="rounded-xl border border-[var(--ph-border)] bg-[#F7F5FC] p-4">
                   <p className="font-display text-xs font-semibold text-[var(--ph-text-primary)]">
                     Link repository to an existing project
                   </p>
@@ -625,7 +625,7 @@ export const GitHubPage: React.FC = () => {
                     {activeRepo.recentCommits.map((commit) => (
                       <div
                         key={commit.sha}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-[var(--ph-border)] bg-white px-3.5 py-2.5 text-xs transition-colors hover:border-[var(--ph-border-hover)] hover:bg-[#FAF8FF]"
+                        className="flex items-center justify-between gap-3 rounded-xl border border-[var(--ph-border)] bg-white px-3.5 py-2.5 text-xs transition-colors hover:border-[var(--ph-border-hover)] hover:bg-[#F7F5FC]"
                       >
                         <div className="flex min-w-0 items-center gap-2.5">
                           <GitCommit className="h-3.5 w-3.5 shrink-0 text-[var(--ph-accent)]" />
@@ -754,7 +754,7 @@ export const GitHubPage: React.FC = () => {
                       className={`w-full rounded-xl border p-3 text-left transition-all cursor-pointer ${
                         selected
                           ? 'border-[var(--ph-accent)] bg-[var(--ph-lavender-soft)]/55 ring-1 ring-[var(--ph-accent)]'
-                          : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)] hover:bg-[#FAF8FF]'
+                          : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)] hover:bg-[#F7F5FC]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -789,7 +789,7 @@ export const GitHubPage: React.FC = () => {
 
             {importStep === 'destination' && importRepo && (
               <div className="space-y-4">
-                <div className="rounded-xl bg-[#FAF8FF] border border-[var(--ph-border)] p-3 text-xs">
+                <div className="rounded-xl bg-[#F7F5FC] border border-[var(--ph-border)] p-3 text-xs">
                   <p className="text-[var(--ph-text-muted)]">Selected repository (preview)</p>
                   <p className="mt-0.5 font-mono font-semibold text-[var(--ph-text-primary)]">
                     {importRepo.fullName}
@@ -840,7 +840,7 @@ export const GitHubPage: React.FC = () => {
                       onClick={() => setImportDestination('collab')}
                       className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
                         importDestination === 'collab'
-                          ? 'border-[#4D8CE8] bg-[var(--ph-sky-soft)]/60 ring-1 ring-[#4D8CE8]'
+                          ? 'border-[#3975B9] bg-[var(--ph-sky-soft)]/60 ring-1 ring-[#3975B9]'
                           : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)]'
                       }`}
                     >
@@ -874,7 +874,7 @@ export const GitHubPage: React.FC = () => {
 
             {importStep === 'confirm' && importRepo && importDestination && (
               <div className="space-y-4">
-                <div className="rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF] p-4 space-y-2.5 text-xs">
+                <div className="rounded-xl border border-[var(--ph-border)] bg-[#F7F5FC] p-4 space-y-2.5 text-xs">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[var(--ph-text-secondary)]">Repository</span>
                     <span className="font-mono font-semibold text-[var(--ph-text-primary)]">

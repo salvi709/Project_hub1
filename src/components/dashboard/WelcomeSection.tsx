@@ -44,40 +44,40 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
 
   const overviewItems = [
     {
-      label: 'Total Projects',
-      value: totalProjects,
-      sub: 'In workspace',
-      to: '/projects',
-      icon: Layers,
-      bg: '#EEE8FF',
-      ink: '#6545C4',
-    },
-    {
       label: 'Active Projects',
       value: activeProjects,
-      sub: 'Currently running',
+      sub: `${totalProjects} total`,
       to: '/projects',
       icon: FolderKanban,
-      bg: '#E2F0FF',
-      ink: '#2A67A8',
+      bg: '#DCEBFF',
+      ink: '#1F5796',
     },
     {
-      label: 'Completed Tasks',
+      label: 'Open Tasks',
+      value: pendingTasks,
+      sub: dueTodayCount > 0 ? `${dueTodayCount} due soon` : 'On track',
+      to: '/tasks',
+      icon: Clock,
+      bg: '#FDE0CF',
+      ink: '#9A411A',
+    },
+    {
+      label: 'Completed',
       value: completedTasks,
       sub: `${completionPct}% done`,
       to: '/tasks',
       icon: CheckCircle2,
-      bg: '#DDF5E9',
-      ink: '#277554',
+      bg: '#D3F0E2',
+      ink: '#1A6342',
     },
     {
-      label: 'Pending Tasks',
-      value: pendingTasks,
-      sub: dueTodayCount > 0 ? `${dueTodayCount} due today` : 'All caught up',
-      to: '/tasks',
-      icon: Clock,
-      bg: '#FFE8DC',
-      ink: '#B35A30',
+      label: 'All Projects',
+      value: totalProjects,
+      sub: 'Personal & collab',
+      to: '/projects',
+      icon: Layers,
+      bg: '#E8E1FF',
+      ink: '#4F3AA8',
     },
   ];
 
@@ -86,32 +86,20 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
   const ringOffset = ringCircumference * (1 - completionPct / 100);
 
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-[var(--ph-border)] bg-[linear-gradient(125deg,#EEE8FF_0%,#FFFFFF_52%,#FFE8DC_100%)] p-5 shadow-[var(--ph-shadow-sm)] sm:p-6">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(146,114,232,0.16)_0%,transparent_70%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(77,140,232,0.1)_0%,transparent_70%)]"
-      />
+    <section className="relative overflow-hidden rounded-2xl border border-[var(--ph-border-strong)] bg-[var(--ph-bg-sidebar)] p-5 shadow-[var(--ph-shadow-sm)] sm:p-6">
       <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="text-xs font-medium text-[var(--ph-text-secondary)]">
             {formatTodayBanner()}
-            {isGuestMode
-              ? ' · Guest Preview'
-              : isPreviewMode
-              ? ' · Local Preview Workspace'
-              : ''}
+            {isGuestMode ? ' · Guest Preview' : isPreviewMode ? ' · Local Preview' : ''}
           </p>
-          <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[var(--ph-text-primary)] sm:text-[28px]">
+          <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-[var(--ph-text-primary)] sm:text-[30px]">
             {getGreeting()}, {firstName}
           </h2>
           <p className="mt-1 max-w-xl text-sm text-[var(--ph-text-secondary)]">
             {dueTodayCount > 0
-              ? `You have ${dueTodayCount} priority task${dueTodayCount === 1 ? '' : 's'} scheduled today across ${activeProjects} active project${activeProjects === 1 ? '' : 's'}.`
-              : `Your schedule is clear for today · ${activeProjects} active project${activeProjects === 1 ? '' : 's'} progressing smoothly.`}
+              ? `${dueTodayCount} task${dueTodayCount === 1 ? '' : 's'} need attention across ${activeProjects} active project${activeProjects === 1 ? '' : 's'}.`
+              : `${activeProjects} active project${activeProjects === 1 ? '' : 's'} on track today.`}
           </p>
         </div>
 
@@ -120,10 +108,10 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
             variant="outline"
             size="md"
             onClick={onNewProject}
-            className="bg-white/90 hover:bg-white"
+            className="bg-white hover:bg-[var(--ph-bg-subtle)]"
           >
             <FolderPlus className="h-4 w-4 text-[var(--ph-accent)]" />
-            <span>Quick Create Project</span>
+            <span>New Project</span>
           </Button>
           <Button variant="primary" size="md" onClick={onNewTask}>
             <Plus className="h-4 w-4" />
@@ -132,27 +120,27 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
         </div>
       </div>
 
-      {/* Compact Balanced Overview Strip */}
-      <div className="relative mt-6 grid grid-cols-2 gap-3 rounded-xl border border-[var(--ph-border)] bg-white/92 p-3 backdrop-blur-sm sm:grid-cols-4 sm:divide-x sm:divide-[var(--ph-border)] sm:gap-0 sm:p-0">
+      {/* Balanced Overview Strip */}
+      <div className="relative mt-5 grid grid-cols-2 gap-3 rounded-xl border border-[var(--ph-border-strong)] bg-white p-3 shadow-[var(--ph-shadow-sm)] sm:grid-cols-4 sm:divide-x sm:divide-[var(--ph-border)] sm:gap-0 sm:p-0">
         {overviewItems.map((item) => {
           const Icon = item.icon;
-          const isCompletedCard = item.label === 'Completed Tasks';
+          const isCompletedCard = item.label === 'Completed';
           return (
             <Link
               key={item.label}
               to={item.to}
-              className="group flex items-center gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-[var(--ph-bg-hover)]/75 sm:rounded-none sm:first:rounded-l-xl sm:last:rounded-r-xl sm:px-4 sm:py-3.5"
+              className="group flex items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-[var(--ph-bg-subtle)] sm:rounded-none sm:first:rounded-l-xl sm:last:rounded-r-xl sm:px-4 sm:py-3.5"
             >
               {isCompletedCard ? (
-                <div className="relative flex h-9 w-9 shrink-0 items-center justify-center transition-transform duration-150 group-hover:scale-105">
-                  <svg className="h-9 w-9 -rotate-90" viewBox="0 0 38 38" aria-hidden="true">
-                    <circle cx="19" cy="19" r={ringRadius} fill="none" stroke="#DDF5E9" strokeWidth="3.5" />
+                <div className="relative flex h-10 w-10 shrink-0 items-center justify-center transition-transform duration-150 group-hover:scale-105">
+                  <svg className="h-10 w-10 -rotate-90" viewBox="0 0 38 38" aria-hidden="true">
+                    <circle cx="19" cy="19" r={ringRadius} fill="none" stroke="#D3F0E2" strokeWidth="3.5" />
                     <circle
                       cx="19"
                       cy="19"
                       r={ringRadius}
                       fill="none"
-                      stroke="#277554"
+                      stroke="#27865B"
                       strokeWidth="3.5"
                       strokeLinecap="round"
                       strokeDasharray={ringCircumference}
@@ -160,24 +148,24 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
                       className="transition-all duration-300"
                     />
                   </svg>
-                  <span className="absolute font-mono text-[9px] font-bold text-[#277554] tabular-nums">
+                  <span className="absolute font-mono text-[9.5px] font-bold text-[#1A6342] tabular-nums">
                     {completionPct}%
                   </span>
                 </div>
               ) : (
                 <div
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-transform duration-150 group-hover:scale-105"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-transform duration-150 group-hover:scale-105"
                   style={{ backgroundColor: item.bg, color: item.ink }}
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-[18px] w-[18px]" />
                 </div>
               )}
               <div className="min-w-0">
-                <p className="text-[11px] font-medium text-[var(--ph-text-secondary)] truncate">
+                <p className="text-xs font-medium text-[var(--ph-text-secondary)] truncate">
                   {item.label}
                 </p>
                 <div className="flex items-baseline gap-1.5">
-                  <span className="font-display text-lg font-bold text-[var(--ph-text-primary)] tabular-nums">
+                  <span className="font-display text-xl font-bold text-[var(--ph-text-primary)] tabular-nums">
                     {item.value}
                   </span>
                   <span className="hidden xl:inline truncate text-[11px] text-[var(--ph-text-muted)]">

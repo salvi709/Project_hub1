@@ -144,7 +144,7 @@ export const AuthCallbackPage: React.FC = () => {
       <div className="w-full max-w-sm rounded-2xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)] p-7 text-center shadow-[var(--ph-shadow-sm)]">
         {error ? (
           <div className="space-y-4" role="alert">
-            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--ph-error-soft)] text-[#B53D3D]">
+            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--ph-error-border)] bg-[var(--ph-error-soft)] text-[var(--ph-error-ink)]">
               <AlertCircle className="h-5 w-5" />
             </div>
             <h1 className="font-display text-lg font-bold text-[var(--ph-text-primary)]">

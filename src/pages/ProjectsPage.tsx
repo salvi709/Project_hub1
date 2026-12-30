@@ -3,34 +3,37 @@ import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowUpRight,
   Calendar,
-  CheckCircle2,
+  ChevronRight,
   CheckSquare,
-  Clock,
   Edit3,
-  FolderKanban,
-  GitBranch,
   LayoutGrid,
   List,
   MoreHorizontal,
   Plus,
   Search,
+  SlidersHorizontal,
   Trash2,
   User,
   Users,
 } from 'lucide-react';
 import type { PriorityLevel, ProjectStatus } from '../types/database';
 import type { WorkspaceProject } from '../types/domain';
-import { formatShortDate, isOverdueISO } from '../lib/date';
+import { formatShortDate, isOverdueISO, isTodayISO } from '../lib/date';
 import { getProjectVisual } from '../lib/projectVisuals';
-import { PRIORITY_META, PROJECT_STATUS_META } from '../lib/statusMeta';
+import { isTaskDone, PRIORITY_META, PROJECT_STATUS_META } from '../lib/statusMeta';
 import { useAuth } from '../features/auth/AuthContext';
-import { removeCollabWorkspaceForProject } from '../features/collab/collabStore';
+import {
+  getCollabWorkspaceForProject,
+  removeCollabWorkspaceForProject,
+} from '../features/collab/collabStore';
 import { type ProjectType, useProjectMeta } from '../features/projects/projectMetaStore';
 import { useWorkspace } from '../features/workspace/WorkspaceContext';
+import { CollabAvatar } from '../components/collab/CollabAvatar';
 import { ProjectFormDialog } from '../components/projects/ProjectFormDialog';
 import { TaskFormDialog } from '../components/tasks/TaskFormDialog';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/Card';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -63,7 +66,7 @@ function getMemberInitials(name: string): string {
 
 export const ProjectsPage: React.FC = () => {
   const { isGuestMode } = useAuth();
-  const { projects, getProjectProgress, getProjectTaskStats, deleteProject } = useWorkspace();
+  const { projects, tasks, getProjectProgress, getProjectTaskStats, deleteProject } = useWorkspace();
   const { getMeta, deleteMeta } = useProjectMeta();
   const { toast } = useToast();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -82,18 +85,18 @@ export const ProjectsPage: React.FC = () => {
   const [statusFilter, setStatusFilter] = useState<'all' | ProjectStatus>('all');
   const [priorityFilter, setPriorityFilter] = useState<'all' | PriorityLevel>('all');
   const [sortBy, setSortBy] = useState<'targetDate' | 'name' | 'progress'>('targetDate');
+  const [showFilters, setShowFilters] = useState(false);
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingProject, setEditingProject] = useState<WorkspaceProject | null>(null);
   const [taskDialogProjectId, setTaskDialogProjectId] = useState<string | null>(null);
 
-  // Strictly separate Personal Projects and Collab Projects — never mixed anywhere here
+  // Strictly separate Personal Projects and Collab Projects
   const { personalProjects, collabProjects } = useMemo(() => {
     const personal: WorkspaceProject[] = [];
     const collab: WorkspaceProject[] = [];
     for (const p of projects) {
-      const meta = getMeta(p);
-      if (meta.projectType === 'collab') {
+      if (getMeta(p).projectType === 'collab') {
         collab.push(p);
       } else {
         personal.push(p);
@@ -110,9 +113,43 @@ export const ProjectsPage: React.FC = () => {
     const overdue = tabProjects.filter(
       (p) => p.status !== 'completed' && p.status !== 'archived' && isOverdueISO(p.targetDate)
     ).length;
-    const withRepo = tabProjects.filter((p) => Boolean(p.githubRepo)).length;
-    return { total: tabProjects.length, active, completed, overdue, withRepo };
+    return { total: tabProjects.length, active, completed, overdue };
   }, [tabProjects]);
+
+  const personalTaskOverview = useMemo(() => {
+    const personalIds = new Set(personalProjects.map((p) => p.id));
+    const scoped = tasks.filter(
+      (t) => !isTaskDone(t.status) && (t.projectId === null || personalIds.has(t.projectId))
+    );
+    const attention = scoped
+      .filter((t) => isOverdueISO(t.dueDate) || isTodayISO(t.dueDate) || t.priority === 'urgent')
+      .slice(0, 3);
+    const upcoming = [...scoped]
+      .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
+      .slice(0, 3);
+    return { openCount: scoped.length, attention, upcoming };
+  }, [personalProjects, tasks]);
+
+  const teamActivity = useMemo(() => {
+    if (activeTab !== 'collab') return [];
+    return collabProjects
+      .flatMap((project) => {
+        const ws = getCollabWorkspaceForProject(
+          project,
+          getMeta(project).collaborators,
+          isGuestMode
+        );
+        return ws.activity.slice(0, 2).map((evt) => ({
+          ...evt,
+          projectId: project.id,
+          projectName: project.name,
+          member: ws.members.find((m) => m.id === evt.actorId),
+        }));
+      })
+      .slice(0, 5);
+  }, [activeTab, collabProjects, getMeta, isGuestMode]);
+
+  const hasActiveFilters = statusFilter !== 'all' || priorityFilter !== 'all' || sortBy !== 'targetDate';
 
   const filteredProjects = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -164,259 +201,280 @@ export const ProjectsPage: React.FC = () => {
     deleteMeta(project.id);
     toast({
       title: 'Project deleted',
-      description: `${project.name} was removed from your workspace.`,
+      description: `${project.name} was removed.`,
     });
   };
 
   return (
     <div className="space-y-6">
-      {/* Header with Clean Personal / Collab Separation */}
-      <section
-        className={`rounded-2xl border border-[var(--ph-border)] p-5 shadow-[var(--ph-shadow-sm)] sm:p-6 transition-colors duration-200 ${
-          activeTab === 'personal'
-            ? 'bg-[linear-gradient(120deg,#EEE8FF_0%,#FFFFFF_55%,#F7F5FF_100%)]'
-            : 'bg-[linear-gradient(120deg,#E2F0FF_0%,#FFFFFF_55%,#EEE8FF_100%)]'
-        }`}
-      >
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--ph-text-primary)]">
-              {activeTab === 'personal' ? 'Personal Projects' : 'Collab Projects'}
-            </h2>
-            <p className="mt-1 max-w-xl text-sm text-[var(--ph-text-secondary)]">
-              {activeTab === 'personal'
-                ? 'Projects owned and managed individually by you, including imported personal repositories.'
-                : 'Shared projects you collaborate on with friends or teammates, including imported collab repositories.'}
-            </p>
-          </div>
-          <Button size="md" onClick={handleCreate} className="shrink-0">
-            <Plus className="h-4 w-4" />
-            <span>Create Project</span>
-          </Button>
+      {/* Calm Header */}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--ph-text-primary)]">
+            {activeTab === 'personal' ? 'Personal Projects' : 'Collab Projects'}
+          </h2>
+          <p className="mt-1 text-sm text-[var(--ph-text-secondary)]">
+            {activeTab === 'personal'
+              ? 'Your solo projects, progress, and deadlines.'
+              : 'Team projects with dedicated workspaces.'}
+          </p>
         </div>
 
-        {/* Dedicated Category Switcher */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-          <div
-            role="tablist"
-            aria-label="Project sections"
-            className="inline-flex w-full rounded-xl border border-[var(--ph-border)] bg-white/90 p-1 shadow-[var(--ph-shadow-sm)] sm:w-auto"
+        <Button size="md" onClick={handleCreate} className="shrink-0 self-start sm:self-auto">
+          <Plus className="h-4 w-4" />
+          <span>New Project</span>
+        </Button>
+      </div>
+
+      {/* Category Switcher + Inline Summary */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          role="tablist"
+          aria-label="Project sections"
+          className="inline-flex w-full rounded-xl border border-[var(--ph-border-strong)] bg-white p-1 shadow-[var(--ph-shadow-sm)] sm:w-auto"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'personal'}
+            onClick={() => setActiveTab('personal')}
+            className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-[13px] font-semibold transition-all whitespace-nowrap cursor-pointer sm:flex-none ${
+              activeTab === 'personal'
+                ? 'bg-[var(--ph-accent)] text-white shadow-[var(--ph-shadow-sm)]'
+                : 'text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)]'
+            }`}
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'personal'}
-              onClick={() => setActiveTab('personal')}
-              className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all whitespace-nowrap cursor-pointer sm:flex-none ${
-                activeTab === 'personal'
-                  ? 'bg-[var(--ph-accent)] text-white shadow-[var(--ph-shadow-sm)]'
-                  : 'text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)]'
+            <User className="h-4 w-4 shrink-0" />
+            <span>Personal</span>
+            <span
+              className={`font-mono text-xs tabular-nums ${
+                activeTab === 'personal' ? 'text-white/90' : 'text-[var(--ph-text-muted)]'
               }`}
             >
-              <User className="h-3.5 w-3.5 shrink-0" />
-              <span>Personal Projects</span>
-              <span
-                className={`font-mono text-[11px] tabular-nums ${
-                  activeTab === 'personal' ? 'text-white/90' : 'text-[var(--ph-text-muted)]'
-                }`}
-              >
-                {personalProjects.length}
-              </span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'collab'}
-              onClick={() => setActiveTab('collab')}
-              className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all whitespace-nowrap cursor-pointer sm:flex-none ${
-                activeTab === 'collab'
-                  ? 'bg-[#4D8CE8] text-white shadow-[var(--ph-shadow-sm)]'
-                  : 'text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)]'
-              }`}
-            >
-              <Users className="h-3.5 w-3.5 shrink-0" />
-              <span>Collab Projects</span>
-              <span
-                className={`font-mono text-[11px] tabular-nums ${
-                  activeTab === 'collab' ? 'text-white/90' : 'text-[var(--ph-text-muted)]'
-                }`}
-              >
-                {collabProjects.length}
-              </span>
-            </button>
-          </div>
-
-          <Button asChild variant="outline" size="sm" className="bg-white/90 hover:bg-white">
-            <Link to="/github">
-              <GitBranch className="h-3.5 w-3.5 text-[var(--ph-accent)]" />
-              <span>Import from GitHub</span>
-            </Link>
-          </Button>
-        </div>
-
-        {/* Summary Strip Scoped to Active Category Only */}
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="flex items-center gap-3 rounded-xl border border-[var(--ph-border)] bg-white/90 px-4 py-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EEE8FF] text-[#6545C4]">
-              {activeTab === 'personal' ? (
-                <User className="h-4 w-4" />
-              ) : (
-                <Users className="h-4 w-4" />
-              )}
-            </div>
-            <div className="min-w-0">
-              <p className="truncate text-[11px] font-medium text-[var(--ph-text-secondary)]">
-                {activeTab === 'personal' ? 'Personal Total' : 'Collab Total'}
-              </p>
-              <p className="font-display text-lg font-bold text-[var(--ph-text-primary)] tabular-nums">
-                {summary.total}
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3 rounded-xl border border-[var(--ph-border)] bg-white/90 px-4 py-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E2F0FF] text-[#2A67A8]">
-              <FolderKanban className="h-4 w-4" />
-            </div>
-            <div className="min-w-0">
-              <p className="truncate text-[11px] font-medium text-[var(--ph-text-secondary)]">
-                Active
-              </p>
-              <p className="font-display text-lg font-bold text-[var(--ph-text-primary)] tabular-nums">
-                {summary.active}
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3 rounded-xl border border-[var(--ph-border)] bg-white/90 px-4 py-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#DDF5E9] text-[#277554]">
-              <CheckCircle2 className="h-4 w-4" />
-            </div>
-            <div className="min-w-0">
-              <p className="truncate text-[11px] font-medium text-[var(--ph-text-secondary)]">
-                Completed
-              </p>
-              <p className="font-display text-lg font-bold text-[var(--ph-text-primary)] tabular-nums">
-                {summary.completed}
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3 rounded-xl border border-[var(--ph-border)] bg-white/90 px-4 py-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFE8DC] text-[#B35A30]">
-              <Clock className="h-4 w-4" />
-            </div>
-            <div className="min-w-0">
-              <p className="truncate text-[11px] font-medium text-[var(--ph-text-secondary)]">
-                Overdue
-              </p>
-              <p className="font-display text-lg font-bold text-[var(--ph-text-primary)] tabular-nums">
-                {summary.overdue}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Filters Toolbar */}
-      <div className="flex flex-col gap-3 rounded-xl border border-[var(--ph-border)] bg-white p-3 shadow-[var(--ph-shadow-sm)] lg:flex-row lg:items-center lg:justify-between">
-        <div className="relative flex-1 max-w-md">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ph-text-muted)]" />
-          <Input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder={
+              {personalProjects.length}
+            </span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'collab'}
+            onClick={() => setActiveTab('collab')}
+            className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-[13px] font-semibold transition-all whitespace-nowrap cursor-pointer sm:flex-none ${
               activeTab === 'collab'
-                ? 'Search collab projects or collaborators...'
-                : 'Search personal projects...'
-            }
-            className="pl-8"
-          />
+                ? 'bg-[#3975B9] text-white shadow-[var(--ph-shadow-sm)]'
+                : 'text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)]'
+            }`}
+          >
+            <Users className="h-4 w-4 shrink-0" />
+            <span>Collab</span>
+            <span
+              className={`font-mono text-xs tabular-nums ${
+                activeTab === 'collab' ? 'text-white/90' : 'text-[var(--ph-text-muted)]'
+              }`}
+            >
+              {collabProjects.length}
+            </span>
+          </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="w-36">
-            <Select
-              aria-label="Filter by status"
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value as 'all' | ProjectStatus)}
-            >
-              <option value="all">All statuses</option>
-              <option value="planning">Planning</option>
-              <option value="active">Active</option>
-              <option value="on_hold">On Hold</option>
-              <option value="completed">Completed</option>
-              <option value="archived">Archived</option>
-            </Select>
-          </div>
-
-          <div className="w-36">
-            <Select
-              aria-label="Filter by priority"
-              value={priorityFilter}
-              onChange={(e) => setPriorityFilter(e.target.value as 'all' | PriorityLevel)}
-            >
-              <option value="all">All priorities</option>
-              <option value="urgent">Urgent</option>
-              <option value="high">High</option>
-              <option value="medium">Medium</option>
-              <option value="low">Low</option>
-            </Select>
-          </div>
-
-          <div className="w-36">
-            <Select
-              aria-label="Sort projects"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as 'targetDate' | 'name' | 'progress')}
-            >
-              <option value="targetDate">Sort: Deadline</option>
-              <option value="progress">Sort: Progress</option>
-              <option value="name">Sort: Name</option>
-            </Select>
-          </div>
-
-          {(search.trim() !== '' || statusFilter !== 'all' || priorityFilter !== 'all') && (
-            <button
-              type="button"
-              onClick={() => {
-                setSearch('');
-                setStatusFilter('all');
-                setPriorityFilter('all');
-              }}
-              className="px-2 py-1 text-xs font-medium text-[var(--ph-accent-text)] hover:underline cursor-pointer"
-            >
-              Reset ({filteredProjects.length}/{tabProjects.length})
-            </button>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-[var(--ph-text-secondary)] tabular-nums">
+          <span>
+            <strong className="font-semibold text-[var(--ph-text-primary)]">
+              {summary.active}
+            </strong>{' '}
+            active
+          </span>
+          <span aria-hidden="true" className="text-[var(--ph-border-hover)]">·</span>
+          <span>
+            <strong className="font-semibold text-[var(--ph-text-primary)]">
+              {summary.completed}
+            </strong>{' '}
+            done
+          </span>
+          {summary.overdue > 0 && (
+            <>
+              <span aria-hidden="true" className="text-[var(--ph-border-hover)]">·</span>
+              <span className="font-medium text-[#962936]">
+                {summary.overdue} overdue
+              </span>
+            </>
           )}
+        </div>
+      </div>
 
-          <div className="inline-flex rounded-lg border border-[var(--ph-border)] bg-[var(--ph-bg-secondary)] p-0.5">
+      {/* Personal Task Snapshot (compact, only on Personal tab) */}
+      {activeTab === 'personal' && personalTaskOverview.upcoming.length > 0 && (
+        <div className="rounded-xl border border-[var(--ph-border)] bg-white p-4 shadow-[var(--ph-shadow-sm)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <p className="text-[13px] font-semibold text-[var(--ph-text-primary)]">
+              Upcoming personal tasks
+              <span className="ml-2 font-mono text-xs font-normal text-[var(--ph-text-muted)] tabular-nums">
+                {personalTaskOverview.openCount} open
+              </span>
+            </p>
+            <Link
+              to="/tasks"
+              className="text-xs font-medium text-[var(--ph-accent-text)] hover:underline"
+            >
+              View tasks
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {(personalTaskOverview.attention.length > 0
+              ? personalTaskOverview.attention
+              : personalTaskOverview.upcoming
+            ).map((task) => {
+              const overdue = isOverdueISO(task.dueDate);
+              const dueToday = isTodayISO(task.dueDate);
+              return (
+                <Link
+                  key={task.id}
+                  to="/tasks"
+                  className="flex items-center justify-between gap-2 rounded-lg border border-[var(--ph-border)] bg-[var(--ph-bg-subtle)] px-3 py-2 text-[13px] transition-colors hover:border-[var(--ph-border-hover)]"
+                >
+                  <span className="truncate font-medium text-[var(--ph-text-primary)]">
+                    {task.title}
+                  </span>
+                  <span
+                    className={`shrink-0 font-mono text-xs tabular-nums ${
+                      overdue
+                        ? 'font-semibold text-[#962936]'
+                        : dueToday
+                        ? 'font-medium text-[var(--ph-accent-text)]'
+                        : 'text-[var(--ph-text-muted)]'
+                    }`}
+                  >
+                    {dueToday ? 'Today' : formatShortDate(task.dueDate)}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Search + Progressive-Disclosure Filters */}
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="relative flex-1 min-w-[200px] max-w-md">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ph-text-muted)]" />
+            <Input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={
+                activeTab === 'collab' ? 'Search collab projects...' : 'Search personal projects...'
+              }
+              className="pl-9 bg-white"
+            />
+          </div>
+
+          <Button
+            variant={showFilters || hasActiveFilters ? 'subtle' : 'outline'}
+            size="md"
+            onClick={() => setShowFilters((prev) => !prev)}
+            className="bg-white"
+          >
+            <SlidersHorizontal className="h-4 w-4" />
+            <span>Filters</span>
+            {hasActiveFilters && (
+              <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--ph-accent)] px-1 font-mono text-[10px] font-bold text-white">
+                {(statusFilter !== 'all' ? 1 : 0) +
+                  (priorityFilter !== 'all' ? 1 : 0) +
+                  (sortBy !== 'targetDate' ? 1 : 0)}
+              </span>
+            )}
+          </Button>
+
+          <div className="ml-auto inline-flex rounded-lg border border-[var(--ph-border-strong)] bg-white p-0.5">
             <button
               type="button"
               onClick={() => setViewMode('grid')}
               aria-label="Grid view"
-              className={`rounded-md p-1.5 transition-colors cursor-pointer ${
+              className={`rounded-md p-2 transition-colors cursor-pointer ${
                 viewMode === 'grid'
-                  ? 'bg-white text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-sm)]'
+                  ? 'bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]'
                   : 'text-[var(--ph-text-secondary)] hover:text-[var(--ph-text-primary)]'
               }`}
             >
-              <LayoutGrid className="h-3.5 w-3.5" />
+              <LayoutGrid className="h-4 w-4" />
             </button>
             <button
               type="button"
               onClick={() => setViewMode('list')}
               aria-label="List view"
-              className={`rounded-md p-1.5 transition-colors cursor-pointer ${
+              className={`rounded-md p-2 transition-colors cursor-pointer ${
                 viewMode === 'list'
-                  ? 'bg-white text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-sm)]'
+                  ? 'bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]'
                   : 'text-[var(--ph-text-secondary)] hover:text-[var(--ph-text-primary)]'
               }`}
             >
-              <List className="h-3.5 w-3.5" />
+              <List className="h-4 w-4" />
             </button>
           </div>
         </div>
+
+        {(showFilters || hasActiveFilters) && (
+          <div className="flex flex-wrap items-center gap-2.5 rounded-xl border border-[var(--ph-border)] bg-white p-3">
+            <div className="w-40">
+              <Select
+                aria-label="Filter by status"
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value as 'all' | ProjectStatus)}
+              >
+                <option value="all">All statuses</option>
+                <option value="planning">Planning</option>
+                <option value="active">Active</option>
+                <option value="on_hold">On Hold</option>
+                <option value="completed">Completed</option>
+                <option value="archived">Archived</option>
+              </Select>
+            </div>
+
+            <div className="w-40">
+              <Select
+                aria-label="Filter by priority"
+                value={priorityFilter}
+                onChange={(e) => setPriorityFilter(e.target.value as 'all' | PriorityLevel)}
+              >
+                <option value="all">All priorities</option>
+                <option value="urgent">Urgent</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </Select>
+            </div>
+
+            <div className="w-44">
+              <Select
+                aria-label="Sort projects"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as 'targetDate' | 'name' | 'progress')}
+              >
+                <option value="targetDate">Sort: Deadline</option>
+                <option value="progress">Sort: Progress</option>
+                <option value="name">Sort: Name</option>
+              </Select>
+            </div>
+
+            {(search.trim() !== '' || hasActiveFilters) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearch('');
+                  setStatusFilter('all');
+                  setPriorityFilter('all');
+                  setSortBy('targetDate');
+                }}
+                className="px-2 py-1 text-[13px] font-medium text-[var(--ph-accent-text)] hover:underline cursor-pointer"
+              >
+                Reset
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
-      {/* Grid / List for Active Section Only */}
+      {/* Grid / List for Active Section */}
       {filteredProjects.length === 0 ? (
         <EmptyState
           icon={
@@ -429,22 +487,22 @@ export const ProjectsPage: React.FC = () => {
           title={
             tabProjects.length === 0
               ? activeTab === 'personal'
-                ? 'No personal projects yet'
-                : 'No collab projects yet'
-              : 'No matching projects'
+                ? 'No personal projects yet.'
+                : 'No collab projects yet.'
+              : 'No matching projects.'
           }
           description={
             tabProjects.length === 0
               ? activeTab === 'personal'
-                ? 'Create a personal project or import a personal GitHub repository to track your solo work.'
-                : 'Create a collaborative project with teammates or import a shared repository into Collab Projects.'
-              : 'Adjust your search query or filters to view projects in this section.'
+                ? 'Create your first project.'
+                : 'Create your first team project.'
+              : 'Try adjusting your search or filters.'
           }
           action={
             tabProjects.length === 0 ? (
               <Button size="sm" onClick={handleCreate}>
                 <Plus className="h-3.5 w-3.5" />
-                {activeTab === 'personal' ? 'Create Personal Project' : 'Create Collab Project'}
+                New Project
               </Button>
             ) : (
               <Button
@@ -454,9 +512,10 @@ export const ProjectsPage: React.FC = () => {
                   setSearch('');
                   setStatusFilter('all');
                   setPriorityFilter('all');
+                  setSortBy('targetDate');
                 }}
               >
-                Reset filters
+                Reset Filters
               </Button>
             )
           }
@@ -467,10 +526,10 @@ export const ProjectsPage: React.FC = () => {
             const meta = getMeta(project);
             const progress = getProjectProgress(project.id);
             const statusMeta = PROJECT_STATUS_META[project.status];
-            const priorityMeta = PRIORITY_META[project.priority];
             const visual = getProjectVisual(project.category, project.id);
             const Icon = visual.Icon;
             const taskStats = getProjectTaskStats(project.id);
+            const pendingTasks = Math.max(0, taskStats.total - taskStats.completed);
             const isOverdue =
               project.status !== 'completed' &&
               project.status !== 'archived' &&
@@ -481,13 +540,6 @@ export const ProjectsPage: React.FC = () => {
                 key={project.id}
                 className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[var(--ph-border)] bg-white shadow-[var(--ph-shadow-sm)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ph-border-hover)] hover:shadow-[var(--ph-shadow-md)]"
               >
-                <div className="h-1.5 w-full" style={{ backgroundColor: visual.softBg }}>
-                  <div
-                    className="h-full transition-all duration-300"
-                    style={{ width: `${progress}%`, backgroundColor: visual.barColor }}
-                  />
-                </div>
-
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
                     <div className="flex items-start justify-between gap-3">
@@ -499,16 +551,16 @@ export const ProjectsPage: React.FC = () => {
                           <Icon className="h-5 w-5" />
                         </div>
                         <div className="min-w-0">
-                          <p className="truncate text-[11px] font-medium text-[var(--ph-text-secondary)]">
-                            {project.category} · {priorityMeta.label} priority
-                          </p>
                           <Link
                             to={`/projects/${project.id}`}
-                            className="mt-0.5 inline-flex max-w-full items-center gap-1 font-display text-base font-semibold tracking-tight text-[var(--ph-text-primary)] group-hover:text-[var(--ph-accent-hover)] transition-colors"
+                            className="inline-flex max-w-full items-center gap-1 font-display text-base font-semibold tracking-tight text-[var(--ph-text-primary)] group-hover:text-[var(--ph-accent-hover)] transition-colors"
                           >
                             <span className="truncate">{project.name}</span>
                             <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
                           </Link>
+                          <p className="truncate text-xs text-[var(--ph-text-muted)]">
+                            {project.category}
+                          </p>
                         </div>
                       </div>
 
@@ -543,55 +595,48 @@ export const ProjectsPage: React.FC = () => {
                       </DropdownMenu>
                     </div>
 
-                    <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[var(--ph-text-secondary)]">
-                      {project.description || 'No project description provided.'}
-                    </p>
-
-                    {/* Collaborators row for Collab projects */}
                     {activeTab === 'collab' && (
-                      <div className="mt-3.5 flex items-center justify-between gap-2 rounded-lg bg-[#F5FAFF] px-2.5 py-2 text-[11px]">
+                      <div className="mt-4 flex items-center justify-between gap-2 text-xs">
                         {meta.collaborators.length > 0 ? (
-                          <>
-                            <div className="flex min-w-0 items-center gap-2">
-                              <div className="flex -space-x-1.5 shrink-0">
-                                {meta.collaborators.slice(0, 3).map((member) => (
-                                  <span
-                                    key={member.id}
-                                    title={`${member.name} · ${member.role}`}
-                                    className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-[var(--ph-sky-soft)] text-[9px] font-bold text-[var(--ph-sky-ink)]"
-                                  >
-                                    {getMemberInitials(member.name)}
-                                  </span>
-                                ))}
-                              </div>
-                              <span className="truncate text-[var(--ph-text-secondary)]">
-                                {meta.collaborators.map((c) => c.name.split(' ')[0]).join(', ')}
-                              </span>
+                          <div className="flex min-w-0 items-center gap-2">
+                            <div className="flex -space-x-1.5 shrink-0">
+                              {meta.collaborators.slice(0, 4).map((member) => (
+                                <span
+                                  key={member.id}
+                                  title={`${member.name} · ${member.role}`}
+                                  className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-[var(--ph-sky-soft)] text-[9.5px] font-bold text-[var(--ph-sky-ink)]"
+                                >
+                                  {getMemberInitials(member.name)}
+                                </span>
+                              ))}
                             </div>
-                            <span className="shrink-0 font-mono text-[10px] font-medium text-[var(--ph-sky-ink)] tabular-nums">
+                            <span className="truncate text-[var(--ph-text-secondary)]">
                               {meta.collaborators.length} member
                               {meta.collaborators.length === 1 ? '' : 's'}
                             </span>
-                          </>
+                          </div>
                         ) : (
                           <button
                             type="button"
                             onClick={() => handleEdit(project)}
                             className="inline-flex items-center gap-1.5 font-medium text-[var(--ph-sky-ink)] hover:underline cursor-pointer"
                           >
-                            <Users className="h-3 w-3" />
-                            <span>Add collaborators</span>
+                            <Users className="h-3.5 w-3.5" />
+                            <span>Add members</span>
                           </button>
                         )}
+                        <span className="shrink-0 font-mono text-xs text-[var(--ph-text-muted)] tabular-nums">
+                          {pendingTasks} pending
+                        </span>
                       </div>
                     )}
                   </div>
 
-                  <div className="mt-5 space-y-3 border-t border-[var(--ph-border)] pt-4">
+                  <div className="mt-4 space-y-3 border-t border-[var(--ph-border)] pt-4">
                     <div className="flex items-center justify-between">
                       <Badge variant={statusMeta.variant}>{statusMeta.label}</Badge>
                       <span className="font-mono text-xs font-semibold text-[var(--ph-text-primary)] tabular-nums">
-                        {progress}% complete
+                        {progress}%
                       </span>
                     </div>
 
@@ -602,34 +647,27 @@ export const ProjectsPage: React.FC = () => {
                       />
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--ph-text-secondary)]">
+                    <div className="flex items-center justify-between gap-2 text-xs text-[var(--ph-text-secondary)]">
                       <span
                         className={`inline-flex items-center gap-1.5 font-medium ${
-                          isOverdue ? 'text-[#B53D3D]' : ''
+                          isOverdue ? 'text-[#962936]' : ''
                         }`}
                       >
                         <Calendar className="h-3.5 w-3.5 shrink-0" />
                         {isOverdue ? 'Overdue' : 'Due'} {formatShortDate(project.targetDate)}
-                        <span className="text-[var(--ph-text-muted)] tabular-nums">
-                          · {taskStats.completed}/{taskStats.total} tasks
-                        </span>
                       </span>
-
-                      {project.githubRepo && (
-                        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[var(--ph-text-primary)]">
-                          <GitBranch className="h-3 w-3 text-[var(--ph-accent)]" />
-                          {project.githubRepo.split('/')[1] ?? project.githubRepo}
-                        </span>
-                      )}
+                      <span className="font-mono text-xs text-[var(--ph-text-muted)] tabular-nums">
+                        {taskStats.completed}/{taskStats.total} tasks
+                      </span>
                     </div>
 
                     {activeTab === 'collab' && (
                       <Link
                         to={`/projects/${project.id}`}
-                        className="flex items-center justify-between rounded-lg border border-[#C5DDF9] bg-[#F5FAFF] px-3 py-2 text-xs font-semibold text-[var(--ph-sky-ink)] transition-colors hover:bg-[#E7F2FF]"
+                        className="flex items-center justify-between rounded-lg border border-[#A8CCF4] bg-[#EFF6FE] px-3 py-2 text-[13px] font-semibold text-[var(--ph-sky-ink)] transition-colors hover:bg-[#E7F2FF]"
                       >
                         <span>Open Workspace</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
+                        <ArrowUpRight className="h-4 w-4" />
                       </Link>
                     )}
                   </div>
@@ -643,12 +681,11 @@ export const ProjectsPage: React.FC = () => {
           <TableHeader>
             <TableRow>
               <TableHead>Project</TableHead>
-              {activeTab === 'collab' && <TableHead>Collaborators</TableHead>}
+              {activeTab === 'collab' && <TableHead>Members</TableHead>}
               <TableHead>Status</TableHead>
               <TableHead>Priority</TableHead>
               <TableHead>Progress</TableHead>
               <TableHead>Deadline</TableHead>
-              <TableHead>Repository</TableHead>
               <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
@@ -682,9 +719,7 @@ export const ProjectsPage: React.FC = () => {
                         >
                           {project.name}
                         </Link>
-                        <p className="text-[11px] text-[var(--ph-text-muted)]">
-                          {project.category} · Started {formatShortDate(meta.startDate)}
-                        </p>
+                        <p className="text-xs text-[var(--ph-text-muted)]">{project.category}</p>
                       </div>
                     </div>
                   </TableCell>
@@ -697,13 +732,13 @@ export const ProjectsPage: React.FC = () => {
                               <span
                                 key={m.id}
                                 title={`${m.name} (${m.role})`}
-                                className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-[var(--ph-sky-soft)] text-[9px] font-bold text-[var(--ph-sky-ink)]"
+                                className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-[var(--ph-sky-soft)] text-[9.5px] font-bold text-[var(--ph-sky-ink)]"
                               >
                                 {getMemberInitials(m.name)}
                               </span>
                             ))}
                           </div>
-                          <span className="font-mono text-[11px] tabular-nums">
+                          <span className="font-mono text-xs tabular-nums">
                             {meta.collaborators.length}
                           </span>
                         </div>
@@ -719,7 +754,7 @@ export const ProjectsPage: React.FC = () => {
                     <Badge variant={priorityMeta.variant}>{priorityMeta.label}</Badge>
                   </TableCell>
                   <TableCell>
-                    <div className="flex w-32 items-center gap-2.5">
+                    <div className="flex w-28 items-center gap-2">
                       <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--ph-bg-secondary)]">
                         <div
                           className="h-full rounded-full"
@@ -734,24 +769,19 @@ export const ProjectsPage: React.FC = () => {
                   <TableCell
                     className={`font-mono text-xs tabular-nums ${
                       isOverdue
-                        ? 'font-semibold text-[#B53D3D]'
+                        ? 'font-semibold text-[#962936]'
                         : 'text-[var(--ph-text-secondary)]'
                     }`}
                   >
-                    {isOverdue
-                      ? `Overdue · ${formatShortDate(project.targetDate)}`
-                      : formatShortDate(project.targetDate)}
-                  </TableCell>
-                  <TableCell className="font-mono text-xs text-[var(--ph-text-muted)]">
-                    {project.githubRepo || '—'}
+                    {isOverdue ? `Overdue · ${formatShortDate(project.targetDate)}` : formatShortDate(project.targetDate)}
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="inline-flex items-center gap-1">
                       {activeTab === 'collab' && (
-                        <Button asChild variant="outline" size="sm" className="h-8 text-[11px]">
+                        <Button asChild variant="outline" size="sm">
                           <Link to={`/projects/${project.id}`}>
-                            <span>Open Workspace</span>
-                            <ArrowUpRight className="h-3 w-3" />
+                            <span>Open</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" />
                           </Link>
                         </Button>
                       )}
@@ -780,6 +810,52 @@ export const ProjectsPage: React.FC = () => {
             })}
           </TableBody>
         </Table>
+      )}
+
+      {/* Recent Team Activity (scoped to Collab Projects) */}
+      {activeTab === 'collab' && teamActivity.length > 0 && (
+        <Card>
+          <CardHeader className="border-b border-[var(--ph-border)] pb-3.5">
+            <div>
+              <CardTitle>Recent Team Activity</CardTitle>
+              <CardDescription>Latest updates across your collab workspaces</CardDescription>
+            </div>
+          </CardHeader>
+          <CardContent className="pt-2">
+            <div className="divide-y divide-[var(--ph-border)]">
+              {teamActivity.map((item) => (
+                <Link
+                  key={`${item.projectId}-${item.id}`}
+                  to={`/projects/${item.projectId}?section=activity`}
+                  className="group flex items-start gap-3 py-3 transition-colors hover:bg-[var(--ph-bg-subtle)] -mx-2 px-2 rounded-lg"
+                >
+                  {item.member ? (
+                    <CollabAvatar member={item.member} size="xs" className="mt-0.5 shrink-0" />
+                  ) : (
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--ph-sky-soft)] text-[10px] font-bold text-[var(--ph-sky-ink)]">
+                      {item.actorName.slice(0, 1).toUpperCase()}
+                    </span>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[13px] leading-relaxed text-[var(--ph-text-secondary)]">
+                      <span className="font-semibold text-[var(--ph-text-primary)]">
+                        {item.actorName}
+                      </span>{' '}
+                      {item.summary}{' '}
+                      <span className="font-semibold text-[var(--ph-text-primary)] group-hover:text-[var(--ph-sky-ink)] transition-colors">
+                        {item.target}
+                      </span>
+                    </p>
+                    <p className="mt-0.5 text-xs text-[var(--ph-text-muted)]">
+                      {item.projectName} · {item.timestamp}
+                    </p>
+                  </div>
+                  <ChevronRight className="mt-1.5 h-4 w-4 shrink-0 text-[var(--ph-text-muted)] opacity-0 transition-opacity group-hover:opacity-100" />
+                </Link>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
       )}
 
       <ProjectFormDialog

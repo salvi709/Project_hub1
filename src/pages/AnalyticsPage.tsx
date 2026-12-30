@@ -32,11 +32,11 @@ export const AnalyticsPage: React.FC = () => {
 
     const projectStatusBreakdown = (
       [
-        { status: 'active', bar: '#9272E8' },
-        { status: 'planning', bar: '#4D8CE8' },
-        { status: 'on_hold', bar: '#E5A34D' },
-        { status: 'completed', bar: '#46A77C' },
-        { status: 'archived', bar: '#9A95AC' },
+        { status: 'active', bar: '#6854C7' },
+        { status: 'planning', bar: '#3975B9' },
+        { status: 'on_hold', bar: '#B7791F' },
+        { status: 'completed', bar: '#27865B' },
+        { status: 'archived', bar: '#76708A' },
       ] as const
     ).map((item) => ({
       status: item.status,
@@ -48,11 +48,11 @@ export const AnalyticsPage: React.FC = () => {
 
     const taskStatusBreakdown = (
       [
-        { status: 'backlog', bg: '#F2F0F7', ink: '#5F5B72' },
-        { status: 'todo', bg: '#EEE8FF', ink: '#6545C4' },
-        { status: 'in_progress', bg: '#E2F0FF', ink: '#2A67A8' },
-        { status: 'review', bg: '#FFE8DC', ink: '#B35A30' },
-        { status: 'done', bg: '#DDF5E9', ink: '#277554' },
+        { status: 'backlog', bg: '#ECE8F5', ink: '#4A4361' },
+        { status: 'todo', bg: '#E8E1FF', ink: '#4F3AA8' },
+        { status: 'in_progress', bg: '#DCEBFF', ink: '#1F5796' },
+        { status: 'review', bg: '#FDE0CF', ink: '#9A411A' },
+        { status: 'done', bg: '#D3F0E2', ink: '#1A6342' },
       ] as const
     ).map((item) => ({
       ...item,
@@ -135,21 +135,21 @@ export const AnalyticsPage: React.FC = () => {
 
               <div className="mt-5 space-y-3">
                 <div className="flex items-center gap-2.5 text-xs">
-                  <span className="h-2.5 w-2.5 rounded-[3px] bg-[#9272E8]" />
+                  <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--ph-accent)]" />
                   <span className="text-[var(--ph-text-secondary)]">Task Completion</span>
                   <span className="ml-auto font-mono font-bold text-[var(--ph-text-primary)] tabular-nums">
                     {stats.taskCompletionPct}%
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5 text-xs">
-                  <span className="h-2.5 w-2.5 rounded-[3px] bg-[#46A77C]" />
+                  <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--ph-success)]" />
                   <span className="text-[var(--ph-text-secondary)]">Avg Project Progress</span>
                   <span className="ml-auto font-mono font-bold text-[var(--ph-text-primary)] tabular-nums">
                     {stats.avgProjectProgress}%
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5 text-xs">
-                  <span className="h-2.5 w-2.5 rounded-[3px] bg-[#4D8CE8]" />
+                  <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--ph-sky-solid)]" />
                   <span className="text-[var(--ph-text-secondary)]">Projects Done</span>
                   <span className="ml-auto font-mono font-bold text-[var(--ph-text-primary)] tabular-nums">
                     {stats.completedProjects}/{stats.totalProjects}
@@ -165,7 +165,7 @@ export const AnalyticsPage: React.FC = () => {
                 cy="66"
                 r={r1}
                 fill="none"
-                stroke="#F1EDFC"
+                stroke="#E5E0F2"
                 strokeWidth="10"
               />
               <circle
@@ -173,7 +173,7 @@ export const AnalyticsPage: React.FC = () => {
                 cy="66"
                 r={r1}
                 fill="none"
-                stroke="#9272E8"
+                stroke="#6854C7"
                 strokeWidth="10"
                 strokeLinecap="round"
                 strokeDasharray={c1}
@@ -185,7 +185,7 @@ export const AnalyticsPage: React.FC = () => {
                 cy="66"
                 r={r2}
                 fill="none"
-                stroke="#DDF5E9"
+                stroke="#D3F0E2"
                 strokeWidth="10"
               />
               <circle
@@ -193,7 +193,7 @@ export const AnalyticsPage: React.FC = () => {
                 cy="66"
                 r={r2}
                 fill="none"
-                stroke="#46A77C"
+                stroke="#27865B"
                 strokeWidth="10"
                 strokeLinecap="round"
                 strokeDasharray={c2}
@@ -204,7 +204,7 @@ export const AnalyticsPage: React.FC = () => {
                 x="66"
                 y="70"
                 textAnchor="middle"
-                className="fill-[#29243A] font-display text-base font-bold"
+                className="fill-[#252238] font-display text-base font-bold"
               >
                 {stats.taskCompletionPct}%
               </text>
@@ -225,7 +225,7 @@ export const AnalyticsPage: React.FC = () => {
                 Done
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-[3px] bg-[#B9D9FC]" />
+                <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--ph-sky-solid)]" />
                 Open
               </span>
               <BarChart3 className="h-4 w-4 text-[var(--ph-accent)]" />
@@ -260,7 +260,7 @@ export const AnalyticsPage: React.FC = () => {
                           {day.completed} done · {day.open} open
                         </div>
                       )}
-                      <div className="flex h-36 w-full items-end justify-center gap-1.5 rounded-xl bg-[#FAF8FF] px-1.5 pb-2 transition-colors hover:bg-[var(--ph-bg-secondary)]">
+                      <div className="flex h-36 w-full items-end justify-center gap-1.5 rounded-xl bg-[var(--ph-bg-subtle)] px-1.5 pb-2 transition-colors hover:bg-[var(--ph-bg-secondary)]">
                         <div
                           className="w-3.5 rounded-full bg-[var(--ph-accent)] transition-all duration-300 ease-out"
                           style={{
@@ -269,10 +269,10 @@ export const AnalyticsPage: React.FC = () => {
                           }}
                         />
                         <div
-                          className="w-3.5 rounded-full bg-[#B9D9FC] transition-all duration-300 ease-out"
+                          className="w-3.5 rounded-full bg-[var(--ph-sky-solid)] transition-all duration-300 ease-out"
                           style={{
                             height: `${day.open > 0 ? Math.max(12, openH) : 6}px`,
-                            opacity: day.open > 0 ? 1 : 0.35,
+                            opacity: day.open > 0 ? 0.92 : 0.25,
                           }}
                         />
                       </div>
@@ -368,7 +368,7 @@ export const AnalyticsPage: React.FC = () => {
                 to="/tasks"
                 className="rounded-xl bg-[var(--ph-error-soft)] p-3 transition-transform duration-150 hover:-translate-y-0.5"
               >
-                <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#B53D3D]">
+                <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--ph-error-ink)]">
                   <AlertCircle className="h-3.5 w-3.5" />
                   Overdue
                 </div>

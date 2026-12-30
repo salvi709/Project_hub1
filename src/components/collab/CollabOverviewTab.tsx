@@ -106,7 +106,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
             <Users className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <p className="text-[11px] font-medium text-[var(--ph-text-secondary)]">Total Members</p>
+            <p className="text-xs font-medium text-[var(--ph-text-secondary)]">Members</p>
             <p className="font-display text-xl font-bold text-[var(--ph-text-primary)] tabular-nums">
               {data.members.length}
             </p>
@@ -122,7 +122,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
             <CheckCircle2 className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <p className="text-[11px] font-medium text-[var(--ph-text-secondary)]">Completed Tasks</p>
+            <p className="text-xs font-medium text-[var(--ph-text-secondary)]">Completed</p>
             <p className="font-display text-xl font-bold text-[var(--ph-text-primary)] tabular-nums">
               {stats.completed}
             </p>
@@ -138,7 +138,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
             <Clock className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <p className="text-[11px] font-medium text-[var(--ph-text-secondary)]">Pending Tasks</p>
+            <p className="text-xs font-medium text-[var(--ph-text-secondary)]">Pending</p>
             <p className="font-display text-xl font-bold text-[var(--ph-text-primary)] tabular-nums">
               {stats.pending}
             </p>
@@ -154,7 +154,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
             <AlertTriangle className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <p className="text-[11px] font-medium text-[var(--ph-text-secondary)]">Overdue Tasks</p>
+            <p className="text-xs font-medium text-[var(--ph-text-secondary)]">Overdue</p>
             <p className="font-display text-xl font-bold text-[var(--ph-text-primary)] tabular-nums">
               {stats.overdue}
             </p>
@@ -169,8 +169,8 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
           <Card>
             <CardHeader className="border-b border-[var(--ph-border)] pb-3">
               <div>
-                <CardTitle>Workspace Progress</CardTitle>
-                <CardDescription>Overall team task completion</CardDescription>
+                <CardTitle>Progress</CardTitle>
+                <CardDescription>Task completion</CardDescription>
               </div>
             </CardHeader>
             <CardContent className="pt-5">
@@ -182,7 +182,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
                       cy="50"
                       r={donutRadius}
                       fill="none"
-                      stroke="#F1EDFC"
+                      stroke="#E5E0F2"
                       strokeWidth="10"
                     />
                     <circle
@@ -190,7 +190,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
                       cy="50"
                       r={donutRadius}
                       fill="none"
-                      stroke="#9272E8"
+                      stroke="#6854C7"
                       strokeWidth="10"
                       strokeLinecap="round"
                       strokeDasharray={donutCircumference}
@@ -293,7 +293,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
             <CardHeader className="border-b border-[var(--ph-border)] pb-3">
               <div>
                 <CardTitle>Upcoming Deadlines</CardTitle>
-                <CardDescription>Open team tasks ordered by due date</CardDescription>
+                <CardDescription>Next due tasks</CardDescription>
               </div>
               <button
                 type="button"
@@ -323,7 +323,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
                       key={task.id}
                       type="button"
                       onClick={() => onNavigateSection('tasks')}
-                      className="w-full rounded-xl border border-[var(--ph-border)] bg-[#FAF8FF]/60 p-3 text-left transition-colors hover:border-[var(--ph-border-hover)] hover:bg-[#FAF8FF] cursor-pointer"
+                      className="w-full rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-subtle)] p-3 text-left transition-colors hover:border-[var(--ph-border-hover)] hover:bg-[var(--ph-bg-hover)] cursor-pointer"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <p className="line-clamp-1 text-xs font-semibold text-[var(--ph-text-primary)]">
@@ -341,7 +341,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
                         <span
                           className={`inline-flex items-center gap-1 font-mono text-[11px] tabular-nums ${
                             overdue
-                              ? 'font-semibold text-[#B53D3D]'
+                              ? 'font-semibold text-[var(--ph-error-ink)]'
                               : dueToday
                               ? 'font-semibold text-[var(--ph-lavender-ink)]'
                               : 'text-[var(--ph-text-secondary)]'
@@ -366,7 +366,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
             <CardHeader className="border-b border-[var(--ph-border)] pb-3">
               <div>
                 <CardTitle>Recent Discussions</CardTitle>
-                <CardDescription>Latest team messages across channels</CardDescription>
+                <CardDescription>Latest messages</CardDescription>
               </div>
               <button
                 type="button"
@@ -391,7 +391,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
                       key={msg.id}
                       type="button"
                       onClick={() => onNavigateSection('discussions')}
-                      className="flex w-full items-start gap-2.5 rounded-xl border border-[var(--ph-border)] p-3 text-left transition-colors hover:border-[var(--ph-border-hover)] hover:bg-[#FAF8FF] cursor-pointer"
+                      className="flex w-full items-start gap-2.5 rounded-xl border border-[var(--ph-border)] p-3 text-left transition-colors hover:border-[var(--ph-border-hover)] hover:bg-[var(--ph-bg-subtle)] cursor-pointer"
                     >
                       {author && <CollabAvatar member={author} size="sm" />}
                       <div className="min-w-0 flex-1">
@@ -424,8 +424,8 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
           <Card>
             <CardHeader className="border-b border-[var(--ph-border)] pb-3">
               <div>
-                <CardTitle>Recent File Uploads</CardTitle>
-                <CardDescription>Shared specs, decks, and references</CardDescription>
+                <CardTitle>Recent Files</CardTitle>
+                <CardDescription>Shared documents</CardDescription>
               </div>
               <button
                 type="button"
@@ -449,7 +449,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
                       key={file.id}
                       type="button"
                       onClick={() => onNavigateSection('files')}
-                      className="flex w-full items-center justify-between gap-3 py-2.5 text-left transition-colors hover:bg-[#FAF8FF] cursor-pointer"
+                      className="flex w-full items-center justify-between gap-3 py-2.5 text-left transition-colors hover:bg-[var(--ph-bg-subtle)] cursor-pointer"
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]">
