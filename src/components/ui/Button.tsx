@@ -4,22 +4,22 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../../lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg text-sm font-medium transition-all duration-150 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ph-bg-primary)] disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg text-sm font-medium transition-all duration-[var(--pf-transition-base)] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-state-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--pf-bg-primary)] disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
   {
     variants: {
       variant: {
         primary:
-          'bg-[var(--ph-accent)] text-[var(--ph-accent-foreground)] border border-[var(--ph-accent-hover)] hover:bg-[var(--ph-accent-hover)] active:bg-[var(--ph-accent-active)] font-semibold shadow-[var(--ph-shadow-sm)] hover:shadow-[var(--ph-shadow-md)]',
+          'bg-[var(--pf-button-primary-bg)] text-[var(--pf-button-primary-text)] border border-[var(--pf-primary-hover)] hover:bg-[var(--pf-button-primary-hover)] active:bg-[var(--pf-primary-active)] font-semibold shadow-[var(--pf-shadow-sm)] hover:shadow-[var(--pf-shadow-md)]',
         secondary:
-          'bg-[var(--ph-bg-secondary)] text-[var(--ph-text-primary)] border border-[var(--ph-border-strong)] hover:border-[var(--ph-border-hover)] hover:bg-[var(--ph-bg-hover)] font-medium',
+          'bg-[var(--pf-button-secondary-bg)] text-[var(--pf-button-secondary-text)] border border-[var(--pf-border-strong)] hover:border-[var(--pf-border-hover)] hover:bg-[var(--pf-button-secondary-hover)] font-medium',
         outline:
-          'border border-[var(--ph-border-strong)] bg-[var(--ph-bg-card)] text-[var(--ph-text-primary)] hover:bg-[var(--ph-bg-hover)] hover:border-[var(--ph-accent-border)] font-medium shadow-[0_1px_1px_rgba(37,34,56,0.03)]',
+          'border border-[var(--pf-border-strong)] bg-[var(--pf-card-bg)] text-[var(--pf-text-primary)] hover:bg-[var(--pf-bg-hover)] hover:border-[var(--pf-border-hover)] font-medium shadow-[var(--pf-shadow-xs)]',
         ghost:
-          'bg-transparent text-[var(--ph-text-secondary)] hover:text-[var(--ph-text-primary)] hover:bg-[var(--ph-bg-secondary)] font-medium',
+          'bg-transparent text-[var(--pf-text-secondary)] hover:text-[var(--pf-text-primary)] hover:bg-[var(--pf-button-ghost-hover)] font-medium',
         subtle:
-          'bg-[var(--ph-accent-soft)] text-[var(--ph-accent-text)] border border-[var(--ph-accent-border)] hover:bg-[#DDD4FC] font-semibold',
+          'bg-[var(--pf-bg-secondary)] text-[var(--pf-text-primary)] border border-[var(--pf-border-subtle)] hover:bg-[var(--pf-bg-active)] font-semibold',
         destructive:
-          'bg-[var(--ph-error)] text-white border border-[var(--ph-error-hover)] hover:bg-[var(--ph-error-hover)] font-semibold shadow-[var(--ph-shadow-sm)]',
+          'bg-[var(--pf-status-error)] text-[var(--pf-primary-foreground)] border border-[var(--pf-status-error)] hover:opacity-90 font-semibold shadow-[var(--pf-shadow-sm)]',
       },
       size: {
         sm: 'h-8.5 px-3 text-[13px]',

@@ -90,8 +90,8 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
       className={cn(
         'sticky top-0 z-40 transition-all duration-200',
         scrolled
-          ? 'border-b border-[var(--ph-border)] bg-white/92 shadow-[var(--ph-shadow-sm)] backdrop-blur-md'
-          : 'border-b border-transparent bg-[var(--ph-bg-primary)]/85 backdrop-blur-sm'
+          ? 'border-b border-[var(--pf-border-default)] bg-white/92 shadow-[var(--pf-shadow-sm)] backdrop-blur-md'
+          : 'border-b border-transparent bg-[var(--pf-bg-page)]/85 backdrop-blur-sm'
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
@@ -119,10 +119,10 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
                 href={item.href}
                 onClick={(e) => handleSectionClick(e, item.href)}
                 className={cn(
-                  'relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:rounded-full after:bg-[var(--ph-accent)] after:transition-all after:duration-200',
+                  'relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:rounded-full after:bg-[var(--pf-sidebar-accent-bg)] after:transition-all after:duration-200',
                   isActive
-                    ? 'text-[var(--ph-text-primary)] after:w-full'
-                    : 'text-[var(--ph-text-secondary)] hover:text-[var(--ph-text-primary)] after:w-0 hover:after:w-full'
+                    ? 'text-[var(--pf-text-primary)] after:w-full'
+                    : 'text-[var(--pf-text-secondary)] hover:text-[var(--pf-text-primary)] after:w-0 hover:after:w-full'
                 )}
               >
                 {item.label}
@@ -137,7 +137,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
             to={isAuthenticated ? '/overview' : '/login'}
             onMouseEnter={() => prefetchRoute(isAuthenticated ? '/overview' : '/login')}
             onFocus={() => prefetchRoute(isAuthenticated ? '/overview' : '/login')}
-            className="px-3 py-2 text-sm font-medium text-[var(--ph-text-secondary)] transition-colors hover:text-[var(--ph-text-primary)] whitespace-nowrap shrink-0"
+            className="px-3 py-2 text-sm font-medium text-[var(--pf-text-secondary)] transition-colors hover:text-[var(--pf-text-primary)] whitespace-nowrap shrink-0"
           >
             Sign In
           </Link>
@@ -160,7 +160,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--ph-border)] bg-white text-[var(--ph-text-primary)] transition-colors hover:bg-[var(--ph-bg-hover)] md:hidden cursor-pointer"
+          className="flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--pf-border-default)] bg-white text-[var(--pf-text-primary)] transition-colors hover:bg-[var(--pf-bg-hover)] md:hidden cursor-pointer"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -174,7 +174,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18, ease: PH_EASE }}
-            className="border-b border-[var(--ph-border)] bg-white px-4 pb-5 pt-2 shadow-[var(--ph-shadow-md)] md:hidden"
+            className="border-b border-[var(--pf-border-default)] bg-white px-4 pb-5 pt-2 shadow-[var(--pf-shadow-md)] md:hidden"
           >
             <nav aria-label="Mobile landing navigation" className="flex flex-col space-y-1">
               {NAV_LINKS.map((item) => {
@@ -187,8 +187,8 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
                     className={cn(
                       'rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
                       isActive
-                        ? 'bg-[var(--ph-lavender-soft)] font-semibold text-[var(--ph-lavender-ink)]'
-                        : 'text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)]'
+                        ? 'bg-[var(--pf-bg-selected)] font-semibold text-[var(--pf-text-primary)]'
+                        : 'text-[var(--pf-text-secondary)] hover:bg-[var(--pf-bg-hover)] hover:text-[var(--pf-text-primary)]'
                     )}
                   >
                     {item.label}
@@ -197,7 +197,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
               })}
             </nav>
 
-            <div className="mt-4 flex flex-col gap-2.5 border-t border-[var(--ph-border)] pt-4">
+            <div className="mt-4 flex flex-col gap-2.5 border-t border-[var(--pf-border-default)] pt-4">
               <Button asChild variant="outline" size="md" className="w-full">
                 <Link
                   to={isAuthenticated ? '/overview' : '/login'}

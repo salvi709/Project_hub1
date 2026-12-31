@@ -31,7 +31,7 @@ export const SectionReveal: React.FC<SectionRevealProps> = ({
 export const PageLoadingSkeleton: React.FC = () => {
   return (
     <div className="space-y-6" aria-label="Loading view" role="status">
-      <div className="rounded-2xl border border-[var(--ph-border)] bg-white p-6">
+      <div className="rounded-2xl border border-[var(--pf-border-default)] bg-white p-6">
         <Skeleton className="h-4 w-36" />
         <Skeleton className="mt-3 h-7 w-64" />
         <Skeleton className="mt-2 h-4 w-96 max-w-full" />
@@ -44,14 +44,14 @@ export const PageLoadingSkeleton: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="rounded-xl border border-[var(--ph-border)] bg-white p-5 lg:col-span-7">
+        <div className="rounded-xl border border-[var(--pf-border-default)] bg-white p-5 lg:col-span-7">
           <Skeleton className="h-5 w-44" />
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Skeleton className="h-36 rounded-xl" />
             <Skeleton className="h-36 rounded-xl" />
           </div>
         </div>
-        <div className="rounded-xl border border-[var(--ph-border)] bg-white p-5 lg:col-span-5">
+        <div className="rounded-xl border border-[var(--pf-border-default)] bg-white p-5 lg:col-span-5">
           <Skeleton className="h-5 w-40" />
           <div className="mt-4 space-y-3">
             <Skeleton className="h-16 rounded-xl" />

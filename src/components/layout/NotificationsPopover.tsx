@@ -163,13 +163,13 @@ export const NotificationsPopover: React.FC = () => {
           aria-label={
             unreadCount > 0 ? `Open reminders (${unreadCount} unread)` : 'Open reminders'
           }
-          className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--ph-border)] bg-[var(--ph-bg-card)] text-[var(--ph-text-secondary)] shadow-[var(--ph-shadow-sm)] transition-colors hover:border-[var(--ph-border-hover)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] cursor-pointer"
+          className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] text-[var(--pf-text-secondary)] shadow-[var(--pf-shadow-sm)] transition-colors hover:border-[var(--pf-border-hover)] hover:bg-[var(--pf-bg-hover)] hover:text-[var(--pf-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-accent-bg)] cursor-pointer"
         >
           <Bell className="h-4 w-4" />
           {unreadCount > 0 && (
             <span
               aria-hidden="true"
-              className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[var(--ph-accent)] px-1 font-mono text-[10px] font-bold text-white ring-2 ring-[var(--ph-bg-primary)] tabular-nums"
+              className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[var(--pf-sidebar-accent-bg)] px-1 font-mono text-[10px] font-bold text-white ring-2 ring-[var(--pf-bg-page)] tabular-nums"
             >
               {unreadCount}
             </span>
@@ -178,13 +178,13 @@ export const NotificationsPopover: React.FC = () => {
       </DropdownMenuTrigger>
 
       <DropdownMenuContent align="end" sideOffset={8} className="w-80 rounded-xl p-2">
-        <div className="flex items-center justify-between border-b border-[var(--ph-border)] px-2.5 py-2">
+        <div className="flex items-center justify-between border-b border-[var(--pf-border-default)] px-2.5 py-2">
           <span className="font-display text-xs font-semibold">Workspace Reminders</span>
           {unreadCount > 0 && (
             <button
               type="button"
               onClick={markAllRead}
-              className="flex items-center gap-1 text-[11px] font-medium text-[var(--ph-accent-text)] hover:underline cursor-pointer"
+              className="flex items-center gap-1 text-[11px] font-medium text-[var(--pf-sidebar-accent-text)] hover:underline cursor-pointer"
             >
               <CheckCheck className="h-3 w-3" />
               Mark all read
@@ -194,7 +194,7 @@ export const NotificationsPopover: React.FC = () => {
 
         <div className="mt-1 max-h-72 space-y-1 overflow-y-auto">
           {reminders.length === 0 ? (
-            <div className="px-2.5 py-6 text-center text-xs text-[var(--ph-text-muted)]">
+            <div className="px-2.5 py-6 text-center text-xs text-[var(--pf-text-muted)]">
               {allDisabled
                 ? 'All reminder categories are turned off in Settings.'
                 : 'No overdue or upcoming deadlines right now.'}
@@ -208,8 +208,8 @@ export const NotificationsPopover: React.FC = () => {
                   type="button"
                   onClick={() => handleSelectReminder(item)}
                   className={cn(
-                    'flex w-full items-start gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-[var(--ph-bg-hover)] cursor-pointer',
-                    !isRead && 'bg-[var(--ph-accent-soft)]/50'
+                    'flex w-full items-start gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-[var(--pf-bg-hover)] cursor-pointer',
+                    !isRead && 'bg-[var(--pf-sidebar-accent-bg-soft)]/50'
                   )}
                 >
                   <span
@@ -219,7 +219,7 @@ export const NotificationsPopover: React.FC = () => {
                         ? 'bg-[var(--ph-mint-soft)] text-[var(--ph-mint-ink)]'
                         : item.kind === 'digest'
                         ? 'bg-[var(--ph-sky-soft)] text-[var(--ph-sky-ink)]'
-                        : 'bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]'
+                        : 'bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
                     )}
                   >
                     {item.kind === 'milestone' ? (
@@ -232,14 +232,14 @@ export const NotificationsPopover: React.FC = () => {
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="truncate text-xs font-medium text-[var(--ph-text-primary)]">
+                      <span className="truncate text-xs font-medium text-[var(--pf-text-primary)]">
                         {item.title}
                       </span>
-                      <span className="shrink-0 font-mono text-[10px] text-[var(--ph-text-muted)] tabular-nums">
+                      <span className="shrink-0 font-mono text-[10px] text-[var(--pf-text-muted)] tabular-nums">
                         {item.timestamp}
                       </span>
                     </div>
-                    <p className="mt-0.5 truncate text-[11px] text-[var(--ph-text-secondary)]">
+                    <p className="mt-0.5 truncate text-[11px] text-[var(--pf-text-secondary)]">
                       {item.detail}
                     </p>
                   </div>
@@ -249,12 +249,12 @@ export const NotificationsPopover: React.FC = () => {
           )}
         </div>
 
-        <div className="mt-1 flex items-center justify-between border-t border-[var(--ph-border)] px-2.5 pt-2 pb-1 text-[10px] text-[var(--ph-text-muted)]">
+        <div className="mt-1 flex items-center justify-between border-t border-[var(--pf-border-default)] px-2.5 pt-2 pb-1 text-[10px] text-[var(--pf-text-muted)]">
           <span>Synced to Settings reminder preferences</span>
           <button
             type="button"
             onClick={() => navigate('/settings')}
-            className="font-medium text-[var(--ph-accent-text)] hover:underline cursor-pointer"
+            className="font-medium text-[var(--pf-sidebar-accent-text)] hover:underline cursor-pointer"
           >
             Manage
           </button>

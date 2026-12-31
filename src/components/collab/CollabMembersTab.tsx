@@ -36,11 +36,11 @@ interface CollabMembersTabProps {
 }
 
 const AVATAR_SWATCHES = [
-  { bg: '#E8E1FF', ink: '#4F3AA8' },
-  { bg: '#DCEBFF', ink: '#1F5796' },
-  { bg: '#D3F0E2', ink: '#1A6342' },
-  { bg: '#FDE0CF', ink: '#9A411A' },
-  { bg: '#FBECC9', ink: '#80500D' },
+  { bg: '#F5F5F5', ink: '#111111' },
+  { bg: '#F5F5F5', ink: '#262626' },
+  { bg: '#F5F5F5', ink: '#111111' },
+  { bg: '#F5F5F5', ink: '#404040' },
+  { bg: '#F5F5F5', ink: '#262626' },
 ];
 
 export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
@@ -238,16 +238,16 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
   return (
     <div className="space-y-5">
       {/* Toolbar */}
-      <div className="flex flex-col gap-3 rounded-xl border border-[var(--ph-border)] bg-white p-3 shadow-[var(--ph-shadow-sm)] lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-[var(--pf-border-default)] bg-white p-3 shadow-[var(--pf-shadow-sm)] lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-lg border border-[var(--ph-border)] bg-[var(--ph-bg-secondary)] p-0.5">
+          <div className="inline-flex rounded-lg border border-[var(--pf-border-default)] bg-[var(--pf-bg-secondary)] p-0.5">
             <button
               type="button"
               onClick={() => setViewMode('members')}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === 'members'
-                  ? 'bg-white text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-sm)]'
-                  : 'text-[var(--ph-text-secondary)] hover:text-[var(--ph-text-primary)]'
+                  ? 'bg-white text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)]'
+                  : 'text-[var(--pf-text-secondary)] hover:text-[var(--pf-text-primary)]'
               }`}
             >
               <Users className="h-3.5 w-3.5" />
@@ -258,8 +258,8 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
               onClick={() => setViewMode('permissions')}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === 'permissions'
-                  ? 'bg-white text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-sm)]'
-                  : 'text-[var(--ph-text-secondary)] hover:text-[var(--ph-text-primary)]'
+                  ? 'bg-white text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)]'
+                  : 'text-[var(--pf-text-secondary)] hover:text-[var(--pf-text-primary)]'
               }`}
             >
               <Shield className="h-3.5 w-3.5" />
@@ -270,7 +270,7 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
           {viewMode === 'members' && (
             <>
               <div className="relative w-full sm:w-56">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ph-text-muted)]" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--pf-text-muted)]" />
                 <Input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
@@ -338,20 +338,20 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
                       setSelectedMemberId(member.id);
                     }
                   }}
-                  className="group flex flex-col justify-between rounded-xl border border-[var(--ph-border)] bg-white p-5 shadow-[var(--ph-shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-[var(--ph-border-hover)] hover:shadow-[var(--ph-shadow-md)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)]"
+                  className="group flex flex-col justify-between rounded-xl border border-[var(--pf-border-default)] bg-white p-5 shadow-[var(--pf-shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-[var(--pf-border-hover)] hover:shadow-[var(--pf-shadow-md)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-accent-bg)]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex min-w-0 items-center gap-3">
                         <CollabAvatar member={member} size="lg" showStatus />
                         <div className="min-w-0">
-                          <h4 className="truncate font-display text-sm font-bold text-[var(--ph-text-primary)] group-hover:text-[var(--ph-accent-hover)]">
+                          <h4 className="truncate font-display text-sm font-bold text-[var(--pf-text-primary)] group-hover:text-[var(--pf-sidebar-accent-bg-hover)]">
                             {member.name}
                           </h4>
-                          <p className="truncate text-xs text-[var(--ph-text-secondary)]">
+                          <p className="truncate text-xs text-[var(--pf-text-secondary)]">
                             {member.title}
                           </p>
-                          <p className="mt-0.5 inline-flex max-w-full items-center gap-1 truncate text-[11px] text-[var(--ph-text-muted)]">
+                          <p className="mt-0.5 inline-flex max-w-full items-center gap-1 truncate text-[11px] text-[var(--pf-text-muted)]">
                             <Mail className="h-3 w-3 shrink-0" />
                             <span className="truncate">{member.email}</span>
                           </p>
@@ -371,24 +371,24 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
                         <Shield className="h-3 w-3" />
                         {roleMeta.label}
                       </span>
-                      <span className="text-[11px] text-[var(--ph-text-muted)]">
+                      <span className="text-[11px] text-[var(--pf-text-muted)]">
                         {STATUS_LABEL[member.status]} · {permsCount} perms
                       </span>
                     </div>
                   </div>
 
-                  <div className="mt-4 space-y-2 border-t border-[var(--ph-border)] pt-3.5">
+                  <div className="mt-4 space-y-2 border-t border-[var(--pf-border-default)] pt-3.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-[var(--ph-text-secondary)] tabular-nums">
+                      <span className="text-[var(--pf-text-secondary)] tabular-nums">
                         {counts.assigned} assigned · {counts.completed} completed
                       </span>
-                      <span className="font-mono font-semibold text-[var(--ph-text-primary)] tabular-nums">
+                      <span className="font-mono font-semibold text-[var(--pf-text-primary)] tabular-nums">
                         {completionPct}%
                       </span>
                     </div>
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--ph-bg-secondary)]">
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--pf-bg-secondary)]">
                       <div
-                        className="h-full rounded-full bg-[var(--ph-accent)] transition-all duration-300"
+                        className="h-full rounded-full bg-[var(--pf-sidebar-accent-bg)] transition-all duration-300"
                         style={{ width: `${completionPct}%` }}
                       />
                     </div>
@@ -400,7 +400,7 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
         )
       ) : (
         <Card>
-          <CardHeader className="border-b border-[var(--ph-border)] pb-4">
+          <CardHeader className="border-b border-[var(--pf-border-default)] pb-4">
             <div>
               <CardTitle>Role Permissions Matrix</CardTitle>
               <CardDescription>
@@ -411,8 +411,8 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
           <CardContent className="p-0 overflow-x-auto">
             <table className="w-full min-w-[780px] text-left text-xs">
               <thead>
-                <tr className="border-b border-[var(--ph-border-strong)] bg-[var(--ph-bg-secondary)]">
-                  <th className="px-4 py-3 font-semibold text-[var(--ph-text-primary)] w-64">
+                <tr className="border-b border-[var(--pf-border-medium)] bg-[var(--pf-bg-secondary)]">
+                  <th className="px-4 py-3 font-semibold text-[var(--pf-text-primary)] w-64">
                     Permission
                   </th>
                   {COLLAB_ROLE_ORDER.map((role) => {
@@ -430,12 +430,12 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
                   })}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--ph-border)]">
+              <tbody className="divide-y divide-[var(--pf-border-default)]">
                 {COLLAB_PERMISSIONS.map((perm) => (
                   <tr key={perm.key} className="hover:bg-[var(--ph-bg-subtle)]">
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-[var(--ph-text-primary)]">{perm.label}</p>
-                      <p className="text-[11px] text-[var(--ph-text-muted)]">{perm.description}</p>
+                      <p className="font-semibold text-[var(--pf-text-primary)]">{perm.label}</p>
+                      <p className="text-[11px] text-[var(--pf-text-muted)]">{perm.description}</p>
                     </td>
                     {COLLAB_ROLE_ORDER.map((role) => {
                       const enabled = (data.rolePermissions[role] ?? []).includes(perm.key);
@@ -449,8 +449,8 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
                             aria-label={`${perm.label} for ${COLLAB_ROLE_META[role].label}`}
                             className={`inline-flex h-6 w-6 items-center justify-center rounded-md border transition-colors ${
                               enabled
-                                ? 'border-[var(--ph-accent)] bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]'
-                                : 'border-[var(--ph-border)] bg-white text-transparent hover:border-[var(--ph-border-hover)]'
+                                ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
+                                : 'border-[var(--pf-border-default)] bg-white text-transparent hover:border-[var(--pf-border-hover)]'
                             } ${locked ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
                           >
                             <Check className="h-3.5 w-3.5" />
@@ -489,7 +489,7 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
               <div className="space-y-1.5">
                 <label
                   htmlFor="member-role-select"
-                  className="block text-xs font-medium text-[var(--ph-text-secondary)]"
+                  className="block text-xs font-medium text-[var(--pf-text-secondary)]"
                 >
                   Assigned Role
                 </label>
@@ -511,7 +511,7 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
               <div className="space-y-1.5">
                 <label
                   htmlFor="member-status-select"
-                  className="block text-xs font-medium text-[var(--ph-text-secondary)]"
+                  className="block text-xs font-medium text-[var(--pf-text-secondary)]"
                 >
                   Current Status
                 </label>
@@ -530,11 +530,11 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
               </div>
             </div>
 
-            <div className="mt-4 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-subtle)] p-3.5">
-              <p className="text-xs font-semibold text-[var(--ph-text-primary)]">
+            <div className="mt-4 rounded-xl border border-[var(--pf-border-default)] bg-[var(--ph-bg-subtle)] p-3.5">
+              <p className="text-xs font-semibold text-[var(--pf-text-primary)]">
                 {COLLAB_ROLE_META[selectedMember.role].label} Permissions Preview
               </p>
-              <p className="mt-0.5 text-[11px] text-[var(--ph-text-secondary)]">
+              <p className="mt-0.5 text-[11px] text-[var(--pf-text-secondary)]">
                 {COLLAB_ROLE_META[selectedMember.role].description}
               </p>
               <div className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
@@ -548,7 +548,7 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
                       className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-[11px] ${
                         granted
                           ? 'bg-[var(--ph-mint-soft)]/70 text-[var(--ph-mint-ink)] font-medium'
-                          : 'bg-white text-[var(--ph-text-muted)] line-through opacity-75'
+                          : 'bg-white text-[var(--pf-text-muted)] line-through opacity-75'
                       }`}
                     >
                       <Check className={`h-3 w-3 shrink-0 ${granted ? '' : 'opacity-0'}`} />
@@ -559,7 +559,7 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
               </div>
             </div>
 
-            <div className="mt-5 flex items-center justify-between gap-2 border-t border-[var(--ph-border)] pt-4">
+            <div className="mt-5 flex items-center justify-between gap-2 border-t border-[var(--pf-border-default)] pt-4">
               {!selectedMember.isCurrentUser ? (
                 <Button
                   type="button"
@@ -572,7 +572,7 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
                   Remove from workspace
                 </Button>
               ) : (
-                <span className="text-[11px] text-[var(--ph-text-muted)]">
+                <span className="text-[11px] text-[var(--pf-text-muted)]">
                   Workspace owner account
                 </span>
               )}
@@ -593,7 +593,7 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
           </DialogDescription>
           <form onSubmit={handleAddMember} className="mt-4 space-y-3.5">
             <div className="space-y-1.5">
-              <label htmlFor="new-mem-name" className="text-xs font-medium text-[var(--ph-text-secondary)]">
+              <label htmlFor="new-mem-name" className="text-xs font-medium text-[var(--pf-text-secondary)]">
                 Full Name
               </label>
               <Input
@@ -605,7 +605,7 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
               />
             </div>
             <div className="space-y-1.5">
-              <label htmlFor="new-mem-email" className="text-xs font-medium text-[var(--ph-text-secondary)]">
+              <label htmlFor="new-mem-email" className="text-xs font-medium text-[var(--pf-text-secondary)]">
                 Email Address
               </label>
               <Input
@@ -618,7 +618,7 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <label htmlFor="new-mem-title" className="text-xs font-medium text-[var(--ph-text-secondary)]">
+                <label htmlFor="new-mem-title" className="text-xs font-medium text-[var(--pf-text-secondary)]">
                   Job Title
                 </label>
                 <Input
@@ -629,7 +629,7 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
                 />
               </div>
               <div className="space-y-1.5">
-                <label htmlFor="new-mem-role" className="text-xs font-medium text-[var(--ph-text-secondary)]">
+                <label htmlFor="new-mem-role" className="text-xs font-medium text-[var(--pf-text-secondary)]">
                   Initial Role
                 </label>
                 <Select

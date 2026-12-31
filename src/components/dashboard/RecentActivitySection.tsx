@@ -21,20 +21,20 @@ export const RecentActivitySection: React.FC = React.memo(() => {
       case 'project':
         return {
           icon: <FolderKanban className="h-3.5 w-3.5" />,
-          bg: '#E8E1FF',
-          ink: '#4F3AA8',
+          bg: '#F5F5F5',
+          ink: '#111111',
         };
       case 'task':
         return {
           icon: <CheckSquare className="h-3.5 w-3.5" />,
-          bg: '#D3F0E2',
-          ink: '#1A6342',
+          bg: '#F5F5F5',
+          ink: '#111111',
         };
       case 'note':
         return {
           icon: <FileText className="h-3.5 w-3.5" />,
-          bg: '#FDE0CF',
-          ink: '#9A411A',
+          bg: '#F5F5F5',
+          ink: '#404040',
         };
     }
   };
@@ -52,13 +52,13 @@ export const RecentActivitySection: React.FC = React.memo(() => {
 
   return (
     <Card className="flex h-full flex-col">
-      <CardHeader className="flex-col gap-3 border-b border-[var(--ph-border)] pb-4 sm:flex-row sm:items-center sm:justify-between">
+      <CardHeader className="flex-col gap-3 border-b border-[var(--pf-border-default)] pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <CardTitle>Recent Activity</CardTitle>
           <CardDescription>Latest updates</CardDescription>
         </div>
 
-        <div className="inline-flex rounded-lg border border-[var(--ph-border)] bg-[var(--ph-bg-secondary)] p-0.5">
+        <div className="inline-flex rounded-lg border border-[var(--pf-border-default)] bg-[var(--pf-bg-secondary)] p-0.5">
           {(['all', 'task', 'project', 'note'] as const).map((tab) => {
             const active = filter === tab;
             return (
@@ -68,15 +68,15 @@ export const RecentActivitySection: React.FC = React.memo(() => {
                 onClick={() => setFilter(tab)}
                 className={`relative rounded-md px-2.5 py-1 text-[11px] font-medium capitalize transition-colors cursor-pointer ${
                   active
-                    ? 'text-[var(--ph-text-primary)]'
-                    : 'text-[var(--ph-text-secondary)] hover:text-[var(--ph-text-primary)]'
+                    ? 'text-[var(--pf-text-primary)]'
+                    : 'text-[var(--pf-text-secondary)] hover:text-[var(--pf-text-primary)]'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="activity-filter-pill"
                     transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute inset-0 rounded-md bg-white shadow-[var(--ph-shadow-sm)]"
+                    className="absolute inset-0 rounded-md bg-white shadow-[var(--pf-shadow-sm)]"
                   />
                 )}
                 <span className="relative z-10">{tab}</span>
@@ -110,20 +110,20 @@ export const RecentActivitySection: React.FC = React.memo(() => {
                     {v.icon}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[13px] leading-relaxed text-[var(--ph-text-secondary)]">
-                      <span className="font-semibold text-[var(--ph-text-primary)]">
+                    <p className="text-[13px] leading-relaxed text-[var(--pf-text-secondary)]">
+                      <span className="font-semibold text-[var(--pf-text-primary)]">
                         {item.actor}
                       </span>{' '}
                       {item.action}{' '}
-                      <span className="font-semibold text-[var(--ph-text-primary)] group-hover:text-[var(--ph-accent-hover)] transition-colors">
+                      <span className="font-semibold text-[var(--pf-text-primary)] group-hover:text-[var(--pf-sidebar-accent-bg-hover)] transition-colors">
                         {item.target}
                       </span>
                     </p>
-                    <p className="mt-0.5 text-xs text-[var(--ph-text-muted)]">
+                    <p className="mt-0.5 text-xs text-[var(--pf-text-muted)]">
                       {item.context} · {item.timestamp}
                     </p>
                   </div>
-                  <ChevronRight className="mt-2 h-3.5 w-3.5 shrink-0 text-[var(--ph-text-muted)] opacity-0 transition-opacity group-hover:opacity-100" />
+                  <ChevronRight className="mt-2 h-3.5 w-3.5 shrink-0 text-[var(--pf-text-muted)] opacity-0 transition-opacity group-hover:opacity-100" />
                 </Link>
               );
             })}

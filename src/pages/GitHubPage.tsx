@@ -219,10 +219,10 @@ export const GitHubPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--ph-text-primary)]">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--pf-text-primary)]">
             GitHub Integration
           </h2>
-          <p className="mt-1 text-sm text-[var(--ph-text-secondary)]">
+          <p className="mt-1 text-sm text-[var(--pf-text-secondary)]">
             Optional developer workflow for repository importing, branches, commits, and activity tracking.
           </p>
         </div>
@@ -240,26 +240,26 @@ export const GitHubPage: React.FC = () => {
       </div>
 
       {/* Honest Connection Banner */}
-      <section className="rounded-2xl border border-[var(--ph-border)] bg-[linear-gradient(125deg,#E8E1FF_0%,#FFFFFF_55%,#DCEBFF_100%)] p-5 shadow-[var(--ph-shadow-sm)]">
+      <section className="rounded-2xl border border-[var(--pf-border-default)] bg-[linear-gradient(125deg,#F5F5F5_0%,#FFFFFF_55%,#F5F5F5_100%)] p-5 shadow-[var(--pf-shadow-sm)]">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-sm)]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)]">
               <Github className="h-5 w-5" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="font-display text-sm font-bold text-[var(--ph-text-primary)]">
+                <h3 className="font-display text-sm font-bold text-[var(--pf-text-primary)]">
                   {isConnected
                     ? `Connected as @${githubUsername ?? 'GitHub User'}`
                     : 'GitHub is optional — connect for a richer development workflow'}
                 </h3>
                 {!isConnected && (
-                  <span className="text-[11px] font-medium text-[var(--ph-lavender-ink)]">
+                  <span className="text-[11px] font-medium text-[var(--pf-text-primary)]">
                     Recommended
                   </span>
                 )}
               </div>
-              <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--ph-text-secondary)]">
+              <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--pf-text-secondary)]">
                 {isConnected
                   ? 'Your account session includes GitHub identity metadata. Live repository API sync is planned for the next integration phase; previews below remain clearly labeled.'
                   : 'You can use ProjectFlow fully without connecting GitHub. When ready, connect your account to sync live repositories, branches, commits, and contributions. All repository cards and graph data below are clearly labeled mock previews.'}
@@ -274,7 +274,7 @@ export const GitHubPage: React.FC = () => {
               onClick={() => openImportWorkflow()}
               className="bg-white/90 hover:bg-white"
             >
-              <Download className="h-3.5 w-3.5 text-[var(--ph-accent)]" />
+              <Download className="h-3.5 w-3.5 text-[var(--pf-sidebar-accent-bg)]" />
               <span>Import Repository</span>
             </Button>
             {!isConnected && (
@@ -294,7 +294,7 @@ export const GitHubPage: React.FC = () => {
 
       {/* Contribution Calendar */}
       <Card>
-        <CardHeader className="border-b border-[var(--ph-border)] pb-3.5">
+        <CardHeader className="border-b border-[var(--pf-border-default)] pb-3.5">
           <div>
             <CardTitle>Contribution Calendar</CardTitle>
             <CardDescription>
@@ -311,9 +311,9 @@ export const GitHubPage: React.FC = () => {
       {/* Imported Repositories — Strictly Separated into Personal & Collab */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
-          <CardHeader className="border-b border-[var(--ph-border)] pb-3.5">
+          <CardHeader className="border-b border-[var(--pf-border-default)] pb-3.5">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]">
                 <User className="h-4 w-4" />
               </span>
               <div>
@@ -323,30 +323,30 @@ export const GitHubPage: React.FC = () => {
             </div>
             <Link
               to="/projects?tab=personal"
-              className="text-xs font-medium text-[var(--ph-accent-text)] hover:underline whitespace-nowrap"
+              className="text-xs font-medium text-[var(--pf-sidebar-accent-text)] hover:underline whitespace-nowrap"
             >
               Open section
             </Link>
           </CardHeader>
           <CardContent className="pt-4 space-y-2">
             {personalLinkedProjects.length === 0 ? (
-              <p className="py-5 text-center text-xs text-[var(--ph-text-muted)]">
+              <p className="py-5 text-center text-xs text-[var(--pf-text-muted)]">
                 No repositories imported into Personal Projects yet.
               </p>
             ) : (
               personalLinkedProjects.map((proj) => (
                 <div
                   key={proj.id}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-[var(--ph-border)] bg-white px-3.5 py-2.5 text-xs"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-[var(--pf-border-default)] bg-white px-3.5 py-2.5 text-xs"
                 >
                   <div className="min-w-0">
                     <Link
                       to={`/projects/${proj.id}`}
-                      className="font-semibold text-[var(--ph-text-primary)] hover:text-[var(--ph-accent-hover)] hover:underline"
+                      className="font-semibold text-[var(--pf-text-primary)] hover:text-[var(--pf-sidebar-accent-bg-hover)] hover:underline"
                     >
                       {proj.name}
                     </Link>
-                    <p className="truncate font-mono text-[11px] text-[var(--ph-text-muted)]">
+                    <p className="truncate font-mono text-[11px] text-[var(--pf-text-muted)]">
                       {proj.githubRepo}
                     </p>
                   </div>
@@ -354,7 +354,7 @@ export const GitHubPage: React.FC = () => {
                     type="button"
                     onClick={() => handleUnlinkRepoFromProject(proj.id, proj.name)}
                     aria-label={`Unlink repository from ${proj.name}`}
-                    className="rounded-md p-1 text-[var(--ph-text-muted)] hover:bg-[var(--ph-error-soft)] hover:text-[#962936] cursor-pointer"
+                    className="rounded-md p-1 text-[var(--pf-text-muted)] hover:bg-[var(--ph-error-soft)] hover:text-[#000000] cursor-pointer"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -365,7 +365,7 @@ export const GitHubPage: React.FC = () => {
         </Card>
 
         <Card>
-          <CardHeader className="border-b border-[var(--ph-border)] pb-3.5">
+          <CardHeader className="border-b border-[var(--pf-border-default)] pb-3.5">
             <div className="flex items-center gap-2.5">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--ph-sky-soft)] text-[var(--ph-sky-ink)]">
                 <Users className="h-4 w-4" />
@@ -384,23 +384,23 @@ export const GitHubPage: React.FC = () => {
           </CardHeader>
           <CardContent className="pt-4 space-y-2">
             {collabLinkedProjects.length === 0 ? (
-              <p className="py-5 text-center text-xs text-[var(--ph-text-muted)]">
+              <p className="py-5 text-center text-xs text-[var(--pf-text-muted)]">
                 No repositories imported into Collab Projects yet.
               </p>
             ) : (
               collabLinkedProjects.map((proj) => (
                 <div
                   key={proj.id}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-[var(--ph-border)] bg-white px-3.5 py-2.5 text-xs"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-[var(--pf-border-default)] bg-white px-3.5 py-2.5 text-xs"
                 >
                   <div className="min-w-0">
                     <Link
                       to={`/projects/${proj.id}`}
-                      className="font-semibold text-[var(--ph-text-primary)] hover:text-[var(--ph-accent-hover)] hover:underline"
+                      className="font-semibold text-[var(--pf-text-primary)] hover:text-[var(--pf-sidebar-accent-bg-hover)] hover:underline"
                     >
                       {proj.name}
                     </Link>
-                    <p className="truncate font-mono text-[11px] text-[var(--ph-text-muted)]">
+                    <p className="truncate font-mono text-[11px] text-[var(--pf-text-muted)]">
                       {proj.githubRepo}
                     </p>
                   </div>
@@ -408,7 +408,7 @@ export const GitHubPage: React.FC = () => {
                     type="button"
                     onClick={() => handleUnlinkRepoFromProject(proj.id, proj.name)}
                     aria-label={`Unlink repository from ${proj.name}`}
-                    className="rounded-md p-1 text-[var(--ph-text-muted)] hover:bg-[var(--ph-error-soft)] hover:text-[#962936] cursor-pointer"
+                    className="rounded-md p-1 text-[var(--pf-text-muted)] hover:bg-[var(--ph-error-soft)] hover:text-[#000000] cursor-pointer"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -422,16 +422,16 @@ export const GitHubPage: React.FC = () => {
       {/* Repository Browser & Inspector */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <Card className="lg:col-span-5">
-          <CardHeader className="border-b border-[var(--ph-border)] pb-3">
+          <CardHeader className="border-b border-[var(--pf-border-default)] pb-3">
             <div className="w-full space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <CardTitle>Available Repositories</CardTitle>
-                <span className="font-mono text-[11px] font-medium text-[var(--ph-text-muted)] tabular-nums">
+                <span className="font-mono text-[11px] font-medium text-[var(--pf-text-muted)] tabular-nums">
                   Preview · {filteredRepos.length}
                 </span>
               </div>
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ph-text-muted)]" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--pf-text-muted)]" />
                 <Input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
@@ -444,7 +444,7 @@ export const GitHubPage: React.FC = () => {
 
           <CardContent className="p-3 space-y-2">
             {filteredRepos.length === 0 ? (
-              <p className="py-8 text-center text-xs text-[var(--ph-text-muted)]">
+              <p className="py-8 text-center text-xs text-[var(--pf-text-muted)]">
                 No repositories match &ldquo;{search}&rdquo;.
               </p>
             ) : (
@@ -457,14 +457,14 @@ export const GitHubPage: React.FC = () => {
                     onClick={() => setSelectedRepoId(repo.id)}
                     className={`w-full rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
                       selected
-                        ? 'border-[var(--ph-accent)] bg-[var(--ph-lavender-soft)]/50 shadow-[var(--ph-shadow-sm)]'
-                        : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)] hover:bg-[#F7F5FC]'
+                        ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-bg-selected)]/50 shadow-[var(--pf-shadow-sm)]'
+                        : 'border-[var(--pf-border-default)] bg-white hover:border-[var(--pf-border-hover)] hover:bg-[#FAFAFA]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex min-w-0 items-center gap-1.5 font-mono text-xs font-bold text-[var(--ph-text-primary)]">
+                      <span className="inline-flex min-w-0 items-center gap-1.5 font-mono text-xs font-bold text-[var(--pf-text-primary)]">
                         {repo.visibility === 'private' && (
-                          <Lock className="h-3 w-3 shrink-0 text-[var(--ph-text-muted)]" />
+                          <Lock className="h-3 w-3 shrink-0 text-[var(--pf-text-muted)]" />
                         )}
                         <span className="truncate">{repo.fullName}</span>
                       </span>
@@ -473,12 +473,12 @@ export const GitHubPage: React.FC = () => {
                         {repo.language}
                       </Badge>
                     </div>
-                    <p className="mt-1.5 line-clamp-2 text-xs text-[var(--ph-text-secondary)]">
+                    <p className="mt-1.5 line-clamp-2 text-xs text-[var(--pf-text-secondary)]">
                       {repo.description}
                     </p>
-                    <div className="mt-2.5 flex flex-wrap items-center gap-3 text-[11px] text-[var(--ph-text-muted)] tabular-nums">
+                    <div className="mt-2.5 flex flex-wrap items-center gap-3 text-[11px] text-[var(--pf-text-muted)] tabular-nums">
                       <span className="inline-flex items-center gap-1">
-                        <GitBranch className="h-3 w-3 text-[var(--ph-accent)]" />
+                        <GitBranch className="h-3 w-3 text-[var(--pf-sidebar-accent-bg)]" />
                         {repo.branch}
                       </span>
                       <span className="inline-flex items-center gap-1">
@@ -499,7 +499,7 @@ export const GitHubPage: React.FC = () => {
         <div className="space-y-6 lg:col-span-7">
           {activeRepo ? (
             <Card>
-              <CardHeader className="flex-col gap-3 border-b border-[var(--ph-border)] pb-4 sm:flex-row sm:items-start sm:justify-between">
+              <CardHeader className="flex-col gap-3 border-b border-[var(--pf-border-default)] pb-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0">
                   <CardTitle className="font-mono text-base truncate">{activeRepo.fullName}</CardTitle>
                   <CardDescription className="mt-1">{activeRepo.description}</CardDescription>
@@ -522,7 +522,7 @@ export const GitHubPage: React.FC = () => {
                       <AlertCircle className="h-3.5 w-3.5" />
                       Open Issues
                     </div>
-                    <p className="mt-1 font-display text-xl font-bold text-[var(--ph-text-primary)] tabular-nums">
+                    <p className="mt-1 font-display text-xl font-bold text-[var(--pf-text-primary)] tabular-nums">
                       {activeRepo.openIssues}
                     </p>
                   </div>
@@ -531,7 +531,7 @@ export const GitHubPage: React.FC = () => {
                       <GitPullRequest className="h-3.5 w-3.5" />
                       Pull Requests
                     </div>
-                    <p className="mt-1 font-display text-xl font-bold text-[var(--ph-text-primary)] tabular-nums">
+                    <p className="mt-1 font-display text-xl font-bold text-[var(--pf-text-primary)] tabular-nums">
                       {activeRepo.openPrs}
                     </p>
                   </div>
@@ -540,7 +540,7 @@ export const GitHubPage: React.FC = () => {
                       <GitBranch className="h-3.5 w-3.5" />
                       Last Push
                     </div>
-                    <p className="mt-1 font-display text-base font-bold text-[var(--ph-text-primary)]">
+                    <p className="mt-1 font-display text-base font-bold text-[var(--pf-text-primary)]">
                       {activeRepo.lastPush}
                     </p>
                   </div>
@@ -548,7 +548,7 @@ export const GitHubPage: React.FC = () => {
 
                 {/* Branches */}
                 <div>
-                  <h4 className="mb-2 text-xs font-semibold text-[var(--ph-text-primary)]">
+                  <h4 className="mb-2 text-xs font-semibold text-[var(--pf-text-primary)]">
                     Active Branches (Preview)
                   </h4>
                   <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -557,8 +557,8 @@ export const GitHubPage: React.FC = () => {
                         key={branch}
                         className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[11px] ${
                           branch === activeRepo.branch
-                            ? 'border-[#C4B7EE] bg-[var(--ph-lavender-soft)] font-semibold text-[var(--ph-lavender-ink)]'
-                            : 'border-[var(--ph-border)] bg-white text-[var(--ph-text-secondary)]'
+                            ? 'border-[#D4D4D4] bg-[var(--pf-bg-selected)] font-semibold text-[var(--pf-text-primary)]'
+                            : 'border-[var(--pf-border-default)] bg-white text-[var(--pf-text-secondary)]'
                         }`}
                       >
                         <GitBranch className="h-3 w-3" />
@@ -569,11 +569,11 @@ export const GitHubPage: React.FC = () => {
                 </div>
 
                 {/* Link to Existing Project */}
-                <div className="rounded-xl border border-[var(--ph-border)] bg-[#F7F5FC] p-4">
-                  <p className="font-display text-xs font-semibold text-[var(--ph-text-primary)]">
+                <div className="rounded-xl border border-[var(--pf-border-default)] bg-[#FAFAFA] p-4">
+                  <p className="font-display text-xs font-semibold text-[var(--pf-text-primary)]">
                     Link repository to an existing project
                   </p>
-                  <p className="mt-0.5 text-[11px] text-[var(--ph-text-secondary)]">
+                  <p className="mt-0.5 text-[11px] text-[var(--pf-text-secondary)]">
                     Use &ldquo;Import Repo&rdquo; above to create a new project in Personal or Collab Projects, or attach this repository to an existing one.
                   </p>
                   <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-12">
@@ -618,25 +618,25 @@ export const GitHubPage: React.FC = () => {
 
                 {/* Recent Commits */}
                 <div>
-                  <h4 className="mb-2.5 text-xs font-semibold text-[var(--ph-text-primary)]">
+                  <h4 className="mb-2.5 text-xs font-semibold text-[var(--pf-text-primary)]">
                     Recent Commits (Preview)
                   </h4>
                   <div className="space-y-2">
                     {activeRepo.recentCommits.map((commit) => (
                       <div
                         key={commit.sha}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-[var(--ph-border)] bg-white px-3.5 py-2.5 text-xs transition-colors hover:border-[var(--ph-border-hover)] hover:bg-[#F7F5FC]"
+                        className="flex items-center justify-between gap-3 rounded-xl border border-[var(--pf-border-default)] bg-white px-3.5 py-2.5 text-xs transition-colors hover:border-[var(--pf-border-hover)] hover:bg-[#FAFAFA]"
                       >
                         <div className="flex min-w-0 items-center gap-2.5">
-                          <GitCommit className="h-3.5 w-3.5 shrink-0 text-[var(--ph-accent)]" />
-                          <span className="rounded bg-[var(--ph-bg-secondary)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ph-text-primary)]">
+                          <GitCommit className="h-3.5 w-3.5 shrink-0 text-[var(--pf-sidebar-accent-bg)]" />
+                          <span className="rounded bg-[var(--pf-bg-secondary)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--pf-text-primary)]">
                             {commit.sha}
                           </span>
-                          <span className="truncate text-[var(--ph-text-primary)]">
+                          <span className="truncate text-[var(--pf-text-primary)]">
                             {commit.message}
                           </span>
                         </div>
-                        <span className="shrink-0 text-[11px] text-[var(--ph-text-muted)]">
+                        <span className="shrink-0 text-[11px] text-[var(--pf-text-muted)]">
                           {commit.timestamp}
                         </span>
                       </div>
@@ -646,21 +646,21 @@ export const GitHubPage: React.FC = () => {
               </CardContent>
             </Card>
           ) : (
-            <Card className="p-8 text-center text-xs text-[var(--ph-text-muted)]">
+            <Card className="p-8 text-center text-xs text-[var(--pf-text-muted)]">
               Select a repository to inspect details.
             </Card>
           )}
 
           {/* Recent GitHub Activity */}
           <Card>
-            <CardHeader className="border-b border-[var(--ph-border)] pb-3.5">
+            <CardHeader className="border-b border-[var(--pf-border-default)] pb-3.5">
               <div>
                 <CardTitle>Recent GitHub Activity</CardTitle>
                 <CardDescription>Sample commits, pull requests, and branch updates</CardDescription>
               </div>
               <Badge variant="neutral">Mock Preview</Badge>
             </CardHeader>
-            <CardContent className="divide-y divide-[var(--ph-border)] pt-1">
+            <CardContent className="divide-y divide-[var(--pf-border-default)] pt-1">
               {MOCK_GITHUB_ACTIVITY.map((item) => {
                 const Icon =
                   item.type === 'pr'
@@ -674,20 +674,20 @@ export const GitHubPage: React.FC = () => {
                     className="flex items-start justify-between gap-3 py-3 text-xs"
                   >
                     <div className="flex min-w-0 items-start gap-2.5">
-                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--ph-bg-secondary)] text-[var(--ph-lavender-ink)]">
+                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--pf-bg-secondary)] text-[var(--pf-text-primary)]">
                         <Icon className="h-3.5 w-3.5" />
                       </span>
                       <div className="min-w-0">
-                        <p className="truncate font-medium text-[var(--ph-text-primary)]">
+                        <p className="truncate font-medium text-[var(--pf-text-primary)]">
                           {item.title}
                         </p>
-                        <p className="mt-0.5 text-[11px] text-[var(--ph-text-muted)]">
+                        <p className="mt-0.5 text-[11px] text-[var(--pf-text-muted)]">
                           <span className="font-mono">{item.repo}</span> ·{' '}
                           <span className="font-mono">{item.ref}</span>
                         </p>
                       </div>
                     </div>
-                    <span className="shrink-0 text-[11px] text-[var(--ph-text-muted)]">
+                    <span className="shrink-0 text-[11px] text-[var(--pf-text-muted)]">
                       {item.timestamp}
                     </span>
                   </div>
@@ -721,14 +721,14 @@ export const GitHubPage: React.FC = () => {
                   : '3. Confirm';
               return (
                 <React.Fragment key={step}>
-                  {idx > 0 && <ArrowRight className="h-3 w-3 text-[var(--ph-text-muted)]" />}
+                  {idx > 0 && <ArrowRight className="h-3 w-3 text-[var(--pf-text-muted)]" />}
                   <span
                     className={`whitespace-nowrap ${
                       active
-                        ? 'font-semibold text-[var(--ph-lavender-ink)]'
+                        ? 'font-semibold text-[var(--pf-text-primary)]'
                         : completed
                         ? 'text-[var(--ph-mint-ink)]'
-                        : 'text-[var(--ph-text-muted)]'
+                        : 'text-[var(--pf-text-muted)]'
                     }`}
                   >
                     {label}
@@ -753,19 +753,19 @@ export const GitHubPage: React.FC = () => {
                       }}
                       className={`w-full rounded-xl border p-3 text-left transition-all cursor-pointer ${
                         selected
-                          ? 'border-[var(--ph-accent)] bg-[var(--ph-lavender-soft)]/55 ring-1 ring-[var(--ph-accent)]'
-                          : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)] hover:bg-[#F7F5FC]'
+                          ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-bg-selected)]/55 ring-1 ring-[var(--pf-sidebar-accent-bg)]'
+                          : 'border-[var(--pf-border-default)] bg-white hover:border-[var(--pf-border-hover)] hover:bg-[#FAFAFA]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="truncate font-mono text-xs font-semibold text-[var(--ph-text-primary)]">
+                        <span className="truncate font-mono text-xs font-semibold text-[var(--pf-text-primary)]">
                           {repo.fullName}
                         </span>
-                        <span className="text-[11px] text-[var(--ph-text-muted)]">
+                        <span className="text-[11px] text-[var(--pf-text-muted)]">
                           {repo.language}
                         </span>
                       </div>
-                      <p className="mt-1 line-clamp-1 text-xs text-[var(--ph-text-secondary)]">
+                      <p className="mt-1 line-clamp-1 text-xs text-[var(--pf-text-secondary)]">
                         {repo.description}
                       </p>
                     </button>
@@ -789,9 +789,9 @@ export const GitHubPage: React.FC = () => {
 
             {importStep === 'destination' && importRepo && (
               <div className="space-y-4">
-                <div className="rounded-xl bg-[#F7F5FC] border border-[var(--ph-border)] p-3 text-xs">
-                  <p className="text-[var(--ph-text-muted)]">Selected repository (preview)</p>
-                  <p className="mt-0.5 font-mono font-semibold text-[var(--ph-text-primary)]">
+                <div className="rounded-xl bg-[#FAFAFA] border border-[var(--pf-border-default)] p-3 text-xs">
+                  <p className="text-[var(--pf-text-muted)]">Selected repository (preview)</p>
+                  <p className="mt-0.5 font-mono font-semibold text-[var(--pf-text-primary)]">
                     {importRepo.fullName}
                   </p>
                 </div>
@@ -799,7 +799,7 @@ export const GitHubPage: React.FC = () => {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="import-project-name"
-                    className="block text-xs font-medium text-[var(--ph-text-secondary)]"
+                    className="block text-xs font-medium text-[var(--pf-text-secondary)]"
                   >
                     Project name
                   </label>
@@ -811,7 +811,7 @@ export const GitHubPage: React.FC = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <p className="text-xs font-medium text-[var(--ph-text-secondary)]">
+                  <p className="text-xs font-medium text-[var(--pf-text-secondary)]">
                     Where should this repository be added?
                   </p>
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -820,16 +820,16 @@ export const GitHubPage: React.FC = () => {
                       onClick={() => setImportDestination('personal')}
                       className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
                         importDestination === 'personal'
-                          ? 'border-[var(--ph-accent)] bg-[var(--ph-lavender-soft)]/55 ring-1 ring-[var(--ph-accent)]'
-                          : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)]'
+                          ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-bg-selected)]/55 ring-1 ring-[var(--pf-sidebar-accent-bg)]'
+                          : 'border-[var(--pf-border-default)] bg-white hover:border-[var(--pf-border-hover)]'
                       }`}
                     >
-                      <User className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ph-lavender-ink)]" />
+                      <User className="mt-0.5 h-4 w-4 shrink-0 text-[var(--pf-text-primary)]" />
                       <div>
-                        <p className="font-display text-sm font-semibold text-[var(--ph-text-primary)]">
+                        <p className="font-display text-sm font-semibold text-[var(--pf-text-primary)]">
                           Personal Projects
                         </p>
-                        <p className="mt-0.5 text-[11px] text-[var(--ph-text-secondary)]">
+                        <p className="mt-0.5 text-[11px] text-[var(--pf-text-secondary)]">
                           Appears only in your Personal section.
                         </p>
                       </div>
@@ -840,16 +840,16 @@ export const GitHubPage: React.FC = () => {
                       onClick={() => setImportDestination('collab')}
                       className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
                         importDestination === 'collab'
-                          ? 'border-[#3975B9] bg-[var(--ph-sky-soft)]/60 ring-1 ring-[#3975B9]'
-                          : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)]'
+                          ? 'border-[#404040] bg-[var(--ph-sky-soft)]/60 ring-1 ring-[#404040]'
+                          : 'border-[var(--pf-border-default)] bg-white hover:border-[var(--pf-border-hover)]'
                       }`}
                     >
                       <Users className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ph-sky-ink)]" />
                       <div>
-                        <p className="font-display text-sm font-semibold text-[var(--ph-text-primary)]">
+                        <p className="font-display text-sm font-semibold text-[var(--pf-text-primary)]">
                           Collab Projects
                         </p>
-                        <p className="mt-0.5 text-[11px] text-[var(--ph-text-secondary)]">
+                        <p className="mt-0.5 text-[11px] text-[var(--pf-text-secondary)]">
                           Appears only in your Collab section.
                         </p>
                       </div>
@@ -874,32 +874,32 @@ export const GitHubPage: React.FC = () => {
 
             {importStep === 'confirm' && importRepo && importDestination && (
               <div className="space-y-4">
-                <div className="rounded-xl border border-[var(--ph-border)] bg-[#F7F5FC] p-4 space-y-2.5 text-xs">
+                <div className="rounded-xl border border-[var(--pf-border-default)] bg-[#FAFAFA] p-4 space-y-2.5 text-xs">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[var(--ph-text-secondary)]">Repository</span>
-                    <span className="font-mono font-semibold text-[var(--ph-text-primary)]">
+                    <span className="text-[var(--pf-text-secondary)]">Repository</span>
+                    <span className="font-mono font-semibold text-[var(--pf-text-primary)]">
                       {importRepo.fullName}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[var(--ph-text-secondary)]">Default Branch</span>
-                    <span className="font-mono text-[var(--ph-text-primary)]">
+                    <span className="text-[var(--pf-text-secondary)]">Default Branch</span>
+                    <span className="font-mono text-[var(--pf-text-primary)]">
                       {importRepo.branch}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[var(--ph-text-secondary)]">Project Name</span>
-                    <span className="font-semibold text-[var(--ph-text-primary)]">
+                    <span className="text-[var(--pf-text-secondary)]">Project Name</span>
+                    <span className="font-semibold text-[var(--pf-text-primary)]">
                       {importProjectName.trim()}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between gap-2 border-t border-[var(--ph-border)] pt-2.5">
-                    <span className="text-[var(--ph-text-secondary)]">Destination Section</span>
+                  <div className="flex items-center justify-between gap-2 border-t border-[var(--pf-border-default)] pt-2.5">
+                    <span className="text-[var(--pf-text-secondary)]">Destination Section</span>
                     <span
                       className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-semibold ${
                         importDestination === 'collab'
                           ? 'bg-[var(--ph-sky-soft)] text-[var(--ph-sky-ink)]'
-                          : 'bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]'
+                          : 'bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
                       }`}
                     >
                       {importDestination === 'collab' ? (
@@ -917,7 +917,7 @@ export const GitHubPage: React.FC = () => {
                   </div>
                 </div>
 
-                <p className="text-[11px] leading-relaxed text-[var(--ph-text-muted)]">
+                <p className="text-[11px] leading-relaxed text-[var(--pf-text-muted)]">
                   This creates a workspace project using preview repository metadata so you can
                   verify the Personal/Collab workflow before live GitHub OAuth is connected.
                 </p>

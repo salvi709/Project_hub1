@@ -129,32 +129,32 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="ph-overlay-anim fixed inset-0 z-50 bg-[#252238]/40 backdrop-blur-[2px]" />
+        <DialogPrimitive.Overlay className="ph-overlay-anim fixed inset-0 z-50 bg-[#000000]/40 backdrop-blur-[2px]" />
         <DialogPrimitive.Content
           onKeyDown={handleKeyDown}
           aria-label="Global workspace search"
-          className="ph-popover-anim fixed left-1/2 top-[14%] z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border border-[var(--ph-border-strong)] bg-[var(--ph-bg-card)] text-[var(--ph-text-primary)] shadow-[0_18px_48px_rgba(37,34,56,0.18)] focus:outline-none"
+          className="ph-popover-anim fixed left-1/2 top-[14%] z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border border-[var(--pf-border-medium)] bg-[var(--pf-bg-elevated)] text-[var(--pf-text-primary)] shadow-[0_18px_48px_rgba(0, 0, 0, 0.18)] focus:outline-none"
         >
           <DialogPrimitive.Title className="sr-only">
             Search ProjectFlow workspace
           </DialogPrimitive.Title>
-          <div className="flex items-center gap-3 border-b border-[var(--ph-border)] px-4 py-3">
-            <Search className="h-4 w-4 shrink-0 text-[var(--ph-text-muted)]" />
+          <div className="flex items-center gap-3 border-b border-[var(--pf-border-default)] px-4 py-3">
+            <Search className="h-4 w-4 shrink-0 text-[var(--pf-text-muted)]" />
             <input
               autoFocus
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search projects, tasks, notes, or jump to a view..."
-              className="w-full bg-transparent text-sm text-[var(--ph-text-primary)] placeholder:text-[var(--ph-text-muted)] focus:outline-none"
+              className="w-full bg-transparent text-sm text-[var(--pf-text-primary)] placeholder:text-[var(--pf-text-muted)] focus:outline-none"
             />
-            <kbd className="hidden sm:inline-block rounded border border-[var(--ph-border)] bg-[var(--ph-bg-secondary)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ph-text-muted)]">
+            <kbd className="hidden sm:inline-block rounded border border-[var(--pf-border-default)] bg-[var(--pf-bg-secondary)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--pf-text-muted)]">
               ESC
             </kbd>
           </div>
 
           <div ref={listRef} className="max-h-80 overflow-y-auto p-2">
             {results.length === 0 ? (
-              <div className="py-10 text-center text-xs text-[var(--ph-text-muted)]">
+              <div className="py-10 text-center text-xs text-[var(--pf-text-muted)]">
                 No matching pages, projects, tasks, or notes for &ldquo;{query}&rdquo;.
               </div>
             ) : (
@@ -170,34 +170,34 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
                       onMouseEnter={() => setSelectedIndex(idx)}
                       className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]'
-                          : 'hover:bg-[var(--ph-bg-hover)]'
+                          ? 'bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
+                          : 'hover:bg-[var(--pf-bg-hover)]'
                       }`}
                     >
                       <div className="flex min-w-0 items-center gap-3">
                         <span
                           className={
                             isSelected
-                              ? 'text-[var(--ph-accent-text)]'
-                              : 'text-[var(--ph-text-secondary)]'
+                              ? 'text-[var(--pf-sidebar-accent-text)]'
+                              : 'text-[var(--pf-text-secondary)]'
                           }
                         >
                           {item.icon}
                         </span>
                         <div className="min-w-0">
-                          <div className="truncate text-sm font-medium text-[var(--ph-text-primary)]">
+                          <div className="truncate text-sm font-medium text-[var(--pf-text-primary)]">
                             {item.label}
                           </div>
-                          <div className="truncate text-[11px] text-[var(--ph-text-secondary)]">
+                          <div className="truncate text-[11px] text-[var(--pf-text-secondary)]">
                             {item.subtitle}
                           </div>
                         </div>
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
-                        <span className="text-[11px] font-medium text-[var(--ph-text-muted)]">
+                        <span className="text-[11px] font-medium text-[var(--pf-text-muted)]">
                           {item.group}
                         </span>
-                        <ArrowRight className="h-3.5 w-3.5 text-[var(--ph-text-muted)]" />
+                        <ArrowRight className="h-3.5 w-3.5 text-[var(--pf-text-muted)]" />
                       </div>
                     </button>
                   );
@@ -206,7 +206,7 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
             )}
           </div>
 
-          <div className="flex items-center justify-between border-t border-[var(--ph-border)] bg-[var(--ph-bg-secondary)] px-4 py-2 text-[11px] text-[var(--ph-text-muted)]">
+          <div className="flex items-center justify-between border-t border-[var(--pf-border-default)] bg-[var(--pf-bg-secondary)] px-4 py-2 text-[11px] text-[var(--pf-text-muted)]">
             <span>Use ↑ ↓ to navigate, Enter to open</span>
             <span className="font-mono">⌘K / Ctrl+K</span>
           </div>

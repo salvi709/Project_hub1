@@ -62,17 +62,17 @@ const VALID_SECTIONS: CollabSection[] = [
 ];
 
 const HEADER_GRADIENTS: Record<CollabAccentPreset, string> = {
-  lavender: '#EFEBF8',
-  sky: '#E8F2FD',
-  mint: '#E3F4EC',
-  peach: '#FDECE2',
+  lavender: '#FAFAFA',
+  sky: '#FAFAFA',
+  mint: '#FAFAFA',
+  peach: '#F5F5F5',
 };
 
 const ACTIVE_PILL_STYLES: Record<CollabAccentPreset, string> = {
-  lavender: 'bg-[var(--ph-accent)] text-white shadow-[var(--ph-shadow-sm)]',
-  sky: 'bg-[var(--ph-sky-solid)] text-white shadow-[var(--ph-shadow-sm)]',
-  mint: 'bg-[var(--ph-mint-solid)] text-white shadow-[var(--ph-shadow-sm)]',
-  peach: 'bg-[var(--ph-peach-solid)] text-white shadow-[var(--ph-shadow-sm)]',
+  lavender: 'bg-[var(--pf-sidebar-accent-bg)] text-white shadow-[var(--pf-shadow-sm)]',
+  sky: 'bg-[var(--ph-sky-solid)] text-white shadow-[var(--pf-shadow-sm)]',
+  mint: 'bg-[var(--ph-mint-solid)] text-white shadow-[var(--pf-shadow-sm)]',
+  peach: 'bg-[var(--ph-peach-solid)] text-white shadow-[var(--pf-shadow-sm)]',
 };
 
 export const CollabWorkspace: React.FC<CollabWorkspaceProps> = ({ project, meta }) => {
@@ -127,13 +127,13 @@ export const CollabWorkspace: React.FC<CollabWorkspaceProps> = ({ project, meta 
     <div className="space-y-5">
       {/* Dedicated Collab Workspace Header */}
       <section
-        className="rounded-2xl border border-[var(--ph-border-strong)] p-5 shadow-[var(--ph-shadow-sm)] sm:p-6"
+        className="rounded-2xl border border-[var(--pf-border-medium)] p-5 shadow-[var(--pf-shadow-sm)] sm:p-6"
         style={{ background: HEADER_GRADIENTS[accent] }}
       >
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex items-start gap-4">
             <div
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white shadow-[var(--ph-shadow-sm)]"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white shadow-[var(--pf-shadow-sm)]"
               style={{ color: visual.inkColor }}
             >
               <ProjectIcon className="h-6 w-6" />
@@ -143,7 +143,7 @@ export const CollabWorkspace: React.FC<CollabWorkspaceProps> = ({ project, meta 
               <div className="flex flex-wrap items-center gap-2">
                 <Link
                   to="/projects?tab=collab"
-                  className="inline-flex items-center gap-1 rounded-md border border-[var(--ph-border)] bg-white px-2.5 py-1 text-xs font-semibold text-[var(--ph-sky-ink)] shadow-[var(--ph-shadow-sm)] hover:bg-[var(--ph-bg-subtle)] transition-colors"
+                  className="inline-flex items-center gap-1 rounded-md border border-[var(--pf-border-default)] bg-white px-2.5 py-1 text-xs font-semibold text-[var(--ph-sky-ink)] shadow-[var(--pf-shadow-sm)] hover:bg-[var(--ph-bg-subtle)] transition-colors"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   <span>Collab Projects</span>
@@ -151,41 +151,41 @@ export const CollabWorkspace: React.FC<CollabWorkspaceProps> = ({ project, meta 
                 <Badge variant={statusMeta.variant}>{statusMeta.label}</Badge>
                 <Badge variant={priorityMeta.variant}>{priorityMeta.label}</Badge>
                 {isGuestMode && (
-                  <span className="inline-flex items-center gap-1 rounded-md border border-[var(--ph-lavender-border)] bg-[var(--ph-lavender-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--ph-lavender-ink)]">
+                  <span className="inline-flex items-center gap-1 rounded-md border border-[var(--ph-lavender-border)] bg-[var(--pf-bg-selected)] px-2 py-0.5 text-xs font-semibold text-[var(--pf-text-primary)]">
                     <Eye className="h-3 w-3" />
                     <span>Guest</span>
                   </span>
                 )}
               </div>
 
-              <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--ph-text-primary)]">
+              <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--pf-text-primary)]">
                 {project.name}
               </h2>
               {project.description && (
-                <p className="max-w-2xl text-sm leading-relaxed text-[var(--ph-text-secondary)]">
+                <p className="max-w-2xl text-sm leading-relaxed text-[var(--pf-text-secondary)]">
                   {project.description}
                 </p>
               )}
 
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[var(--ph-text-secondary)]">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[var(--pf-text-secondary)]">
                 <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="h-3.5 w-3.5 text-[var(--ph-text-muted)]" />
+                  <Calendar className="h-3.5 w-3.5 text-[var(--pf-text-muted)]" />
                   Due {formatFullDate(project.targetDate)}
                 </span>
-                <span className="text-[var(--ph-text-muted)]">·</span>
+                <span className="text-[var(--pf-text-muted)]">·</span>
                 <span>{project.category}</span>
               </div>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0 lg:flex-col lg:items-end">
-            <div className="flex items-center gap-2.5 rounded-xl border border-[var(--ph-border)] bg-white/90 px-3 py-2 shadow-[var(--ph-shadow-sm)]">
+            <div className="flex items-center gap-2.5 rounded-xl border border-[var(--pf-border-default)] bg-white/90 px-3 py-2 shadow-[var(--pf-shadow-sm)]">
               <CollabAvatarGroup members={data.members} max={4} size="xs" />
               <div className="text-left">
-                <p className="font-mono text-xs font-bold text-[var(--ph-text-primary)] tabular-nums leading-none">
+                <p className="font-mono text-xs font-bold text-[var(--pf-text-primary)] tabular-nums leading-none">
                   {data.members.length} members
                 </p>
-                <p className="mt-0.5 font-mono text-[10px] text-[var(--ph-text-muted)] tabular-nums leading-none">
+                <p className="mt-0.5 font-mono text-[10px] text-[var(--pf-text-muted)] tabular-nums leading-none">
                   {progressPct}% done
                 </p>
               </div>
@@ -226,7 +226,7 @@ export const CollabWorkspace: React.FC<CollabWorkspaceProps> = ({ project, meta 
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-[13px] font-semibold transition-all whitespace-nowrap cursor-pointer ${
                   active
                     ? ACTIVE_PILL_STYLES[accent]
-                    : 'border border-[var(--ph-border-strong)] bg-white text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-subtle)] hover:text-[var(--ph-text-primary)]'
+                    : 'border border-[var(--pf-border-medium)] bg-white text-[var(--pf-text-secondary)] hover:bg-[var(--ph-bg-subtle)] hover:text-[var(--pf-text-primary)]'
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" />
@@ -234,7 +234,7 @@ export const CollabWorkspace: React.FC<CollabWorkspaceProps> = ({ project, meta 
                 {typeof item.count === 'number' && (
                   <span
                     className={`font-mono text-[11px] tabular-nums ${
-                      active ? 'text-white/90' : 'text-[var(--ph-text-muted)]'
+                      active ? 'text-white/90' : 'text-[var(--pf-text-muted)]'
                     }`}
                   >
                     {item.count}
@@ -251,11 +251,11 @@ export const CollabWorkspace: React.FC<CollabWorkspaceProps> = ({ project, meta 
         fallback={
           <div className="space-y-4 animate-pulse" aria-busy="true" aria-label="Loading workspace section">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div className="h-24 rounded-2xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)]" />
-              <div className="h-24 rounded-2xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)]" />
-              <div className="h-24 rounded-2xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)]" />
+              <div className="h-24 rounded-2xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)]" />
+              <div className="h-24 rounded-2xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)]" />
+              <div className="h-24 rounded-2xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)]" />
             </div>
-            <div className="h-64 rounded-2xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)]" />
+            <div className="h-64 rounded-2xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)]" />
           </div>
         }
       >

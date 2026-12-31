@@ -11,14 +11,14 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         <select
           ref={ref}
           className={cn(
-            'h-10 w-full appearance-none rounded-lg border border-[var(--ph-border-strong)] bg-[var(--ph-bg-card)] pl-3 pr-8 text-sm text-[var(--ph-text-primary)] transition-colors hover:border-[var(--ph-border-hover)] focus-visible:outline-none focus-visible:border-[var(--ph-accent)] focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)]/20 disabled:cursor-not-allowed disabled:bg-[var(--ph-bg-secondary)] disabled:opacity-60 cursor-pointer',
+            'h-10 w-full appearance-none rounded-lg border border-[var(--pf-border-medium)] bg-[var(--pf-bg-elevated)] pl-3 pr-8 text-sm text-[var(--pf-text-primary)] transition-colors hover:border-[var(--pf-border-hover)] focus-visible:outline-none focus-visible:border-[var(--pf-sidebar-accent-bg)] focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-accent-bg)]/20 disabled:cursor-not-allowed disabled:bg-[var(--pf-bg-secondary)] disabled:opacity-60 cursor-pointer',
             className
           )}
           {...props}
         >
           {children}
         </select>
-        <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ph-text-secondary)]" />
+        <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--pf-text-secondary)]" />
       </div>
     );
   }

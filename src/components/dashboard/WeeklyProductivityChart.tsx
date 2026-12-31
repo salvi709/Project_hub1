@@ -50,7 +50,7 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
 
   return (
     <Card className="flex h-full flex-col justify-between">
-      <CardHeader className="border-b border-[var(--ph-border)] pb-4">
+      <CardHeader className="border-b border-[var(--pf-border-default)] pb-4">
         <div>
           <CardTitle>Weekly Productivity</CardTitle>
           <CardDescription>
@@ -59,7 +59,7 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
         </div>
 
         <div className="flex items-center gap-2.5">
-          <span className="rounded-lg bg-[var(--ph-lavender-soft)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--ph-lavender-ink)] tabular-nums">
+          <span className="rounded-lg bg-[var(--pf-bg-selected)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--pf-text-primary)] tabular-nums">
             {ratio}%
           </span>
           <Button asChild variant="ghost" size="sm" className="group">
@@ -85,9 +85,9 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-3 h-36 flex flex-col justify-between py-2"
             >
-              <span className="border-t border-dashed border-[var(--ph-border)]/80" />
-              <span className="border-t border-dashed border-[var(--ph-border)]/65" />
-              <span className="border-t border-dashed border-[var(--ph-border)]/80" />
+              <span className="border-t border-dashed border-[var(--pf-border-default)]/80" />
+              <span className="border-t border-dashed border-[var(--pf-border-default)]/65" />
+              <span className="border-t border-dashed border-[var(--pf-border-default)]/80" />
             </div>
 
             {days.map((day, index) => {
@@ -105,10 +105,10 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
                   onMouseLeave={() => setHoveredIndex(null)}
                   onFocus={() => setHoveredIndex(index)}
                   onBlur={() => setHoveredIndex(null)}
-                  className="relative z-10 flex flex-col items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)]"
+                  className="relative z-10 flex flex-col items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-accent-bg)]"
                 >
                   {isHovered && (
-                    <div className="pointer-events-none absolute -top-10 z-20 whitespace-nowrap rounded-lg border border-[var(--ph-border)] bg-white px-2.5 py-1 font-mono text-[10px] font-medium text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-md)]">
+                    <div className="pointer-events-none absolute -top-10 z-20 whitespace-nowrap rounded-lg border border-[var(--pf-border-default)] bg-white px-2.5 py-1 font-mono text-[10px] font-medium text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-md)]">
                       {day.fullLabel} · {day.completed} done · {day.active} open
                     </div>
                   )}
@@ -116,12 +116,12 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
                   <div
                     className={`flex h-36 w-full items-end justify-center gap-1.5 rounded-xl px-1.5 pb-2 transition-colors ${
                       isToday
-                        ? 'bg-[var(--ph-lavender-soft)] ring-1 ring-[var(--ph-lavender-border)]'
-                        : 'bg-[var(--ph-bg-subtle)] hover:bg-[var(--ph-bg-secondary)]'
+                        ? 'bg-[var(--pf-bg-selected)] ring-1 ring-[var(--ph-lavender-border)]'
+                        : 'bg-[var(--ph-bg-subtle)] hover:bg-[var(--pf-bg-secondary)]'
                     }`}
                   >
                     <div
-                      className="w-3.5 rounded-full bg-[var(--ph-accent)] transition-all duration-300 ease-out"
+                      className="w-3.5 rounded-full bg-[var(--pf-sidebar-accent-bg)] transition-all duration-300 ease-out"
                       style={{
                         height: `${day.completed > 0 ? Math.max(14, completedHeight) : 6}px`,
                         opacity: day.completed > 0 ? 1 : 0.25,
@@ -139,8 +139,8 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
                   <span
                     className={`text-[11px] font-medium ${
                       isToday
-                        ? 'font-bold text-[var(--ph-accent-hover)]'
-                        : 'text-[var(--ph-text-secondary)]'
+                        ? 'font-bold text-[var(--pf-sidebar-accent-bg-hover)]'
+                        : 'text-[var(--pf-text-secondary)]'
                     }`}
                   >
                     {day.label}

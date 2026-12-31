@@ -39,7 +39,7 @@ export const WorkspaceStatusBanner: React.FC = () => {
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <div>
               <p className="font-semibold">Unable to sync workspace from Supabase</p>
-              <p className="mt-0.5 text-[var(--ph-text-secondary)]">{error}</p>
+              <p className="mt-0.5 text-[var(--pf-text-secondary)]">{error}</p>
             </div>
           </div>
           <Button
@@ -59,15 +59,15 @@ export const WorkspaceStatusBanner: React.FC = () => {
       {showMigrationPrompt && localMigrationInspection && (
         <div
           role="status"
-          className="flex flex-col gap-3 rounded-xl border border-[var(--ph-lavender-border)] bg-[var(--ph-lavender-soft)] px-4 py-3 text-xs text-[var(--ph-text-primary)] sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 rounded-xl border border-[var(--ph-lavender-border)] bg-[var(--pf-bg-selected)] px-4 py-3 text-xs text-[var(--pf-text-primary)] sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-start gap-2.5">
-            <CloudUpload className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ph-lavender-ink)]" />
+            <CloudUpload className="mt-0.5 h-4 w-4 shrink-0 text-[var(--pf-text-primary)]" />
             <div>
-              <p className="font-semibold text-[var(--ph-lavender-ink)]">
+              <p className="font-semibold text-[var(--pf-text-primary)]">
                 Local browser workspace data detected
               </p>
-              <p className="mt-0.5 text-[var(--ph-text-secondary)]">
+              <p className="mt-0.5 text-[var(--pf-text-secondary)]">
                 Found {localMigrationInspection.totalCustomRecords} custom record(s) in this
                 browser. Your local data is untouched — review and optionally import it into
                 Supabase from Settings.
@@ -82,7 +82,7 @@ export const WorkspaceStatusBanner: React.FC = () => {
               type="button"
               onClick={dismissLocalMigrationBanner}
               aria-label="Dismiss local import notice"
-              className="rounded-md p-1.5 text-[var(--ph-text-muted)] transition-colors hover:bg-white/70 hover:text-[var(--ph-text-primary)] cursor-pointer"
+              className="rounded-md p-1.5 text-[var(--pf-text-muted)] transition-colors hover:bg-white/70 hover:text-[var(--pf-text-primary)] cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
             </button>

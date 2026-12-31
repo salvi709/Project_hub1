@@ -32,12 +32,12 @@ export const AuthPage: React.FC<AuthPageProps> = ({ initialMode = 'signin' }) =>
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[linear-gradient(135deg,#EEE8FF_0%,#F7F5FF_52%,#FFE8DC_100%)] px-4 py-10">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[linear-gradient(135deg,#FAFAFA_0%,#FAFAFA_52%,#F5F5F5_100%)] px-4 py-10">
       <div className="mb-6 flex flex-col items-center text-center">
         <Link to="/" className="focus-visible:outline-none">
           <BrandLogo />
         </Link>
-        <p className="mt-2.5 text-xs font-medium text-[var(--ph-text-secondary)]">
+        <p className="mt-2.5 text-xs font-medium text-[var(--pf-text-secondary)]">
           Personal &amp; collaborative project management workspace
         </p>
       </div>
@@ -46,7 +46,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ initialMode = 'signin' }) =>
 
       <Link
         to="/"
-        className="mt-6 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ph-text-secondary)] transition-colors hover:text-[var(--ph-accent-hover)]"
+        className="mt-6 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--pf-text-secondary)] transition-colors hover:text-[var(--pf-sidebar-accent-bg-hover)]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         <span>Back to ProjectFlow home</span>

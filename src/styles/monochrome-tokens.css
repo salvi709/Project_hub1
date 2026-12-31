@@ -1,187 +1,423 @@
-/* ProjectFlow Monochrome Design Tokens */
+/* ProjectFlow Premium Monochrome Design System - STRICT BLACK WHITE GREY */
 
 :root {
-  /* ===== MONOCHROME COLOR PALETTE ===== */
+  /* ===== STRICT MONOCHROME COLOR PALETTE ===== */
   
-  /* Pure Blacks & Greys */
+  /* Pure Blacks & Greys - ONLY THESE COLORS ALLOWED */
+  --pf-pure-black: #000000;
+  --pf-deep-black: #0A0A0A;
   --pf-black-primary: #111111;
-  --pf-black-deep: #171717;
-  --pf-charcoal: #242424;
-  --pf-grey-dark: #353535;
-  --pf-grey-medium: #777777;
-  --pf-grey-light: #B8B8B8;
-  --pf-border-grey: #DCDCDC;
-  --pf-surface-light: #F3F3F3;
-  --pf-off-white: #F8F8F8;
+  --pf-charcoal: #1A1A1A;
+  --pf-dark-grey: #262626;
+  --pf-medium-dark-grey: #404040;
+  --pf-neutral-grey: #737373;
+  --pf-medium-light-grey: #A3A3A3;
+  --pf-light-grey: #D4D4D4;
+  --pf-border-grey: #E5E5E5;
+  --pf-off-white: #F5F5F5;
+  --pf-soft-white: #FAFAFA;
   --pf-pure-white: #FFFFFF;
 
-  /* Typography */
-  --pf-text-primary: #171717;
-  --pf-text-secondary: #686868;
-  --pf-text-muted: #777777;
-  --pf-text-disabled: #B8B8B8;
+  /* ===== PREMIUM TYPOGRAPHY SYSTEM ===== */
+  --pf-text-heading: #000000;          /* Page titles - maximum contrast */
+  --pf-text-primary: #111111;          /* Primary content - high contrast */
+  --pf-text-secondary: #404040;        /* Secondary content - good contrast */
+  --pf-text-tertiary: #595959;         /* Tertiary content - readable */
+  --pf-text-muted: #737373;            /* Metadata - still readable */
+  --pf-text-disabled: #A3A3A3;         /* Disabled state */
+  --pf-text-placeholder: #999999;      /* Input placeholders */
+  --pf-text-inverse: #FFFFFF;          /* Text on dark backgrounds */
 
-  /* Surfaces & Backgrounds */
-  --pf-bg-primary: #FAFAFA;
-  --pf-bg-secondary: #F3F3F3;
-  --pf-bg-elevated: #FFFFFF;
-  --pf-bg-hover: #F8F8F8;
-  --pf-bg-active: #EEEEEE;
-  --pf-bg-subtle: #FCFCFC;
-
-  /* Borders */
-  --pf-border-subtle: #EEEEEE;
-  --pf-border-default: #DCDCDC;
-  --pf-border-strong: #B8B8B8;
-  --pf-border-hover: #777777;
-
-  /* Shadows - Subtle monochrome depth */
-  --pf-shadow-xs: 0 1px 2px rgba(17, 17, 17, 0.04);
-  --pf-shadow-sm: 0 2px 4px rgba(17, 17, 17, 0.06), 0 1px 2px rgba(17, 17, 17, 0.04);
-  --pf-shadow-md: 0 4px 8px rgba(17, 17, 17, 0.08), 0 2px 4px rgba(17, 17, 17, 0.04);
-  --pf-shadow-lg: 0 8px 16px rgba(17, 17, 17, 0.1), 0 4px 8px rgba(17, 17, 17, 0.06);
-  --pf-shadow-xl: 0 16px 32px rgba(17, 17, 17, 0.12), 0 8px 16px rgba(17, 17, 17, 0.08);
-
-  /* Interactive States */
-  --pf-state-hover: rgba(17, 17, 17, 0.04);
-  --pf-state-active: rgba(17, 17, 17, 0.08);
-  --pf-state-focus: #171717;
-  --pf-state-disabled: rgba(17, 17, 17, 0.12);
-
-  /* Gradients - Subtle monochrome */
-  --pf-gradient-dark: linear-gradient(135deg, #111111 0%, #242424 100%);
-  --pf-gradient-medium: linear-gradient(135deg, #353535 0%, #686868 100%);
-  --pf-gradient-light: linear-gradient(135deg, #F8F8F8 0%, #FFFFFF 100%);
-  --pf-gradient-subtle: linear-gradient(180deg, #FFFFFF 0%, #F8F8F8 100%);
-
-  /* Status Colors - Monochrome variants */
-  --pf-status-success: #2D2D2D;
-  --pf-status-success-bg: #EEEEEE;
-  --pf-status-warning: #4A4A4A;
-  --pf-status-warning-bg: #F3F3F3;
-  --pf-status-error: #1A1A1A;
-  --pf-status-error-bg: #E8E8E8;
-  --pf-status-info: #353535;
-  --pf-status-info-bg: #F8F8F8;
-
-  /* Semantic */
-  --pf-primary: #171717;
-  --pf-primary-hover: #111111;
-  --pf-primary-active: #000000;
-  --pf-primary-foreground: #FFFFFF;
-
-  --pf-secondary: #686868;
-  --pf-secondary-hover: #525252;
-  --pf-secondary-active: #3D3D3D;
-
-  /* Components */
-  --pf-button-primary-bg: #171717;
-  --pf-button-primary-hover: #111111;
-  --pf-button-primary-text: #FFFFFF;
+  /* ===== LAYERED SURFACE SYSTEM ===== */
+  /* Creating depth through distinct background layers */
+  --pf-bg-app: #F8F8F8;                /* Main app background */
+  --pf-bg-page: #FAFAFA;               /* Page content area */
+  --pf-bg-elevated: #FFFFFF;           /* Cards, panels, elevated surfaces */
+  --pf-bg-secondary: #F5F5F5;          /* Secondary surfaces */
+  --pf-bg-tertiary: #EFEFEF;           /* Tertiary backgrounds */
+  --pf-bg-hover: rgba(0, 0, 0, 0.03);  /* Hover state overlay */
+  --pf-bg-active: rgba(0, 0, 0, 0.06); /* Active/pressed state */
+  --pf-bg-selected: #EFEFEF;           /* Selected items */
+  --pf-bg-subtle: #FCFCFC;             /* Subtle distinction */
   
-  --pf-button-secondary-bg: #F3F3F3;
-  --pf-button-secondary-hover: #EEEEEE;
-  --pf-button-secondary-text: #171717;
+  /* Dark surfaces for sidebar and high-contrast areas */
+  --pf-bg-sidebar: #0A0A0A;            /* Sidebar background */
+  --pf-bg-sidebar-hover: #1A1A1A;      /* Sidebar hover state */
+  --pf-bg-sidebar-active: #262626;     /* Sidebar active state */
 
-  --pf-button-ghost-hover: #F8F8F8;
+  /* ===== PREMIUM BORDER SYSTEM ===== */
+  --pf-border-transparent: transparent;
+  --pf-border-subtle: #F0F0F0;         /* Very subtle borders */
+  --pf-border-default: #E5E5E5;        /* Standard borders */
+  --pf-border-medium: #D4D4D4;         /* Medium emphasis */
+  --pf-border-strong: #BFBFBF;         /* Strong borders */
+  --pf-border-emphasis: #999999;       /* High emphasis */
+  --pf-border-hover: #737373;          /* Hover state borders */
+  --pf-border-focus: #111111;          /* Focus rings */
 
-  --pf-card-bg: #FFFFFF;
-  --pf-card-border: #EEEEEE;
-  --pf-card-shadow: var(--pf-shadow-sm);
+  --pf-border-focus: #111111;          /* Focus rings */
 
+  /* ===== PREMIUM SHADOW SYSTEM ===== */
+  /* Carefully calibrated for depth without heaviness */
+  --pf-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  --pf-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  --pf-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  --pf-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+  --pf-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --pf-shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  --pf-shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.04);
+
+  /* ===== BUTTON SYSTEM ===== */
+  /* Primary Button - Maximum Contrast */
+  --pf-button-primary-bg: #111111;
+  --pf-button-primary-hover: #000000;
+  --pf-button-primary-active: #000000;
+  --pf-button-primary-text: #FFFFFF;
+  --pf-button-primary-border: #000000;
+  
+  /* Secondary Button - Outlined */
+  --pf-button-secondary-bg: #FFFFFF;
+  --pf-button-secondary-hover: #F8F8F8;
+  --pf-button-secondary-active: #F0F0F0;
+  --pf-button-secondary-text: #111111;
+  --pf-button-secondary-border: #D4D4D4;
+  --pf-button-secondary-border-hover: #999999;
+
+  /* Ghost Button - Minimal */
+  --pf-button-ghost-hover: rgba(0, 0, 0, 0.04);
+  --pf-button-ghost-active: rgba(0, 0, 0, 0.08);
+  --pf-button-ghost-text: #404040;
+  --pf-button-ghost-text-hover: #111111;
+
+  /* ===== INPUT SYSTEM ===== */
   --pf-input-bg: #FFFFFF;
-  --pf-input-border: #DCDCDC;
-  --pf-input-border-hover: #B8B8B8;
-  --pf-input-border-focus: #171717;
+  --pf-input-bg-disabled: #F5F5F5;
+  --pf-input-border: #D4D4D4;
+  --pf-input-border-hover: #999999;
+  --pf-input-border-focus: #111111;
+  --pf-input-text: #111111;
+  --pf-input-placeholder: #999999;
+  --pf-input-shadow-focus: 0 0 0 3px rgba(0, 0, 0, 0.06);
 
-  /* Typography Scale */
-  --pf-font-xs: 0.75rem;    /* 12px */
-  --pf-font-sm: 0.875rem;   /* 14px */
-  --pf-font-base: 1rem;      /* 16px */
-  --pf-font-lg: 1.125rem;    /* 18px */
-  --pf-font-xl: 1.25rem;     /* 20px */
-  --pf-font-2xl: 1.5rem;     /* 24px */
-  --pf-font-3xl: 1.875rem;   /* 30px */
-  --pf-font-4xl: 2.25rem;    /* 36px */
+  /* ===== CARD SYSTEM ===== */
+  --pf-card-bg: #FFFFFF;
+  --pf-card-border: #E5E5E5;
+  --pf-card-shadow: var(--pf-shadow-sm);
+  --pf-card-shadow-hover: var(--pf-shadow-md);
+  --pf-card-header-border: #F0F0F0;
 
-  /* Spacing Scale */
-  --pf-space-1: 0.25rem;   /* 4px */
-  --pf-space-2: 0.5rem;    /* 8px */
-  --pf-space-3: 0.75rem;   /* 12px */
-  --pf-space-4: 1rem;      /* 16px */
-  --pf-space-5: 1.25rem;   /* 20px */
-  --pf-space-6: 1.5rem;    /* 24px */
-  --pf-space-8: 2rem;      /* 32px */
-  --pf-space-10: 2.5rem;   /* 40px */
-  --pf-space-12: 3rem;     /* 48px */
-  --pf-space-16: 4rem;     /* 64px */
+  /* ===== STATUS SYSTEM (Monochrome Only) ===== */
+  /* Using distinct shades and patterns instead of colors */
+  --pf-status-success: #262626;
+  --pf-status-success-bg: #F5F5F5;
+  --pf-status-success-border: #D4D4D4;
+  
+  --pf-status-warning: #404040;
+  --pf-status-warning-bg: #FAFAFA;
+  --pf-status-warning-border: #E5E5E5;
+  
+  --pf-status-error: #000000;
+  --pf-status-error-bg: #F5F5F5;
+  --pf-status-error-border: #D4D4D4;
+  
+  --pf-status-info: #404040;
+  --pf-status-info-bg: #FAFAFA;
+  --pf-status-info-border: #E5E5E5;
+  
+  --pf-status-neutral: #737373;
+  --pf-status-neutral-bg: #FCFCFC;
+  --pf-status-neutral-border: #EFEFEF;
 
-  /* Border Radius */
-  --pf-radius-sm: 0.375rem;  /* 6px */
-  --pf-radius-md: 0.5rem;    /* 8px */
-  --pf-radius-lg: 0.75rem;   /* 12px */
-  --pf-radius-xl: 1rem;      /* 16px */
-  --pf-radius-2xl: 1.5rem;   /* 24px */
+  /* ===== INTERACTION STATES ===== */
+  --pf-state-hover: rgba(0, 0, 0, 0.03);
+  --pf-state-active: rgba(0, 0, 0, 0.06);
+  --pf-state-focus: #111111;
+  --pf-state-disabled: rgba(0, 0, 0, 0.12);
+  --pf-state-selected: #EFEFEF;
+
+  /* ===== SIDEBAR SPECIFIC ===== */
+  --pf-sidebar-bg: #0A0A0A;
+  --pf-sidebar-text: #A3A3A3;
+  --pf-sidebar-text-hover: #FFFFFF;
+  --pf-sidebar-text-active: #FFFFFF;
+  --pf-sidebar-hover: #1A1A1A;
+  --pf-sidebar-active: #262626;
+  --pf-sidebar-border: #262626;
+  --pf-sidebar-accent-bg: #262626;
+  --pf-sidebar-accent-text: #FFFFFF;
+  --pf-sidebar-icon: #737373;
+  --pf-sidebar-icon-hover: #FFFFFF;
+  --pf-sidebar-icon-active: #FFFFFF;
+
+  /* ===== GRADIENTS (Monochrome Only) ===== */
+  --pf-gradient-dark: linear-gradient(135deg, #000000 0%, #262626 100%);
+  --pf-gradient-medium: linear-gradient(135deg, #404040 0%, #737373 100%);
+  --pf-gradient-light: linear-gradient(135deg, #FAFAFA 0%, #FFFFFF 100%);
+  --pf-gradient-subtle: linear-gradient(180deg, #FFFFFF 0%, #FCFCFC 100%);
+  --pf-gradient-overlay: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.02) 100%);
+
+  /* ===== TYPOGRAPHY SCALE ===== */
+  --pf-font-xs: 0.75rem;      /* 12px */
+  --pf-font-sm: 0.875rem;     /* 14px */
+  --pf-font-base: 1rem;       /* 16px */
+  --pf-font-lg: 1.125rem;     /* 18px */
+  --pf-font-xl: 1.25rem;      /* 20px */
+  --pf-font-2xl: 1.5rem;      /* 24px */
+  --pf-font-3xl: 1.875rem;    /* 30px */
+  --pf-font-4xl: 2.25rem;     /* 36px */
+  --pf-font-5xl: 3rem;        /* 48px */
+
+  /* Font Weights */
+  --pf-font-normal: 400;
+  --pf-font-medium: 500;
+  --pf-font-semibold: 600;
+  --pf-font-bold: 700;
+  
+  /* Line Heights */
+  --pf-leading-tight: 1.25;
+  --pf-leading-snug: 1.375;
+  --pf-leading-normal: 1.5;
+  --pf-leading-relaxed: 1.625;
+  --pf-leading-loose: 2;
+
+  /* ===== SPACING SCALE ===== */
+  --pf-space-0: 0;
+  --pf-space-1: 0.25rem;      /* 4px */
+  --pf-space-2: 0.5rem;       /* 8px */
+  --pf-space-3: 0.75rem;      /* 12px */
+  --pf-space-4: 1rem;         /* 16px */
+  --pf-space-5: 1.25rem;      /* 20px */
+  --pf-space-6: 1.5rem;       /* 24px */
+  --pf-space-7: 1.75rem;      /* 28px */
+  --pf-space-8: 2rem;         /* 32px */
+  --pf-space-10: 2.5rem;      /* 40px */
+  --pf-space-12: 3rem;        /* 48px */
+  --pf-space-14: 3.5rem;      /* 56px */
+  --pf-space-16: 4rem;        /* 64px */
+  --pf-space-20: 5rem;        /* 80px */
+  --pf-space-24: 6rem;        /* 96px */
+
+  /* ===== BORDER RADIUS SCALE ===== */
+  --pf-radius-none: 0;
+  --pf-radius-sm: 0.375rem;   /* 6px */
+  --pf-radius-md: 0.5rem;     /* 8px */
+  --pf-radius-lg: 0.75rem;    /* 12px */
+  --pf-radius-xl: 1rem;       /* 16px */
+  --pf-radius-2xl: 1.5rem;    /* 24px */
   --pf-radius-full: 9999px;
 
-  /* Transitions */
+  /* ===== TRANSITIONS ===== */
   --pf-transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
   --pf-transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
   --pf-transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --pf-transition-slower: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ===== Z-INDEX SCALE ===== */
+  --pf-z-base: 0;
+  --pf-z-dropdown: 1000;
+  --pf-z-sticky: 1100;
+  --pf-z-fixed: 1200;
+  --pf-z-modal-backdrop: 1300;
+  --pf-z-modal: 1400;
+  --pf-z-popover: 1500;
+  --pf-z-tooltip: 1600;
 }
 
-/* Dark Mode Tokens */
+/* Dark Mode Tokens - Premium Inverted Monochrome */
 @media (prefers-color-scheme: dark) {
   :root {
-    /* Inverted blacks & greys */
-    --pf-text-primary: #F3F3F3;
-    --pf-text-secondary: #B8B8B8;
-    --pf-text-muted: #777777;
-    --pf-text-disabled: #525252;
+    /* Typography - Inverted */
+    --pf-text-heading: #FFFFFF;
+    --pf-text-primary: #FAFAFA;
+    --pf-text-secondary: #B3B3B3;
+    --pf-text-tertiary: #999999;
+    --pf-text-muted: #737373;
+    --pf-text-disabled: #595959;
+    --pf-text-placeholder: #666666;
+    --pf-text-inverse: #000000;
 
-    --pf-bg-primary: #0A0A0A;
+    /* Surfaces - Inverted */
+    --pf-bg-app: #000000;
+    --pf-bg-page: #0A0A0A;
+    --pf-bg-elevated: #1A1A1A;
     --pf-bg-secondary: #111111;
-    --pf-bg-elevated: #171717;
-    --pf-bg-hover: #1F1F1F;
-    --pf-bg-active: #242424;
-    --pf-bg-subtle: #0D0D0D;
+    --pf-bg-tertiary: #1F1F1F;
+    --pf-bg-hover: rgba(255, 255, 255, 0.04);
+    --pf-bg-active: rgba(255, 255, 255, 0.08);
+    --pf-bg-selected: #262626;
+    --pf-bg-subtle: #0F0F0F;
+    
+    --pf-bg-sidebar: #000000;
+    --pf-bg-sidebar-hover: #1A1A1A;
+    --pf-bg-sidebar-active: #262626;
 
-    --pf-border-subtle: #1F1F1F;
-    --pf-border-default: #2D2D2D;
-    --pf-border-strong: #3D3D3D;
-    --pf-border-hover: #525252;
+    /* Borders - Inverted */
+    --pf-border-subtle: #1A1A1A;
+    --pf-border-default: #262626;
+    --pf-border-medium: #404040;
+    --pf-border-strong: #595959;
+    --pf-border-emphasis: #737373;
+    --pf-border-hover: #999999;
+    --pf-border-focus: #FAFAFA;
 
-    --pf-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --pf-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
-    --pf-shadow-md: 0 4px 8px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.4);
-    --pf-shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.6), 0 4px 8px rgba(0, 0, 0, 0.5);
-    --pf-shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.7), 0 8px 16px rgba(0, 0, 0, 0.6);
+    /* Shadows - Stronger in dark mode */
+    --pf-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+    --pf-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.6), 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+    --pf-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.7), 0 2px 4px -1px rgba(0, 0, 0, 0.6);
+    --pf-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.8), 0 4px 6px -2px rgba(0, 0, 0, 0.6);
+    --pf-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.9), 0 10px 10px -5px rgba(0, 0, 0, 0.7);
+    --pf-shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 1);
 
+    /* Buttons - Inverted */
+    --pf-button-primary-bg: #FAFAFA;
+    --pf-button-primary-hover: #FFFFFF;
+    --pf-button-primary-text: #000000;
+    --pf-button-primary-border: #FFFFFF;
+    
+    --pf-button-secondary-bg: #262626;
+    --pf-button-secondary-hover: #404040;
+    --pf-button-secondary-text: #FAFAFA;
+    --pf-button-secondary-border: #595959;
+    --pf-button-secondary-border-hover: #737373;
+
+    --pf-button-ghost-hover: rgba(255, 255, 255, 0.06);
+    --pf-button-ghost-active: rgba(255, 255, 255, 0.1);
+    --pf-button-ghost-text: #B3B3B3;
+    --pf-button-ghost-text-hover: #FFFFFF;
+
+    /* Inputs - Inverted */
+    --pf-input-bg: #1A1A1A;
+    --pf-input-bg-disabled: #111111;
+    --pf-input-border: #404040;
+    --pf-input-border-hover: #595959;
+    --pf-input-border-focus: #FAFAFA;
+    --pf-input-text: #FAFAFA;
+    --pf-input-placeholder: #666666;
+    --pf-input-shadow-focus: 0 0 0 3px rgba(255, 255, 255, 0.1);
+
+    /* Cards - Inverted */
+    --pf-card-bg: #1A1A1A;
+    --pf-card-border: #262626;
+    --pf-card-header-border: #1F1F1F;
+
+    /* Status - Inverted */
+    --pf-status-success: #A3A3A3;
+    --pf-status-success-bg: #262626;
+    --pf-status-success-border: #404040;
+    
+    --pf-status-warning: #B3B3B3;
+    --pf-status-warning-bg: #1A1A1A;
+    --pf-status-warning-border: #262626;
+    
+    --pf-status-error: #FFFFFF;
+    --pf-status-error-bg: #262626;
+    --pf-status-error-border: #404040;
+    
+    --pf-status-info: #B3B3B3;
+    --pf-status-info-bg: #1A1A1A;
+    --pf-status-info-border: #262626;
+    
+    --pf-status-neutral: #999999;
+    --pf-status-neutral-bg: #0F0F0F;
+    --pf-status-neutral-border: #1A1A1A;
+
+    /* Sidebar - Inverted */
+    --pf-sidebar-bg: #000000;
+    --pf-sidebar-text: #999999;
+    --pf-sidebar-text-hover: #FFFFFF;
+    --pf-sidebar-text-active: #FFFFFF;
+    --pf-sidebar-hover: #1A1A1A;
+    --pf-sidebar-active: #262626;
+    --pf-sidebar-border: #1A1A1A;
+    --pf-sidebar-accent-bg: #FAFAFA;
+    --pf-sidebar-accent-text: #000000;
+    --pf-sidebar-icon: #737373;
+    --pf-sidebar-icon-hover: #FFFFFF;
+    --pf-sidebar-icon-active: #FFFFFF;
+
+    /* Gradients - Inverted */
+    --pf-gradient-dark: linear-gradient(135deg, #000000 0%, #1A1A1A 100%);
+    --pf-gradient-medium: linear-gradient(135deg, #262626 0%, #404040 100%);
+    --pf-gradient-light: linear-gradient(135deg, #1A1A1A 0%, #262626 100%);
+    --pf-gradient-subtle: linear-gradient(180deg, #1A1A1A 0%, #0F0F0F 100%);
+    --pf-gradient-overlay: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.02) 100%);
+
+    /* Interaction States - Inverted */
     --pf-state-hover: rgba(255, 255, 255, 0.04);
     --pf-state-active: rgba(255, 255, 255, 0.08);
-    --pf-state-focus: #F3F3F3;
-
-    --pf-primary: #F3F3F3;
-    --pf-primary-hover: #FFFFFF;
-    --pf-primary-foreground: #111111;
-
-    --pf-button-primary-bg: #F3F3F3;
-    --pf-button-primary-hover: #FFFFFF;
-    --pf-button-primary-text: #111111;
-    
-    --pf-button-secondary-bg: #242424;
-    --pf-button-secondary-hover: #2D2D2D;
-    --pf-button-secondary-text: #F3F3F3;
-
-    --pf-card-bg: #171717;
-    --pf-card-border: #2D2D2D;
-
-    --pf-input-bg: #171717;
-    --pf-input-border: #2D2D2D;
-    --pf-input-border-hover: #3D3D3D;
-    --pf-input-border-focus: #F3F3F3;
-
-    --pf-gradient-dark: linear-gradient(135deg, #000000 0%, #171717 100%);
-    --pf-gradient-light: linear-gradient(135deg, #242424 0%, #171717 100%);
+    --pf-state-focus: #FAFAFA;
+    --pf-state-selected: #262626;
   }
+}
+
+/* Global Base Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Utility Classes for Premium Design System */
+.pf-text-heading {
+  color: var(--pf-text-heading);
+  font-weight: var(--pf-font-bold);
+  line-height: var(--pf-leading-tight);
+  letter-spacing: -0.02em;
+}
+
+.pf-text-primary {
+  color: var(--pf-text-primary);
+  font-weight: var(--pf-font-medium);
+  line-height: var(--pf-leading-normal);
+}
+
+.pf-text-secondary {
+  color: var(--pf-text-secondary);
+  font-weight: var(--pf-font-normal);
+  line-height: var(--pf-leading-normal);
+}
+
+.pf-text-muted {
+  color: var(--pf-text-muted);
+  font-weight: var(--pf-font-normal);
+  line-height: var(--pf-leading-normal);
+}
+
+/* Premium Surface Utilities */
+.pf-surface-elevated {
+  background-color: var(--pf-bg-elevated);
+  border: 1px solid var(--pf-border-default);
+  box-shadow: var(--pf-shadow-sm);
+}
+
+.pf-surface-card {
+  background-color: var(--pf-card-bg);
+  border: 1px solid var(--pf-card-border);
+  border-radius: var(--pf-radius-xl);
+  box-shadow: var(--pf-card-shadow);
+  transition: all var(--pf-transition-base);
+}
+
+.pf-surface-card:hover {
+  box-shadow: var(--pf-card-shadow-hover);
+  border-color: var(--pf-border-medium);
+}
+
+/* Focus Visible Utilities */
+.pf-focus-ring {
+  outline: none;
+  transition: box-shadow var(--pf-transition-fast);
+}
+
+.pf-focus-ring:focus-visible {
+  outline: 2px solid var(--pf-border-focus);
+  outline-offset: 2px;
 }

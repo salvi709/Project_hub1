@@ -63,10 +63,10 @@ export const AppShell: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-[var(--ph-bg-primary)] text-[var(--ph-text-primary)]">
+    <div className="flex min-h-screen bg-[var(--pf-bg-page)] text-[var(--pf-text-primary)]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[var(--ph-accent)] focus:px-3.5 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-[var(--ph-shadow-md)]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[var(--pf-sidebar-accent-bg)] focus:px-3.5 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-[var(--pf-shadow-md)]"
       >
         Skip to main content
       </a>

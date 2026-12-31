@@ -73,14 +73,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onOpenSearch }
     .toUpperCase();
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[var(--ph-border)] bg-[var(--ph-bg-card)] px-4 shadow-[0_1px_2px_rgba(37,34,56,0.03)] sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] px-4 shadow-[0_1px_2px_rgba(0, 0, 0, 0.03)] sm:px-6 lg:px-8">
       {/* Left: Mobile Menu + Breadcrumb / Title */}
       <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
           onClick={onOpenMobileMenu}
           aria-label="Open navigation menu"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--ph-border-strong)] bg-[var(--ph-bg-card)] text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)] lg:hidden cursor-pointer"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--pf-border-medium)] bg-[var(--pf-bg-elevated)] text-[var(--pf-text-secondary)] hover:bg-[var(--pf-bg-hover)] hover:text-[var(--pf-text-primary)] lg:hidden cursor-pointer"
         >
           <Menu className="h-4 w-4" />
         </button>
@@ -94,17 +94,17 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onOpenSearch }
                     ? '/projects?tab=collab'
                     : '/projects?tab=personal'
                 }
-                className="text-xs font-medium text-[var(--ph-text-secondary)] hover:text-[var(--ph-accent-hover)] transition-colors whitespace-nowrap"
+                className="text-xs font-medium text-[var(--pf-text-secondary)] hover:text-[var(--pf-sidebar-accent-bg-hover)] transition-colors whitespace-nowrap"
               >
                 {activeProjectType === 'collab' ? 'Collab Projects' : 'Personal Projects'}
               </Link>
-              <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[var(--ph-text-muted)]" />
-              <h1 className="truncate font-display text-base sm:text-lg font-semibold tracking-tight text-[var(--ph-text-primary)]">
+              <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[var(--pf-text-muted)]" />
+              <h1 className="truncate font-display text-base sm:text-lg font-semibold tracking-tight text-[var(--pf-text-primary)]">
                 {pageTitle}
               </h1>
             </div>
           ) : (
-            <h1 className="truncate font-display text-base sm:text-lg font-semibold tracking-tight text-[var(--ph-text-primary)]">
+            <h1 className="truncate font-display text-base sm:text-lg font-semibold tracking-tight text-[var(--pf-text-primary)]">
               {pageTitle}
             </h1>
           )}
@@ -119,7 +119,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onOpenSearch }
               <button
                 type="button"
                 aria-label="Guest preview options"
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--ph-lavender-border)] bg-[var(--ph-lavender-soft)] px-2.5 text-xs font-semibold text-[var(--ph-lavender-ink)] transition-colors hover:bg-[#DDD4FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] cursor-pointer whitespace-nowrap"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--ph-lavender-border)] bg-[var(--pf-bg-selected)] px-2.5 text-xs font-semibold text-[var(--pf-text-primary)] transition-colors hover:bg-[#E5E5E5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-accent-bg)] cursor-pointer whitespace-nowrap"
               >
                 <Eye className="h-3.5 w-3.5 shrink-0" />
                 <span className="hidden sm:inline">Guest Preview</span>
@@ -128,17 +128,17 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onOpenSearch }
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-60">
               <DropdownMenuLabel className="space-y-0.5">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--ph-lavender-ink)]">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--pf-text-primary)]">
                   <Eye className="h-3.5 w-3.5" />
                   <span>Guest Preview Mode</span>
                 </div>
-                <p className="text-[11px] font-normal text-[var(--ph-text-muted)]">
+                <p className="text-[11px] font-normal text-[var(--pf-text-muted)]">
                   Exploring isolated sample data. Changes clear when you exit.
                 </p>
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem>
-                <Play className="h-3.5 w-3.5 text-[var(--ph-accent)]" />
+                <Play className="h-3.5 w-3.5 text-[var(--pf-sidebar-accent-bg)]" />
                 <span>Continue Exploring</span>
               </DropdownMenuItem>
               <DropdownMenuItem
@@ -147,7 +147,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onOpenSearch }
                   navigate('/login');
                 }}
               >
-                <LogIn className="h-3.5 w-3.5 text-[var(--ph-accent)]" />
+                <LogIn className="h-3.5 w-3.5 text-[var(--pf-sidebar-accent-bg)]" />
                 <span>Sign In / Create Account</span>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
@@ -169,13 +169,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onOpenSearch }
         <button
           type="button"
           onClick={onOpenSearch}
-          className="flex h-9 items-center justify-between gap-2.5 rounded-lg border border-[var(--ph-border-strong)] bg-[var(--ph-bg-subtle)] px-3 text-xs text-[var(--ph-text-secondary)] transition-colors hover:border-[var(--ph-accent-border)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] cursor-pointer sm:w-56"
+          className="flex h-9 items-center justify-between gap-2.5 rounded-lg border border-[var(--pf-border-medium)] bg-[var(--ph-bg-subtle)] px-3 text-xs text-[var(--pf-text-secondary)] transition-colors hover:border-[var(--pf-sidebar-accent-bg-border)] hover:bg-[var(--pf-bg-hover)] hover:text-[var(--pf-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-accent-bg)] cursor-pointer sm:w-56"
         >
           <span className="flex items-center gap-2">
-            <Search className="h-3.5 w-3.5 text-[var(--ph-text-muted)]" />
+            <Search className="h-3.5 w-3.5 text-[var(--pf-text-muted)]" />
             <span className="hidden sm:inline">Search workspace...</span>
           </span>
-          <kbd className="hidden sm:inline-block rounded border border-[var(--ph-border)] bg-[var(--ph-bg-card)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--ph-text-secondary)]">
+          <kbd className="hidden sm:inline-block rounded border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--pf-text-secondary)]">
             ⌘K
           </kbd>
         </button>
@@ -187,7 +187,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onOpenSearch }
             <button
               type="button"
               aria-label="Account menu"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--ph-lavender-border)] bg-[var(--ph-lavender-soft)] text-xs font-bold text-[var(--ph-lavender-ink)] transition-colors hover:bg-[#DDD4FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--ph-lavender-border)] bg-[var(--pf-bg-selected)] text-xs font-bold text-[var(--pf-text-primary)] transition-colors hover:bg-[#E5E5E5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-accent-bg)] cursor-pointer"
             >
               {initials || 'PF'}
             </button>

@@ -100,14 +100,14 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
         <button
           type="button"
           onClick={() => onNavigateSection('members')}
-          className="flex items-center gap-3 rounded-xl border border-[var(--ph-border)] bg-white p-4 text-left shadow-[var(--ph-shadow-sm)] transition-all hover:border-[var(--ph-border-hover)] hover:-translate-y-0.5 cursor-pointer"
+          className="flex items-center gap-3 rounded-xl border border-[var(--pf-border-default)] bg-white p-4 text-left shadow-[var(--pf-shadow-sm)] transition-all hover:border-[var(--pf-border-hover)] hover:-translate-y-0.5 cursor-pointer"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--ph-sky-soft)] text-[var(--ph-sky-ink)]">
             <Users className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <p className="text-xs font-medium text-[var(--ph-text-secondary)]">Members</p>
-            <p className="font-display text-xl font-bold text-[var(--ph-text-primary)] tabular-nums">
+            <p className="text-xs font-medium text-[var(--pf-text-secondary)]">Members</p>
+            <p className="font-display text-xl font-bold text-[var(--pf-text-primary)] tabular-nums">
               {data.members.length}
             </p>
           </div>
@@ -116,14 +116,14 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
         <button
           type="button"
           onClick={() => onNavigateSection('tasks')}
-          className="flex items-center gap-3 rounded-xl border border-[var(--ph-border)] bg-white p-4 text-left shadow-[var(--ph-shadow-sm)] transition-all hover:border-[var(--ph-border-hover)] hover:-translate-y-0.5 cursor-pointer"
+          className="flex items-center gap-3 rounded-xl border border-[var(--pf-border-default)] bg-white p-4 text-left shadow-[var(--pf-shadow-sm)] transition-all hover:border-[var(--pf-border-hover)] hover:-translate-y-0.5 cursor-pointer"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--ph-mint-soft)] text-[var(--ph-mint-ink)]">
             <CheckCircle2 className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <p className="text-xs font-medium text-[var(--ph-text-secondary)]">Completed</p>
-            <p className="font-display text-xl font-bold text-[var(--ph-text-primary)] tabular-nums">
+            <p className="text-xs font-medium text-[var(--pf-text-secondary)]">Completed</p>
+            <p className="font-display text-xl font-bold text-[var(--pf-text-primary)] tabular-nums">
               {stats.completed}
             </p>
           </div>
@@ -132,14 +132,14 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
         <button
           type="button"
           onClick={() => onNavigateSection('tasks')}
-          className="flex items-center gap-3 rounded-xl border border-[var(--ph-border)] bg-white p-4 text-left shadow-[var(--ph-shadow-sm)] transition-all hover:border-[var(--ph-border-hover)] hover:-translate-y-0.5 cursor-pointer"
+          className="flex items-center gap-3 rounded-xl border border-[var(--pf-border-default)] bg-white p-4 text-left shadow-[var(--pf-shadow-sm)] transition-all hover:border-[var(--pf-border-hover)] hover:-translate-y-0.5 cursor-pointer"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]">
             <Clock className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <p className="text-xs font-medium text-[var(--ph-text-secondary)]">Pending</p>
-            <p className="font-display text-xl font-bold text-[var(--ph-text-primary)] tabular-nums">
+            <p className="text-xs font-medium text-[var(--pf-text-secondary)]">Pending</p>
+            <p className="font-display text-xl font-bold text-[var(--pf-text-primary)] tabular-nums">
               {stats.pending}
             </p>
           </div>
@@ -148,14 +148,14 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
         <button
           type="button"
           onClick={() => onNavigateSection('tasks')}
-          className="flex items-center gap-3 rounded-xl border border-[var(--ph-border)] bg-white p-4 text-left shadow-[var(--ph-shadow-sm)] transition-all hover:border-[var(--ph-border-hover)] hover:-translate-y-0.5 cursor-pointer"
+          className="flex items-center gap-3 rounded-xl border border-[var(--pf-border-default)] bg-white p-4 text-left shadow-[var(--pf-shadow-sm)] transition-all hover:border-[var(--pf-border-hover)] hover:-translate-y-0.5 cursor-pointer"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--ph-peach-soft)] text-[var(--ph-peach-ink)]">
             <AlertTriangle className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <p className="text-xs font-medium text-[var(--ph-text-secondary)]">Overdue</p>
-            <p className="font-display text-xl font-bold text-[var(--ph-text-primary)] tabular-nums">
+            <p className="text-xs font-medium text-[var(--pf-text-secondary)]">Overdue</p>
+            <p className="font-display text-xl font-bold text-[var(--pf-text-primary)] tabular-nums">
               {stats.overdue}
             </p>
           </div>
@@ -167,7 +167,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
         {/* Left Column: Progress Ring + Team Roster */}
         <div className="space-y-5 lg:col-span-4">
           <Card>
-            <CardHeader className="border-b border-[var(--ph-border)] pb-3">
+            <CardHeader className="border-b border-[var(--pf-border-default)] pb-3">
               <div>
                 <CardTitle>Progress</CardTitle>
                 <CardDescription>Task completion</CardDescription>
@@ -182,7 +182,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
                       cy="50"
                       r={donutRadius}
                       fill="none"
-                      stroke="#E5E0F2"
+                      stroke="#F5F5F5"
                       strokeWidth="10"
                     />
                     <circle
@@ -190,7 +190,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
                       cy="50"
                       r={donutRadius}
                       fill="none"
-                      stroke="#6854C7"
+                      stroke="#111111"
                       strokeWidth="10"
                       strokeLinecap="round"
                       strokeDasharray={donutCircumference}
@@ -199,10 +199,10 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="font-display text-2xl font-bold text-[var(--ph-text-primary)] tabular-nums">
+                    <span className="font-display text-2xl font-bold text-[var(--pf-text-primary)] tabular-nums">
                       {stats.progress}%
                     </span>
-                    <span className="text-[10px] font-medium text-[var(--ph-text-muted)]">
+                    <span className="text-[10px] font-medium text-[var(--pf-text-muted)]">
                       Complete
                     </span>
                   </div>
@@ -210,26 +210,26 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
 
                 <div className="flex-1 space-y-2.5 text-xs">
                   <div className="flex items-center justify-between">
-                    <span className="text-[var(--ph-text-secondary)]">In Progress</span>
-                    <span className="font-mono font-semibold text-[var(--ph-text-primary)] tabular-nums">
+                    <span className="text-[var(--pf-text-secondary)]">In Progress</span>
+                    <span className="font-mono font-semibold text-[var(--pf-text-primary)] tabular-nums">
                       {stats.inProgress}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[var(--ph-text-secondary)]">In Review</span>
-                    <span className="font-mono font-semibold text-[var(--ph-text-primary)] tabular-nums">
+                    <span className="text-[var(--pf-text-secondary)]">In Review</span>
+                    <span className="font-mono font-semibold text-[var(--pf-text-primary)] tabular-nums">
                       {stats.inReview}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[var(--ph-text-secondary)]">Completed</span>
+                    <span className="text-[var(--pf-text-secondary)]">Completed</span>
                     <span className="font-mono font-semibold text-[var(--ph-mint-ink)] tabular-nums">
                       {stats.completed}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between border-t border-[var(--ph-border)] pt-2">
-                    <span className="font-medium text-[var(--ph-text-primary)]">Total</span>
-                    <span className="font-mono font-bold text-[var(--ph-text-primary)] tabular-nums">
+                  <div className="flex items-center justify-between border-t border-[var(--pf-border-default)] pt-2">
+                    <span className="font-medium text-[var(--pf-text-primary)]">Total</span>
+                    <span className="font-mono font-bold text-[var(--pf-text-primary)] tabular-nums">
                       {stats.totalTasks}
                     </span>
                   </div>
@@ -239,7 +239,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
           </Card>
 
           <Card>
-            <CardHeader className="border-b border-[var(--ph-border)] pb-3">
+            <CardHeader className="border-b border-[var(--pf-border-default)] pb-3">
               <div>
                 <CardTitle>Team Roster</CardTitle>
                 <CardDescription>
@@ -249,13 +249,13 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateSection('members')}
-                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ph-accent-text)] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--pf-sidebar-accent-text)] hover:underline cursor-pointer"
               >
                 <span>View all</span>
                 <ArrowRight className="h-3 w-3" />
               </button>
             </CardHeader>
-            <CardContent className="divide-y divide-[var(--ph-border)] pt-1">
+            <CardContent className="divide-y divide-[var(--pf-border-default)] pt-1">
               {data.members.slice(0, 5).map((member) => {
                 const roleMeta = COLLAB_ROLE_META[member.role];
                 return (
@@ -266,10 +266,10 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
                     <div className="flex min-w-0 items-center gap-2.5">
                       <CollabAvatar member={member} size="sm" showStatus />
                       <div className="min-w-0">
-                        <p className="truncate text-xs font-semibold text-[var(--ph-text-primary)]">
+                        <p className="truncate text-xs font-semibold text-[var(--pf-text-primary)]">
                           {member.name}
                         </p>
-                        <p className="truncate text-[11px] text-[var(--ph-text-muted)]">
+                        <p className="truncate text-[11px] text-[var(--pf-text-muted)]">
                           {member.title}
                         </p>
                       </div>
@@ -290,7 +290,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
         {/* Center Column: Upcoming Deadlines + Recent Discussions */}
         <div className="space-y-5 lg:col-span-4">
           <Card>
-            <CardHeader className="border-b border-[var(--ph-border)] pb-3">
+            <CardHeader className="border-b border-[var(--pf-border-default)] pb-3">
               <div>
                 <CardTitle>Upcoming Deadlines</CardTitle>
                 <CardDescription>Next due tasks</CardDescription>
@@ -298,7 +298,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateSection('tasks')}
-                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ph-accent-text)] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--pf-sidebar-accent-text)] hover:underline cursor-pointer"
               >
                 <span>Tasks</span>
                 <ArrowRight className="h-3 w-3" />
@@ -306,7 +306,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
             </CardHeader>
             <CardContent className="space-y-2.5 pt-4">
               {upcomingDeadlines.length === 0 ? (
-                <p className="py-6 text-center text-xs text-[var(--ph-text-muted)]">
+                <p className="py-6 text-center text-xs text-[var(--pf-text-muted)]">
                   No open task deadlines right now.
                 </p>
               ) : (
@@ -323,10 +323,10 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
                       key={task.id}
                       type="button"
                       onClick={() => onNavigateSection('tasks')}
-                      className="w-full rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-subtle)] p-3 text-left transition-colors hover:border-[var(--ph-border-hover)] hover:bg-[var(--ph-bg-hover)] cursor-pointer"
+                      className="w-full rounded-xl border border-[var(--pf-border-default)] bg-[var(--ph-bg-subtle)] p-3 text-left transition-colors hover:border-[var(--pf-border-hover)] hover:bg-[var(--pf-bg-hover)] cursor-pointer"
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <p className="line-clamp-1 text-xs font-semibold text-[var(--ph-text-primary)]">
+                        <p className="line-clamp-1 text-xs font-semibold text-[var(--pf-text-primary)]">
                           {task.title}
                         </p>
                         <Badge variant={priorityMeta.variant}>{priorityMeta.label}</Badge>
@@ -334,7 +334,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
                       <div className="mt-2.5 flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <CollabAvatarGroup members={assignees} max={3} size="xs" />
-                          <span className="text-[10px] text-[var(--ph-text-muted)]">
+                          <span className="text-[10px] text-[var(--pf-text-muted)]">
                             {TASK_STATUS_META[task.status].label}
                           </span>
                         </div>
@@ -343,8 +343,8 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
                             overdue
                               ? 'font-semibold text-[var(--ph-error-ink)]'
                               : dueToday
-                              ? 'font-semibold text-[var(--ph-lavender-ink)]'
-                              : 'text-[var(--ph-text-secondary)]'
+                              ? 'font-semibold text-[var(--pf-text-primary)]'
+                              : 'text-[var(--pf-text-secondary)]'
                           }`}
                         >
                           <Calendar className="h-3 w-3" />
@@ -363,7 +363,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
           </Card>
 
           <Card>
-            <CardHeader className="border-b border-[var(--ph-border)] pb-3">
+            <CardHeader className="border-b border-[var(--pf-border-default)] pb-3">
               <div>
                 <CardTitle>Recent Discussions</CardTitle>
                 <CardDescription>Latest messages</CardDescription>
@@ -371,7 +371,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateSection('discussions')}
-                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ph-accent-text)] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--pf-sidebar-accent-text)] hover:underline cursor-pointer"
               >
                 <span>Open chat</span>
                 <ArrowRight className="h-3 w-3" />
@@ -379,7 +379,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
             </CardHeader>
             <CardContent className="space-y-3 pt-4">
               {recentDiscussions.length === 0 ? (
-                <p className="py-6 text-center text-xs text-[var(--ph-text-muted)]">
+                <p className="py-6 text-center text-xs text-[var(--pf-text-muted)]">
                   No discussions posted yet.
                 </p>
               ) : (
@@ -391,21 +391,21 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
                       key={msg.id}
                       type="button"
                       onClick={() => onNavigateSection('discussions')}
-                      className="flex w-full items-start gap-2.5 rounded-xl border border-[var(--ph-border)] p-3 text-left transition-colors hover:border-[var(--ph-border-hover)] hover:bg-[var(--ph-bg-subtle)] cursor-pointer"
+                      className="flex w-full items-start gap-2.5 rounded-xl border border-[var(--pf-border-default)] p-3 text-left transition-colors hover:border-[var(--pf-border-hover)] hover:bg-[var(--ph-bg-subtle)] cursor-pointer"
                     >
                       {author && <CollabAvatar member={author} size="sm" />}
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--ph-lavender-ink)]">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--pf-text-primary)]">
                             <Hash className="h-3 w-3" />
                             {channel?.name ?? 'general'}
                           </span>
-                          <span className="text-[10px] text-[var(--ph-text-muted)]">
+                          <span className="text-[10px] text-[var(--pf-text-muted)]">
                             {msg.timestamp}
                           </span>
                         </div>
-                        <p className="mt-1 line-clamp-2 text-xs text-[var(--ph-text-secondary)]">
-                          <span className="font-semibold text-[var(--ph-text-primary)]">
+                        <p className="mt-1 line-clamp-2 text-xs text-[var(--pf-text-secondary)]">
+                          <span className="font-semibold text-[var(--pf-text-primary)]">
                             {author?.name.split(' ')[0] ?? 'Member'}:
                           </span>{' '}
                           {msg.content}
@@ -422,7 +422,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
         {/* Right Column: Recent Files + Activity Timeline */}
         <div className="space-y-5 lg:col-span-4">
           <Card>
-            <CardHeader className="border-b border-[var(--ph-border)] pb-3">
+            <CardHeader className="border-b border-[var(--pf-border-default)] pb-3">
               <div>
                 <CardTitle>Recent Files</CardTitle>
                 <CardDescription>Shared documents</CardDescription>
@@ -430,15 +430,15 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateSection('files')}
-                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ph-accent-text)] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--pf-sidebar-accent-text)] hover:underline cursor-pointer"
               >
                 <span>Files</span>
                 <ArrowRight className="h-3 w-3" />
               </button>
             </CardHeader>
-            <CardContent className="divide-y divide-[var(--ph-border)] pt-1">
+            <CardContent className="divide-y divide-[var(--pf-border-default)] pt-1">
               {recentFiles.length === 0 ? (
-                <p className="py-6 text-center text-xs text-[var(--ph-text-muted)]">
+                <p className="py-6 text-center text-xs text-[var(--pf-text-muted)]">
                   No files uploaded yet.
                 </p>
               ) : (
@@ -452,19 +452,19 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
                       className="flex w-full items-center justify-between gap-3 py-2.5 text-left transition-colors hover:bg-[var(--ph-bg-subtle)] cursor-pointer"
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]">
                           <FileText className="h-4 w-4" />
                         </span>
                         <div className="min-w-0">
-                          <p className="truncate text-xs font-semibold text-[var(--ph-text-primary)]">
+                          <p className="truncate text-xs font-semibold text-[var(--pf-text-primary)]">
                             {file.name}
                           </p>
-                          <p className="truncate text-[10px] text-[var(--ph-text-muted)]">
+                          <p className="truncate text-[10px] text-[var(--pf-text-muted)]">
                             {file.folder} · {uploader?.name.split(' ')[0] ?? 'Member'}
                           </p>
                         </div>
                       </div>
-                      <span className="shrink-0 font-mono text-[10px] text-[var(--ph-text-muted)] tabular-nums">
+                      <span className="shrink-0 font-mono text-[10px] text-[var(--pf-text-muted)] tabular-nums">
                         {file.sizeLabel}
                       </span>
                     </button>
@@ -475,7 +475,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
           </Card>
 
           <Card>
-            <CardHeader className="border-b border-[var(--ph-border)] pb-3">
+            <CardHeader className="border-b border-[var(--pf-border-default)] pb-3">
               <div>
                 <CardTitle>Team Activity</CardTitle>
                 <CardDescription>Recent workspace events</CardDescription>
@@ -483,7 +483,7 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateSection('activity')}
-                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ph-accent-text)] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--pf-sidebar-accent-text)] hover:underline cursor-pointer"
               >
                 <span>Timeline</span>
                 <ArrowRight className="h-3 w-3" />
@@ -491,24 +491,24 @@ export const CollabOverviewTab: React.FC<CollabOverviewTabProps> = ({
             </CardHeader>
             <CardContent className="pt-4">
               {data.activity.length === 0 ? (
-                <p className="py-6 text-center text-xs text-[var(--ph-text-muted)]">
+                <p className="py-6 text-center text-xs text-[var(--pf-text-muted)]">
                   No activity recorded yet.
                 </p>
               ) : (
-                <ol className="relative space-y-4 border-l border-[var(--ph-border)] pl-4">
+                <ol className="relative space-y-4 border-l border-[var(--pf-border-default)] pl-4">
                   {data.activity.slice(0, 5).map((ev) => (
                     <li key={ev.id} className="relative">
-                      <span className="absolute -left-[21px] top-1 flex h-2.5 w-2.5 rounded-full border-2 border-white bg-[var(--ph-accent)]" />
-                      <p className="text-xs leading-snug text-[var(--ph-text-secondary)]">
-                        <span className="font-semibold text-[var(--ph-text-primary)]">
+                      <span className="absolute -left-[21px] top-1 flex h-2.5 w-2.5 rounded-full border-2 border-white bg-[var(--pf-sidebar-accent-bg)]" />
+                      <p className="text-xs leading-snug text-[var(--pf-text-secondary)]">
+                        <span className="font-semibold text-[var(--pf-text-primary)]">
                           {ev.actorName}
                         </span>{' '}
                         {ev.summary}{' '}
-                        <span className="font-medium text-[var(--ph-text-primary)]">
+                        <span className="font-medium text-[var(--pf-text-primary)]">
                           {ev.target}
                         </span>
                       </p>
-                      <p className="mt-0.5 flex items-center gap-1.5 text-[10px] text-[var(--ph-text-muted)]">
+                      <p className="mt-0.5 flex items-center gap-1.5 text-[10px] text-[var(--pf-text-muted)]">
                         <MessageSquare className="h-2.5 w-2.5 opacity-60" />
                         <span>{ev.timestamp}</span>
                       </p>

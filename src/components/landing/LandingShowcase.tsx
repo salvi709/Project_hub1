@@ -67,13 +67,13 @@ export const LandingShowcase: React.FC = () => {
         <SectionReveal>
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold tracking-wide text-[var(--ph-accent-text)]">
+              <p className="text-xs font-semibold tracking-wide text-[var(--pf-sidebar-accent-text)]">
                 Inside the operating system
               </p>
-              <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--ph-text-primary)] sm:text-3xl">
+              <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--pf-text-primary)] sm:text-3xl">
                 Every workflow unified in one clear surface.
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--ph-text-secondary)] sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-[var(--pf-text-secondary)] sm:text-base">
                 Switch modules below to see how ProjectFlow connects project roadmaps, checklists,
                 repository links, and schedule views without visual clutter.
               </p>
@@ -83,7 +83,7 @@ export const LandingShowcase: React.FC = () => {
             <div
               role="tablist"
               aria-label="Platform module tabs"
-              className="inline-flex w-full overflow-x-auto rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-secondary)] p-1 lg:w-auto"
+              className="inline-flex w-full overflow-x-auto rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-secondary)] p-1 lg:w-auto"
             >
               {PLATFORM_TABS.map((tab) => {
                 const Icon = tab.icon;
@@ -97,19 +97,19 @@ export const LandingShowcase: React.FC = () => {
                     onClick={() => setActiveTab(tab.id)}
                     className={`relative inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                       active
-                        ? 'text-[var(--ph-text-primary)]'
-                        : 'text-[var(--ph-text-secondary)] hover:text-[var(--ph-text-primary)]'
+                        ? 'text-[var(--pf-text-primary)]'
+                        : 'text-[var(--pf-text-secondary)] hover:text-[var(--pf-text-primary)]'
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="platform-showcase-tab"
                         transition={{ duration: 0.18, ease: PH_EASE }}
-                        className="absolute inset-0 rounded-lg bg-white shadow-[var(--ph-shadow-sm)]"
+                        className="absolute inset-0 rounded-lg bg-white shadow-[var(--pf-shadow-sm)]"
                       />
                     )}
                     <span className="relative z-10 inline-flex items-center gap-1.5">
-                      <Icon className="h-3.5 w-3.5 text-[var(--ph-accent-text)]" />
+                      <Icon className="h-3.5 w-3.5 text-[var(--pf-sidebar-accent-text)]" />
                       <span>{tab.label}</span>
                     </span>
                   </button>
@@ -123,12 +123,12 @@ export const LandingShowcase: React.FC = () => {
         <SectionReveal delay={0.05} className="mt-8">
           <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
             {/* Left Interactive Module Canvas */}
-            <div className="flex flex-col justify-between rounded-2xl border border-[var(--ph-border)] bg-white p-5 shadow-[var(--ph-shadow-md)] sm:p-6 lg:col-span-7">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ph-border)] pb-3 text-xs">
-                <span className="font-display font-semibold text-[var(--ph-text-primary)]">
+            <div className="flex flex-col justify-between rounded-2xl border border-[var(--pf-border-default)] bg-white p-5 shadow-[var(--pf-shadow-md)] sm:p-6 lg:col-span-7">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--pf-border-default)] pb-3 text-xs">
+                <span className="font-display font-semibold text-[var(--pf-text-primary)]">
                   Interactive Workspace Module
                 </span>
-                <span className="text-[var(--ph-text-muted)]">
+                <span className="text-[var(--pf-text-muted)]">
                   Sample workspace data
                 </span>
               </div>
@@ -150,9 +150,9 @@ export const LandingShowcase: React.FC = () => {
                           meta: 'Product · Linked to salvi709/project_hub',
                           nextStep: 'Next: Finalize milestone timeline · 7/9 tasks complete',
                           pct: 78,
-                          bar: '#6854C7',
-                          tint: '#E8E1FF',
-                          ink: '#4F3AA8',
+                          bar: '#111111',
+                          tint: '#F5F5F5',
+                          ink: '#111111',
                           status: 'Active',
                         },
                         {
@@ -160,9 +160,9 @@ export const LandingShowcase: React.FC = () => {
                           meta: 'Infrastructure · Target date in 5 days',
                           nextStep: 'Next: Verify webhook retry backoff · 4/7 tasks complete',
                           pct: 54,
-                          bar: '#3975B9',
-                          tint: '#DCEBFF',
-                          ink: '#1F5796',
+                          bar: '#404040',
+                          tint: '#F5F5F5',
+                          ink: '#262626',
                           status: 'In Progress',
                         },
                         {
@@ -170,9 +170,9 @@ export const LandingShowcase: React.FC = () => {
                           meta: 'Design · All milestone deliverables complete',
                           nextStep: 'Completed: Fresh Lavender color & type tokens shipped',
                           pct: 100,
-                          bar: '#27865B',
-                          tint: '#D3F0E2',
-                          ink: '#1A6342',
+                          bar: '#262626',
+                          tint: '#F5F5F5',
+                          ink: '#111111',
                           status: 'Completed',
                         },
                       ].map((item, idx) => {
@@ -184,16 +184,16 @@ export const LandingShowcase: React.FC = () => {
                             onClick={() => setSelectedProjectIdx(idx)}
                             className={`w-full rounded-xl border p-4 text-left transition-all cursor-pointer ${
                               isSelected
-                                ? 'border-[var(--ph-accent)] bg-[#F7F5FC] shadow-[var(--ph-shadow-sm)]'
-                                : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)] hover:bg-[#F7F5FC]'
+                                ? 'border-[var(--pf-sidebar-accent-bg)] bg-[#FAFAFA] shadow-[var(--pf-shadow-sm)]'
+                                : 'border-[var(--pf-border-default)] bg-white hover:border-[var(--pf-border-hover)] hover:bg-[#FAFAFA]'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-3">
                               <div className="min-w-0">
-                                <p className="font-display text-sm font-semibold text-[var(--ph-text-primary)]">
+                                <p className="font-display text-sm font-semibold text-[var(--pf-text-primary)]">
                                   {item.name}
                                 </p>
-                                <p className="mt-0.5 truncate text-xs text-[var(--ph-text-secondary)]">
+                                <p className="mt-0.5 truncate text-xs text-[var(--pf-text-secondary)]">
                                   {item.meta}
                                 </p>
                               </div>
@@ -205,18 +205,18 @@ export const LandingShowcase: React.FC = () => {
                               </span>
                             </div>
                             <div className="mt-3 flex items-center gap-3">
-                              <div className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--ph-bg-secondary)]">
+                              <div className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--pf-bg-secondary)]">
                                 <div
                                   className="h-full rounded-full transition-all duration-300"
                                   style={{ width: `${item.pct}%`, backgroundColor: item.bar }}
                                 />
                               </div>
-                              <span className="font-mono text-xs font-semibold text-[var(--ph-text-primary)] tabular-nums">
+                              <span className="font-mono text-xs font-semibold text-[var(--pf-text-primary)] tabular-nums">
                                 {item.pct}%
                               </span>
                             </div>
                             {isSelected && (
-                              <p className="mt-2.5 border-t border-[var(--ph-border)] pt-2 text-[11px] font-medium text-[var(--ph-accent-text)]">
+                              <p className="mt-2.5 border-t border-[var(--pf-border-default)] pt-2 text-[11px] font-medium text-[var(--pf-sidebar-accent-text)]">
                                 {item.nextStep}
                               </p>
                             )}
@@ -235,23 +235,23 @@ export const LandingShowcase: React.FC = () => {
                       transition={{ duration: 0.16, ease: PH_EASE }}
                       className="space-y-4"
                     >
-                      <div className="rounded-xl border border-[var(--ph-border)] bg-[#F7F5FC] p-4">
+                      <div className="rounded-xl border border-[var(--pf-border-default)] bg-[#FAFAFA] p-4">
                         <div className="flex items-center justify-between gap-2">
                           <div>
-                            <p className="text-xs font-medium text-[var(--ph-accent-text)]">
+                            <p className="text-xs font-medium text-[var(--pf-sidebar-accent-text)]">
                               Interactive checklist preview
                             </p>
-                            <h3 className="mt-0.5 font-display text-base font-semibold text-[var(--ph-text-primary)]">
+                            <h3 className="mt-0.5 font-display text-base font-semibold text-[var(--pf-text-primary)]">
                               Ship ProjectFlow Landing Redesign
                             </h3>
                           </div>
-                          <span className="font-mono text-sm font-bold text-[var(--ph-text-primary)] tabular-nums">
+                          <span className="font-mono text-sm font-bold text-[var(--pf-text-primary)] tabular-nums">
                             {subtaskPct}%
                           </span>
                         </div>
                         <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white">
                           <div
-                            className="h-full rounded-full bg-[var(--ph-accent)] transition-all duration-300 ease-out"
+                            className="h-full rounded-full bg-[var(--pf-sidebar-accent-bg)] transition-all duration-300 ease-out"
                             style={{ width: `${subtaskPct}%` }}
                           />
                         </div>
@@ -261,13 +261,13 @@ export const LandingShowcase: React.FC = () => {
                               key={sub.id}
                               type="button"
                               onClick={() => toggleSubtask(sub.id)}
-                              className="flex w-full items-center gap-3 rounded-lg border border-[var(--ph-border)] bg-white px-3.5 py-2.5 text-left text-xs transition-colors hover:border-[var(--ph-border-hover)] cursor-pointer"
+                              className="flex w-full items-center gap-3 rounded-lg border border-[var(--pf-border-default)] bg-white px-3.5 py-2.5 text-left text-xs transition-colors hover:border-[var(--pf-border-hover)] cursor-pointer"
                             >
                               <span
                                 className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
                                   sub.done
-                                    ? 'border-[var(--ph-accent)] bg-[var(--ph-accent)] text-white'
-                                    : 'border-[var(--ph-border-hover)]'
+                                    ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-sidebar-accent-bg)] text-white'
+                                    : 'border-[var(--pf-border-hover)]'
                                 }`}
                               >
                                 {sub.done && <Check className="h-2.5 w-2.5" />}
@@ -275,8 +275,8 @@ export const LandingShowcase: React.FC = () => {
                               <span
                                 className={
                                   sub.done
-                                    ? 'line-through text-[var(--ph-text-muted)]'
-                                    : 'font-medium text-[var(--ph-text-primary)]'
+                                    ? 'line-through text-[var(--pf-text-muted)]'
+                                    : 'font-medium text-[var(--pf-text-primary)]'
                                 }
                               >
                                 {sub.label}
@@ -288,9 +288,9 @@ export const LandingShowcase: React.FC = () => {
 
                       <div className="grid grid-cols-3 gap-2.5 text-xs">
                         {[
-                          { label: 'To Do', count: 4, bg: '#E8E1FF', ink: '#4F3AA8' },
-                          { label: 'In Progress', count: 3, bg: '#DCEBFF', ink: '#1F5796' },
-                          { label: 'Completed', count: 9 + (completedSubtasks === 3 ? 1 : 0), bg: '#D3F0E2', ink: '#1A6342' },
+                          { label: 'To Do', count: 4, bg: '#F5F5F5', ink: '#111111' },
+                          { label: 'In Progress', count: 3, bg: '#F5F5F5', ink: '#262626' },
+                          { label: 'Completed', count: 9 + (completedSubtasks === 3 ? 1 : 0), bg: '#F5F5F5', ink: '#111111' },
                         ].map((stage) => (
                           <div
                             key={stage.label}
@@ -324,14 +324,14 @@ export const LandingShowcase: React.FC = () => {
                               onClick={() => setSelectedRepoIdx(idx)}
                               className={`rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
                                 selected
-                                  ? 'border-[var(--ph-accent)] bg-[var(--ph-lavender-soft)]/50 shadow-[var(--ph-shadow-sm)]'
-                                  : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)]'
+                                  ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-bg-selected)]/50 shadow-[var(--pf-shadow-sm)]'
+                                  : 'border-[var(--pf-border-default)] bg-white hover:border-[var(--pf-border-hover)]'
                               }`}
                             >
-                              <p className="font-mono text-xs font-bold text-[var(--ph-text-primary)]">
+                              <p className="font-mono text-xs font-bold text-[var(--pf-text-primary)]">
                                 {repo.name}
                               </p>
-                              <p className="mt-1 text-[11px] text-[var(--ph-text-secondary)]">
+                              <p className="mt-1 text-[11px] text-[var(--pf-text-secondary)]">
                                 Linked to {repo.linkedProject}
                               </p>
                             </button>
@@ -339,20 +339,20 @@ export const LandingShowcase: React.FC = () => {
                         })}
                       </div>
 
-                      <div className="rounded-xl border border-[var(--ph-border)] bg-[#F7F5FC] p-4 space-y-2.5">
+                      <div className="rounded-xl border border-[var(--pf-border-default)] bg-[#FAFAFA] p-4 space-y-2.5">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-semibold text-[var(--ph-text-primary)]">
+                          <span className="font-semibold text-[var(--pf-text-primary)]">
                             {SAMPLE_REPOS[selectedRepoIdx].name}
                           </span>
-                          <span className="font-mono text-[11px] text-[var(--ph-lavender-ink)]">
+                          <span className="font-mono text-[11px] text-[var(--pf-text-primary)]">
                             {SAMPLE_REPOS[selectedRepoIdx].branch}
                           </span>
                         </div>
-                        <p className="font-mono text-xs text-[var(--ph-text-secondary)]">
+                        <p className="font-mono text-xs text-[var(--pf-text-secondary)]">
                           Latest commit: {SAMPLE_REPOS[selectedRepoIdx].commits}
                         </p>
-                        <div className="flex items-center gap-2 pt-1 text-[11px] text-[var(--ph-text-muted)]">
-                          <FileText className="h-3.5 w-3.5 text-[var(--ph-accent)]" />
+                        <div className="flex items-center gap-2 pt-1 text-[11px] text-[var(--pf-text-muted)]">
+                          <FileText className="h-3.5 w-3.5 text-[var(--pf-sidebar-accent-bg)]" />
                           <span>Architecture notes and spec URLs linked inside the same project view.</span>
                         </div>
                       </div>
@@ -368,12 +368,12 @@ export const LandingShowcase: React.FC = () => {
                       transition={{ duration: 0.16, ease: PH_EASE }}
                       className="space-y-4"
                     >
-                      <div className="rounded-xl border border-[var(--ph-border)] bg-[#F7F5FC] p-4">
+                      <div className="rounded-xl border border-[var(--pf-border-default)] bg-[#FAFAFA] p-4">
                         <div className="flex items-center justify-between">
-                          <span className="font-display text-sm font-semibold text-[var(--ph-text-primary)]">
+                          <span className="font-display text-sm font-semibold text-[var(--pf-text-primary)]">
                             7-Day Completion Rhythm
                           </span>
-                          <BarChart3 className="h-4 w-4 text-[var(--ph-accent)]" />
+                          <BarChart3 className="h-4 w-4 text-[var(--pf-sidebar-accent-bg)]" />
                         </div>
                         <div className="mt-4 grid grid-cols-7 gap-2">
                           {[
@@ -395,25 +395,25 @@ export const LandingShowcase: React.FC = () => {
                               className="relative flex flex-col items-center gap-1.5 focus-visible:outline-none"
                             >
                               {hoveredCalIdx === idx && (
-                                <div className="pointer-events-none absolute -top-8 z-10 whitespace-nowrap rounded-md border border-[var(--ph-border)] bg-white px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-sm)]">
+                                <div className="pointer-events-none absolute -top-8 z-10 whitespace-nowrap rounded-md border border-[var(--pf-border-default)] bg-white px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)]">
                                   {col.done} done · {col.open} open
                                 </div>
                               )}
-                              <div className="flex h-20 w-full items-end justify-center gap-1 rounded-lg bg-white p-1.5 transition-colors hover:bg-[var(--ph-lavender-soft)]/40">
+                              <div className="flex h-20 w-full items-end justify-center gap-1 rounded-lg bg-white p-1.5 transition-colors hover:bg-[var(--pf-bg-selected)]/40">
                                 <div
-                                  className="w-2 rounded-full bg-[var(--ph-accent)]"
+                                  className="w-2 rounded-full bg-[var(--pf-sidebar-accent-bg)]"
                                   style={{ height: `${col.h1}px` }}
                                 />
                                 <div
-                                  className="w-2 rounded-full bg-[#3975B9]"
+                                  className="w-2 rounded-full bg-[#404040]"
                                   style={{ height: `${col.h2}px` }}
                                 />
                               </div>
                               <span
                                 className={`text-[10px] font-medium ${
                                   col.d === 'Today'
-                                    ? 'font-semibold text-[var(--ph-accent-hover)]'
-                                    : 'text-[var(--ph-text-secondary)]'
+                                    ? 'font-semibold text-[var(--pf-sidebar-accent-bg-hover)]'
+                                    : 'text-[var(--pf-text-secondary)]'
                                 }`}
                               >
                                 {col.d}
@@ -422,7 +422,7 @@ export const LandingShowcase: React.FC = () => {
                           ))}
                         </div>
                       </div>
-                      <p className="text-xs text-[var(--ph-text-secondary)]">
+                      <p className="text-xs text-[var(--pf-text-secondary)]">
                         Switch seamlessly between Month, Week, and Day calendar views to keep every
                         milestone deadline visible.
                       </p>
@@ -433,7 +433,7 @@ export const LandingShowcase: React.FC = () => {
             </div>
 
             {/* Right Editorial Studio Card */}
-            <div className="relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl border border-[var(--ph-border-strong)] bg-[var(--ph-bg-sidebar)] shadow-[var(--ph-shadow-md)] lg:col-span-5 lg:h-full">
+            <div className="relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl border border-[var(--pf-border-medium)] bg-[var(--pf-sidebar-bg)] shadow-[var(--pf-shadow-md)] lg:col-span-5 lg:h-full">
               {!studioImgError ? (
                 <img
                   src={workspaceStudioImg}
@@ -448,17 +448,17 @@ export const LandingShowcase: React.FC = () => {
                 />
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <FolderKanban className="h-14 w-14 text-[var(--ph-accent)]/40" />
+                  <FolderKanban className="h-14 w-14 text-[var(--pf-sidebar-accent-bg)]/40" />
                 </div>
               )}
 
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#252238]/85 via-[#252238]/30 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[#000000]/85 via-[#000000]/30 to-transparent"
               />
 
               <div className="relative z-10 p-6 text-white">
-                <p className="text-xs font-medium text-[#E8E1FF]">
+                <p className="text-xs font-medium text-[#F5F5F5]">
                   Built for calm focus
                 </p>
                 <h3 className="mt-1.5 font-display text-xl font-bold tracking-tight">

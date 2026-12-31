@@ -242,16 +242,16 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
       {/* Channels Sidebar */}
-      <aside className="rounded-2xl border border-[var(--ph-border)] bg-white p-3.5 shadow-[var(--ph-shadow-sm)] lg:col-span-3">
+      <aside className="rounded-2xl border border-[var(--pf-border-default)] bg-white p-3.5 shadow-[var(--pf-shadow-sm)] lg:col-span-3">
         <div className="mb-3 flex items-center justify-between gap-2 px-1">
-          <h4 className="font-display text-xs font-bold text-[var(--ph-text-primary)]">
+          <h4 className="font-display text-xs font-bold text-[var(--pf-text-primary)]">
             Channels
           </h4>
           <button
             type="button"
             onClick={() => setCreateChannelOpen(true)}
             aria-label="Create channel"
-            className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)] hover:bg-[#E4DBFF] cursor-pointer"
+            className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)] hover:bg-[#F5F5F5] cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
           </button>
@@ -271,8 +271,8 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
                 }}
                 className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[var(--ph-lavender-soft)] font-semibold text-[var(--ph-lavender-ink)]'
-                    : 'text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)]'
+                    ? 'bg-[var(--pf-bg-selected)] font-semibold text-[var(--pf-text-primary)]'
+                    : 'text-[var(--pf-text-secondary)] hover:bg-[var(--pf-bg-hover)] hover:text-[var(--pf-text-primary)]'
                 }`}
               >
                 <span className="inline-flex min-w-0 items-center gap-2">
@@ -293,8 +293,8 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
           })}
         </div>
 
-        <div className="mt-5 rounded-xl border border-[var(--ph-border)] bg-[#F7F5FC] p-3 text-[11px] text-[var(--ph-text-secondary)]">
-          <p className="font-semibold text-[var(--ph-text-primary)]">Preview Mode</p>
+        <div className="mt-5 rounded-xl border border-[var(--pf-border-default)] bg-[#FAFAFA] p-3 text-[11px] text-[var(--pf-text-secondary)]">
+          <p className="font-semibold text-[var(--pf-text-primary)]">Preview Mode</p>
           <p className="mt-0.5 leading-relaxed">
             Messages, reactions, and threads are interactive mock previews stored locally for this workspace.
           </p>
@@ -302,17 +302,17 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
       </aside>
 
       {/* Main Discussion Panel */}
-      <section className="flex min-h-[540px] flex-col rounded-2xl border border-[var(--ph-border)] bg-white shadow-[var(--ph-shadow-sm)] lg:col-span-9">
+      <section className="flex min-h-[540px] flex-col rounded-2xl border border-[var(--pf-border-default)] bg-white shadow-[var(--pf-shadow-sm)] lg:col-span-9">
         {/* Channel Header */}
-        <div className="flex flex-col gap-3 border-b border-[var(--ph-border)] p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-b border-[var(--pf-border-default)] p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               {activeChannel?.isAnnouncement ? (
                 <Megaphone className="h-4 w-4 shrink-0 text-[var(--ph-peach-ink)]" />
               ) : (
-                <Hash className="h-4 w-4 shrink-0 text-[var(--ph-accent)]" />
+                <Hash className="h-4 w-4 shrink-0 text-[var(--pf-sidebar-accent-bg)]" />
               )}
-              <h3 className="font-display text-sm font-bold text-[var(--ph-text-primary)]">
+              <h3 className="font-display text-sm font-bold text-[var(--pf-text-primary)]">
                 {activeChannel?.name}
               </h3>
               {activeChannel?.isAnnouncement && (
@@ -321,14 +321,14 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
                 </span>
               )}
             </div>
-            <p className="mt-0.5 truncate text-xs text-[var(--ph-text-secondary)]">
+            <p className="mt-0.5 truncate text-xs text-[var(--pf-text-secondary)]">
               {activeChannel?.description}
             </p>
           </div>
 
           <div className="flex items-center gap-2">
             <div className="relative w-40 sm:w-48">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ph-text-muted)]" />
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--pf-text-muted)]" />
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -352,7 +352,7 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
         {/* Message List */}
         <div className="flex-1 space-y-4 overflow-y-auto p-4">
           {channelMessages.length === 0 ? (
-            <div className="py-12 text-center text-xs text-[var(--ph-text-muted)]">
+            <div className="py-12 text-center text-xs text-[var(--pf-text-muted)]">
               {showPinnedOnly
                 ? 'No pinned messages in this channel yet.'
                 : `No messages in #${activeChannel?.name} yet. Start the conversation below!`}
@@ -368,8 +368,8 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
                   key={msg.id}
                   className={`group rounded-xl border p-3.5 transition-colors ${
                     msg.pinned
-                      ? 'border-[#C4B7EE] bg-[var(--ph-lavender-soft)]/35'
-                      : 'border-[var(--ph-border)] bg-white hover:bg-[#F7F5FC]/60'
+                      ? 'border-[#D4D4D4] bg-[var(--pf-bg-selected)]/35'
+                      : 'border-[var(--pf-border-default)] bg-white hover:bg-[#FAFAFA]/60'
                   }`}
                 >
                   <div className="flex items-start gap-3">
@@ -377,7 +377,7 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-xs font-bold text-[var(--ph-text-primary)]">
+                          <span className="text-xs font-bold text-[var(--pf-text-primary)]">
                             {author?.name.replace(/\s*\(.*?\)/, '') ?? 'Team Member'}
                           </span>
                           {roleMeta && (
@@ -388,12 +388,12 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
                               {roleMeta.shortLabel}
                             </span>
                           )}
-                          <span className="text-[11px] text-[var(--ph-text-muted)]">
+                          <span className="text-[11px] text-[var(--pf-text-muted)]">
                             {msg.timestamp}
                             {msg.edited ? ' · edited' : ''}
                           </span>
                           {msg.pinned && (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[var(--ph-lavender-ink)]">
+                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[var(--pf-text-primary)]">
                               <Pin className="h-3 w-3" />
                               Pinned
                             </span>
@@ -405,7 +405,7 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
                             type="button"
                             onClick={() => handleTogglePin(msg.id)}
                             title={msg.pinned ? 'Unpin' : 'Pin message'}
-                            className="rounded p-1 text-[var(--ph-text-muted)] hover:bg-[var(--ph-lavender-soft)] hover:text-[var(--ph-lavender-ink)] cursor-pointer"
+                            className="rounded p-1 text-[var(--pf-text-muted)] hover:bg-[var(--pf-bg-selected)] hover:text-[var(--pf-text-primary)] cursor-pointer"
                           >
                             <Pin className="h-3 w-3" />
                           </button>
@@ -416,7 +416,7 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
                               setEditingText(msg.content);
                             }}
                             title="Edit message"
-                            className="rounded p-1 text-[var(--ph-text-muted)] hover:bg-[var(--ph-lavender-soft)] hover:text-[var(--ph-lavender-ink)] cursor-pointer"
+                            className="rounded p-1 text-[var(--pf-text-muted)] hover:bg-[var(--pf-bg-selected)] hover:text-[var(--pf-text-primary)] cursor-pointer"
                           >
                             <Edit3 className="h-3 w-3" />
                           </button>
@@ -424,7 +424,7 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
                             type="button"
                             onClick={() => handleDeleteMessage(msg.id)}
                             title="Delete message"
-                            className="rounded p-1 text-[var(--ph-text-muted)] hover:bg-[var(--ph-error-soft)] hover:text-[var(--ph-error-ink)] cursor-pointer"
+                            className="rounded p-1 text-[var(--pf-text-muted)] hover:bg-[var(--ph-error-soft)] hover:text-[var(--ph-error-ink)] cursor-pointer"
                           >
                             <Trash2 className="h-3 w-3" />
                           </button>
@@ -452,7 +452,7 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
                           </div>
                         </div>
                       ) : (
-                        <p className="mt-1.5 text-xs leading-relaxed text-[var(--ph-text-primary)] whitespace-pre-line">
+                        <p className="mt-1.5 text-xs leading-relaxed text-[var(--pf-text-primary)] whitespace-pre-line">
                           {msg.content}
                         </p>
                       )}
@@ -462,9 +462,9 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
                           {msg.attachmentNames.map((fileName) => (
                             <span
                               key={fileName}
-                              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--ph-border)] bg-white px-2.5 py-1 text-[11px] font-medium text-[var(--ph-text-secondary)]"
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--pf-border-default)] bg-white px-2.5 py-1 text-[11px] font-medium text-[var(--pf-text-secondary)]"
                             >
-                              <Paperclip className="h-3 w-3 text-[var(--ph-accent)]" />
+                              <Paperclip className="h-3 w-3 text-[var(--pf-sidebar-accent-bg)]" />
                               {fileName}
                             </span>
                           ))}
@@ -482,8 +482,8 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
                               onClick={() => handleToggleReaction(msg.id, r.emoji)}
                               className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium transition-colors cursor-pointer ${
                                 reacted
-                                  ? 'border-[var(--ph-accent)] bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]'
-                                  : 'border-[var(--ph-border)] bg-white text-[var(--ph-text-secondary)] hover:border-[var(--ph-border-hover)]'
+                                  ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
+                                  : 'border-[var(--pf-border-default)] bg-white text-[var(--pf-text-secondary)] hover:border-[var(--pf-border-hover)]'
                               }`}
                             >
                               <span>{r.emoji}</span>
@@ -494,8 +494,8 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
                           );
                         })}
 
-                        <div className="inline-flex items-center gap-0.5 rounded-full border border-[var(--ph-border)] bg-white px-1.5 py-0.5">
-                          <SmilePlus className="mr-0.5 h-3 w-3 text-[var(--ph-text-muted)]" />
+                        <div className="inline-flex items-center gap-0.5 rounded-full border border-[var(--pf-border-default)] bg-white px-1.5 py-0.5">
+                          <SmilePlus className="mr-0.5 h-3 w-3 text-[var(--pf-text-muted)]" />
                           {QUICK_EMOJIS.slice(0, 4).map((emoji) => (
                             <button
                               key={emoji}
@@ -513,7 +513,7 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
                           onClick={() =>
                             setReplyingToId(replyingToId === msg.id ? null : msg.id)
                           }
-                          className="ml-1 inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-secondary)] hover:text-[var(--ph-accent-hover)] cursor-pointer"
+                          className="ml-1 inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium text-[var(--pf-text-secondary)] hover:bg-[var(--pf-bg-secondary)] hover:text-[var(--pf-sidebar-accent-bg-hover)] cursor-pointer"
                         >
                           <CornerDownRight className="h-3 w-3" />
                           <span>
@@ -526,18 +526,18 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
 
                       {/* Thread Replies */}
                       {msg.replies.length > 0 && (
-                        <div className="mt-3 space-y-2 border-l-2 border-[var(--ph-lavender-soft)] pl-3">
+                        <div className="mt-3 space-y-2 border-l-2 border-[var(--pf-bg-selected)] pl-3">
                           {msg.replies.map((rep) => {
                             const repAuthor = membersById.get(rep.memberId);
                             return (
                               <div key={rep.id} className="text-xs">
-                                <span className="font-semibold text-[var(--ph-text-primary)]">
+                                <span className="font-semibold text-[var(--pf-text-primary)]">
                                   {repAuthor?.name.replace(/\s*\(.*?\)/, '') ?? 'Member'}
                                 </span>{' '}
-                                <span className="text-[10px] text-[var(--ph-text-muted)]">
+                                <span className="text-[10px] text-[var(--pf-text-muted)]">
                                   {rep.timestamp}
                                 </span>
-                                <p className="mt-0.5 text-[var(--ph-text-secondary)]">
+                                <p className="mt-0.5 text-[var(--pf-text-secondary)]">
                                   {rep.content}
                                 </p>
                               </div>
@@ -575,11 +575,11 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
         {/* Message Composer */}
         <form
           onSubmit={handleSendMessage}
-          className="border-t border-[var(--ph-border)] bg-[var(--ph-bg-subtle)] p-3.5 rounded-b-2xl space-y-2"
+          className="border-t border-[var(--pf-border-default)] bg-[var(--ph-bg-subtle)] p-3.5 rounded-b-2xl space-y-2"
         >
           {attachInputOpen && (
             <div className="flex items-center gap-2">
-              <Paperclip className="h-3.5 w-3.5 text-[var(--ph-accent)] shrink-0" />
+              <Paperclip className="h-3.5 w-3.5 text-[var(--pf-sidebar-accent-bg)] shrink-0" />
               <Input
                 placeholder="Attachment filename (preview), e.g. wireframe-v3.png"
                 value={pendingAttachment}
@@ -622,7 +622,7 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
           </DialogDescription>
           <form onSubmit={handleCreateChannel} className="mt-4 space-y-3.5">
             <div className="space-y-1.5">
-              <label htmlFor="ch-name" className="text-xs font-medium text-[var(--ph-text-secondary)]">
+              <label htmlFor="ch-name" className="text-xs font-medium text-[var(--pf-text-secondary)]">
                 Channel Name
               </label>
               <Input
@@ -634,7 +634,7 @@ export const CollabDiscussionsTab: React.FC<CollabDiscussionsTabProps> = ({
               />
             </div>
             <div className="space-y-1.5">
-              <label htmlFor="ch-desc" className="text-xs font-medium text-[var(--ph-text-secondary)]">
+              <label htmlFor="ch-desc" className="text-xs font-medium text-[var(--pf-text-secondary)]">
                 Topic / Description
               </label>
               <Input

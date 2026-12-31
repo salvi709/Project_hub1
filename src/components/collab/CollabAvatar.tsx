@@ -19,7 +19,7 @@ const STATUS_DOT_CLASS: Record<CollabMemberStatus, string> = {
   online: 'bg-[var(--ph-success)]',
   away: 'bg-[var(--ph-warning)]',
   busy: 'bg-[var(--ph-error)]',
-  offline: 'bg-[#948CA8]',
+  offline: 'bg-[#737373]',
 };
 
 export const STATUS_LABEL: Record<CollabMemberStatus, string> = {
@@ -109,7 +109,7 @@ export const CollabAvatarGroup: React.FC<CollabAvatarGroupProps> = ({
       {remaining > 0 && (
         <span
           className={cn(
-            'flex items-center justify-center rounded-full bg-[var(--ph-lavender-soft)] font-mono font-bold text-[var(--ph-lavender-ink)] ring-2 ring-white tabular-nums',
+            'flex items-center justify-center rounded-full bg-[var(--pf-bg-selected)] font-mono font-bold text-[var(--pf-text-primary)] ring-2 ring-white tabular-nums',
             size === 'xs' ? 'h-6 min-w-[24px] px-1 text-[9px]' : 'h-8 min-w-[32px] px-1.5 text-[10px]'
           )}
         >

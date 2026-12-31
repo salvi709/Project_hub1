@@ -11,7 +11,7 @@ export const SAMPLE_TASKS: WorkspaceTask[] = [
     id: 'task-sample-1',
     title: 'Finalize Fresh Lavender token & contrast audit',
     description:
-      'Verify light canvas (#F7F5FF) and white surface (#FFFFFF) contrast ratios across cards, pastel badges, and interactive forms.',
+      'Verify light canvas (#FAFAFA) and white surface (#FFFFFF) contrast ratios across cards, pastel badges, and interactive forms.',
     projectId: 'proj-sample-1',
     status: 'in_progress',
     priority: 'high',
@@ -121,7 +121,7 @@ export const SAMPLE_NOTES: WorkspaceNote[] = [
     id: 'note-sample-1',
     title: 'Fresh Lavender Design Principles',
     content:
-      'Keep primary surfaces airy (#F7F5FF canvas, #FFFFFF cards). Use #9272E8 for primary actions and active navigation states, and balance visual hierarchy with soft peach, mint, and sky blue pastels.',
+      'Keep primary surfaces airy (#FAFAFA canvas, #FFFFFF cards). Use #737373 for primary actions and active navigation states, and balance visual hierarchy with soft peach, mint, and sky blue pastels.',
     projectId: 'proj-sample-1',
     resourceLinks: [
       { label: 'Plus Jakarta Sans', url: 'https://fonts.google.com/specimen/Plus+Jakarta+Sans' },

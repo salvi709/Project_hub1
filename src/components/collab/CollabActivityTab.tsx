@@ -30,15 +30,15 @@ const ACTIVITY_META: Record<
     Icon: React.ComponentType<{ className?: string }>;
   }
 > = {
-  member_joined: { label: 'Member Joined', bg: '#DCEBFF', ink: '#1F5796', Icon: UserPlus },
-  role_changed: { label: 'Role Changed', bg: '#E8E1FF', ink: '#4F3AA8', Icon: ShieldCheck },
-  task_created: { label: 'Task Created', bg: '#ECE8F5', ink: '#4A4361', Icon: PlusCircle },
-  task_assigned: { label: 'Task Assigned', bg: '#DCEBFF', ink: '#1F5796', Icon: Users },
-  task_completed: { label: 'Task Completed', bg: '#D3F0E2', ink: '#1A6342', Icon: CheckCircle2 },
-  deadline_updated: { label: 'Deadline Updated', bg: '#FDE0CF', ink: '#9A411A', Icon: CalendarClock },
-  file_uploaded: { label: 'File Uploaded', bg: '#E8E1FF', ink: '#4F3AA8', Icon: FileUp },
-  discussion_posted: { label: 'Discussion', bg: '#DCEBFF', ink: '#1F5796', Icon: MessageSquare },
-  project_updated: { label: 'Project Updated', bg: '#ECE8F5', ink: '#5B566D', Icon: Edit3 },
+  member_joined: { label: 'Member Joined', bg: '#F5F5F5', ink: '#262626', Icon: UserPlus },
+  role_changed: { label: 'Role Changed', bg: '#F5F5F5', ink: '#111111', Icon: ShieldCheck },
+  task_created: { label: 'Task Created', bg: '#F5F5F5', ink: '#262626', Icon: PlusCircle },
+  task_assigned: { label: 'Task Assigned', bg: '#F5F5F5', ink: '#262626', Icon: Users },
+  task_completed: { label: 'Task Completed', bg: '#F5F5F5', ink: '#111111', Icon: CheckCircle2 },
+  deadline_updated: { label: 'Deadline Updated', bg: '#F5F5F5', ink: '#404040', Icon: CalendarClock },
+  file_uploaded: { label: 'File Uploaded', bg: '#F5F5F5', ink: '#111111', Icon: FileUp },
+  discussion_posted: { label: 'Discussion', bg: '#F5F5F5', ink: '#262626', Icon: MessageSquare },
+  project_updated: { label: 'Project Updated', bg: '#F5F5F5', ink: '#404040', Icon: Edit3 },
 };
 
 const FILTER_OPTIONS: { value: 'all' | CollabActivityType; label: string }[] = [
@@ -81,9 +81,9 @@ export const CollabActivityTab: React.FC<CollabActivityTabProps> = ({ data }) =>
   return (
     <div className="space-y-4">
       {/* Toolbar */}
-      <div className="flex flex-col gap-3 rounded-xl border border-[var(--ph-border)] bg-white p-3 shadow-[var(--ph-shadow-sm)] sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-[var(--pf-border-default)] bg-white p-3 shadow-[var(--pf-shadow-sm)] sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1 max-w-md">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ph-text-muted)]" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--pf-text-muted)]" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -105,7 +105,7 @@ export const CollabActivityTab: React.FC<CollabActivityTabProps> = ({ data }) =>
               </option>
             ))}
           </Select>
-          <span className="shrink-0 font-mono text-[11px] text-[var(--ph-text-muted)] tabular-nums">
+          <span className="shrink-0 font-mono text-[11px] text-[var(--pf-text-muted)] tabular-nums">
             {filteredEvents.length} events
           </span>
         </div>
@@ -122,8 +122,8 @@ export const CollabActivityTab: React.FC<CollabActivityTabProps> = ({ data }) =>
               onClick={() => setTypeFilter(opt.value)}
               className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                 active
-                  ? 'border-[var(--ph-accent)] bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]'
-                  : 'border-[var(--ph-border)] bg-white text-[var(--ph-text-secondary)] hover:border-[var(--ph-border-hover)] hover:text-[var(--ph-text-primary)]'
+                  ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
+                  : 'border-[var(--pf-border-default)] bg-white text-[var(--pf-text-secondary)] hover:border-[var(--pf-border-hover)] hover:text-[var(--pf-text-primary)]'
               }`}
             >
               {opt.label}
@@ -133,19 +133,19 @@ export const CollabActivityTab: React.FC<CollabActivityTabProps> = ({ data }) =>
       </div>
 
       {/* Timeline */}
-      <div className="rounded-2xl border border-[var(--ph-border)] bg-white p-5 shadow-[var(--ph-shadow-sm)]">
+      <div className="rounded-2xl border border-[var(--pf-border-default)] bg-white p-5 shadow-[var(--pf-shadow-sm)]">
         {filteredEvents.length === 0 ? (
           <div className="py-12 text-center">
-            <Activity className="mx-auto h-7 w-7 text-[var(--ph-text-muted)]" />
-            <p className="mt-2 font-display text-sm font-semibold text-[var(--ph-text-primary)]">
+            <Activity className="mx-auto h-7 w-7 text-[var(--pf-text-muted)]" />
+            <p className="mt-2 font-display text-sm font-semibold text-[var(--pf-text-primary)]">
               No matching activity
             </p>
-            <p className="mt-1 text-xs text-[var(--ph-text-secondary)]">
+            <p className="mt-1 text-xs text-[var(--pf-text-secondary)]">
               Try clearing your filter or take an action inside this workspace to log new events.
             </p>
           </div>
         ) : (
-          <ol className="divide-y divide-[var(--ph-border)]">
+          <ol className="divide-y divide-[var(--pf-border-default)]">
             {filteredEvents.map((ev) => {
               const meta = ACTIVITY_META[ev.type] ?? ACTIVITY_META.project_updated;
               const Icon = meta.Icon;
@@ -169,16 +169,16 @@ export const CollabActivityTab: React.FC<CollabActivityTabProps> = ({ data }) =>
                     )}
 
                     <div className="min-w-0">
-                      <p className="text-xs leading-relaxed text-[var(--ph-text-secondary)]">
-                        <span className="font-semibold text-[var(--ph-text-primary)]">
+                      <p className="text-xs leading-relaxed text-[var(--pf-text-secondary)]">
+                        <span className="font-semibold text-[var(--pf-text-primary)]">
                           {ev.actorName}
                         </span>{' '}
                         {ev.summary}{' '}
-                        <span className="font-semibold text-[var(--ph-text-primary)]">
+                        <span className="font-semibold text-[var(--pf-text-primary)]">
                           {ev.target}
                         </span>
                       </p>
-                      <p className="mt-0.5 text-[11px] text-[var(--ph-text-muted)]">
+                      <p className="mt-0.5 text-[11px] text-[var(--pf-text-muted)]">
                         {ev.timestamp}
                       </p>
                     </div>

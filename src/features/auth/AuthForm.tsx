@@ -40,19 +40,19 @@ const GoogleGlyph: React.FC<{ className?: string }> = ({ className }) => (
     aria-hidden="true"
   >
     <path
-      fill="#4285F4"
+      fill="#404040"
       d="M23.52 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.58-5.17 3.58-8.83z"
     />
     <path
-      fill="#34A853"
+      fill="#262626"
       d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.88-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.28v3.1A12 12 0 0 0 12 24z"
     />
     <path
-      fill="#FBBC05"
+      fill="#404040"
       d="M5.29 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.28a12 12 0 0 0 0 10.8l4.01-3.1z"
     />
     <path
-      fill="#EA4335"
+      fill="#111111"
       d="M12 4.75c1.76 0 3.34.6 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.6l4.01 3.1c.94-2.84 3.59-4.95 6.71-4.95z"
     />
   </svg>
@@ -157,10 +157,10 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
   return (
     <Card className="w-full max-w-md p-6 sm:p-7">
       <div className="mb-5">
-        <h2 className="font-display text-xl font-bold tracking-tight text-[var(--ph-text-primary)]">
+        <h2 className="font-display text-xl font-bold tracking-tight text-[var(--pf-text-primary)]">
           {mode === 'signin' ? 'Welcome back' : 'Create your workspace'}
         </h2>
-        <p className="mt-1 text-xs leading-relaxed text-[var(--ph-text-secondary)]">
+        <p className="mt-1 text-xs leading-relaxed text-[var(--pf-text-secondary)]">
           Sign in with your email address or choose a supported identity provider.
         </p>
       </div>
@@ -168,7 +168,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
       {/* Honest Authentication Configuration State */}
       {!isSupabaseConfigured ? (
         isDemoModeEnabled ? (
-          <div className="mb-5 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-warning-soft)] p-3.5 text-xs text-[var(--ph-text-secondary)]">
+          <div className="mb-5 rounded-xl border border-[var(--pf-border-default)] bg-[var(--ph-warning-soft)] p-3.5 text-xs text-[var(--pf-text-secondary)]">
             <div className="flex items-start gap-2.5">
               <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ph-warning-ink)]" />
               <div className="space-y-1">
@@ -191,7 +191,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
               <div className="space-y-1">
                 <p className="font-semibold">Authentication service unavailable</p>
-                <p className="leading-relaxed text-[var(--ph-text-secondary)]">
+                <p className="leading-relaxed text-[var(--pf-text-secondary)]">
                   Live sign-in requires valid Supabase authentication configuration.{' '}
                   {env.validationIssues.join(' ')} You can still explore using Preview as Guest below.
                 </p>
@@ -200,7 +200,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
           </div>
         )
       ) : (
-        <div className="mb-5 flex items-center justify-between gap-2 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-success-soft)] px-3.5 py-2.5 text-xs text-[var(--ph-mint-ink)]">
+        <div className="mb-5 flex items-center justify-between gap-2 rounded-xl border border-[var(--pf-border-default)] bg-[var(--ph-success-soft)] px-3.5 py-2.5 text-xs text-[var(--ph-mint-ink)]">
           <span className="inline-flex items-center gap-2 font-medium">
             <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
             <span>Email authentication ready</span>
@@ -214,7 +214,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
         <button
           type="button"
           onClick={handleGooglePlannedClick}
-          className="flex w-full items-center justify-between gap-3 rounded-lg border border-[var(--ph-border-strong)] bg-white px-4 py-2.5 text-sm font-medium text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-sm)] transition-all duration-150 hover:border-[var(--ph-border-hover)] hover:bg-[var(--ph-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] cursor-pointer"
+          className="flex w-full items-center justify-between gap-3 rounded-lg border border-[var(--pf-border-medium)] bg-white px-4 py-2.5 text-sm font-medium text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)] transition-all duration-150 hover:border-[var(--pf-border-hover)] hover:bg-[var(--ph-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-accent-bg)] cursor-pointer"
         >
           <span className="inline-flex items-center gap-2.5 whitespace-nowrap">
             <GoogleGlyph className="h-4 w-4 shrink-0" />
@@ -226,9 +226,9 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
         {googleNoticeVisible && (
           <div
             role="status"
-            className="rounded-xl border border-[var(--ph-lavender-border)] bg-[var(--ph-lavender-soft)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ph-text-secondary)]"
+            className="rounded-xl border border-[var(--ph-lavender-border)] bg-[var(--pf-bg-selected)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--pf-text-secondary)]"
           >
-            <p className="font-semibold text-[var(--ph-lavender-ink)]">
+            <p className="font-semibold text-[var(--pf-text-primary)]">
               Google Sign-In (Firebase) is coming soon
             </p>
             <p className="mt-0.5">
@@ -240,9 +240,9 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
       </div>
 
       <div className="my-5 flex items-center gap-3">
-        <div className="h-px flex-1 bg-[var(--ph-border)]" />
-        <span className="text-[11px] text-[var(--ph-text-muted)]">or continue with email</span>
-        <div className="h-px flex-1 bg-[var(--ph-border)]" />
+        <div className="h-px flex-1 bg-[var(--pf-border-default)]" />
+        <span className="text-[11px] text-[var(--pf-text-muted)]">or continue with email</span>
+        <div className="h-px flex-1 bg-[var(--pf-border-default)]" />
       </div>
 
       <Tabs value={mode} onValueChange={(v) => setMode(v as 'signin' | 'signup')} className="mb-4">
@@ -265,7 +265,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
       {infoMessage && (
         <div
           role="status"
-          className="mb-4 flex items-start gap-2 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-success-soft)] px-3.5 py-2.5 text-xs text-[var(--ph-mint-ink)]"
+          className="mb-4 flex items-start gap-2 rounded-xl border border-[var(--pf-border-default)] bg-[var(--ph-success-soft)] px-3.5 py-2.5 text-xs text-[var(--ph-mint-ink)]"
         >
           <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span>{infoMessage}</span>
@@ -275,7 +275,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
       <form onSubmit={handleSubmit} className="space-y-4">
         {mode === 'signup' && (
           <div className="space-y-1.5">
-            <label htmlFor="auth-fullname" className="block text-xs font-medium text-[var(--ph-text-secondary)]">
+            <label htmlFor="auth-fullname" className="block text-xs font-medium text-[var(--pf-text-secondary)]">
               Full name
             </label>
             <Input
@@ -290,7 +290,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
         )}
 
         <div className="space-y-1.5">
-          <label htmlFor="auth-email" className="block text-xs font-medium text-[var(--ph-text-secondary)]">
+          <label htmlFor="auth-email" className="block text-xs font-medium text-[var(--pf-text-secondary)]">
             Email address
           </label>
           <Input
@@ -305,7 +305,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="auth-password" className="block text-xs font-medium text-[var(--ph-text-secondary)]">
+          <label htmlFor="auth-password" className="block text-xs font-medium text-[var(--pf-text-secondary)]">
             Password
           </label>
           <Input
@@ -335,25 +335,25 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
       </form>
 
       {/* Preview as Guest (always available below Email & Google sign-in options) */}
-      <div className="mt-5 border-t border-[var(--ph-border)] pt-4">
+      <div className="mt-5 border-t border-[var(--pf-border-default)] pt-4">
         <button
           type="button"
           onClick={handlePreviewAsGuest}
-          className="group flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--ph-lavender-border)] bg-[var(--ph-lavender-soft)] px-4 py-2.5 text-sm font-semibold text-[var(--ph-lavender-ink)] shadow-[var(--ph-shadow-sm)] transition-all duration-150 hover:border-[var(--ph-accent)] hover:bg-[#DDD4FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] cursor-pointer"
+          className="group flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--ph-lavender-border)] bg-[var(--pf-bg-selected)] px-4 py-2.5 text-sm font-semibold text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)] transition-all duration-150 hover:border-[var(--pf-sidebar-accent-bg)] hover:bg-[#E5E5E5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-accent-bg)] cursor-pointer"
         >
           <Eye className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:scale-105" />
           <span>Preview as Guest</span>
         </button>
-        <p className="mt-2 text-center text-[11px] leading-relaxed text-[var(--ph-text-secondary)]">
+        <p className="mt-2 text-center text-[11px] leading-relaxed text-[var(--pf-text-secondary)]">
           Explore ProjectFlow without creating an account.
         </p>
       </div>
 
       {/* Optional GitHub explanation note (not mandatory at sign-in) */}
-      <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-subtle)] p-3.5 text-xs text-[var(--ph-text-secondary)]">
-        <GitBranch className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ph-accent)]" />
+      <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[var(--pf-border-default)] bg-[var(--ph-bg-subtle)] p-3.5 text-xs text-[var(--pf-text-secondary)]">
+        <GitBranch className="mt-0.5 h-4 w-4 shrink-0 text-[var(--pf-sidebar-accent-bg)]" />
         <p className="leading-relaxed">
-          <span className="font-semibold text-[var(--ph-text-primary)]">GitHub is optional.</span>{' '}
+          <span className="font-semibold text-[var(--pf-text-primary)]">GitHub is optional.</span>{' '}
           You can connect your GitHub account after signing in to import repositories and track
           commits alongside your projects.
         </p>

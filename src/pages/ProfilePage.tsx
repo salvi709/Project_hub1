@@ -21,19 +21,19 @@ import { IntegrationCard } from '../components/ui/ConnectionStatus';
 const GoogleMark: React.FC = () => (
   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
     <path
-      fill="#4285F4"
+      fill="#404040"
       d="M23.52 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.58-5.17 3.58-8.83z"
     />
     <path
-      fill="#34A853"
+      fill="#262626"
       d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.88-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.28v3.1A12 12 0 0 0 12 24z"
     />
     <path
-      fill="#FBBC05"
+      fill="#404040"
       d="M5.29 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.28a12 12 0 0 0 0 10.8l4.01-3.1z"
     />
     <path
-      fill="#EA4335"
+      fill="#111111"
       d="M12 4.75c1.76 0 3.34.6 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.6l4.01 3.1c.94-2.84 3.59-4.95 6.71-4.95z"
     />
   </svg>
@@ -84,24 +84,24 @@ export const ProfilePage: React.FC = () => {
   return (
     <div className="max-w-5xl space-y-6">
       {/* Profile Hero */}
-      <section className="rounded-2xl border border-[var(--ph-border-strong)] bg-[var(--ph-bg-sidebar)] p-5 shadow-[var(--ph-shadow-sm)] sm:p-6">
+      <section className="rounded-2xl border border-[var(--pf-border-medium)] bg-[var(--pf-sidebar-bg)] p-5 shadow-[var(--pf-shadow-sm)] sm:p-6">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[var(--ph-accent)] font-display text-xl font-bold text-white shadow-[var(--ph-shadow-sm)]">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[var(--pf-sidebar-accent-bg)] font-display text-xl font-bold text-white shadow-[var(--pf-shadow-sm)]">
               {initials}
             </div>
             <div className="min-w-0">
-              <h2 className="truncate font-display text-2xl font-bold tracking-tight text-[var(--ph-text-primary)]">
+              <h2 className="truncate font-display text-2xl font-bold tracking-tight text-[var(--pf-text-primary)]">
                 {displayName}
               </h2>
-              <p className="mt-0.5 text-sm text-[var(--ph-text-secondary)]">
+              <p className="mt-0.5 text-sm text-[var(--pf-text-secondary)]">
                 {isGuestMode
                   ? 'Guest Explorer · Guest Preview Mode'
                   : `${profile?.role_title || 'Builder'} · ${
                       isPreviewMode ? 'Local Preview Mode' : displayEmail || 'Signed in'
                     }`}
               </p>
-              <p className="mt-1 text-xs text-[var(--ph-text-muted)] tabular-nums">
+              <p className="mt-1 text-xs text-[var(--pf-text-muted)] tabular-nums">
                 {projects.length} projects · {notes.length} notes · {stats.doneTasks}/
                 {stats.totalTasks} tasks completed
               </p>
@@ -120,16 +120,16 @@ export const ProfilePage: React.FC = () => {
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Link
             to="/projects?tab=personal"
-            className="flex items-center gap-3 rounded-xl border border-[var(--ph-border)] bg-white/90 px-4 py-3 transition-colors hover:border-[var(--ph-border-hover)]"
+            className="flex items-center gap-3 rounded-xl border border-[var(--pf-border-default)] bg-white/90 px-4 py-3 transition-colors hover:border-[var(--pf-border-hover)]"
           >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]">
               <User className="h-4 w-4" />
             </div>
             <div className="min-w-0">
-              <p className="truncate text-[11px] font-medium text-[var(--ph-text-secondary)]">
+              <p className="truncate text-[11px] font-medium text-[var(--pf-text-secondary)]">
                 Personal
               </p>
-              <p className="font-display text-lg font-bold text-[var(--ph-text-primary)] tabular-nums">
+              <p className="font-display text-lg font-bold text-[var(--pf-text-primary)] tabular-nums">
                 {stats.personalCount}
               </p>
             </div>
@@ -137,16 +137,16 @@ export const ProfilePage: React.FC = () => {
 
           <Link
             to="/projects?tab=collab"
-            className="flex items-center gap-3 rounded-xl border border-[var(--ph-border)] bg-white/90 px-4 py-3 transition-colors hover:border-[var(--ph-border-hover)]"
+            className="flex items-center gap-3 rounded-xl border border-[var(--pf-border-default)] bg-white/90 px-4 py-3 transition-colors hover:border-[var(--pf-border-hover)]"
           >
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--ph-sky-soft)] text-[var(--ph-sky-ink)]">
               <Users className="h-4 w-4" />
             </div>
             <div className="min-w-0">
-              <p className="truncate text-[11px] font-medium text-[var(--ph-text-secondary)]">
+              <p className="truncate text-[11px] font-medium text-[var(--pf-text-secondary)]">
                 Collab
               </p>
-              <p className="font-display text-lg font-bold text-[var(--ph-text-primary)] tabular-nums">
+              <p className="font-display text-lg font-bold text-[var(--pf-text-primary)] tabular-nums">
                 {stats.collabCount}
               </p>
             </div>
@@ -154,16 +154,16 @@ export const ProfilePage: React.FC = () => {
 
           <Link
             to="/tasks"
-            className="flex items-center gap-3 rounded-xl border border-[var(--ph-border)] bg-white/90 px-4 py-3 transition-colors hover:border-[var(--ph-border-hover)]"
+            className="flex items-center gap-3 rounded-xl border border-[var(--pf-border-default)] bg-white/90 px-4 py-3 transition-colors hover:border-[var(--pf-border-hover)]"
           >
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--ph-mint-soft)] text-[var(--ph-mint-ink)]">
               <CheckCircle2 className="h-4 w-4" />
             </div>
             <div className="min-w-0">
-              <p className="truncate text-[11px] font-medium text-[var(--ph-text-secondary)]">
+              <p className="truncate text-[11px] font-medium text-[var(--pf-text-secondary)]">
                 Tasks Done
               </p>
-              <p className="font-display text-lg font-bold text-[var(--ph-text-primary)] tabular-nums">
+              <p className="font-display text-lg font-bold text-[var(--pf-text-primary)] tabular-nums">
                 {stats.doneTasks}
               </p>
             </div>
@@ -171,16 +171,16 @@ export const ProfilePage: React.FC = () => {
 
           <Link
             to="/github"
-            className="flex items-center gap-3 rounded-xl border border-[var(--ph-border)] bg-white/90 px-4 py-3 transition-colors hover:border-[var(--ph-border-hover)]"
+            className="flex items-center gap-3 rounded-xl border border-[var(--pf-border-default)] bg-white/90 px-4 py-3 transition-colors hover:border-[var(--pf-border-hover)]"
           >
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--ph-peach-soft)] text-[var(--ph-peach-ink)]">
               <GitBranch className="h-4 w-4" />
             </div>
             <div className="min-w-0">
-              <p className="truncate text-[11px] font-medium text-[var(--ph-text-secondary)]">
+              <p className="truncate text-[11px] font-medium text-[var(--pf-text-secondary)]">
                 Linked Repos
               </p>
-              <p className="font-display text-lg font-bold text-[var(--ph-text-primary)] tabular-nums">
+              <p className="font-display text-lg font-bold text-[var(--pf-text-primary)] tabular-nums">
                 {stats.linkedRepos}
               </p>
             </div>
@@ -190,7 +190,7 @@ export const ProfilePage: React.FC = () => {
 
       {/* Integrations Area */}
       <Card>
-        <CardHeader className="border-b border-[var(--ph-border)] pb-4">
+        <CardHeader className="border-b border-[var(--pf-border-default)] pb-4">
           <div>
             <CardTitle>Connected Accounts &amp; Integrations</CardTitle>
             <CardDescription>
@@ -203,8 +203,8 @@ export const ProfilePage: React.FC = () => {
         </CardHeader>
         <CardContent className="space-y-3 pt-5">
           <IntegrationCard
-            icon={<Github className="h-5 w-5 text-[var(--ph-text-primary)]" />}
-            iconBg="bg-[var(--ph-bg-secondary)]"
+            icon={<Github className="h-5 w-5 text-[var(--pf-text-primary)]" />}
+            iconBg="bg-[var(--pf-bg-secondary)]"
             title="GitHub"
             subtitle="Optional developer integration · Repositories, branches & commits"
             description={
@@ -225,7 +225,7 @@ export const ProfilePage: React.FC = () => {
 
           <IntegrationCard
             icon={<GoogleMark />}
-            iconBg="bg-white border border-[var(--ph-border)]"
+            iconBg="bg-white border border-[var(--pf-border-default)]"
             title="Google Sign-In (Firebase)"
             subtitle="Planned authentication provider"
             description="Frontend UI is ready for future Firebase Google authentication. No Firebase SDK or credentials are active in this build."
@@ -233,8 +233,8 @@ export const ProfilePage: React.FC = () => {
           />
 
           <IntegrationCard
-            icon={<Mail className="h-5 w-5 text-[var(--ph-lavender-ink)]" />}
-            iconBg="bg-[var(--ph-lavender-soft)]"
+            icon={<Mail className="h-5 w-5 text-[var(--pf-text-primary)]" />}
+            iconBg="bg-[var(--pf-bg-selected)]"
             title="Email Authentication"
             subtitle="Primary sign-in provider"
             description={
@@ -251,7 +251,7 @@ export const ProfilePage: React.FC = () => {
 
       {/* Recent Activity */}
       <Card>
-        <CardHeader className="border-b border-[var(--ph-border)] pb-4">
+        <CardHeader className="border-b border-[var(--pf-border-default)] pb-4">
           <div>
             <CardTitle>Recent Workspace Activity</CardTitle>
             <CardDescription>Latest updates across your projects, tasks, and notes</CardDescription>
@@ -260,9 +260,9 @@ export const ProfilePage: React.FC = () => {
             <Link to="/overview">Overview</Link>
           </Button>
         </CardHeader>
-        <CardContent className="divide-y divide-[var(--ph-border)] pt-1">
+        <CardContent className="divide-y divide-[var(--pf-border-default)] pt-1">
           {activity.length === 0 ? (
-            <div className="py-8 text-center text-xs text-[var(--ph-text-muted)]">
+            <div className="py-8 text-center text-xs text-[var(--pf-text-muted)]">
               No recent activity recorded yet.
             </div>
           ) : (
@@ -272,23 +272,23 @@ export const ProfilePage: React.FC = () => {
                 className="flex items-center justify-between gap-3 py-3 text-xs"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--ph-bg-secondary)] text-[var(--ph-lavender-ink)]">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--pf-bg-secondary)] text-[var(--pf-text-primary)]">
                     <FolderKanban className="h-3.5 w-3.5" />
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-[var(--ph-text-secondary)]">
-                      <span className="font-semibold text-[var(--ph-text-primary)]">
+                    <p className="truncate text-[var(--pf-text-secondary)]">
+                      <span className="font-semibold text-[var(--pf-text-primary)]">
                         {item.actor}
                       </span>{' '}
                       {item.action}{' '}
-                      <span className="font-semibold text-[var(--ph-text-primary)]">
+                      <span className="font-semibold text-[var(--pf-text-primary)]">
                         {item.target}
                       </span>
                     </p>
-                    <p className="text-[11px] text-[var(--ph-text-muted)]">{item.context}</p>
+                    <p className="text-[11px] text-[var(--pf-text-muted)]">{item.context}</p>
                   </div>
                 </div>
-                <span className="shrink-0 text-[11px] text-[var(--ph-text-muted)]">
+                <span className="shrink-0 text-[11px] text-[var(--pf-text-muted)]">
                   {item.timestamp}
                 </span>
               </div>

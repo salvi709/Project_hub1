@@ -32,7 +32,7 @@ export const RecentProjectsSection: React.FC<RecentProjectsSectionProps> = React
 
   return (
     <Card className="h-full flex flex-col">
-      <CardHeader className="border-b border-[var(--ph-border)] pb-4">
+      <CardHeader className="border-b border-[var(--pf-border-default)] pb-4">
         <div>
           <CardTitle>Active Projects</CardTitle>
           <CardDescription>Projects currently in progress</CardDescription>
@@ -84,7 +84,7 @@ export const RecentProjectsSection: React.FC<RecentProjectsSectionProps> = React
                 <Link
                   key={project.id}
                   to={`/projects/${project.id}`}
-                  className="group flex flex-col justify-between rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)] p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ph-border-hover)] hover:shadow-[var(--ph-shadow-md)]"
+                  className="group flex flex-col justify-between rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--pf-border-hover)] hover:shadow-[var(--pf-shadow-md)]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -97,32 +97,32 @@ export const RecentProjectsSection: React.FC<RecentProjectsSectionProps> = React
                       <Badge variant={statusMeta.variant}>{statusMeta.label}</Badge>
                     </div>
 
-                    <p className="mt-3 text-[11px] font-medium text-[var(--ph-text-muted)]">
+                    <p className="mt-3 text-[11px] font-medium text-[var(--pf-text-muted)]">
                       {pMeta.projectType === 'collab' ? 'Collab' : 'Personal'}
                     </p>
-                    <h4 className="mt-0.5 truncate font-display text-[15px] font-semibold text-[var(--ph-text-primary)] group-hover:text-[var(--ph-accent-hover)] transition-colors">
+                    <h4 className="mt-0.5 truncate font-display text-[15px] font-semibold text-[var(--pf-text-primary)] group-hover:text-[var(--pf-sidebar-accent-bg-hover)] transition-colors">
                       {project.name}
                     </h4>
                   </div>
 
-                  <div className="mt-4 space-y-2 pt-3 border-t border-[var(--ph-border)]">
+                  <div className="mt-4 space-y-2 pt-3 border-t border-[var(--pf-border-default)]">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-[var(--ph-text-secondary)] tabular-nums">
+                      <span className="text-[var(--pf-text-secondary)] tabular-nums">
                         {doneTasks}/{totalTasks} tasks
                       </span>
-                      <span className="font-mono font-semibold text-[var(--ph-text-primary)] tabular-nums">
+                      <span className="font-mono font-semibold text-[var(--pf-text-primary)] tabular-nums">
                         {progress}%
                       </span>
                     </div>
 
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--ph-bg-secondary)]">
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--pf-bg-secondary)]">
                       <div
                         className="h-full rounded-full transition-all duration-300 ease-out"
                         style={{ width: `${progress}%`, backgroundColor: visual.barColor }}
                       />
                     </div>
 
-                    <div className="flex items-center gap-1.5 text-xs text-[var(--ph-text-muted)]">
+                    <div className="flex items-center gap-1.5 text-xs text-[var(--pf-text-muted)]">
                       <Calendar className="h-3.5 w-3.5 shrink-0" />
                       <span>Due {formatShortDate(project.targetDate)}</span>
                     </div>

@@ -210,10 +210,10 @@ export const ProjectsPage: React.FC = () => {
       {/* Calm Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--ph-text-primary)]">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--pf-text-primary)]">
             {activeTab === 'personal' ? 'Personal Projects' : 'Collab Projects'}
           </h2>
-          <p className="mt-1 text-sm text-[var(--ph-text-secondary)]">
+          <p className="mt-1 text-sm text-[var(--pf-text-secondary)]">
             {activeTab === 'personal'
               ? 'Your solo projects, progress, and deadlines.'
               : 'Team projects with dedicated workspaces.'}
@@ -231,7 +231,7 @@ export const ProjectsPage: React.FC = () => {
         <div
           role="tablist"
           aria-label="Project sections"
-          className="inline-flex w-full rounded-xl border border-[var(--ph-border-strong)] bg-white p-1 shadow-[var(--ph-shadow-sm)] sm:w-auto"
+          className="inline-flex w-full rounded-xl border border-[var(--pf-border-medium)] bg-white p-1 shadow-[var(--pf-shadow-sm)] sm:w-auto"
         >
           <button
             type="button"
@@ -240,15 +240,15 @@ export const ProjectsPage: React.FC = () => {
             onClick={() => setActiveTab('personal')}
             className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-[13px] font-semibold transition-all whitespace-nowrap cursor-pointer sm:flex-none ${
               activeTab === 'personal'
-                ? 'bg-[var(--ph-accent)] text-white shadow-[var(--ph-shadow-sm)]'
-                : 'text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)]'
+                ? 'bg-[var(--pf-sidebar-accent-bg)] text-white shadow-[var(--pf-shadow-sm)]'
+                : 'text-[var(--pf-text-secondary)] hover:bg-[var(--pf-bg-hover)] hover:text-[var(--pf-text-primary)]'
             }`}
           >
             <User className="h-4 w-4 shrink-0" />
             <span>Personal</span>
             <span
               className={`font-mono text-xs tabular-nums ${
-                activeTab === 'personal' ? 'text-white/90' : 'text-[var(--ph-text-muted)]'
+                activeTab === 'personal' ? 'text-white/90' : 'text-[var(--pf-text-muted)]'
               }`}
             >
               {personalProjects.length}
@@ -261,15 +261,15 @@ export const ProjectsPage: React.FC = () => {
             onClick={() => setActiveTab('collab')}
             className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-[13px] font-semibold transition-all whitespace-nowrap cursor-pointer sm:flex-none ${
               activeTab === 'collab'
-                ? 'bg-[#3975B9] text-white shadow-[var(--ph-shadow-sm)]'
-                : 'text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-hover)] hover:text-[var(--ph-text-primary)]'
+                ? 'bg-[#404040] text-white shadow-[var(--pf-shadow-sm)]'
+                : 'text-[var(--pf-text-secondary)] hover:bg-[var(--pf-bg-hover)] hover:text-[var(--pf-text-primary)]'
             }`}
           >
             <Users className="h-4 w-4 shrink-0" />
             <span>Collab</span>
             <span
               className={`font-mono text-xs tabular-nums ${
-                activeTab === 'collab' ? 'text-white/90' : 'text-[var(--ph-text-muted)]'
+                activeTab === 'collab' ? 'text-white/90' : 'text-[var(--pf-text-muted)]'
               }`}
             >
               {collabProjects.length}
@@ -277,24 +277,24 @@ export const ProjectsPage: React.FC = () => {
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-[var(--ph-text-secondary)] tabular-nums">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-[var(--pf-text-secondary)] tabular-nums">
           <span>
-            <strong className="font-semibold text-[var(--ph-text-primary)]">
+            <strong className="font-semibold text-[var(--pf-text-primary)]">
               {summary.active}
             </strong>{' '}
             active
           </span>
-          <span aria-hidden="true" className="text-[var(--ph-border-hover)]">·</span>
+          <span aria-hidden="true" className="text-[var(--pf-border-hover)]">·</span>
           <span>
-            <strong className="font-semibold text-[var(--ph-text-primary)]">
+            <strong className="font-semibold text-[var(--pf-text-primary)]">
               {summary.completed}
             </strong>{' '}
             done
           </span>
           {summary.overdue > 0 && (
             <>
-              <span aria-hidden="true" className="text-[var(--ph-border-hover)]">·</span>
-              <span className="font-medium text-[#962936]">
+              <span aria-hidden="true" className="text-[var(--pf-border-hover)]">·</span>
+              <span className="font-medium text-[#000000]">
                 {summary.overdue} overdue
               </span>
             </>
@@ -304,17 +304,17 @@ export const ProjectsPage: React.FC = () => {
 
       {/* Personal Task Snapshot (compact, only on Personal tab) */}
       {activeTab === 'personal' && personalTaskOverview.upcoming.length > 0 && (
-        <div className="rounded-xl border border-[var(--ph-border)] bg-white p-4 shadow-[var(--ph-shadow-sm)]">
+        <div className="rounded-xl border border-[var(--pf-border-default)] bg-white p-4 shadow-[var(--pf-shadow-sm)]">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <p className="text-[13px] font-semibold text-[var(--ph-text-primary)]">
+            <p className="text-[13px] font-semibold text-[var(--pf-text-primary)]">
               Upcoming personal tasks
-              <span className="ml-2 font-mono text-xs font-normal text-[var(--ph-text-muted)] tabular-nums">
+              <span className="ml-2 font-mono text-xs font-normal text-[var(--pf-text-muted)] tabular-nums">
                 {personalTaskOverview.openCount} open
               </span>
             </p>
             <Link
               to="/tasks"
-              className="text-xs font-medium text-[var(--ph-accent-text)] hover:underline"
+              className="text-xs font-medium text-[var(--pf-sidebar-accent-text)] hover:underline"
             >
               View tasks
             </Link>
@@ -330,18 +330,18 @@ export const ProjectsPage: React.FC = () => {
                 <Link
                   key={task.id}
                   to="/tasks"
-                  className="flex items-center justify-between gap-2 rounded-lg border border-[var(--ph-border)] bg-[var(--ph-bg-subtle)] px-3 py-2 text-[13px] transition-colors hover:border-[var(--ph-border-hover)]"
+                  className="flex items-center justify-between gap-2 rounded-lg border border-[var(--pf-border-default)] bg-[var(--ph-bg-subtle)] px-3 py-2 text-[13px] transition-colors hover:border-[var(--pf-border-hover)]"
                 >
-                  <span className="truncate font-medium text-[var(--ph-text-primary)]">
+                  <span className="truncate font-medium text-[var(--pf-text-primary)]">
                     {task.title}
                   </span>
                   <span
                     className={`shrink-0 font-mono text-xs tabular-nums ${
                       overdue
-                        ? 'font-semibold text-[#962936]'
+                        ? 'font-semibold text-[#000000]'
                         : dueToday
-                        ? 'font-medium text-[var(--ph-accent-text)]'
-                        : 'text-[var(--ph-text-muted)]'
+                        ? 'font-medium text-[var(--pf-sidebar-accent-text)]'
+                        : 'text-[var(--pf-text-muted)]'
                     }`}
                   >
                     {dueToday ? 'Today' : formatShortDate(task.dueDate)}
@@ -357,7 +357,7 @@ export const ProjectsPage: React.FC = () => {
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="relative flex-1 min-w-[200px] max-w-md">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ph-text-muted)]" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--pf-text-muted)]" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -377,7 +377,7 @@ export const ProjectsPage: React.FC = () => {
             <SlidersHorizontal className="h-4 w-4" />
             <span>Filters</span>
             {hasActiveFilters && (
-              <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--ph-accent)] px-1 font-mono text-[10px] font-bold text-white">
+              <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--pf-sidebar-accent-bg)] px-1 font-mono text-[10px] font-bold text-white">
                 {(statusFilter !== 'all' ? 1 : 0) +
                   (priorityFilter !== 'all' ? 1 : 0) +
                   (sortBy !== 'targetDate' ? 1 : 0)}
@@ -385,15 +385,15 @@ export const ProjectsPage: React.FC = () => {
             )}
           </Button>
 
-          <div className="ml-auto inline-flex rounded-lg border border-[var(--ph-border-strong)] bg-white p-0.5">
+          <div className="ml-auto inline-flex rounded-lg border border-[var(--pf-border-medium)] bg-white p-0.5">
             <button
               type="button"
               onClick={() => setViewMode('grid')}
               aria-label="Grid view"
               className={`rounded-md p-2 transition-colors cursor-pointer ${
                 viewMode === 'grid'
-                  ? 'bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]'
-                  : 'text-[var(--ph-text-secondary)] hover:text-[var(--ph-text-primary)]'
+                  ? 'bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
+                  : 'text-[var(--pf-text-secondary)] hover:text-[var(--pf-text-primary)]'
               }`}
             >
               <LayoutGrid className="h-4 w-4" />
@@ -404,8 +404,8 @@ export const ProjectsPage: React.FC = () => {
               aria-label="List view"
               className={`rounded-md p-2 transition-colors cursor-pointer ${
                 viewMode === 'list'
-                  ? 'bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]'
-                  : 'text-[var(--ph-text-secondary)] hover:text-[var(--ph-text-primary)]'
+                  ? 'bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
+                  : 'text-[var(--pf-text-secondary)] hover:text-[var(--pf-text-primary)]'
               }`}
             >
               <List className="h-4 w-4" />
@@ -414,7 +414,7 @@ export const ProjectsPage: React.FC = () => {
         </div>
 
         {(showFilters || hasActiveFilters) && (
-          <div className="flex flex-wrap items-center gap-2.5 rounded-xl border border-[var(--ph-border)] bg-white p-3">
+          <div className="flex flex-wrap items-center gap-2.5 rounded-xl border border-[var(--pf-border-default)] bg-white p-3">
             <div className="w-40">
               <Select
                 aria-label="Filter by status"
@@ -465,7 +465,7 @@ export const ProjectsPage: React.FC = () => {
                   setPriorityFilter('all');
                   setSortBy('targetDate');
                 }}
-                className="px-2 py-1 text-[13px] font-medium text-[var(--ph-accent-text)] hover:underline cursor-pointer"
+                className="px-2 py-1 text-[13px] font-medium text-[var(--pf-sidebar-accent-text)] hover:underline cursor-pointer"
               >
                 Reset
               </button>
@@ -538,7 +538,7 @@ export const ProjectsPage: React.FC = () => {
             return (
               <article
                 key={project.id}
-                className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[var(--ph-border)] bg-white shadow-[var(--ph-shadow-sm)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ph-border-hover)] hover:shadow-[var(--ph-shadow-md)]"
+                className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[var(--pf-border-default)] bg-white shadow-[var(--pf-shadow-sm)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--pf-border-hover)] hover:shadow-[var(--pf-shadow-md)]"
               >
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
@@ -553,12 +553,12 @@ export const ProjectsPage: React.FC = () => {
                         <div className="min-w-0">
                           <Link
                             to={`/projects/${project.id}`}
-                            className="inline-flex max-w-full items-center gap-1 font-display text-base font-semibold tracking-tight text-[var(--ph-text-primary)] group-hover:text-[var(--ph-accent-hover)] transition-colors"
+                            className="inline-flex max-w-full items-center gap-1 font-display text-base font-semibold tracking-tight text-[var(--pf-text-primary)] group-hover:text-[var(--pf-sidebar-accent-bg-hover)] transition-colors"
                           >
                             <span className="truncate">{project.name}</span>
                             <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
                           </Link>
-                          <p className="truncate text-xs text-[var(--ph-text-muted)]">
+                          <p className="truncate text-xs text-[var(--pf-text-muted)]">
                             {project.category}
                           </p>
                         </div>
@@ -569,7 +569,7 @@ export const ProjectsPage: React.FC = () => {
                           <button
                             type="button"
                             aria-label={`Actions for ${project.name}`}
-                            className="rounded-lg p-1.5 text-[var(--ph-text-muted)] hover:bg-[var(--ph-bg-secondary)] hover:text-[var(--ph-text-primary)] cursor-pointer"
+                            className="rounded-lg p-1.5 text-[var(--pf-text-muted)] hover:bg-[var(--pf-bg-secondary)] hover:text-[var(--pf-text-primary)] cursor-pointer"
                           >
                             <MoreHorizontal className="h-4 w-4" />
                           </button>
@@ -610,7 +610,7 @@ export const ProjectsPage: React.FC = () => {
                                 </span>
                               ))}
                             </div>
-                            <span className="truncate text-[var(--ph-text-secondary)]">
+                            <span className="truncate text-[var(--pf-text-secondary)]">
                               {meta.collaborators.length} member
                               {meta.collaborators.length === 1 ? '' : 's'}
                             </span>
@@ -625,38 +625,38 @@ export const ProjectsPage: React.FC = () => {
                             <span>Add members</span>
                           </button>
                         )}
-                        <span className="shrink-0 font-mono text-xs text-[var(--ph-text-muted)] tabular-nums">
+                        <span className="shrink-0 font-mono text-xs text-[var(--pf-text-muted)] tabular-nums">
                           {pendingTasks} pending
                         </span>
                       </div>
                     )}
                   </div>
 
-                  <div className="mt-4 space-y-3 border-t border-[var(--ph-border)] pt-4">
+                  <div className="mt-4 space-y-3 border-t border-[var(--pf-border-default)] pt-4">
                     <div className="flex items-center justify-between">
                       <Badge variant={statusMeta.variant}>{statusMeta.label}</Badge>
-                      <span className="font-mono text-xs font-semibold text-[var(--ph-text-primary)] tabular-nums">
+                      <span className="font-mono text-xs font-semibold text-[var(--pf-text-primary)] tabular-nums">
                         {progress}%
                       </span>
                     </div>
 
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--ph-bg-secondary)]">
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--pf-bg-secondary)]">
                       <div
                         className="h-full rounded-full transition-all duration-300"
                         style={{ width: `${progress}%`, backgroundColor: visual.barColor }}
                       />
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 text-xs text-[var(--ph-text-secondary)]">
+                    <div className="flex items-center justify-between gap-2 text-xs text-[var(--pf-text-secondary)]">
                       <span
                         className={`inline-flex items-center gap-1.5 font-medium ${
-                          isOverdue ? 'text-[#962936]' : ''
+                          isOverdue ? 'text-[#000000]' : ''
                         }`}
                       >
                         <Calendar className="h-3.5 w-3.5 shrink-0" />
                         {isOverdue ? 'Overdue' : 'Due'} {formatShortDate(project.targetDate)}
                       </span>
-                      <span className="font-mono text-xs text-[var(--ph-text-muted)] tabular-nums">
+                      <span className="font-mono text-xs text-[var(--pf-text-muted)] tabular-nums">
                         {taskStats.completed}/{taskStats.total} tasks
                       </span>
                     </div>
@@ -664,7 +664,7 @@ export const ProjectsPage: React.FC = () => {
                     {activeTab === 'collab' && (
                       <Link
                         to={`/projects/${project.id}`}
-                        className="flex items-center justify-between rounded-lg border border-[#A8CCF4] bg-[#EFF6FE] px-3 py-2 text-[13px] font-semibold text-[var(--ph-sky-ink)] transition-colors hover:bg-[#E7F2FF]"
+                        className="flex items-center justify-between rounded-lg border border-[#D4D4D4] bg-[#FAFAFA] px-3 py-2 text-[13px] font-semibold text-[var(--ph-sky-ink)] transition-colors hover:bg-[#FAFAFA]"
                       >
                         <span>Open Workspace</span>
                         <ArrowUpRight className="h-4 w-4" />
@@ -715,16 +715,16 @@ export const ProjectsPage: React.FC = () => {
                       <div>
                         <Link
                           to={`/projects/${project.id}`}
-                          className="font-semibold text-[var(--ph-text-primary)] hover:text-[var(--ph-accent-hover)] transition-colors"
+                          className="font-semibold text-[var(--pf-text-primary)] hover:text-[var(--pf-sidebar-accent-bg-hover)] transition-colors"
                         >
                           {project.name}
                         </Link>
-                        <p className="text-xs text-[var(--ph-text-muted)]">{project.category}</p>
+                        <p className="text-xs text-[var(--pf-text-muted)]">{project.category}</p>
                       </div>
                     </div>
                   </TableCell>
                   {activeTab === 'collab' && (
-                    <TableCell className="text-xs text-[var(--ph-text-secondary)]">
+                    <TableCell className="text-xs text-[var(--pf-text-secondary)]">
                       {meta.collaborators.length > 0 ? (
                         <div className="flex items-center gap-1.5">
                           <div className="flex -space-x-1.5">
@@ -743,7 +743,7 @@ export const ProjectsPage: React.FC = () => {
                           </span>
                         </div>
                       ) : (
-                        <span className="text-[var(--ph-text-muted)]">None</span>
+                        <span className="text-[var(--pf-text-muted)]">None</span>
                       )}
                     </TableCell>
                   )}
@@ -755,13 +755,13 @@ export const ProjectsPage: React.FC = () => {
                   </TableCell>
                   <TableCell>
                     <div className="flex w-28 items-center gap-2">
-                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--ph-bg-secondary)]">
+                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--pf-bg-secondary)]">
                         <div
                           className="h-full rounded-full"
                           style={{ width: `${progress}%`, backgroundColor: visual.barColor }}
                         />
                       </div>
-                      <span className="font-mono text-xs tabular-nums text-[var(--ph-text-secondary)]">
+                      <span className="font-mono text-xs tabular-nums text-[var(--pf-text-secondary)]">
                         {progress}%
                       </span>
                     </div>
@@ -769,8 +769,8 @@ export const ProjectsPage: React.FC = () => {
                   <TableCell
                     className={`font-mono text-xs tabular-nums ${
                       isOverdue
-                        ? 'font-semibold text-[#962936]'
-                        : 'text-[var(--ph-text-secondary)]'
+                        ? 'font-semibold text-[#000000]'
+                        : 'text-[var(--pf-text-secondary)]'
                     }`}
                   >
                     {isOverdue ? `Overdue · ${formatShortDate(project.targetDate)}` : formatShortDate(project.targetDate)}
@@ -815,14 +815,14 @@ export const ProjectsPage: React.FC = () => {
       {/* Recent Team Activity (scoped to Collab Projects) */}
       {activeTab === 'collab' && teamActivity.length > 0 && (
         <Card>
-          <CardHeader className="border-b border-[var(--ph-border)] pb-3.5">
+          <CardHeader className="border-b border-[var(--pf-border-default)] pb-3.5">
             <div>
               <CardTitle>Recent Team Activity</CardTitle>
               <CardDescription>Latest updates across your collab workspaces</CardDescription>
             </div>
           </CardHeader>
           <CardContent className="pt-2">
-            <div className="divide-y divide-[var(--ph-border)]">
+            <div className="divide-y divide-[var(--pf-border-default)]">
               {teamActivity.map((item) => (
                 <Link
                   key={`${item.projectId}-${item.id}`}
@@ -837,20 +837,20 @@ export const ProjectsPage: React.FC = () => {
                     </span>
                   )}
                   <div className="min-w-0 flex-1">
-                    <p className="text-[13px] leading-relaxed text-[var(--ph-text-secondary)]">
-                      <span className="font-semibold text-[var(--ph-text-primary)]">
+                    <p className="text-[13px] leading-relaxed text-[var(--pf-text-secondary)]">
+                      <span className="font-semibold text-[var(--pf-text-primary)]">
                         {item.actorName}
                       </span>{' '}
                       {item.summary}{' '}
-                      <span className="font-semibold text-[var(--ph-text-primary)] group-hover:text-[var(--ph-sky-ink)] transition-colors">
+                      <span className="font-semibold text-[var(--pf-text-primary)] group-hover:text-[var(--ph-sky-ink)] transition-colors">
                         {item.target}
                       </span>
                     </p>
-                    <p className="mt-0.5 text-xs text-[var(--ph-text-muted)]">
+                    <p className="mt-0.5 text-xs text-[var(--pf-text-muted)]">
                       {item.projectName} · {item.timestamp}
                     </p>
                   </div>
-                  <ChevronRight className="mt-1.5 h-4 w-4 shrink-0 text-[var(--ph-text-muted)] opacity-0 transition-opacity group-hover:opacity-100" />
+                  <ChevronRight className="mt-1.5 h-4 w-4 shrink-0 text-[var(--pf-text-muted)] opacity-0 transition-opacity group-hover:opacity-100" />
                 </Link>
               ))}
             </div>

@@ -43,7 +43,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ compact = fa
             <DialogDescription>
               Add ProjectFlow to your Home Screen for standalone app launch and offline shell access.
             </DialogDescription>
-            <ol className="mt-4 space-y-2.5 text-sm text-[var(--ph-text-secondary)]">
+            <ol className="mt-4 space-y-2.5 text-sm text-[var(--pf-text-secondary)]">
               <li>1. Tap the Share button in the Safari toolbar.</li>
               <li>2. Scroll down and select Add to Home Screen.</li>
               <li>3. Confirm the name ProjectFlow and tap Add.</li>

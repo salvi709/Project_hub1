@@ -11,7 +11,7 @@ export const TabsList = React.forwardRef<
   <TabsPrimitive.List
     ref={ref}
     className={cn(
-      'inline-flex items-center gap-1 rounded-lg border border-[var(--ph-border-strong)] bg-[var(--ph-bg-secondary)] p-1',
+      'inline-flex items-center gap-1 rounded-lg border border-[var(--pf-border-medium)] bg-[var(--pf-bg-secondary)] p-1',
       className
     )}
     {...props}
@@ -26,7 +26,7 @@ export const TabsTrigger = React.forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      'inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-md border border-transparent px-3 py-1.5 text-xs font-semibold text-[var(--ph-text-secondary)] transition-colors cursor-pointer hover:text-[var(--ph-text-primary)] hover:bg-white/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] data-[state=active]:border-[var(--ph-accent-border)] data-[state=active]:bg-[var(--ph-bg-card)] data-[state=active]:text-[var(--ph-accent-text)] data-[state=active]:shadow-[var(--ph-shadow-sm)]',
+      'inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-md border border-transparent px-3 py-1.5 text-xs font-semibold text-[var(--pf-text-secondary)] transition-colors cursor-pointer hover:text-[var(--pf-text-primary)] hover:bg-white/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-accent-bg)] data-[state=active]:border-[var(--pf-sidebar-accent-bg-border)] data-[state=active]:bg-[var(--pf-bg-elevated)] data-[state=active]:text-[var(--pf-sidebar-accent-text)] data-[state=active]:shadow-[var(--pf-shadow-sm)]',
       className
     )}
     {...props}

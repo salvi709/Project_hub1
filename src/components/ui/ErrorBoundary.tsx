@@ -84,30 +84,30 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
 
     const containerClasses =
       variant === 'app'
-        ? 'flex min-h-screen flex-col items-center justify-center bg-[var(--ph-bg-primary)] px-4 py-12 text-center'
+        ? 'flex min-h-screen flex-col items-center justify-center bg-[var(--pf-bg-page)] px-4 py-12 text-center'
         : 'flex min-h-[55vh] flex-col items-center justify-center px-4 py-8 text-center';
 
     return (
       <div className={containerClasses} role="alert" aria-live="assertive">
-        <div className="w-full max-w-md rounded-2xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)] p-8 shadow-[var(--ph-shadow-sm)]">
+        <div className="w-full max-w-md rounded-2xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-8 shadow-[var(--pf-shadow-sm)]">
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--ph-peach-soft)] text-[var(--ph-peach-ink)]">
             <AlertTriangle className="h-6 w-6" />
           </div>
 
-          <p className="font-mono text-xs font-semibold text-[var(--ph-accent-text)]">
+          <p className="font-mono text-xs font-semibold text-[var(--pf-sidebar-accent-text)]">
             {chunkFailure ? 'Module load interruption' : 'Unexpected error'}
           </p>
 
-          <h2 className="mt-2 font-display text-xl font-bold tracking-tight text-[var(--ph-text-primary)]">
+          <h2 className="mt-2 font-display text-xl font-bold tracking-tight text-[var(--pf-text-primary)]">
             {resolvedTitle}
           </h2>
 
-          <p className="mt-2 text-sm leading-relaxed text-[var(--ph-text-secondary)]">
+          <p className="mt-2 text-sm leading-relaxed text-[var(--pf-text-secondary)]">
             {resolvedDescription}
           </p>
 
           {import.meta.env.DEV && this.state.error?.message && (
-            <pre className="mt-4 max-h-28 overflow-auto rounded-lg border border-[var(--ph-border)] bg-[var(--ph-bg-secondary)] p-2.5 text-left font-mono text-[11px] text-[var(--ph-text-secondary)]">
+            <pre className="mt-4 max-h-28 overflow-auto rounded-lg border border-[var(--pf-border-default)] bg-[var(--pf-bg-secondary)] p-2.5 text-left font-mono text-[11px] text-[var(--pf-text-secondary)]">
               {this.state.error.message}
             </pre>
           )}

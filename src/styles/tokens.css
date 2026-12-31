@@ -1,78 +1,93 @@
-/* ProjectFlow Design Tokens — Rich Lavender (Light Only) */
+/* ProjectFlow Design Tokens — STRICT BLACK WHITE GREY ONLY */
 
 :root {
-  /* Surfaces */
-  --ph-bg-primary: #F4F2FA;
-  --ph-bg-secondary: #ECE8F5;
-  --ph-bg-sidebar: #EFEBF8;
-  --ph-bg-card: #FFFFFF;
-  --ph-bg-hover: #E5E0F2;
-  --ph-bg-subtle: #F7F5FC;
+  /* Pure Monochrome Base Colors */
+  --ph-pure-black: #000000;
+  --ph-deep-black: #0A0A0A;
+  --ph-primary-dark: #111111;
+  --ph-charcoal: #1A1A1A;
+  --ph-dark-grey: #262626;
+  --ph-medium-dark-grey: #404040;
+  --ph-neutral-grey: #737373;
+  --ph-medium-light-grey: #A3A3A3;
+  --ph-light-grey: #D4D4D4;
+  --pf-border-default-grey: #E5E5E5;
+  --ph-off-white: #F5F5F5;
+  --ph-soft-white: #FAFAFA;
+  --ph-pure-white: #FFFFFF;
 
-  /* Primary Brand — Rich Lavender */
-  --ph-accent: #6854C7;
-  --ph-accent-hover: #5742B5;
-  --ph-accent-active: #4B36A3;
-  --ph-accent-foreground: #FFFFFF;
-  --ph-accent-soft: #E8E1FF;
-  --ph-accent-border: #C4B7EE;
-  --ph-accent-text: #4F3AA8;
+  /* Surfaces - Strictly Monochrome */
+  --pf-bg-page: #FAFAFA;
+  --pf-bg-secondary: #F5F5F5;
+  --pf-sidebar-bg: #FFFFFF;
+  --pf-bg-elevated: #FFFFFF;
+  --pf-bg-hover: #F5F5F5;
+  --ph-bg-subtle: #FAFAFA;
 
-  /* Supporting Tonal Palette (Solid, Balanced Contrast) */
-  --ph-lavender-soft: #E8E1FF;
-  --ph-lavender-ink: #4F3AA8;
-  --ph-lavender-border: #C4B7EE;
+  /* Primary Brand - Black/Grey Only */
+  --pf-sidebar-accent-bg: #111111;
+  --pf-sidebar-accent-bg-hover: #000000;
+  --pf-sidebar-accent-bg-active: #000000;
+  --pf-button-primary-text: #FFFFFF;
+  --pf-sidebar-accent-bg-soft: #F5F5F5;
+  --pf-sidebar-accent-bg-border: #D4D4D4;
+  --pf-sidebar-accent-text: #111111;
 
-  --ph-peach-soft: #FDE0CF;
-  --ph-peach-ink: #9A411A;
-  --ph-peach-border: #F0B697;
-  --ph-peach-solid: #C96234;
+  /* Supporting Monochrome Palette */
+  --pf-bg-selected: #F5F5F5;
+  --pf-text-primary: #111111;
+  --ph-lavender-border: #D4D4D4;
 
-  --ph-mint-soft: #D3F0E2;
-  --ph-mint-ink: #1A6342;
-  --ph-mint-border: #9BD9BA;
-  --ph-mint-solid: #27865B;
+  --ph-peach-soft: #F5F5F5;
+  --ph-peach-ink: #262626;
+  --ph-peach-border: #D4D4D4;
+  --ph-peach-solid: #404040;
 
-  --ph-sky-soft: #DCEBFF;
-  --ph-sky-ink: #1F5796;
-  --ph-sky-border: #A8CCF4;
-  --ph-sky-solid: #3975B9;
+  --ph-mint-soft: #F5F5F5;
+  --ph-mint-ink: #262626;
+  --ph-mint-border: #D4D4D4;
+  --ph-mint-solid: #404040;
+
+  --ph-sky-soft: #F5F5F5;
+  --ph-sky-ink: #262626;
+  --ph-sky-border: #D4D4D4;
+  --ph-sky-solid: #404040;
 
   /* Typography & Borders */
-  --ph-text-primary: #252238;
-  --ph-text-secondary: #5B566D;
-  --ph-text-muted: #76708A;
+  --pf-text-primary: #111111;
+  --pf-text-secondary: #404040;
+  --pf-text-muted: #737373;
 
-  --ph-border: #D5CFE2;
-  --ph-border-strong: #C2BAD4;
-  --ph-border-hover: #B8AED0;
+  --pf-border-default: #E5E5E5;
+  --pf-border-medium: #D4D4D4;
+  --pf-border-hover: #A3A3A3;
 
-  /* Semantic Status Colors */
-  --ph-success: #27865B;
-  --ph-success-hover: #1F6E4A;
-  --ph-success-soft: #D3F0E2;
-  --ph-success-ink: #1A6342;
-  --ph-success-border: #9BD9BA;
+  /* Semantic Status Colors - Monochrome Only */
+  --ph-success: #262626;
+  --ph-success-hover: #111111;
+  --ph-success-soft: #F5F5F5;
+  --ph-success-ink: #111111;
+  --ph-success-border: #D4D4D4;
 
-  --ph-warning: #B7791F;
-  --ph-warning-hover: #996417;
-  --ph-warning-soft: #FBECC9;
-  --ph-warning-ink: #80500D;
-  --ph-warning-border: #E5C277;
+  --ph-warning: #404040;
+  --ph-warning-hover: #262626;
+  --ph-warning-soft: #F5F5F5;
+  --ph-warning-ink: #262626;
+  --ph-warning-border: #D4D4D4;
 
-  --ph-error: #C44855;
-  --ph-error-hover: #A83743;
-  --ph-error-soft: #FBE0E3;
-  --ph-error-ink: #962936;
-  --ph-error-border: #E5A9B0;
+  --ph-error: #111111;
+  --ph-error-hover: #000000;
+  --ph-error-soft: #F5F5F5;
+  --ph-error-ink: #000000;
+  --ph-error-border: #D4D4D4;
 
-  --ph-info: #3975B9;
-  --ph-info-hover: #2C5F99;
-  --ph-info-soft: #DCEBFF;
-  --ph-info-ink: #1F5796;
-  --ph-info-border: #A8CCF4;
+  --ph-info: #404040;
+  --ph-info-hover: #262626;
+  --ph-info-soft: #F5F5F5;
+  --ph-info-ink: #262626;
+  --ph-info-border: #D4D4D4;
 
-  /* Crisp Light Elevation Shadows */
-  --ph-shadow-sm: 0 1px 2px rgba(37, 34, 56, 0.06), 0 1px 3px rgba(104, 84, 199, 0.05);
-  --ph-shadow-md: 0 10px 26px rgba(37, 34, 56, 0.1), 0 3px 8px rgba(104, 84, 199, 0.08);
+  /* Monochrome Shadows Only */
+  --pf-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --pf-shadow-md: 0 10px 26px rgba(0, 0, 0, 0.1), 0 3px 8px rgba(0, 0, 0, 0.08);
 }

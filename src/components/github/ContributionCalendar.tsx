@@ -8,11 +8,11 @@ interface ContributionCalendarProps {
 }
 
 const LEVEL_COLORS: Record<0 | 1 | 2 | 3 | 4, string> = {
-  0: '#ECE8F5',
-  1: '#C4B7EE',
-  2: '#9681DF',
-  3: '#6854C7',
-  4: '#4B36A3',
+  0: '#F5F5F5',
+  1: '#D4D4D4',
+  2: '#737373',
+  3: '#111111',
+  4: '#000000',
 };
 
 const WEEKDAY_LABELS = ['', 'Mon', '', 'Wed', '', 'Fri', ''];
@@ -73,35 +73,35 @@ export const ContributionCalendar: React.FC<ContributionCalendarProps> = ({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--ph-text-secondary)]">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--pf-text-secondary)]">
           <span>
-            <strong className="font-mono font-semibold text-[var(--ph-text-primary)] tabular-nums">
+            <strong className="font-mono font-semibold text-[var(--pf-text-primary)] tabular-nums">
               {totalContributions}
             </strong>{' '}
             contributions in the last 6 months
           </span>
-          <span aria-hidden="true" className="text-[var(--ph-border-hover)]">
+          <span aria-hidden="true" className="text-[var(--pf-border-hover)]">
             ·
           </span>
           <span>
-            <strong className="font-mono font-semibold text-[var(--ph-text-primary)] tabular-nums">
+            <strong className="font-mono font-semibold text-[var(--pf-text-primary)] tabular-nums">
               {activeDays}
             </strong>{' '}
             active days
           </span>
-          <span aria-hidden="true" className="text-[var(--ph-border-hover)]">
+          <span aria-hidden="true" className="text-[var(--pf-border-hover)]">
             ·
           </span>
           <span>
             Longest streak:{' '}
-            <strong className="font-mono font-semibold text-[var(--ph-text-primary)] tabular-nums">
+            <strong className="font-mono font-semibold text-[var(--pf-text-primary)] tabular-nums">
               {longestStreak}d
             </strong>
           </span>
         </div>
 
         {isPreview && (
-          <span className="text-[11px] font-medium text-[var(--ph-text-muted)]">
+          <span className="text-[11px] font-medium text-[var(--pf-text-muted)]">
             Sample preview · connect GitHub for live history
           </span>
         )}
@@ -115,7 +115,7 @@ export const ContributionCalendar: React.FC<ContributionCalendarProps> = ({
               {monthHeaders.map((m) => (
                 <span
                   key={`${m.label}-${m.col}`}
-                  className="absolute top-0 text-[10px] font-medium text-[var(--ph-text-muted)] whitespace-nowrap"
+                  className="absolute top-0 text-[10px] font-medium text-[var(--pf-text-muted)] whitespace-nowrap"
                   style={{ left: `${m.col * 16}px` }}
                 >
                   {m.label}
@@ -126,7 +126,7 @@ export const ContributionCalendar: React.FC<ContributionCalendarProps> = ({
 
           <div className="flex gap-1.5">
             {/* Weekday labels */}
-            <div className="flex w-6 flex-col justify-between py-[1px] text-right text-[10px] font-medium text-[var(--ph-text-muted)]">
+            <div className="flex w-6 flex-col justify-between py-[1px] text-right text-[10px] font-medium text-[var(--pf-text-muted)]">
               {WEEKDAY_LABELS.map((label, idx) => (
                 <span key={idx} className="h-[13px] leading-[13px]">
                   {label}
@@ -153,10 +153,10 @@ export const ContributionCalendar: React.FC<ContributionCalendarProps> = ({
                         onMouseLeave={() => setHoveredDay(null)}
                         onBlur={() => setHoveredDay(null)}
                         aria-label={`${day.count} contributions on ${formatFullDate(day.date)}`}
-                        className="h-[13px] w-[13px] rounded-[3px] transition-transform duration-100 hover:scale-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ph-accent)] cursor-pointer"
+                        className="h-[13px] w-[13px] rounded-[3px] transition-transform duration-100 hover:scale-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-accent-bg)] cursor-pointer"
                         style={{
                           backgroundColor: LEVEL_COLORS[day.level],
-                          boxShadow: isHovered ? '0 0 0 1px #252238' : undefined,
+                          boxShadow: isHovered ? '0 0 0 1px #000000' : undefined,
                         }}
                       />
                     );
@@ -169,10 +169,10 @@ export const ContributionCalendar: React.FC<ContributionCalendarProps> = ({
       </div>
 
       {/* Footer: Hovered Day Details + Legend */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--ph-border)] pt-3 text-[11px] text-[var(--ph-text-muted)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--pf-border-default)] pt-3 text-[11px] text-[var(--pf-text-muted)]">
         <span className="min-h-[16px]">
           {hoveredDay ? (
-            <span className="text-[var(--ph-text-primary)]">
+            <span className="text-[var(--pf-text-primary)]">
               <strong className="font-mono tabular-nums">{hoveredDay.count}</strong>{' '}
               {hoveredDay.count === 1 ? 'contribution' : 'contributions'} on{' '}
               {formatFullDate(hoveredDay.date)}

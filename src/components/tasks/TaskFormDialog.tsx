@@ -123,7 +123,7 @@ export const TaskFormDialog: React.FC<TaskFormDialogProps> = ({
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div className="space-y-1.5">
-            <label htmlFor="task-title" className="block text-xs font-medium text-[var(--ph-text-secondary)]">
+            <label htmlFor="task-title" className="block text-xs font-medium text-[var(--pf-text-secondary)]">
               Task title
             </label>
             <Input
@@ -136,7 +136,7 @@ export const TaskFormDialog: React.FC<TaskFormDialogProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="task-desc" className="block text-xs font-medium text-[var(--ph-text-secondary)]">
+            <label htmlFor="task-desc" className="block text-xs font-medium text-[var(--pf-text-secondary)]">
               Notes (optional)
             </label>
             <Textarea
@@ -150,7 +150,7 @@ export const TaskFormDialog: React.FC<TaskFormDialogProps> = ({
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <label htmlFor="task-project" className="block text-xs font-medium text-[var(--ph-text-secondary)]">
+              <label htmlFor="task-project" className="block text-xs font-medium text-[var(--pf-text-secondary)]">
                 Project
               </label>
               <Select
@@ -168,7 +168,7 @@ export const TaskFormDialog: React.FC<TaskFormDialogProps> = ({
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="task-due" className="block text-xs font-medium text-[var(--ph-text-secondary)]">
+              <label htmlFor="task-due" className="block text-xs font-medium text-[var(--pf-text-secondary)]">
                 Due date
               </label>
               <Input
@@ -192,8 +192,8 @@ export const TaskFormDialog: React.FC<TaskFormDialogProps> = ({
                       onClick={() => setDueDate(preset.value)}
                       className={`rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors cursor-pointer ${
                         isActive
-                          ? 'border-[var(--ph-accent)] bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]'
-                          : 'border-[var(--ph-border)] bg-[var(--ph-bg-secondary)] text-[var(--ph-text-secondary)] hover:border-[var(--ph-border-hover)] hover:text-[var(--ph-text-primary)]'
+                          ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
+                          : 'border-[var(--pf-border-default)] bg-[var(--pf-bg-secondary)] text-[var(--pf-text-secondary)] hover:border-[var(--pf-border-hover)] hover:text-[var(--pf-text-primary)]'
                       }`}
                     >
                       {preset.label}
@@ -206,7 +206,7 @@ export const TaskFormDialog: React.FC<TaskFormDialogProps> = ({
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <label htmlFor="task-status" className="block text-xs font-medium text-[var(--ph-text-secondary)]">
+              <label htmlFor="task-status" className="block text-xs font-medium text-[var(--pf-text-secondary)]">
                 Status
               </label>
               <Select
@@ -221,14 +221,14 @@ export const TaskFormDialog: React.FC<TaskFormDialogProps> = ({
                 ))}
               </Select>
               {task?.legacyStatus === 'on_hold' && status === 'backlog' && (
-                <p className="text-[11px] text-[var(--ph-text-muted)]">
+                <p className="text-[11px] text-[var(--pf-text-muted)]">
                   Previously marked <span className="font-medium">On Hold</span>. Change status to move it into the standard workflow.
                 </p>
               )}
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="task-priority" className="block text-xs font-medium text-[var(--ph-text-secondary)]">
+              <label htmlFor="task-priority" className="block text-xs font-medium text-[var(--pf-text-secondary)]">
                 Priority
               </label>
               <Select
@@ -245,9 +245,9 @@ export const TaskFormDialog: React.FC<TaskFormDialogProps> = ({
           </div>
 
           {/* Subtasks */}
-          <div className="space-y-2 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-secondary)] p-3.5">
+          <div className="space-y-2 rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-secondary)] p-3.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[var(--ph-text-primary)]">
+              <span className="text-xs font-medium text-[var(--pf-text-primary)]">
                 Subtasks ({subtasks.filter((s) => s.completed).length}/{subtasks.length})
               </span>
             </div>
@@ -257,7 +257,7 @@ export const TaskFormDialog: React.FC<TaskFormDialogProps> = ({
                 {subtasks.map((sub) => (
                   <div
                     key={sub.id}
-                    className="flex items-center justify-between gap-2 rounded-lg border border-[var(--ph-border)] bg-[var(--ph-bg-card)] px-2.5 py-1.5 transition-colors hover:border-[var(--ph-border-hover)]"
+                    className="flex items-center justify-between gap-2 rounded-lg border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] px-2.5 py-1.5 transition-colors hover:border-[var(--pf-border-hover)]"
                   >
                     <button
                       type="button"
@@ -267,8 +267,8 @@ export const TaskFormDialog: React.FC<TaskFormDialogProps> = ({
                       <span
                         className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
                           sub.completed
-                            ? 'border-[var(--ph-accent)] bg-[var(--ph-accent)] text-[var(--ph-accent-foreground)]'
-                            : 'border-[var(--ph-border-hover)] bg-transparent'
+                            ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-sidebar-accent-bg)] text-[var(--pf-button-primary-text)]'
+                            : 'border-[var(--pf-border-hover)] bg-transparent'
                         }`}
                       >
                         {sub.completed && <Check className="h-3 w-3" />}
@@ -276,8 +276,8 @@ export const TaskFormDialog: React.FC<TaskFormDialogProps> = ({
                       <span
                         className={`truncate text-xs ${
                           sub.completed
-                            ? 'line-through text-[var(--ph-text-muted)]'
-                            : 'text-[var(--ph-text-primary)]'
+                            ? 'line-through text-[var(--pf-text-muted)]'
+                            : 'text-[var(--pf-text-primary)]'
                         }`}
                       >
                         {sub.title}
@@ -287,7 +287,7 @@ export const TaskFormDialog: React.FC<TaskFormDialogProps> = ({
                       type="button"
                       onClick={() => handleRemoveSubtask(sub.id)}
                       aria-label="Remove subtask"
-                      className="rounded p-1 text-[var(--ph-text-muted)] hover:text-[var(--ph-error)] cursor-pointer"
+                      className="rounded p-1 text-[var(--pf-text-muted)] hover:text-[var(--ph-error)] cursor-pointer"
                     >
                       <Trash2 className="h-3 w-3" />
                     </button>

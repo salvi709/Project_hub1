@@ -178,7 +178,7 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           {/* Strictly Two Project Type Options */}
           <div className="space-y-1.5">
-            <span className="block text-xs font-medium text-[var(--ph-text-secondary)]">
+            <span className="block text-xs font-medium text-[var(--pf-text-secondary)]">
               Project type
             </span>
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2" role="radiogroup" aria-label="Project type">
@@ -189,24 +189,24 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
                 onClick={() => setProjectType('personal')}
                 className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
                   projectType === 'personal'
-                    ? 'border-[var(--ph-accent)] bg-[var(--ph-lavender-soft)]/55 ring-1 ring-[var(--ph-accent)]'
-                    : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)] hover:bg-[var(--ph-bg-subtle)]'
+                    ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-bg-selected)]/55 ring-1 ring-[var(--pf-sidebar-accent-bg)]'
+                    : 'border-[var(--pf-border-default)] bg-white hover:border-[var(--pf-border-hover)] hover:bg-[var(--ph-bg-subtle)]'
                 }`}
               >
                 <span
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
                     projectType === 'personal'
-                      ? 'bg-[var(--ph-accent)] text-white'
-                      : 'bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]'
+                      ? 'bg-[var(--pf-sidebar-accent-bg)] text-white'
+                      : 'bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
                   }`}
                 >
                   <User className="h-4 w-4" />
                 </span>
                 <span className="min-w-0">
-                  <span className="block font-display text-sm font-semibold text-[var(--ph-text-primary)]">
+                  <span className="block font-display text-sm font-semibold text-[var(--pf-text-primary)]">
                     Personal
                   </span>
-                  <span className="mt-0.5 block text-[11px] leading-snug text-[var(--ph-text-secondary)]">
+                  <span className="mt-0.5 block text-[11px] leading-snug text-[var(--pf-text-secondary)]">
                     Owned and managed individually by you.
                   </span>
                 </span>
@@ -220,7 +220,7 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
                 className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
                   projectType === 'collab'
                     ? 'border-[var(--ph-sky-solid)] bg-[var(--ph-sky-soft)]/70 ring-1 ring-[var(--ph-sky-solid)]'
-                    : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)] hover:bg-[var(--ph-bg-subtle)]'
+                    : 'border-[var(--pf-border-default)] bg-white hover:border-[var(--pf-border-hover)] hover:bg-[var(--ph-bg-subtle)]'
                 }`}
               >
                 <span
@@ -233,10 +233,10 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
                   <Users className="h-4 w-4" />
                 </span>
                 <span className="min-w-0">
-                  <span className="block font-display text-sm font-semibold text-[var(--ph-text-primary)]">
+                  <span className="block font-display text-sm font-semibold text-[var(--pf-text-primary)]">
                     Collab
                   </span>
-                  <span className="mt-0.5 block text-[11px] leading-snug text-[var(--ph-text-secondary)]">
+                  <span className="mt-0.5 block text-[11px] leading-snug text-[var(--pf-text-secondary)]">
                     Shared work with friends or teammates.
                   </span>
                 </span>
@@ -245,7 +245,7 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="project-name" className="block text-xs font-medium text-[var(--ph-text-secondary)]">
+            <label htmlFor="project-name" className="block text-xs font-medium text-[var(--pf-text-secondary)]">
               Project name
             </label>
             <Input
@@ -262,7 +262,7 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="project-desc" className="block text-xs font-medium text-[var(--ph-text-secondary)]">
+            <label htmlFor="project-desc" className="block text-xs font-medium text-[var(--pf-text-secondary)]">
               Description
             </label>
             <Textarea
@@ -276,7 +276,7 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="space-y-1.5">
-              <label htmlFor="project-category" className="block text-xs font-medium text-[var(--ph-text-secondary)]">
+              <label htmlFor="project-category" className="block text-xs font-medium text-[var(--pf-text-secondary)]">
                 Category
               </label>
               <Input
@@ -288,7 +288,7 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="project-start" className="block text-xs font-medium text-[var(--ph-text-secondary)]">
+              <label htmlFor="project-start" className="block text-xs font-medium text-[var(--pf-text-secondary)]">
                 Start date
               </label>
               <Input
@@ -300,7 +300,7 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="project-target" className="block text-xs font-medium text-[var(--ph-text-secondary)]">
+              <label htmlFor="project-target" className="block text-xs font-medium text-[var(--pf-text-secondary)]">
                 Deadline
               </label>
               <Input
@@ -315,7 +315,7 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <label htmlFor="project-status" className="block text-xs font-medium text-[var(--ph-text-secondary)]">
+              <label htmlFor="project-status" className="block text-xs font-medium text-[var(--pf-text-secondary)]">
                 Status
               </label>
               <Select
@@ -332,7 +332,7 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="project-priority" className="block text-xs font-medium text-[var(--ph-text-secondary)]">
+              <label htmlFor="project-priority" className="block text-xs font-medium text-[var(--pf-text-secondary)]">
                 Priority
               </label>
               <Select
@@ -350,13 +350,13 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
 
           {/* Collaborators / Team Members (Collab only) */}
           {projectType === 'collab' && (
-            <div className="space-y-3 rounded-xl border border-[var(--ph-sky-border)] bg-[#EFF6FE] p-3.5">
+            <div className="space-y-3 rounded-xl border border-[var(--ph-sky-border)] bg-[#FAFAFA] p-3.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ph-sky-ink)]">
                   <Users className="h-3.5 w-3.5" />
                   Collaborators / Team Members ({collaborators.length})
                 </span>
-                <span className="text-[10px] text-[var(--ph-text-muted)]">
+                <span className="text-[10px] text-[var(--pf-text-muted)]">
                   Stored locally in UI preview
                 </span>
               </div>
@@ -366,17 +366,17 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
                   {collaborators.map((member) => (
                     <span
                       key={member.id}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--ph-border)] bg-white px-2.5 py-1 text-xs text-[var(--ph-text-primary)]"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--pf-border-default)] bg-white px-2.5 py-1 text-xs text-[var(--pf-text-primary)]"
                     >
                       <span className="font-medium">{member.name}</span>
-                      <span className="text-[10px] text-[var(--ph-text-muted)]">
+                      <span className="text-[10px] text-[var(--pf-text-muted)]">
                         · {member.role}
                       </span>
                       <button
                         type="button"
                         onClick={() => handleRemoveCollaborator(member.id)}
                         aria-label={`Remove ${member.name}`}
-                        className="rounded p-0.5 text-[var(--ph-text-muted)] hover:text-[var(--ph-error-ink)] cursor-pointer"
+                        className="rounded p-0.5 text-[var(--pf-text-muted)] hover:text-[var(--ph-error-ink)] cursor-pointer"
                       >
                         <X className="h-3 w-3" />
                       </button>
@@ -427,7 +427,7 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
           )}
 
           <div className="space-y-1.5">
-            <label htmlFor="project-repo" className="block text-xs font-medium text-[var(--ph-text-secondary)]">
+            <label htmlFor="project-repo" className="block text-xs font-medium text-[var(--pf-text-secondary)]">
               GitHub repository association (optional)
             </label>
             <Input
@@ -442,7 +442,7 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
                 <option key={r.id} value={r.fullName} />
               ))}
             </datalist>
-            <p className="text-[11px] text-[var(--ph-text-muted)]">
+            <p className="text-[11px] text-[var(--pf-text-muted)]">
               Connect GitHub later for automatic branch, PR, and commit syncing.
             </p>
           </div>

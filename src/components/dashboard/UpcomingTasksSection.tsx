@@ -21,9 +21,9 @@ interface UpcomingTasksSectionProps {
 }
 
 const PRIORITY_CARD_TINTS = [
-  { bg: '#DCEBFF', border: '#A8CCF4' },
-  { bg: '#E8E1FF', border: '#C4B7EE' },
-  { bg: '#FDE0CF', border: '#F0B697' },
+  { bg: '#F5F5F5', border: '#D4D4D4' },
+  { bg: '#F5F5F5', border: '#D4D4D4' },
+  { bg: '#F5F5F5', border: '#D4D4D4' },
 ];
 
 export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.memo(({ onNewTask }) => {
@@ -77,13 +77,13 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
   return (
     <Card className="h-full flex flex-col justify-between">
       <div>
-        <CardHeader className="border-b border-[var(--ph-border)] pb-4">
+        <CardHeader className="border-b border-[var(--pf-border-default)] pb-4">
           <div>
             <CardTitle>Tasks &amp; Deadlines</CardTitle>
             <CardDescription>Items that need attention soon</CardDescription>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <span className="font-mono text-xs font-medium text-[var(--ph-text-muted)] tabular-nums">
+            <span className="font-mono text-xs font-medium text-[var(--pf-text-muted)] tabular-nums">
               {openTasks.length} open
             </span>
             <Button asChild variant="ghost" size="sm">
@@ -168,7 +168,7 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
                               });
                             }}
                             aria-label={`Complete ${task.title}`}
-                            className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[var(--ph-text-primary)]/25 bg-white text-transparent transition-colors hover:border-[var(--ph-accent)] hover:text-[var(--ph-accent)] cursor-pointer"
+                            className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[var(--pf-text-primary)]/25 bg-white text-transparent transition-colors hover:border-[var(--pf-sidebar-accent-bg)] hover:text-[var(--pf-sidebar-accent-bg)] cursor-pointer"
                           >
                             <Check className="h-3 w-3" />
                           </button>
@@ -176,11 +176,11 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
                             <button
                               type="button"
                               onClick={() => setEditingTask(task)}
-                              className="block max-w-full truncate text-left font-display text-sm font-semibold text-[var(--ph-text-primary)] hover:text-[var(--ph-accent-hover)] hover:underline cursor-pointer"
+                              className="block max-w-full truncate text-left font-display text-sm font-semibold text-[var(--pf-text-primary)] hover:text-[var(--pf-sidebar-accent-bg-hover)] hover:underline cursor-pointer"
                             >
                               {task.title}
                             </button>
-                            <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-[var(--ph-text-secondary)]">
+                            <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-[var(--pf-text-secondary)]">
                               <span>{project?.name ?? 'Personal'}</span>
                               {task.subtasks.length > 0 && (
                                 <span className="font-mono text-[10px]">
@@ -198,8 +198,8 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
                               overdue
                                 ? 'text-[var(--ph-error-ink)]'
                                 : dueToday
-                                ? 'text-[var(--ph-accent-hover)]'
-                                : 'text-[var(--ph-text-secondary)]'
+                                ? 'text-[var(--pf-sidebar-accent-bg-hover)]'
+                                : 'text-[var(--pf-text-secondary)]'
                             }`}
                           >
                             {dueToday ? 'Today' : formatShortDate(task.dueDate)}
@@ -214,10 +214,10 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
               {/* Upcoming Deadlines List */}
               {upcomingList.length > 0 && (
                 <div className="pt-1">
-                  <p className="mb-2 text-[11px] font-semibold text-[var(--ph-text-secondary)]">
+                  <p className="mb-2 text-[11px] font-semibold text-[var(--pf-text-secondary)]">
                     Upcoming Deadlines
                   </p>
-                  <div className="divide-y divide-[var(--ph-border)] rounded-xl border border-[var(--ph-border)] bg-white overflow-hidden">
+                  <div className="divide-y divide-[var(--pf-border-default)] rounded-xl border border-[var(--pf-border-default)] bg-white overflow-hidden">
                     {upcomingList.map((task) => {
                       const project = getProjectById(task.projectId);
                       return (
@@ -230,7 +230,7 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
                               type="button"
                               onClick={() => moveTaskStatus(task.id, 'done')}
                               aria-label={`Complete ${task.title}`}
-                              className="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-[var(--ph-border-hover)] text-transparent hover:border-[var(--ph-accent)] hover:text-[var(--ph-accent)] cursor-pointer"
+                              className="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-[var(--pf-border-hover)] text-transparent hover:border-[var(--pf-sidebar-accent-bg)] hover:text-[var(--pf-sidebar-accent-bg)] cursor-pointer"
                             >
                               <Check className="h-2.5 w-2.5" />
                             </button>
@@ -238,18 +238,18 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
                               <button
                                 type="button"
                                 onClick={() => setEditingTask(task)}
-                                className="block max-w-full truncate text-left font-medium text-[var(--ph-text-primary)] hover:text-[var(--ph-accent-hover)] hover:underline cursor-pointer"
+                                className="block max-w-full truncate text-left font-medium text-[var(--pf-text-primary)] hover:text-[var(--pf-sidebar-accent-bg-hover)] hover:underline cursor-pointer"
                               >
                                 {task.title}
                               </button>
-                              <p className="truncate text-xs text-[var(--ph-text-muted)]">
+                              <p className="truncate text-xs text-[var(--pf-text-muted)]">
                                 {project?.name ?? 'Personal'}
                               </p>
                             </div>
                           </div>
 
-                          <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-[var(--ph-text-secondary)]">
-                            <Calendar className="h-3 w-3 text-[var(--ph-text-muted)]" />
+                          <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-[var(--pf-text-secondary)]">
+                            <Calendar className="h-3 w-3 text-[var(--pf-text-muted)]" />
                             {formatShortDate(task.dueDate)}
                           </span>
                         </div>

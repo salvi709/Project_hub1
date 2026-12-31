@@ -140,17 +140,17 @@ export const AuthCallbackPage: React.FC = () => {
   }, [applySession, location.hash, location.search, navigate]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[var(--ph-bg-primary)] px-4">
-      <div className="w-full max-w-sm rounded-2xl border border-[var(--ph-border)] bg-[var(--ph-bg-card)] p-7 text-center shadow-[var(--ph-shadow-sm)]">
+    <div className="flex min-h-screen items-center justify-center bg-[var(--pf-bg-page)] px-4">
+      <div className="w-full max-w-sm rounded-2xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-7 text-center shadow-[var(--pf-shadow-sm)]">
         {error ? (
           <div className="space-y-4" role="alert">
             <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--ph-error-border)] bg-[var(--ph-error-soft)] text-[var(--ph-error-ink)]">
               <AlertCircle className="h-5 w-5" />
             </div>
-            <h1 className="font-display text-lg font-bold text-[var(--ph-text-primary)]">
+            <h1 className="font-display text-lg font-bold text-[var(--pf-text-primary)]">
               Authentication Failed
             </h1>
-            <p className="text-xs leading-relaxed text-[var(--ph-text-secondary)]">{error}</p>
+            <p className="text-xs leading-relaxed text-[var(--pf-text-secondary)]">{error}</p>
             <div className="flex items-center justify-center gap-2 pt-1">
               <Button size="sm" variant="primary" onClick={() => navigate('/login', { replace: true })}>
                 Return to Sign In
@@ -162,8 +162,8 @@ export const AuthCallbackPage: React.FC = () => {
           </div>
         ) : (
           <div className="space-y-3" role="status">
-            <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-[var(--ph-border)] border-t-[var(--ph-accent)]" />
-            <p className="text-sm text-[var(--ph-text-secondary)]">
+            <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-[var(--pf-border-default)] border-t-[var(--pf-sidebar-accent-bg)]" />
+            <p className="text-sm text-[var(--pf-text-secondary)]">
               Completing authentication redirect...
             </p>
           </div>

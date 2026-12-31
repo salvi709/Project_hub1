@@ -17,9 +17,9 @@ const MARQUEE_CAPABILITIES = [
       'Keep project timelines, task progress rollups, priority levels, and linked deliverables organized inside dedicated project workspaces.',
     detail: 'Automatic progress calculation · Target deadline tracking',
     icon: FolderKanban,
-    bg: '#E8E1FF',
-    ink: '#4F3AA8',
-    accent: '#6854C7',
+    bg: '#F5F5F5',
+    ink: '#111111',
+    accent: '#111111',
   },
   {
     number: '02',
@@ -28,9 +28,9 @@ const MARQUEE_CAPABILITIES = [
       'Give every team project its own isolated hub with member roles, permission indicators, discussion channels, file folders, and team activity logs.',
     detail: '7 predefined roles · Channels, files & activity feed',
     icon: Users,
-    bg: '#DCEBFF',
-    ink: '#1F5796',
-    accent: '#3975B9',
+    bg: '#F5F5F5',
+    ink: '#262626',
+    accent: '#404040',
   },
 ];
 
@@ -41,9 +41,9 @@ const CORE_CAPABILITIES = [
     description:
       'Drag tasks across board stages and connect GitHub repositories so branch context sits next to your roadmap.',
     icon: Kanban,
-    bg: '#D3F0E2',
-    ink: '#1A6342',
-    accent: '#27865B',
+    bg: '#F5F5F5',
+    ink: '#111111',
+    accent: '#262626',
   },
   {
     number: '04',
@@ -51,9 +51,9 @@ const CORE_CAPABILITIES = [
     description:
       'Inspect upcoming milestones and task due dates across Month, Week, and Day schedules.',
     icon: Calendar,
-    bg: '#DCEBFF',
-    ink: '#1F5796',
-    accent: '#3975B9',
+    bg: '#F5F5F5',
+    ink: '#262626',
+    accent: '#404040',
   },
   {
     number: '05',
@@ -61,9 +61,9 @@ const CORE_CAPABILITIES = [
     description:
       'Write project specs with live word counts, attach reference URLs, and link notes directly to projects.',
     icon: FileText,
-    bg: '#FDE0CF',
-    ink: '#9A411A',
-    accent: '#C96234',
+    bg: '#F5F5F5',
+    ink: '#404040',
+    accent: '#404040',
   },
   {
     number: '06',
@@ -71,9 +71,9 @@ const CORE_CAPABILITIES = [
     description:
       'Track completion rings, weekly task cadence, and linked repository progress from real workspace data.',
     icon: GitBranch,
-    bg: '#E8E1FF',
-    ink: '#4F3AA8',
-    accent: '#6854C7',
+    bg: '#F5F5F5',
+    ink: '#111111',
+    accent: '#111111',
   },
 ];
 
@@ -81,17 +81,17 @@ export const LandingFeatures: React.FC = () => {
   return (
     <section
       id="capabilities"
-      className="scroll-mt-20 border-y border-[var(--ph-border)] bg-white py-16 sm:py-24"
+      className="scroll-mt-20 border-y border-[var(--pf-border-default)] bg-white py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionReveal className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-wide text-[var(--ph-accent-text)]">
+          <p className="text-xs font-semibold tracking-wide text-[var(--pf-sidebar-accent-text)]">
             Core capabilities
           </p>
-          <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--ph-text-primary)] sm:text-3xl">
+          <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--pf-text-primary)] sm:text-3xl">
             Purpose-built tools without feature bloat.
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--ph-text-secondary)] sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-[var(--pf-text-secondary)] sm:text-base">
             Every module in ProjectFlow shares the same data model—so completing a task updates your
             project progress, calendar schedule, and analytics immediately.
           </p>
@@ -103,7 +103,7 @@ export const LandingFeatures: React.FC = () => {
             const Icon = cap.icon;
             return (
               <SectionReveal key={cap.title} delay={index * 0.05}>
-                <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[var(--ph-border)] bg-[var(--ph-bg-primary)]/45 p-6 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ph-border-hover)] hover:bg-white hover:shadow-[var(--ph-shadow-md)]">
+                <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-page)]/45 p-6 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--pf-border-hover)] hover:bg-white hover:shadow-[var(--pf-shadow-md)]">
                   <div
                     aria-hidden="true"
                     className="absolute inset-x-0 top-0 h-1 opacity-85 transition-opacity group-hover:opacity-100"
@@ -117,18 +117,18 @@ export const LandingFeatures: React.FC = () => {
                       >
                         <Icon className="h-5 w-5" />
                       </div>
-                      <span className="font-mono text-xs font-semibold text-[var(--ph-text-muted)] tabular-nums">
+                      <span className="font-mono text-xs font-semibold text-[var(--pf-text-muted)] tabular-nums">
                         {cap.number}
                       </span>
                     </div>
-                    <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-[var(--ph-text-primary)]">
+                    <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-[var(--pf-text-primary)]">
                       {cap.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--ph-text-secondary)]">
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--pf-text-secondary)]">
                       {cap.description}
                     </p>
                   </div>
-                  <p className="mt-5 border-t border-[var(--ph-border)] pt-3 text-xs font-medium text-[var(--ph-text-muted)]">
+                  <p className="mt-5 border-t border-[var(--pf-border-default)] pt-3 text-xs font-medium text-[var(--pf-text-muted)]">
                     {cap.detail}
                   </p>
                 </div>
@@ -143,7 +143,7 @@ export const LandingFeatures: React.FC = () => {
             const Icon = feature.icon;
             return (
               <SectionReveal key={feature.title} delay={0.08 + index * 0.03}>
-                <div className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-primary)]/45 p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ph-border-hover)] hover:bg-white hover:shadow-[var(--ph-shadow-md)]">
+                <div className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-page)]/45 p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--pf-border-hover)] hover:bg-white hover:shadow-[var(--pf-shadow-md)]">
                   <div
                     aria-hidden="true"
                     className="absolute inset-x-0 top-0 h-1 opacity-80 transition-opacity group-hover:opacity-100"
@@ -156,14 +156,14 @@ export const LandingFeatures: React.FC = () => {
                     >
                       <Icon className="h-5 w-5" />
                     </div>
-                    <span className="font-mono text-[11px] font-medium text-[var(--ph-text-muted)] tabular-nums">
+                    <span className="font-mono text-[11px] font-medium text-[var(--pf-text-muted)] tabular-nums">
                       {feature.number}
                     </span>
                   </div>
-                  <h3 className="mt-4 font-display text-[15px] font-semibold tracking-tight text-[var(--ph-text-primary)]">
+                  <h3 className="mt-4 font-display text-[15px] font-semibold tracking-tight text-[var(--pf-text-primary)]">
                     {feature.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[var(--ph-text-secondary)]">
+                  <p className="mt-2 text-xs leading-relaxed text-[var(--pf-text-secondary)]">
                     {feature.description}
                   </p>
                 </div>

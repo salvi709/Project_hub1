@@ -57,41 +57,41 @@ const COLUMNS: {
   {
     status: 'backlog',
     title: 'Backlog',
-    surfaceBg: '#F1EEF7',
-    headerBg: '#E3DDF0',
-    headerInk: '#4A4361',
+    surfaceBg: '#F5F5F5',
+    headerBg: '#E5E5E5',
+    headerInk: '#262626',
     Icon: Inbox,
   },
   {
     status: 'todo',
     title: 'To Do',
-    surfaceBg: '#F3EFFC',
-    headerBg: '#E8E1FF',
-    headerInk: '#4F3AA8',
+    surfaceBg: '#F5F5F5',
+    headerBg: '#F5F5F5',
+    headerInk: '#111111',
     Icon: Circle,
   },
   {
     status: 'in_progress',
     title: 'In Progress',
-    surfaceBg: '#ECF4FE',
-    headerBg: '#DCEBFF',
-    headerInk: '#1F5796',
+    surfaceBg: '#F5F5F5',
+    headerBg: '#F5F5F5',
+    headerInk: '#262626',
     Icon: Clock,
   },
   {
     status: 'review',
     title: 'Review',
-    surfaceBg: '#FCF2EC',
-    headerBg: '#FDE0CF',
-    headerInk: '#9A411A',
+    surfaceBg: '#F5F5F5',
+    headerBg: '#F5F5F5',
+    headerInk: '#404040',
     Icon: Eye,
   },
   {
     status: 'done',
     title: 'Done',
-    surfaceBg: '#EAF7F1',
-    headerBg: '#D3F0E2',
-    headerInk: '#1A6342',
+    surfaceBg: '#F5F5F5',
+    headerBg: '#F5F5F5',
+    headerInk: '#111111',
     Icon: CheckCircle2,
   },
 ];
@@ -175,10 +175,10 @@ export const TasksPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--ph-text-primary)]">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--pf-text-primary)]">
             Tasks
           </h2>
-          <p className="mt-1 text-sm text-[var(--ph-text-secondary)]">
+          <p className="mt-1 text-sm text-[var(--pf-text-secondary)]">
             Track priorities, progress, and deadlines.
           </p>
         </div>
@@ -196,15 +196,15 @@ export const TasksPage: React.FC = () => {
           return (
             <div
               key={col.status}
-              className="flex items-center justify-between gap-2 rounded-xl border border-[var(--ph-border)] bg-white px-3.5 py-2.5 shadow-[var(--ph-shadow-sm)]"
+              className="flex items-center justify-between gap-2 rounded-xl border border-[var(--pf-border-default)] bg-white px-3.5 py-2.5 shadow-[var(--pf-shadow-sm)]"
             >
               <div className="flex min-w-0 items-center gap-2" style={{ color: col.headerInk }}>
                 <col.Icon className="h-3.5 w-3.5 shrink-0" />
-                <span className="truncate text-xs font-medium text-[var(--ph-text-secondary)]">
+                <span className="truncate text-xs font-medium text-[var(--pf-text-secondary)]">
                   {col.title}
                 </span>
               </div>
-              <span className="font-mono text-sm font-bold text-[var(--ph-text-primary)] tabular-nums">
+              <span className="font-mono text-sm font-bold text-[var(--pf-text-primary)] tabular-nums">
                 {count}
               </span>
             </div>
@@ -213,9 +213,9 @@ export const TasksPage: React.FC = () => {
       </div>
 
       {/* Filters Toolbar */}
-      <div className="flex flex-col gap-3 rounded-xl border border-[var(--ph-border)] bg-white p-3 shadow-[var(--ph-shadow-sm)] lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-[var(--pf-border-default)] bg-white p-3 shadow-[var(--pf-shadow-sm)] lg:flex-row lg:items-center lg:justify-between">
         <div className="relative flex-1 max-w-md">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ph-text-muted)]" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--pf-text-muted)]" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -259,20 +259,20 @@ export const TasksPage: React.FC = () => {
             <button
               type="button"
               onClick={resetFilters}
-              className="px-2 py-1 text-xs font-medium text-[var(--ph-accent-text)] hover:underline cursor-pointer"
+              className="px-2 py-1 text-xs font-medium text-[var(--pf-sidebar-accent-text)] hover:underline cursor-pointer"
             >
               Reset ({filteredTasks.length}/{tasks.length})
             </button>
           )}
 
-          <div className="inline-flex rounded-lg border border-[var(--ph-border)] bg-[var(--ph-bg-secondary)] p-0.5">
+          <div className="inline-flex rounded-lg border border-[var(--pf-border-default)] bg-[var(--pf-bg-secondary)] p-0.5">
             <button
               type="button"
               onClick={() => setViewMode('kanban')}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 viewMode === 'kanban'
-                  ? 'bg-white text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-sm)]'
-                  : 'text-[var(--ph-text-secondary)] hover:text-[var(--ph-text-primary)]'
+                  ? 'bg-white text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)]'
+                  : 'text-[var(--pf-text-secondary)] hover:text-[var(--pf-text-primary)]'
               }`}
             >
               <Kanban className="h-3.5 w-3.5" />
@@ -283,8 +283,8 @@ export const TasksPage: React.FC = () => {
               onClick={() => setViewMode('list')}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 viewMode === 'list'
-                  ? 'bg-white text-[var(--ph-text-primary)] shadow-[var(--ph-shadow-sm)]'
-                  : 'text-[var(--ph-text-secondary)] hover:text-[var(--ph-text-primary)]'
+                  ? 'bg-white text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)]'
+                  : 'text-[var(--pf-text-secondary)] hover:text-[var(--pf-text-primary)]'
               }`}
             >
               <List className="h-3.5 w-3.5" />
@@ -335,8 +335,8 @@ export const TasksPage: React.FC = () => {
                 onDrop={() => handleDrop(col.status)}
                 className={`flex min-h-[420px] flex-col rounded-2xl border p-3 transition-all duration-150 xl:min-w-[230px] xl:flex-1 ${
                   isOver
-                    ? 'border-[var(--ph-accent)] ring-2 ring-[var(--ph-lavender-soft)]'
-                    : 'border-[var(--ph-border)]'
+                    ? 'border-[var(--pf-sidebar-accent-bg)] ring-2 ring-[var(--pf-bg-selected)]'
+                    : 'border-[var(--pf-border-default)]'
                 }`}
                 style={{ backgroundColor: col.surfaceBg }}
               >
@@ -348,7 +348,7 @@ export const TasksPage: React.FC = () => {
                   <div className="flex items-center gap-2" style={{ color: col.headerInk }}>
                     <col.Icon className="h-3.5 w-3.5 shrink-0" />
                     <h3 className="font-display text-xs font-bold">{col.title}</h3>
-                    <span className="rounded-md bg-white/85 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--ph-text-primary)] tabular-nums">
+                    <span className="rounded-md bg-white/85 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--pf-text-primary)] tabular-nums">
                       {columnTasks.length}
                     </span>
                   </div>
@@ -356,7 +356,7 @@ export const TasksPage: React.FC = () => {
                     type="button"
                     onClick={() => openCreateModal(col.status)}
                     aria-label={`Add task to ${col.title}`}
-                    className="rounded-lg bg-white/80 p-1 text-[var(--ph-text-primary)] hover:bg-white transition-colors cursor-pointer"
+                    className="rounded-lg bg-white/80 p-1 text-[var(--pf-text-primary)] hover:bg-white transition-colors cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" />
                   </button>
@@ -364,7 +364,7 @@ export const TasksPage: React.FC = () => {
 
                 <div className="flex-1 space-y-3">
                   {columnTasks.length === 0 && (
-                    <div className="rounded-xl border border-dashed border-[var(--ph-border)] bg-white/45 px-3 py-6 text-center text-[11px] text-[var(--ph-text-muted)]">
+                    <div className="rounded-xl border border-dashed border-[var(--pf-border-default)] bg-white/45 px-3 py-6 text-center text-[11px] text-[var(--pf-text-muted)]">
                       No tasks in {col.title}
                     </div>
                   )}
@@ -389,7 +389,7 @@ export const TasksPage: React.FC = () => {
                           setDraggedTaskId(null);
                           setDragOverCol(null);
                         }}
-                        className="cursor-grab active:cursor-grabbing rounded-xl border border-[var(--ph-border)] bg-white p-3.5 shadow-[var(--ph-shadow-sm)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ph-border-hover)] hover:shadow-[var(--ph-shadow-md)]"
+                        className="cursor-grab active:cursor-grabbing rounded-xl border border-[var(--pf-border-default)] bg-white p-3.5 shadow-[var(--pf-shadow-sm)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--pf-border-hover)] hover:shadow-[var(--pf-shadow-md)]"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex flex-wrap items-center gap-1.5">
@@ -405,8 +405,8 @@ export const TasksPage: React.FC = () => {
                               }
                               className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors cursor-pointer ${
                                 isDone
-                                  ? 'border-[var(--ph-accent)] bg-[var(--ph-accent)] text-white'
-                                  : 'border-[var(--ph-border-hover)] hover:border-[var(--ph-accent)]'
+                                  ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-sidebar-accent-bg)] text-white'
+                                  : 'border-[var(--pf-border-hover)] hover:border-[var(--pf-sidebar-accent-bg)]'
                               }`}
                             >
                               {isDone && <Check className="h-3 w-3" />}
@@ -421,7 +421,7 @@ export const TasksPage: React.FC = () => {
                               type="button"
                               onClick={() => openEditModal(task)}
                               aria-label={`Edit ${task.title}`}
-                              className="rounded-md p-1 text-[var(--ph-text-muted)] hover:bg-[var(--ph-bg-secondary)] hover:text-[var(--ph-text-primary)] cursor-pointer"
+                              className="rounded-md p-1 text-[var(--pf-text-muted)] hover:bg-[var(--pf-bg-secondary)] hover:text-[var(--pf-text-primary)] cursor-pointer"
                             >
                               <Edit3 className="h-3.5 w-3.5" />
                             </button>
@@ -429,7 +429,7 @@ export const TasksPage: React.FC = () => {
                               type="button"
                               onClick={() => handleDelete(task)}
                               aria-label={`Delete ${task.title}`}
-                              className="rounded-md p-1 text-[var(--ph-text-muted)] hover:bg-[var(--ph-error-soft)] hover:text-[var(--ph-error-ink)] cursor-pointer"
+                              className="rounded-md p-1 text-[var(--pf-text-muted)] hover:bg-[var(--ph-error-soft)] hover:text-[var(--ph-error-ink)] cursor-pointer"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -439,15 +439,15 @@ export const TasksPage: React.FC = () => {
                         <p
                           className={`mt-2.5 font-display text-sm font-semibold leading-snug ${
                             isDone
-                              ? 'line-through text-[var(--ph-text-muted)]'
-                              : 'text-[var(--ph-text-primary)]'
+                              ? 'line-through text-[var(--pf-text-muted)]'
+                              : 'text-[var(--pf-text-primary)]'
                           }`}
                         >
                           {task.title}
                         </p>
 
                         {task.description && (
-                          <p className="mt-1 line-clamp-2 text-xs text-[var(--ph-text-secondary)]">
+                          <p className="mt-1 line-clamp-2 text-xs text-[var(--pf-text-secondary)]">
                             {task.description}
                           </p>
                         )}
@@ -457,7 +457,7 @@ export const TasksPage: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => toggleExpanded(task.id)}
-                              className="flex w-full items-center justify-between text-[11px] font-medium text-[var(--ph-text-secondary)] hover:text-[var(--ph-text-primary)] cursor-pointer"
+                              className="flex w-full items-center justify-between text-[11px] font-medium text-[var(--pf-text-secondary)] hover:text-[var(--pf-text-primary)] cursor-pointer"
                             >
                               <span className="inline-flex items-center gap-1">
                                 {isExpanded ? (
@@ -472,9 +472,9 @@ export const TasksPage: React.FC = () => {
                               </span>
                             </button>
 
-                            <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-[var(--ph-bg-secondary)]">
+                            <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-[var(--pf-bg-secondary)]">
                               <div
-                                className="h-full rounded-full bg-[var(--ph-accent)] transition-all duration-300 ease-out"
+                                className="h-full rounded-full bg-[var(--pf-sidebar-accent-bg)] transition-all duration-300 ease-out"
                                 style={{
                                   width: `${Math.round(
                                     (doneSubtasks / task.subtasks.length) * 100
@@ -484,7 +484,7 @@ export const TasksPage: React.FC = () => {
                             </div>
 
                             {isExpanded && (
-                              <div className="mt-2.5 space-y-1.5 border-t border-[var(--ph-border)] pt-2">
+                              <div className="mt-2.5 space-y-1.5 border-t border-[var(--pf-border-default)] pt-2">
                                 {task.subtasks.map((sub) => (
                                   <button
                                     key={sub.id}
@@ -495,8 +495,8 @@ export const TasksPage: React.FC = () => {
                                     <span
                                       className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border ${
                                         sub.completed
-                                          ? 'border-[var(--ph-accent)] bg-[var(--ph-accent)] text-white'
-                                          : 'border-[var(--ph-border-hover)]'
+                                          ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-sidebar-accent-bg)] text-white'
+                                          : 'border-[var(--pf-border-hover)]'
                                       }`}
                                     >
                                       {sub.completed && <Check className="h-2.5 w-2.5" />}
@@ -504,8 +504,8 @@ export const TasksPage: React.FC = () => {
                                     <span
                                       className={
                                         sub.completed
-                                          ? 'line-through text-[var(--ph-text-muted)]'
-                                          : 'text-[var(--ph-text-secondary)]'
+                                          ? 'line-through text-[var(--pf-text-muted)]'
+                                          : 'text-[var(--pf-text-secondary)]'
                                       }
                                     >
                                       {sub.title}
@@ -517,21 +517,21 @@ export const TasksPage: React.FC = () => {
                           </div>
                         )}
 
-                        <div className="mt-3 flex items-center justify-between gap-2 border-t border-[var(--ph-border)] pt-2.5 text-[11px]">
+                        <div className="mt-3 flex items-center justify-between gap-2 border-t border-[var(--pf-border-default)] pt-2.5 text-[11px]">
                           {project ? (
                             <Link
                               to={`/projects/${project.id}`}
-                              className="inline-flex min-w-0 items-center gap-1.5 text-[var(--ph-text-secondary)] hover:text-[var(--ph-accent-hover)] transition-colors"
+                              className="inline-flex min-w-0 items-center gap-1.5 text-[var(--pf-text-secondary)] hover:text-[var(--pf-sidebar-accent-bg-hover)] transition-colors"
                               title={`${getMeta(project).projectType === 'collab' ? 'Collab' : 'Personal'} project`}
                             >
                               <span
                                 className="h-2 w-2 shrink-0 rounded-[3px]"
-                                style={{ backgroundColor: visual?.barColor ?? '#6854C7' }}
+                                style={{ backgroundColor: visual?.barColor ?? '#111111' }}
                               />
                               <span className="truncate font-medium">{project.name}</span>
                             </Link>
                           ) : (
-                            <span className="text-[var(--ph-text-muted)]">Personal</span>
+                            <span className="text-[var(--pf-text-muted)]">Personal</span>
                           )}
 
                           <span
@@ -539,8 +539,8 @@ export const TasksPage: React.FC = () => {
                               overdue
                                 ? 'font-semibold text-[var(--ph-error-ink)]'
                                 : dueToday
-                                ? 'font-semibold text-[var(--ph-accent-hover)]'
-                                : 'text-[var(--ph-text-muted)]'
+                                ? 'font-semibold text-[var(--pf-sidebar-accent-bg-hover)]'
+                                : 'text-[var(--pf-text-muted)]'
                             }`}
                           >
                             <Calendar className="h-3 w-3" />
@@ -572,7 +572,7 @@ export const TasksPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => openCreateModal(col.status)}
-                    className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[var(--ph-border-hover)] bg-white/60 py-2.5 text-xs font-medium text-[var(--ph-text-secondary)] hover:bg-white hover:text-[var(--ph-text-primary)] transition-colors cursor-pointer"
+                    className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[var(--pf-border-hover)] bg-white/60 py-2.5 text-xs font-medium text-[var(--pf-text-secondary)] hover:bg-white hover:text-[var(--pf-text-primary)] transition-colors cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Add task
@@ -613,8 +613,8 @@ export const TasksPage: React.FC = () => {
                       aria-label={`Toggle ${task.title}`}
                       className={`flex h-4 w-4 items-center justify-center rounded border transition-colors cursor-pointer ${
                         isDone
-                          ? 'border-[var(--ph-accent)] bg-[var(--ph-accent)] text-white'
-                          : 'border-[var(--ph-border-hover)] hover:border-[var(--ph-accent)]'
+                          ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-sidebar-accent-bg)] text-white'
+                          : 'border-[var(--pf-border-hover)] hover:border-[var(--pf-sidebar-accent-bg)]'
                       }`}
                     >
                       {isDone && <Check className="h-3 w-3" />}
@@ -624,26 +624,26 @@ export const TasksPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => openEditModal(task)}
-                      className={`text-left font-medium hover:text-[var(--ph-accent-hover)] hover:underline cursor-pointer ${
+                      className={`text-left font-medium hover:text-[var(--pf-sidebar-accent-bg-hover)] hover:underline cursor-pointer ${
                         isDone
-                          ? 'line-through text-[var(--ph-text-muted)]'
-                          : 'text-[var(--ph-text-primary)]'
+                          ? 'line-through text-[var(--pf-text-muted)]'
+                          : 'text-[var(--pf-text-primary)]'
                       }`}
                     >
                       {task.title}
                     </button>
                     {task.subtasks.length > 0 && (
-                      <p className="text-[11px] text-[var(--ph-text-muted)]">
+                      <p className="text-[11px] text-[var(--pf-text-muted)]">
                         {task.subtasks.filter((s) => s.completed).length}/{task.subtasks.length}{' '}
                         subtasks
                       </p>
                     )}
                   </TableCell>
-                  <TableCell className="text-xs text-[var(--ph-text-secondary)]">
+                  <TableCell className="text-xs text-[var(--pf-text-secondary)]">
                     {project ? (
                       <Link
                         to={`/projects/${project.id}`}
-                        className="hover:text-[var(--ph-accent-hover)] transition-colors"
+                        className="hover:text-[var(--pf-sidebar-accent-bg-hover)] transition-colors"
                       >
                         {project.name}
                       </Link>
@@ -681,8 +681,8 @@ export const TasksPage: React.FC = () => {
                       overdue
                         ? 'font-semibold text-[var(--ph-error-ink)]'
                         : dueToday
-                        ? 'font-semibold text-[var(--ph-accent-hover)]'
-                        : 'text-[var(--ph-text-secondary)]'
+                        ? 'font-semibold text-[var(--pf-sidebar-accent-bg-hover)]'
+                        : 'text-[var(--pf-text-secondary)]'
                     }`}
                   >
                     {overdue

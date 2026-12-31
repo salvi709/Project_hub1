@@ -7,38 +7,38 @@ const ARCHITECTURE_POINTS = [
   {
     title: 'One unified workspace',
     detail: 'Projects, tasks, calendar dates, GitHub links, and notes share one cohesive model.',
-    bg: '#E8E1FF',
-    ink: '#4F3AA8',
+    bg: '#F5F5F5',
+    ink: '#111111',
   },
   {
     title: 'Clear project visibility',
     detail: 'See active priorities, completion percentages, and due dates at a glance.',
-    bg: '#DCEBFF',
-    ink: '#1F5796',
+    bg: '#F5F5F5',
+    ink: '#262626',
   },
   {
     title: 'Flexible execution views',
     detail: 'Switch smoothly between Kanban boards, sortable tables, and subtask checklists.',
-    bg: '#D3F0E2',
-    ink: '#1A6342',
+    bg: '#F5F5F5',
+    ink: '#111111',
   },
   {
     title: 'Deadline-first scheduling',
     detail: 'Review due-today priorities alongside Month, Week, and Day calendar horizons.',
-    bg: '#FDE0CF',
-    ink: '#9A411A',
+    bg: '#F5F5F5',
+    ink: '#404040',
   },
   {
     title: 'Code context alongside roadmaps',
     detail: 'Link GitHub repositories directly to deliverables so specs and branches stay connected.',
-    bg: '#DCEBFF',
-    ink: '#1F5796',
+    bg: '#F5F5F5',
+    ink: '#262626',
   },
   {
     title: 'Calm Fresh Lavender surfaces',
     detail: 'Designed for sustained daily clarity with crisp typography and zero dark clutter.',
-    bg: '#E8E1FF',
-    ink: '#4F3AA8',
+    bg: '#F5F5F5',
+    ink: '#111111',
   },
 ];
 
@@ -48,17 +48,17 @@ export const LandingBenefits: React.FC = () => {
   return (
     <section
       id="architecture"
-      className="scroll-mt-20 border-t border-[var(--ph-border)] bg-white py-16 sm:py-24"
+      className="scroll-mt-20 border-t border-[var(--pf-border-default)] bg-white py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionReveal className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-wide text-[var(--ph-accent-text)]">
+          <p className="text-xs font-semibold tracking-wide text-[var(--pf-sidebar-accent-text)]">
             System architecture
           </p>
-          <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--ph-text-primary)] sm:text-3xl">
+          <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--pf-text-primary)] sm:text-3xl">
             Less scattered work. More meaningful progress.
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--ph-text-secondary)] sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-[var(--pf-text-secondary)] sm:text-base">
             Most builders split work across disconnected checklists, calendars, code tabs, and
             notebooks. ProjectFlow layers them into one structured system.
           </p>
@@ -67,7 +67,7 @@ export const LandingBenefits: React.FC = () => {
         <div className="mt-10 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
           {/* Left Architectural Visual */}
           <SectionReveal className="lg:col-span-6">
-            <div className="relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-2xl border border-[var(--ph-border)] bg-[linear-gradient(145deg,#F7F5FC_0%,#FFFFFF_55%,#E8E1FF_100%)] shadow-[var(--ph-shadow-sm)]">
+            <div className="relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-2xl border border-[var(--pf-border-default)] bg-[linear-gradient(145deg,#FAFAFA_0%,#FFFFFF_55%,#F5F5F5_100%)] shadow-[var(--pf-shadow-sm)]">
               <div className="relative flex-1 overflow-hidden">
                 {!archImgError ? (
                   <img
@@ -83,15 +83,15 @@ export const LandingBenefits: React.FC = () => {
                   />
                 ) : (
                   <div className="flex h-full min-h-[260px] items-center justify-center">
-                    <Layers className="h-14 w-14 text-[var(--ph-accent)]/40" />
+                    <Layers className="h-14 w-14 text-[var(--pf-sidebar-accent-bg)]/40" />
                   </div>
                 )}
               </div>
-              <div className="border-t border-[var(--ph-border)] bg-white px-5 py-4">
-                <p className="font-display text-sm font-semibold text-[var(--ph-text-primary)]">
+              <div className="border-t border-[var(--pf-border-default)] bg-white px-5 py-4">
+                <p className="font-display text-sm font-semibold text-[var(--pf-text-primary)]">
                   Connected Workspace Layers
                 </p>
-                <p className="mt-1 text-xs text-[var(--ph-text-secondary)]">
+                <p className="mt-1 text-xs text-[var(--pf-text-secondary)]">
                   Projects · Tasks &amp; Subtasks · Calendar · GitHub · Notes &amp; Analytics
                 </p>
               </div>
@@ -100,7 +100,7 @@ export const LandingBenefits: React.FC = () => {
 
           {/* Right Hairline-Divided Principles List */}
           <SectionReveal delay={0.05} className="lg:col-span-6">
-            <div className="flex h-full flex-col justify-between divide-y divide-[var(--ph-border)] rounded-2xl border border-[var(--ph-border)] bg-[var(--ph-bg-primary)]/40 px-6 py-2">
+            <div className="flex h-full flex-col justify-between divide-y divide-[var(--pf-border-default)] rounded-2xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-page)]/40 px-6 py-2">
               {ARCHITECTURE_POINTS.map((point) => (
                 <div key={point.title} className="flex items-start gap-3.5 py-4">
                   <div
@@ -110,10 +110,10 @@ export const LandingBenefits: React.FC = () => {
                     <Check className="h-3.5 w-3.5" />
                   </div>
                   <div>
-                    <h3 className="font-display text-sm font-semibold text-[var(--ph-text-primary)]">
+                    <h3 className="font-display text-sm font-semibold text-[var(--pf-text-primary)]">
                       {point.title}
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[var(--ph-text-secondary)]">
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--pf-text-secondary)]">
                       {point.detail}
                     </p>
                   </div>

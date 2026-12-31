@@ -34,9 +34,9 @@ const CONNECTION_STATE_CONFIG: Record<ConnectionState, StateConfig> = {
   },
   not_connected: {
     label: 'Not Connected',
-    bg: 'bg-[var(--ph-bg-secondary)]',
-    text: 'text-[var(--ph-text-secondary)]',
-    border: 'border-[var(--ph-border-strong)]',
+    bg: 'bg-[var(--pf-bg-secondary)]',
+    text: 'text-[var(--pf-text-secondary)]',
+    border: 'border-[var(--pf-border-medium)]',
     Icon: CircleDashed,
   },
   connecting: {
@@ -56,8 +56,8 @@ const CONNECTION_STATE_CONFIG: Record<ConnectionState, StateConfig> = {
   },
   coming_soon: {
     label: 'Coming Soon',
-    bg: 'bg-[var(--ph-lavender-soft)]',
-    text: 'text-[var(--ph-lavender-ink)]',
+    bg: 'bg-[var(--pf-bg-selected)]',
+    text: 'text-[var(--pf-text-primary)]',
     border: 'border-[var(--ph-lavender-border)]',
     Icon: Clock,
   },
@@ -112,7 +112,7 @@ export interface IntegrationCardProps {
 
 export const IntegrationCard: React.FC<IntegrationCardProps> = ({
   icon,
-  iconBg = 'bg-[var(--ph-bg-secondary)]',
+  iconBg = 'bg-[var(--pf-bg-secondary)]',
   title,
   subtitle,
   description,
@@ -125,7 +125,7 @@ export const IntegrationCard: React.FC<IntegrationCardProps> = ({
   return (
     <div
       className={cn(
-        'flex flex-col gap-4 rounded-xl border border-[var(--ph-border)] bg-white p-4 transition-colors hover:border-[var(--ph-border-hover)] sm:flex-row sm:items-start sm:justify-between',
+        'flex flex-col gap-4 rounded-xl border border-[var(--pf-border-default)] bg-white p-4 transition-colors hover:border-[var(--pf-border-hover)] sm:flex-row sm:items-start sm:justify-between',
         className
       )}
     >
@@ -140,17 +140,17 @@ export const IntegrationCard: React.FC<IntegrationCardProps> = ({
         </div>
         <div className="min-w-0 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h4 className="font-display text-sm font-semibold text-[var(--ph-text-primary)]">
+            <h4 className="font-display text-sm font-semibold text-[var(--pf-text-primary)]">
               {title}
             </h4>
             <ConnectionStatus state={state} label={stateLabel} />
           </div>
-          <p className="text-[11px] font-medium text-[var(--ph-text-muted)]">{subtitle}</p>
-          <p className="max-w-xl text-xs leading-relaxed text-[var(--ph-text-secondary)]">
+          <p className="text-[11px] font-medium text-[var(--pf-text-muted)]">{subtitle}</p>
+          <p className="max-w-xl text-xs leading-relaxed text-[var(--pf-text-secondary)]">
             {description}
           </p>
           {footnote && (
-            <p className="pt-0.5 text-[11px] text-[var(--ph-text-muted)]">{footnote}</p>
+            <p className="pt-0.5 text-[11px] text-[var(--pf-text-muted)]">{footnote}</p>
           )}
         </div>
       </div>

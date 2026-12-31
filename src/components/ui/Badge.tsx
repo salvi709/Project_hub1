@@ -8,9 +8,9 @@ const badgeVariants = cva(
     variants: {
       variant: {
         neutral:
-          'border-[var(--ph-border)] bg-[var(--ph-bg-secondary)] text-[var(--ph-text-secondary)]',
+          'border-[var(--pf-border-default)] bg-[var(--pf-bg-secondary)] text-[var(--pf-text-secondary)]',
         accent:
-          'border-[var(--ph-lavender-border)] bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]',
+          'border-[var(--ph-lavender-border)] bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]',
         peach:
           'border-[var(--ph-peach-border)] bg-[var(--ph-peach-soft)] text-[var(--ph-peach-ink)]',
         mint:

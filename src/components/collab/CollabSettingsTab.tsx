@@ -50,10 +50,10 @@ const ACCENT_PRESETS: {
   soft: string;
   border: string;
 }[] = [
-  { id: 'lavender', label: 'Lavender', swatch: '#6854C7', soft: '#E8E1FF', border: '#C4B7EE' },
-  { id: 'sky', label: 'Sky Blue', swatch: '#3975B9', soft: '#DCEBFF', border: '#A8CCF4' },
-  { id: 'mint', label: 'Mint Leaf', swatch: '#27865B', soft: '#D3F0E2', border: '#9BD9BA' },
-  { id: 'peach', label: 'Soft Peach', swatch: '#C96234', soft: '#FDE0CF', border: '#F0B697' },
+  { id: 'lavender', label: 'Lavender', swatch: '#111111', soft: '#F5F5F5', border: '#D4D4D4' },
+  { id: 'sky', label: 'Sky Blue', swatch: '#404040', soft: '#F5F5F5', border: '#D4D4D4' },
+  { id: 'mint', label: 'Mint Leaf', swatch: '#262626', soft: '#F5F5F5', border: '#D4D4D4' },
+  { id: 'peach', label: 'Soft Peach', swatch: '#404040', soft: '#F5F5F5', border: '#D4D4D4' },
 ];
 
 const VISIBILITY_OPTIONS: {
@@ -176,7 +176,7 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
       <div className="space-y-5 lg:col-span-7">
         {/* Project Info Editor */}
         <Card>
-          <CardHeader className="border-b border-[var(--ph-border)] pb-3">
+          <CardHeader className="border-b border-[var(--pf-border-default)] pb-3">
             <div>
               <CardTitle>Project Information</CardTitle>
               <CardDescription>
@@ -189,7 +189,7 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
               <div className="space-y-1.5">
                 <label
                   htmlFor="ws-name"
-                  className="text-xs font-medium text-[var(--ph-text-secondary)]"
+                  className="text-xs font-medium text-[var(--pf-text-secondary)]"
                 >
                   Workspace Name
                 </label>
@@ -204,7 +204,7 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
               <div className="space-y-1.5">
                 <label
                   htmlFor="ws-desc"
-                  className="text-xs font-medium text-[var(--ph-text-secondary)]"
+                  className="text-xs font-medium text-[var(--pf-text-secondary)]"
                 >
                   Description
                 </label>
@@ -221,7 +221,7 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
                 <div className="space-y-1.5">
                   <label
                     htmlFor="ws-cat"
-                    className="text-xs font-medium text-[var(--ph-text-secondary)]"
+                    className="text-xs font-medium text-[var(--pf-text-secondary)]"
                   >
                     Category
                   </label>
@@ -235,7 +235,7 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
                 <div className="space-y-1.5">
                   <label
                     htmlFor="ws-priority"
-                    className="text-xs font-medium text-[var(--ph-text-secondary)]"
+                    className="text-xs font-medium text-[var(--pf-text-secondary)]"
                   >
                     Priority
                   </label>
@@ -253,7 +253,7 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
                 <div className="space-y-1.5">
                   <label
                     htmlFor="ws-deadline"
-                    className="text-xs font-medium text-[var(--ph-text-secondary)]"
+                    className="text-xs font-medium text-[var(--pf-text-secondary)]"
                   >
                     Target Deadline
                   </label>
@@ -278,10 +278,10 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
 
         {/* Visibility & Access */}
         <Card>
-          <CardHeader className="border-b border-[var(--ph-border)] pb-3">
+          <CardHeader className="border-b border-[var(--pf-border-default)] pb-3">
             <div>
               <CardTitle className="inline-flex items-center gap-2">
-                <Shield className="h-4 w-4 text-[var(--ph-accent)]" />
+                <Shield className="h-4 w-4 text-[var(--pf-sidebar-accent-bg)]" />
                 <span>Visibility &amp; Member Access</span>
               </CardTitle>
               <CardDescription>
@@ -309,15 +309,15 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
                     onClick={() => updateSettings({ visibility: opt.value })}
                     className={`rounded-xl border p-3 text-left transition-colors cursor-pointer ${
                       active
-                        ? 'border-[var(--ph-accent)] bg-[var(--ph-lavender-soft)]/55'
-                        : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)]'
+                        ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-bg-selected)]/55'
+                        : 'border-[var(--pf-border-default)] bg-white hover:border-[var(--pf-border-hover)]'
                     }`}
                   >
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[var(--ph-text-primary)]">
-                      <Icon className="h-3.5 w-3.5 text-[var(--ph-accent)]" />
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[var(--pf-text-primary)]">
+                      <Icon className="h-3.5 w-3.5 text-[var(--pf-sidebar-accent-bg)]" />
                       <span>{opt.label}</span>
                     </div>
-                    <p className="mt-1 text-[11px] leading-snug text-[var(--ph-text-secondary)]">
+                    <p className="mt-1 text-[11px] leading-snug text-[var(--pf-text-secondary)]">
                       {opt.description}
                     </p>
                   </button>
@@ -325,12 +325,12 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
               })}
             </div>
 
-            <div className="flex flex-col gap-3 rounded-xl border border-[var(--ph-border)] bg-[var(--ph-bg-subtle)] p-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 rounded-xl border border-[var(--pf-border-default)] bg-[var(--ph-bg-subtle)] p-3.5 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs font-semibold text-[var(--ph-text-primary)]">
+                <p className="text-xs font-semibold text-[var(--pf-text-primary)]">
                   Default role for new members
                 </p>
-                <p className="text-[11px] text-[var(--ph-text-secondary)]">
+                <p className="text-[11px] text-[var(--pf-text-secondary)]">
                   Applied when adding someone to this workspace (preview only).
                 </p>
               </div>
@@ -348,12 +348,12 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
               </Select>
             </div>
 
-            <div className="flex items-center justify-between gap-4 rounded-xl border border-[var(--ph-border)] p-3.5">
+            <div className="flex items-center justify-between gap-4 rounded-xl border border-[var(--pf-border-default)] p-3.5">
               <div>
-                <p className="text-xs font-semibold text-[var(--ph-text-primary)]">
+                <p className="text-xs font-semibold text-[var(--pf-text-primary)]">
                   Allow members to add preview collaborators
                 </p>
-                <p className="text-[11px] text-[var(--ph-text-secondary)]">
+                <p className="text-[11px] text-[var(--pf-text-secondary)]">
                   Real invitation emails and server-side RBAC are not active in this phase.
                 </p>
               </div>
@@ -370,10 +370,10 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
       <div className="space-y-5 lg:col-span-5">
         {/* Appearance Accent */}
         <Card>
-          <CardHeader className="border-b border-[var(--ph-border)] pb-3">
+          <CardHeader className="border-b border-[var(--pf-border-default)] pb-3">
             <div>
               <CardTitle className="inline-flex items-center gap-2">
-                <Palette className="h-4 w-4 text-[var(--ph-accent)]" />
+                <Palette className="h-4 w-4 text-[var(--pf-sidebar-accent-bg)]" />
                 <span>Workspace Accent Tint</span>
               </CardTitle>
               <CardDescription>
@@ -395,14 +395,14 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
                   className="flex items-center gap-2.5 rounded-xl border p-3 text-left text-xs font-semibold transition-all cursor-pointer"
                   style={{
                     backgroundColor: active ? preset.soft : '#FFFFFF',
-                    borderColor: active ? preset.swatch : 'var(--ph-border)',
+                    borderColor: active ? preset.swatch : 'var(--pf-border-default)',
                   }}
                 >
                   <span
                     className="h-5 w-5 shrink-0 rounded-full ring-2 ring-white shadow-sm"
                     style={{ backgroundColor: preset.swatch }}
                   />
-                  <span className="text-[var(--ph-text-primary)]">{preset.label}</span>
+                  <span className="text-[var(--pf-text-primary)]">{preset.label}</span>
                 </button>
               );
             })}
@@ -411,10 +411,10 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
 
         {/* Notifications */}
         <Card>
-          <CardHeader className="border-b border-[var(--ph-border)] pb-3">
+          <CardHeader className="border-b border-[var(--pf-border-default)] pb-3">
             <div>
               <CardTitle className="inline-flex items-center gap-2">
-                <Bell className="h-4 w-4 text-[var(--ph-accent)]" />
+                <Bell className="h-4 w-4 text-[var(--pf-sidebar-accent-bg)]" />
                 <span>Notification Preferences</span>
               </CardTitle>
               <CardDescription>
@@ -422,7 +422,7 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
               </CardDescription>
             </div>
           </CardHeader>
-          <CardContent className="divide-y divide-[var(--ph-border)] pt-1">
+          <CardContent className="divide-y divide-[var(--pf-border-default)] pt-1">
             {[
               {
                 key: 'notifyOnTaskAssigned' as const,
@@ -447,10 +447,10 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
             ].map((item) => (
               <div key={item.key} className="flex items-center justify-between gap-3 py-3">
                 <div>
-                  <p className="text-xs font-semibold text-[var(--ph-text-primary)]">
+                  <p className="text-xs font-semibold text-[var(--pf-text-primary)]">
                     {item.title}
                   </p>
-                  <p className="text-[11px] text-[var(--ph-text-muted)]">{item.desc}</p>
+                  <p className="text-[11px] text-[var(--pf-text-muted)]">{item.desc}</p>
                 </div>
                 <Switch
                   checked={data.settings[item.key]}
@@ -462,7 +462,7 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
         </Card>
 
         {/* Danger Zone */}
-        <Card className="border-[var(--ph-error-border)] bg-[#FDF5F6]">
+        <Card className="border-[var(--ph-error-border)] bg-[#FAFAFA]">
           <CardHeader className="border-b border-[var(--ph-error-border)] pb-3">
             <div>
               <CardTitle className="inline-flex items-center gap-2 text-[var(--ph-error-ink)]">
@@ -477,10 +477,10 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
           <CardContent className="space-y-3 pt-4">
             <div className="flex flex-col gap-2.5 rounded-xl border border-[var(--ph-error-border)] bg-white p-3.5 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs font-semibold text-[var(--ph-text-primary)]">
+                <p className="text-xs font-semibold text-[var(--pf-text-primary)]">
                   Reset Sample Data
                 </p>
-                <p className="text-[11px] text-[var(--ph-text-muted)]">
+                <p className="text-[11px] text-[var(--pf-text-muted)]">
                   Restore default preview members, tasks, channels, and files.
                 </p>
               </div>
@@ -501,7 +501,7 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
                 <p className="text-xs font-semibold text-[var(--ph-error-ink)]">
                   Delete Collab Workspace
                 </p>
-                <p className="text-[11px] text-[var(--ph-text-muted)]">
+                <p className="text-[11px] text-[var(--pf-text-muted)]">
                   Removes this project and all its workspace preview data.
                 </p>
               </div>
@@ -526,7 +526,7 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
           <DialogTitle>Reset Workspace Preview Data?</DialogTitle>
           <DialogDescription>
             This restores default sample tasks, members, discussions, files, and activity for{' '}
-            <span className="font-semibold text-[var(--ph-text-primary)]">{project.name}</span>.
+            <span className="font-semibold text-[var(--pf-text-primary)]">{project.name}</span>.
           </DialogDescription>
           <div className="mt-4 flex justify-end gap-2">
             <Button variant="ghost" size="sm" onClick={() => setResetDialogOpen(false)}>
@@ -545,7 +545,7 @@ export const CollabSettingsTab: React.FC<CollabSettingsTabProps> = ({
           <DialogTitle>Delete Collab Workspace?</DialogTitle>
           <DialogDescription>
             Permanently remove{' '}
-            <span className="font-semibold text-[var(--ph-text-primary)]">{project.name}</span> and
+            <span className="font-semibold text-[var(--pf-text-primary)]">{project.name}</span> and
             all members, tasks, discussions, and files stored in this workspace?
           </DialogDescription>
           <div className="mt-4 flex justify-end gap-2">

@@ -334,10 +334,10 @@ export const NotesPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--ph-text-primary)]">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--pf-text-primary)]">
             Notes &amp; Resources
           </h2>
-          <p className="mt-1 text-sm text-[var(--ph-text-secondary)]">
+          <p className="mt-1 text-sm text-[var(--pf-text-secondary)]">
             Specs, notes, and saved reference links.
           </p>
         </div>
@@ -359,8 +359,8 @@ export const NotesPage: React.FC = () => {
               onClick={() => setCategoryTab(tab.id)}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 active
-                  ? 'border-[var(--ph-accent)] bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)] font-semibold'
-                  : 'border-[var(--ph-border)] bg-white text-[var(--ph-text-secondary)] hover:border-[var(--ph-border-hover)] hover:text-[var(--ph-text-primary)]'
+                  ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)] font-semibold'
+                  : 'border-[var(--pf-border-default)] bg-white text-[var(--pf-text-secondary)] hover:border-[var(--pf-border-hover)] hover:text-[var(--pf-text-primary)]'
               }`}
             >
               {tab.id === 'pinned' && <Pin className="h-3 w-3" />}
@@ -376,9 +376,9 @@ export const NotesPage: React.FC = () => {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Note Cards Column */}
         <Card className="flex flex-col lg:col-span-4">
-          <div className="space-y-2.5 border-b border-[var(--ph-border)] p-3.5">
+          <div className="space-y-2.5 border-b border-[var(--pf-border-default)] p-3.5">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ph-text-muted)]" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--pf-text-muted)]" />
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -401,7 +401,7 @@ export const NotesPage: React.FC = () => {
               ))}
             </Select>
 
-            <div className="flex items-center justify-between pt-0.5 text-[11px] text-[var(--ph-text-muted)] tabular-nums">
+            <div className="flex items-center justify-between pt-0.5 text-[11px] text-[var(--pf-text-muted)] tabular-nums">
               <span>{filteredNotes.length} notes shown</span>
               <span>
                 {notes.reduce((sum, n) => sum + n.resourceLinks.length, 0)} links ·{' '}
@@ -413,7 +413,7 @@ export const NotesPage: React.FC = () => {
           <div className="flex-1 space-y-2 overflow-y-auto p-3 max-h-[580px]">
             {filteredNotes.length === 0 ? (
               <div className="py-10 text-center space-y-2">
-                <p className="text-xs text-[var(--ph-text-muted)]">
+                <p className="text-xs text-[var(--pf-text-muted)]">
                   No notes match the current filter.
                 </p>
                 {(search.trim() !== '' || projectFilter !== 'all' || categoryTab !== 'all') && (
@@ -424,7 +424,7 @@ export const NotesPage: React.FC = () => {
                       setProjectFilter('all');
                       setCategoryTab('all');
                     }}
-                    className="text-xs font-medium text-[var(--ph-accent-text)] hover:underline cursor-pointer"
+                    className="text-xs font-medium text-[var(--pf-sidebar-accent-text)] hover:underline cursor-pointer"
                   >
                     Reset filters
                   </button>
@@ -444,8 +444,8 @@ export const NotesPage: React.FC = () => {
                     key={note.id}
                     className={`group relative rounded-xl border transition-all ${
                       selected
-                        ? 'border-[var(--ph-accent)] shadow-[var(--ph-shadow-sm)]'
-                        : 'border-[var(--ph-border)] bg-white hover:border-[var(--ph-border-hover)]'
+                        ? 'border-[var(--pf-sidebar-accent-bg)] shadow-[var(--pf-shadow-sm)]'
+                        : 'border-[var(--pf-border-default)] bg-white hover:border-[var(--pf-border-hover)]'
                     }`}
                     style={{
                       backgroundColor: selected ? visual.surfaceTint : '#FFFFFF',
@@ -463,18 +463,18 @@ export const NotesPage: React.FC = () => {
                         >
                           {proj?.name ?? 'General'}
                         </span>
-                        <span className="shrink-0 font-mono text-[10px] text-[var(--ph-text-muted)]">
+                        <span className="shrink-0 font-mono text-[10px] text-[var(--pf-text-muted)]">
                           {formatShortDate(note.updatedAt)}
                         </span>
                       </div>
-                      <h4 className="mt-2 truncate font-display text-sm font-semibold text-[var(--ph-text-primary)]">
+                      <h4 className="mt-2 truncate font-display text-sm font-semibold text-[var(--pf-text-primary)]">
                         {note.title}
                       </h4>
-                      <p className="mt-1 line-clamp-2 text-xs text-[var(--ph-text-secondary)]">
+                      <p className="mt-1 line-clamp-2 text-xs text-[var(--pf-text-secondary)]">
                         {note.content || 'Empty note'}
                       </p>
                       {(note.resourceLinks.length > 0 || note.attachmentNames.length > 0) && (
-                        <div className="mt-2 flex items-center gap-2 text-[10px] text-[var(--ph-text-muted)]">
+                        <div className="mt-2 flex items-center gap-2 text-[10px] text-[var(--pf-text-muted)]">
                           {note.resourceLinks.length > 0 && (
                             <span>{note.resourceLinks.length} links</span>
                           )}
@@ -490,8 +490,8 @@ export const NotesPage: React.FC = () => {
                       aria-label={isPinned ? `Unpin ${note.title}` : `Pin ${note.title}`}
                       className={`absolute right-2.5 top-3 rounded-md p-1 transition-colors cursor-pointer ${
                         isPinned
-                          ? 'text-[var(--ph-accent-hover)] bg-[var(--ph-lavender-soft)]'
-                          : 'text-[var(--ph-text-muted)] opacity-0 group-hover:opacity-100 hover:bg-[var(--ph-bg-secondary)] hover:text-[var(--ph-text-primary)]'
+                          ? 'text-[var(--pf-sidebar-accent-bg-hover)] bg-[var(--pf-bg-selected)]'
+                          : 'text-[var(--pf-text-muted)] opacity-0 group-hover:opacity-100 hover:bg-[var(--pf-bg-secondary)] hover:text-[var(--pf-text-primary)]'
                       }`}
                     >
                       <Pin className="h-3 w-3" />
@@ -519,19 +519,19 @@ export const NotesPage: React.FC = () => {
             />
           ) : (
             <form ref={formRef} onSubmit={handleSave} className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ph-border)] pb-3 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--pf-border-default)] pb-3 text-xs">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-display font-semibold text-[var(--ph-text-primary)]">
+                  <span className="font-display font-semibold text-[var(--pf-text-primary)]">
                     {activeNote ? 'Active Note' : 'New Draft'}
                   </span>
-                  <span className="text-[var(--ph-text-muted)]">·</span>
-                  <span className="text-[var(--ph-text-secondary)]">
+                  <span className="text-[var(--pf-text-muted)]">·</span>
+                  <span className="text-[var(--pf-text-secondary)]">
                     {activeNote
                       ? `Updated ${formatShortDate(activeNote.updatedAt)}`
                       : 'Not saved yet'}
                   </span>
                   {isDirty && (
-                    <span className="rounded-md bg-[var(--ph-warning-soft)] px-2 py-0.5 text-[11px] font-medium text-[#80500D]">
+                    <span className="rounded-md bg-[var(--ph-warning-soft)] px-2 py-0.5 text-[11px] font-medium text-[#262626]">
                       Unsaved changes
                     </span>
                   )}
@@ -543,18 +543,18 @@ export const NotesPage: React.FC = () => {
                       onClick={() => togglePin(activeNote.id)}
                       className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                         isActivePinned
-                          ? 'bg-[var(--ph-lavender-soft)] text-[var(--ph-lavender-ink)]'
-                          : 'text-[var(--ph-text-secondary)] hover:bg-[var(--ph-bg-secondary)] hover:text-[var(--ph-text-primary)]'
+                          ? 'bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
+                          : 'text-[var(--pf-text-secondary)] hover:bg-[var(--pf-bg-secondary)] hover:text-[var(--pf-text-primary)]'
                       }`}
                     >
                       <Pin className="h-3 w-3" />
                       <span>{isActivePinned ? 'Pinned' : 'Pin'}</span>
                     </button>
                   )}
-                  <span className="hidden sm:inline text-[11px] text-[var(--ph-text-muted)]">
+                  <span className="hidden sm:inline text-[11px] text-[var(--pf-text-muted)]">
                     ⌘S / Ctrl+S to save
                   </span>
-                  <span className="font-mono text-[11px] text-[var(--ph-text-muted)] tabular-nums">
+                  <span className="font-mono text-[11px] text-[var(--pf-text-muted)] tabular-nums">
                     {content.trim() ? content.trim().split(/\s+/).length : 0} words
                   </span>
                 </div>
@@ -594,7 +594,7 @@ export const NotesPage: React.FC = () => {
               />
 
               {/* Resource Links */}
-              <div className="space-y-3 rounded-xl border border-[var(--ph-border)] bg-[#EFF6FE] p-4">
+              <div className="space-y-3 rounded-xl border border-[var(--pf-border-default)] bg-[#FAFAFA] p-4">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ph-sky-ink)]">
                   <Link2 className="h-3.5 w-3.5" />
                   Resource Links ({resourceLinks.length})
@@ -607,7 +607,7 @@ export const NotesPage: React.FC = () => {
                       return (
                         <div
                           key={`${link.url}-${idx}`}
-                          className="flex items-center justify-between gap-2 rounded-lg border border-[var(--ph-border)] bg-white px-3 py-2 text-xs"
+                          className="flex items-center justify-between gap-2 rounded-lg border border-[var(--pf-border-default)] bg-white px-3 py-2 text-xs"
                         >
                           {safe ? (
                             <a
@@ -620,9 +620,9 @@ export const NotesPage: React.FC = () => {
                               <ExternalLink className="h-3 w-3 shrink-0" />
                             </a>
                           ) : (
-                            <span className="inline-flex min-w-0 items-center gap-1.5 text-[var(--ph-text-muted)]">
+                            <span className="inline-flex min-w-0 items-center gap-1.5 text-[var(--pf-text-muted)]">
                               <span className="truncate">{link.label}</span>
-                              <span className="shrink-0 rounded bg-[var(--ph-error-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[#962936]">
+                              <span className="shrink-0 rounded bg-[var(--ph-error-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[#000000]">
                                 Unsupported URL scheme
                               </span>
                             </span>
@@ -633,7 +633,7 @@ export const NotesPage: React.FC = () => {
                               setResourceLinks((prev) => prev.filter((_, i) => i !== idx))
                             }
                             aria-label="Remove link"
-                            className="text-[var(--ph-text-muted)] hover:text-[#962936] cursor-pointer"
+                            className="text-[var(--pf-text-muted)] hover:text-[#000000] cursor-pointer"
                           >
                             <X className="h-3.5 w-3.5" />
                           </button>
@@ -674,15 +674,15 @@ export const NotesPage: React.FC = () => {
                   </Button>
                 </div>
                 {linkError && (
-                  <p role="alert" className="text-[11px] font-medium text-[#962936]">
+                  <p role="alert" className="text-[11px] font-medium text-[#000000]">
                     {linkError}
                   </p>
                 )}
               </div>
 
               {/* Attachment Metadata */}
-              <div className="space-y-3 rounded-xl border border-[var(--ph-border)] bg-[#F7F5FC] p-4">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ph-lavender-ink)]">
+              <div className="space-y-3 rounded-xl border border-[var(--pf-border-default)] bg-[#FAFAFA] p-4">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--pf-text-primary)]">
                   <Paperclip className="h-3.5 w-3.5" />
                   Attachment Metadata ({attachmentNames.length})
                 </span>
@@ -698,7 +698,7 @@ export const NotesPage: React.FC = () => {
                             setAttachmentNames((prev) => prev.filter((_, i) => i !== idx))
                           }
                           aria-label={`Remove ${file}`}
-                          className="text-[var(--ph-text-muted)] hover:text-[#962936] cursor-pointer"
+                          className="text-[var(--pf-text-muted)] hover:text-[#000000] cursor-pointer"
                         >
                           <X className="h-3 w-3" />
                         </button>
@@ -731,7 +731,7 @@ export const NotesPage: React.FC = () => {
                   </Button>
                 </div>
                 {dataSource === 'supabase' && (
-                  <p className="text-[11px] text-[var(--ph-text-muted)]">
+                  <p className="text-[11px] text-[var(--pf-text-muted)]">
                     Cloud file uploads are planned for a later phase; notes and resource links save directly to Supabase.
                   </p>
                 )}
@@ -744,7 +744,7 @@ export const NotesPage: React.FC = () => {
                     variant="ghost"
                     size="sm"
                     onClick={handleDelete}
-                    className="text-[#962936]"
+                    className="text-[#000000]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Delete note

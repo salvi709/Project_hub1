@@ -49,8 +49,8 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
       sub: `${totalProjects} total`,
       to: '/projects',
       icon: FolderKanban,
-      bg: '#DCEBFF',
-      ink: '#1F5796',
+      bg: '#F5F5F5',
+      ink: '#262626',
     },
     {
       label: 'Open Tasks',
@@ -58,8 +58,8 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
       sub: dueTodayCount > 0 ? `${dueTodayCount} due soon` : 'On track',
       to: '/tasks',
       icon: Clock,
-      bg: '#FDE0CF',
-      ink: '#9A411A',
+      bg: '#F5F5F5',
+      ink: '#404040',
     },
     {
       label: 'Completed',
@@ -67,8 +67,8 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
       sub: `${completionPct}% done`,
       to: '/tasks',
       icon: CheckCircle2,
-      bg: '#D3F0E2',
-      ink: '#1A6342',
+      bg: '#F5F5F5',
+      ink: '#262626',
     },
     {
       label: 'All Projects',
@@ -76,8 +76,8 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
       sub: 'Personal & collab',
       to: '/projects',
       icon: Layers,
-      bg: '#E8E1FF',
-      ink: '#4F3AA8',
+      bg: '#F5F5F5',
+      ink: '#111111',
     },
   ];
 
@@ -86,17 +86,17 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
   const ringOffset = ringCircumference * (1 - completionPct / 100);
 
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-[var(--ph-border-strong)] bg-[var(--ph-bg-sidebar)] p-5 shadow-[var(--ph-shadow-sm)] sm:p-6">
+    <section className="relative overflow-hidden rounded-2xl border border-[var(--pf-border-medium)] bg-[var(--pf-sidebar-bg)] p-5 shadow-[var(--pf-shadow-sm)] sm:p-6">
       <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <p className="text-xs font-medium text-[var(--ph-text-secondary)]">
+          <p className="text-xs font-medium text-[var(--pf-text-secondary)]">
             {formatTodayBanner()}
             {isGuestMode ? ' · Guest Preview' : isPreviewMode ? ' · Local Preview' : ''}
           </p>
-          <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-[var(--ph-text-primary)] sm:text-[30px]">
+          <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-[var(--pf-text-primary)] sm:text-[30px]">
             {getGreeting()}, {firstName}
           </h2>
-          <p className="mt-1 max-w-xl text-sm text-[var(--ph-text-secondary)]">
+          <p className="mt-1 max-w-xl text-sm text-[var(--pf-text-secondary)]">
             {dueTodayCount > 0
               ? `${dueTodayCount} task${dueTodayCount === 1 ? '' : 's'} need attention across ${activeProjects} active project${activeProjects === 1 ? '' : 's'}.`
               : `${activeProjects} active project${activeProjects === 1 ? '' : 's'} on track today.`}
@@ -110,7 +110,7 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
             onClick={onNewProject}
             className="bg-white hover:bg-[var(--ph-bg-subtle)]"
           >
-            <FolderPlus className="h-4 w-4 text-[var(--ph-accent)]" />
+            <FolderPlus className="h-4 w-4 text-[var(--pf-sidebar-accent-bg)]" />
             <span>New Project</span>
           </Button>
           <Button variant="primary" size="md" onClick={onNewTask}>
@@ -121,7 +121,7 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
       </div>
 
       {/* Balanced Overview Strip */}
-      <div className="relative mt-5 grid grid-cols-2 gap-3 rounded-xl border border-[var(--ph-border-strong)] bg-white p-3 shadow-[var(--ph-shadow-sm)] sm:grid-cols-4 sm:divide-x sm:divide-[var(--ph-border)] sm:gap-0 sm:p-0">
+      <div className="relative mt-5 grid grid-cols-2 gap-3 rounded-xl border border-[var(--pf-border-medium)] bg-white p-3 shadow-[var(--pf-shadow-sm)] sm:grid-cols-4 sm:divide-x sm:divide-[var(--pf-border-default)] sm:gap-0 sm:p-0">
         {overviewItems.map((item) => {
           const Icon = item.icon;
           const isCompletedCard = item.label === 'Completed';
@@ -134,13 +134,13 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
               {isCompletedCard ? (
                 <div className="relative flex h-10 w-10 shrink-0 items-center justify-center transition-transform duration-150 group-hover:scale-105">
                   <svg className="h-10 w-10 -rotate-90" viewBox="0 0 38 38" aria-hidden="true">
-                    <circle cx="19" cy="19" r={ringRadius} fill="none" stroke="#D3F0E2" strokeWidth="3.5" />
+                    <circle cx="19" cy="19" r={ringRadius} fill="none" stroke="#F5F5F5" strokeWidth="3.5" />
                     <circle
                       cx="19"
                       cy="19"
                       r={ringRadius}
                       fill="none"
-                      stroke="#27865B"
+                      stroke="#262626"
                       strokeWidth="3.5"
                       strokeLinecap="round"
                       strokeDasharray={ringCircumference}
@@ -148,7 +148,7 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
                       className="transition-all duration-300"
                     />
                   </svg>
-                  <span className="absolute font-mono text-[9.5px] font-bold text-[#1A6342] tabular-nums">
+                  <span className="absolute font-mono text-[9.5px] font-bold text-[#111111] tabular-nums">
                     {completionPct}%
                   </span>
                 </div>
@@ -161,14 +161,14 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
                 </div>
               )}
               <div className="min-w-0">
-                <p className="text-xs font-medium text-[var(--ph-text-secondary)] truncate">
+                <p className="text-xs font-medium text-[var(--pf-text-secondary)] truncate">
                   {item.label}
                 </p>
                 <div className="flex items-baseline gap-1.5">
-                  <span className="font-display text-xl font-bold text-[var(--ph-text-primary)] tabular-nums">
+                  <span className="font-display text-xl font-bold text-[var(--pf-text-primary)] tabular-nums">
                     {item.value}
                   </span>
-                  <span className="hidden xl:inline truncate text-[11px] text-[var(--ph-text-muted)]">
+                  <span className="hidden xl:inline truncate text-[11px] text-[var(--pf-text-muted)]">
                     {item.sub}
                   </span>
                 </div>
