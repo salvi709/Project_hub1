@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./styles/tokens.css";
+@import "./styles/monochrome-tokens.css";
 
 @layer base {
   :root {
@@ -11,8 +12,8 @@
   html {
     font-family: var(--font-sans);
     font-size: 16px;
-    background-color: var(--ph-bg-primary);
-    color: var(--ph-text-primary);
+    background-color: var(--pf-bg-primary);
+    color: var(--pf-text-primary);
     color-scheme: light;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -25,9 +26,15 @@
     }
   }
 
+  @media (prefers-color-scheme: dark) {
+    html {
+      color-scheme: dark;
+    }
+  }
+
   body {
-    background-color: var(--ph-bg-primary);
-    color: var(--ph-text-primary);
+    background-color: var(--pf-bg-primary);
+    color: var(--pf-text-primary);
     line-height: 1.5;
     min-height: 100vh;
     overflow-x: hidden;
@@ -43,12 +50,12 @@
   }
 
   ::selection {
-    background-color: var(--ph-lavender-soft);
-    color: var(--ph-lavender-ink);
+    background-color: var(--pf-bg-active);
+    color: var(--pf-text-primary);
   }
 
   :focus-visible {
-    outline: 2px solid rgba(104, 84, 199, 0.65);
+    outline: 2px solid var(--pf-state-focus);
     outline-offset: 2px;
   }
 }
@@ -129,12 +136,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(91, 86, 109, 0.34);
+  background: var(--pf-border-strong);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--ph-accent);
+  background: var(--pf-border-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {

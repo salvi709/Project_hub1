@@ -1,0 +1,187 @@
+/* ProjectFlow Monochrome Design Tokens */
+
+:root {
+  /* ===== MONOCHROME COLOR PALETTE ===== */
+  
+  /* Pure Blacks & Greys */
+  --pf-black-primary: #111111;
+  --pf-black-deep: #171717;
+  --pf-charcoal: #242424;
+  --pf-grey-dark: #353535;
+  --pf-grey-medium: #777777;
+  --pf-grey-light: #B8B8B8;
+  --pf-border-grey: #DCDCDC;
+  --pf-surface-light: #F3F3F3;
+  --pf-off-white: #F8F8F8;
+  --pf-pure-white: #FFFFFF;
+
+  /* Typography */
+  --pf-text-primary: #171717;
+  --pf-text-secondary: #686868;
+  --pf-text-muted: #777777;
+  --pf-text-disabled: #B8B8B8;
+
+  /* Surfaces & Backgrounds */
+  --pf-bg-primary: #FAFAFA;
+  --pf-bg-secondary: #F3F3F3;
+  --pf-bg-elevated: #FFFFFF;
+  --pf-bg-hover: #F8F8F8;
+  --pf-bg-active: #EEEEEE;
+  --pf-bg-subtle: #FCFCFC;
+
+  /* Borders */
+  --pf-border-subtle: #EEEEEE;
+  --pf-border-default: #DCDCDC;
+  --pf-border-strong: #B8B8B8;
+  --pf-border-hover: #777777;
+
+  /* Shadows - Subtle monochrome depth */
+  --pf-shadow-xs: 0 1px 2px rgba(17, 17, 17, 0.04);
+  --pf-shadow-sm: 0 2px 4px rgba(17, 17, 17, 0.06), 0 1px 2px rgba(17, 17, 17, 0.04);
+  --pf-shadow-md: 0 4px 8px rgba(17, 17, 17, 0.08), 0 2px 4px rgba(17, 17, 17, 0.04);
+  --pf-shadow-lg: 0 8px 16px rgba(17, 17, 17, 0.1), 0 4px 8px rgba(17, 17, 17, 0.06);
+  --pf-shadow-xl: 0 16px 32px rgba(17, 17, 17, 0.12), 0 8px 16px rgba(17, 17, 17, 0.08);
+
+  /* Interactive States */
+  --pf-state-hover: rgba(17, 17, 17, 0.04);
+  --pf-state-active: rgba(17, 17, 17, 0.08);
+  --pf-state-focus: #171717;
+  --pf-state-disabled: rgba(17, 17, 17, 0.12);
+
+  /* Gradients - Subtle monochrome */
+  --pf-gradient-dark: linear-gradient(135deg, #111111 0%, #242424 100%);
+  --pf-gradient-medium: linear-gradient(135deg, #353535 0%, #686868 100%);
+  --pf-gradient-light: linear-gradient(135deg, #F8F8F8 0%, #FFFFFF 100%);
+  --pf-gradient-subtle: linear-gradient(180deg, #FFFFFF 0%, #F8F8F8 100%);
+
+  /* Status Colors - Monochrome variants */
+  --pf-status-success: #2D2D2D;
+  --pf-status-success-bg: #EEEEEE;
+  --pf-status-warning: #4A4A4A;
+  --pf-status-warning-bg: #F3F3F3;
+  --pf-status-error: #1A1A1A;
+  --pf-status-error-bg: #E8E8E8;
+  --pf-status-info: #353535;
+  --pf-status-info-bg: #F8F8F8;
+
+  /* Semantic */
+  --pf-primary: #171717;
+  --pf-primary-hover: #111111;
+  --pf-primary-active: #000000;
+  --pf-primary-foreground: #FFFFFF;
+
+  --pf-secondary: #686868;
+  --pf-secondary-hover: #525252;
+  --pf-secondary-active: #3D3D3D;
+
+  /* Components */
+  --pf-button-primary-bg: #171717;
+  --pf-button-primary-hover: #111111;
+  --pf-button-primary-text: #FFFFFF;
+  
+  --pf-button-secondary-bg: #F3F3F3;
+  --pf-button-secondary-hover: #EEEEEE;
+  --pf-button-secondary-text: #171717;
+
+  --pf-button-ghost-hover: #F8F8F8;
+
+  --pf-card-bg: #FFFFFF;
+  --pf-card-border: #EEEEEE;
+  --pf-card-shadow: var(--pf-shadow-sm);
+
+  --pf-input-bg: #FFFFFF;
+  --pf-input-border: #DCDCDC;
+  --pf-input-border-hover: #B8B8B8;
+  --pf-input-border-focus: #171717;
+
+  /* Typography Scale */
+  --pf-font-xs: 0.75rem;    /* 12px */
+  --pf-font-sm: 0.875rem;   /* 14px */
+  --pf-font-base: 1rem;      /* 16px */
+  --pf-font-lg: 1.125rem;    /* 18px */
+  --pf-font-xl: 1.25rem;     /* 20px */
+  --pf-font-2xl: 1.5rem;     /* 24px */
+  --pf-font-3xl: 1.875rem;   /* 30px */
+  --pf-font-4xl: 2.25rem;    /* 36px */
+
+  /* Spacing Scale */
+  --pf-space-1: 0.25rem;   /* 4px */
+  --pf-space-2: 0.5rem;    /* 8px */
+  --pf-space-3: 0.75rem;   /* 12px */
+  --pf-space-4: 1rem;      /* 16px */
+  --pf-space-5: 1.25rem;   /* 20px */
+  --pf-space-6: 1.5rem;    /* 24px */
+  --pf-space-8: 2rem;      /* 32px */
+  --pf-space-10: 2.5rem;   /* 40px */
+  --pf-space-12: 3rem;     /* 48px */
+  --pf-space-16: 4rem;     /* 64px */
+
+  /* Border Radius */
+  --pf-radius-sm: 0.375rem;  /* 6px */
+  --pf-radius-md: 0.5rem;    /* 8px */
+  --pf-radius-lg: 0.75rem;   /* 12px */
+  --pf-radius-xl: 1rem;      /* 16px */
+  --pf-radius-2xl: 1.5rem;   /* 24px */
+  --pf-radius-full: 9999px;
+
+  /* Transitions */
+  --pf-transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --pf-transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --pf-transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Mode Tokens */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Inverted blacks & greys */
+    --pf-text-primary: #F3F3F3;
+    --pf-text-secondary: #B8B8B8;
+    --pf-text-muted: #777777;
+    --pf-text-disabled: #525252;
+
+    --pf-bg-primary: #0A0A0A;
+    --pf-bg-secondary: #111111;
+    --pf-bg-elevated: #171717;
+    --pf-bg-hover: #1F1F1F;
+    --pf-bg-active: #242424;
+    --pf-bg-subtle: #0D0D0D;
+
+    --pf-border-subtle: #1F1F1F;
+    --pf-border-default: #2D2D2D;
+    --pf-border-strong: #3D3D3D;
+    --pf-border-hover: #525252;
+
+    --pf-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --pf-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+    --pf-shadow-md: 0 4px 8px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.4);
+    --pf-shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.6), 0 4px 8px rgba(0, 0, 0, 0.5);
+    --pf-shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.7), 0 8px 16px rgba(0, 0, 0, 0.6);
+
+    --pf-state-hover: rgba(255, 255, 255, 0.04);
+    --pf-state-active: rgba(255, 255, 255, 0.08);
+    --pf-state-focus: #F3F3F3;
+
+    --pf-primary: #F3F3F3;
+    --pf-primary-hover: #FFFFFF;
+    --pf-primary-foreground: #111111;
+
+    --pf-button-primary-bg: #F3F3F3;
+    --pf-button-primary-hover: #FFFFFF;
+    --pf-button-primary-text: #111111;
+    
+    --pf-button-secondary-bg: #242424;
+    --pf-button-secondary-hover: #2D2D2D;
+    --pf-button-secondary-text: #F3F3F3;
+
+    --pf-card-bg: #171717;
+    --pf-card-border: #2D2D2D;
+
+    --pf-input-bg: #171717;
+    --pf-input-border: #2D2D2D;
+    --pf-input-border-hover: #3D3D3D;
+    --pf-input-border-focus: #F3F3F3;
+
+    --pf-gradient-dark: linear-gradient(135deg, #000000 0%, #171717 100%);
+    --pf-gradient-light: linear-gradient(135deg, #242424 0%, #171717 100%);
+  }
+}
