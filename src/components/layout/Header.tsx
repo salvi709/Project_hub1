@@ -32,6 +32,7 @@ import {
 } from '../ui/DropdownMenu';
 import { NotificationsPopover } from './NotificationsPopover';
 import { PWAInstallButton } from './PWAInstallButton';
+import { ThemeToggle } from '../../features/theme/ThemeToggle';
 
 interface HeaderProps {
   onOpenMobileMenu: () => void;
@@ -165,6 +166,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onOpenSearch }
         )}
 
         <PWAInstallButton compact />
+
+        <ThemeToggle className="hidden sm:flex" />
 
         <button
           type="button"

@@ -1,0 +1,460 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   PROJECTFLOW — PREMIUM MONOCHROME DESIGN SYSTEM
+   
+   A sophisticated, professionally designed dual-theme system inspired by
+   Linear, Notion, and Stripe's exceptional visual quality.
+   
+   Focus: Visual hierarchy, tonal balance, readable typography, and 
+   consistent component design across the entire application.
+═══════════════════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BASE MONOCHROME PALETTE
+   Pure neutral shades from black to white
+═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Pure blacks through whites - 32 carefully selected shades */
+  --mono-0: #000000;
+  --mono-5: #050505;
+  --mono-10: #0A0A0A;
+  --mono-15: #0F0F0F;
+  --mono-16: #101010;
+  --mono-20: #141414;
+  --mono-22: #161616;
+  --mono-26: #1A1A1A;
+  --mono-28: #1C1C1C;
+  --mono-30: #1E1E1E;
+  --mono-34: #222222;
+  --mono-38: #262626;
+  --mono-41: #292929;
+  --mono-48: #303030;
+  --mono-82: #525252;
+  --mono-92: #5C5C5C;
+  --mono-113: #717171;
+  --mono-115: #737373;
+  --mono-133: #858585;
+  --mono-176: #B0B0B0;
+  --mono-200: #C8C8C8;
+  --mono-215: #D7D7D7;
+  --mono-229: #E5E5E5;
+  --mono-234: #EAEAEA;
+  --mono-238: #EEEEEE;
+  --mono-242: #F2F2F2;
+  --mono-245: #F5F5F5;
+  --mono-247: #F7F7F7;
+  --mono-250: #FAFAFA;
+  --mono-252: #FCFCFC;
+  --mono-255: #FFFFFF;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DARK THEME — PREMIUM DARK
+   
+   Deep, elegant, sophisticated dark interface inspired by Linear.
+   Carefully layered surfaces with excellent tonal separation.
+═══════════════════════════════════════════════════════════════════════════ */
+
+[data-theme="dark"],
+.dark {
+  /* ─────────────────────────────────────────────────────────────────────
+     SURFACE SYSTEM — Layered Depth
+  ───────────────────────────────────────────────────────────────────── */
+  
+  /* Foundation */
+  --pf-bg-app: var(--mono-16);                    /* #101010 - Main canvas */
+  --pf-bg-page: var(--mono-16);                   /* #101010 - Page container */
+  
+  /* Sidebar */
+  --pf-bg-sidebar: var(--mono-10);                /* #0A0A0A - Darker than content */
+  --pf-bg-sidebar-hover: var(--mono-20);          /* #141414 */
+  --pf-bg-sidebar-active: var(--mono-34);         /* #222222 */
+  
+  /* Content Surfaces */
+  --pf-bg-primary: var(--mono-22);                /* #161616 - Main content */
+  --pf-bg-secondary: var(--mono-34);              /* #222222 - Secondary surfaces */
+  --pf-bg-elevated: var(--mono-28);               /* #1C1C1C - Cards, panels */
+  --pf-bg-elevated-hover: var(--mono-34);         /* #222222 - Elevated hover */
+  
+  /* Interactive States */
+  --pf-bg-hover: var(--mono-41);                  /* #292929 - Hover overlay */
+  --pf-bg-active: var(--mono-48);                 /* #303030 - Pressed state */
+  --pf-bg-selected: var(--mono-34);               /* #222222 - Selected items */
+  --pf-bg-subtle: var(--mono-20);                 /* #141414 - Subtle distinction */
+  
+  /* ─────────────────────────────────────────────────────────────────────
+     TYPOGRAPHY SYSTEM — Readable Contrast
+  ───────────────────────────────────────────────────────────────────── */
+  
+  --pf-text-heading: var(--mono-255);             /* #FFFFFF - Maximum contrast */
+  --pf-text-primary: var(--mono-245);             /* #F5F5F5 - Primary content */
+  --pf-text-secondary: var(--mono-176);           /* #B0B0B0 - Secondary text */
+  --pf-text-tertiary: var(--mono-133);            /* #858585 - Tertiary text */
+  --pf-text-muted: var(--mono-113);               /* #717171 - Muted metadata */
+  --pf-text-disabled: var(--mono-92);             /* #5C5C5C - Disabled state */
+  --pf-text-placeholder: var(--mono-113);         /* #717171 - Input placeholders */
+  --pf-text-inverse: var(--mono-0);               /* #000000 - Dark text */
+  
+  /* ─────────────────────────────────────────────────────────────────────
+     BORDER SYSTEM — Subtle Structure
+  ───────────────────────────────────────────────────────────────────── */
+  
+  --pf-border-transparent: transparent;
+  --pf-border-subtle: var(--mono-38);             /* #262626 - Subtle dividers */
+  --pf-border-default: var(--mono-48);            /* #303030 - Standard borders */
+  --pf-border-medium: var(--mono-82);             /* #525252 - Medium emphasis */
+  --pf-border-strong: var(--mono-113);            /* #717171 - Strong borders */
+  --pf-border-hover: var(--mono-133);             /* #858585 - Hover borders */
+  --pf-border-focus: var(--mono-245);             /* #F5F5F5 - Focus rings */
+  
+  /* ─────────────────────────────────────────────────────────────────────
+     SHADOW SYSTEM — Depth & Elevation
+  ───────────────────────────────────────────────────────────────────── */
+  
+  --pf-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --pf-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.6), 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --pf-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.7), 0 2px 4px -1px rgba(0, 0, 0, 0.6);
+  --pf-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.8), 0 4px 6px -2px rgba(0, 0, 0, 0.6);
+  --pf-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.9), 0 10px 10px -5px rgba(0, 0, 0, 0.7);
+  --pf-shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 1);
+  --pf-shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.6);
+  
+  /* ─────────────────────────────────────────────────────────────────────
+     BUTTON SYSTEM — Premium Interaction
+  ───────────────────────────────────────────────────────────────────── */
+  
+  /* Primary - Light button on dark background */
+  --pf-button-primary-bg: var(--mono-245);        /* #F5F5F5 */
+  --pf-button-primary-hover: var(--mono-255);     /* #FFFFFF */
+  --pf-button-primary-text: var(--mono-0);        /* #000000 */
+  --pf-button-primary-border: transparent;
+  
+  /* Secondary - Neutral with border */
+  --pf-button-secondary-bg: transparent;
+  --pf-button-secondary-hover: var(--mono-34);    /* #222222 */
+  --pf-button-secondary-text: var(--mono-245);    /* #F5F5F5 */
+  --pf-button-secondary-border: var(--mono-48);   /* #303030 */
+  --pf-button-secondary-border-hover: var(--mono-82); /* #525252 */
+  
+  /* Ghost - Minimal */
+  --pf-button-ghost-hover: var(--mono-34);        /* #222222 */
+  --pf-button-ghost-active: var(--mono-41);       /* #292929 */
+  --pf-button-ghost-text: var(--mono-176);        /* #B0B0B0 */
+  --pf-button-ghost-text-hover: var(--mono-245);  /* #F5F5F5 */
+  
+  /* ─────────────────────────────────────────────────────────────────────
+     INPUT SYSTEM — Clean Forms
+  ───────────────────────────────────────────────────────────────────── */
+  
+  --pf-input-bg: var(--mono-28);                  /* #1C1C1C */
+  --pf-input-bg-disabled: var(--mono-20);         /* #141414 */
+  --pf-input-border: var(--mono-48);              /* #303030 */
+  --pf-input-border-hover: var(--mono-82);        /* #525252 */
+  --pf-input-border-focus: var(--mono-176);       /* #B0B0B0 */
+  --pf-input-text: var(--mono-245);               /* #F5F5F5 */
+  --pf-input-placeholder: var(--mono-113);        /* #717171 */
+  --pf-input-shadow-focus: 0 0 0 3px rgba(245, 245, 245, 0.1);
+  
+  /* ─────────────────────────────────────────────────────────────────────
+     CARD SYSTEM — Elevated Components
+  ───────────────────────────────────────────────────────────────────── */
+  
+  --pf-card-bg: var(--mono-28);                   /* #1C1C1C */
+  --pf-card-bg-hover: var(--mono-34);             /* #222222 */
+  --pf-card-border: var(--mono-48);               /* #303030 */
+  --pf-card-border-hover: var(--mono-82);         /* #525252 */
+  --pf-card-shadow: var(--pf-shadow-sm);
+  --pf-card-shadow-hover: var(--pf-shadow-md);
+  
+  /* ─────────────────────────────────────────────────────────────────────
+     STATUS SYSTEM — Monochrome Indicators
+  ───────────────────────────────────────────────────────────────────── */
+  
+  --pf-status-neutral: var(--mono-176);           /* #B0B0B0 */
+  --pf-status-neutral-bg: var(--mono-34);         /* #222222 */
+  --pf-status-neutral-border: var(--mono-48);     /* #303030 */
+  
+  --pf-status-success: var(--mono-245);           /* #F5F5F5 */
+  --pf-status-success-bg: var(--mono-34);         /* #222222 */
+  --pf-status-success-border: var(--mono-82);     /* #525252 */
+  
+  --pf-status-warning: var(--mono-245);           /* #F5F5F5 */
+  --pf-status-warning-bg: var(--mono-34);         /* #222222 */
+  --pf-status-warning-border: var(--mono-82);     /* #525252 */
+  
+  --pf-status-error: var(--mono-255);             /* #FFFFFF */
+  --pf-status-error-bg: var(--mono-34);           /* #222222 */
+  --pf-status-error-border: var(--mono-82);       /* #525252 */
+  
+  /* ─────────────────────────────────────────────────────────────────────
+     INTERACTION STATES
+  ───────────────────────────────────────────────────────────────────── */
+  
+  --pf-state-hover: rgba(255, 255, 255, 0.04);
+  --pf-state-active: rgba(255, 255, 255, 0.08);
+  --pf-state-focus: var(--mono-245);              /* #F5F5F5 */
+  --pf-state-selected: var(--mono-34);            /* #222222 */
+  
+  /* ─────────────────────────────────────────────────────────────────────
+     GRADIENTS — Subtle Monochrome Only
+  ───────────────────────────────────────────────────────────────────── */
+  
+  --pf-gradient-subtle: linear-gradient(180deg, var(--mono-28) 0%, var(--mono-22) 100%);
+  --pf-gradient-overlay: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.02) 100%);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LIGHT THEME — PREMIUM LIGHT
+   
+   Clean, elegant, professionally balanced light interface inspired by Notion.
+   Subtle neutral surfaces with excellent readability.
+═══════════════════════════════════════════════════════════════════════════ */
+
+[data-theme="light"],
+.light,
+:root {
+  /* ─────────────────────────────────────────────────────────────────────
+     SURFACE SYSTEM — Clean Hierarchy
+  ───────────────────────────────────────────────────────────────────── */
+  
+  /* Foundation */
+  --pf-bg-app: var(--mono-247);                   /* #F7F7F7 - Main canvas */
+  --pf-bg-page: var(--mono-255);                  /* #FFFFFF - Page container */
+  
+  /* Sidebar */
+  --pf-bg-sidebar: var(--mono-255);               /* #FFFFFF - Clean white */
+  --pf-bg-sidebar-hover: var(--mono-247);         /* #F7F7F7 */
+  --pf-bg-sidebar-active: var(--mono-242);        /* #F2F2F2 */
+  
+  /* Content Surfaces */
+  --pf-bg-primary: var(--mono-255);               /* #FFFFFF - Main content */
+  --pf-bg-secondary: var(--mono-242);             /* #F2F2F2 - Secondary surfaces */
+  --pf-bg-elevated: var(--mono-255);              /* #FFFFFF - Cards, panels */
+  --pf-bg-elevated-hover: var(--mono-250);        /* #FAFAFA - Elevated hover */
+  
+  /* Interactive States */
+  --pf-bg-hover: var(--mono-234);                 /* #EAEAEA - Hover overlay */
+  --pf-bg-active: var(--mono-229);                /* #E5E5E5 - Pressed state */
+  --pf-bg-selected: var(--mono-242);              /* #F2F2F2 - Selected items */
+  --pf-bg-subtle: var(--mono-250);                /* #FAFAFA - Subtle distinction */
+  
+  /* ─────────────────────────────────────────────────────────────────────
+     TYPOGRAPHY SYSTEM — Readable Contrast
+  ───────────────────────────────────────────────────────────────────── */
+  
+  --pf-text-heading: var(--mono-0);               /* #000000 - Maximum contrast */
+  --pf-text-primary: var(--mono-15);              /* #0F0F0F - Primary content */
+  --pf-text-secondary: var(--mono-82);            /* #525252 - Secondary text */
+  --pf-text-tertiary: var(--mono-115);            /* #737373 - Tertiary text */
+  --pf-text-muted: var(--mono-133);               /* #858585 - Muted metadata */
+  --pf-text-disabled: var(--mono-176);            /* #B0B0B0 - Disabled state */
+  --pf-text-placeholder: var(--mono-133);         /* #858585 - Input placeholders */
+  --pf-text-inverse: var(--mono-255);             /* #FFFFFF - Light text */
+  
+  /* ─────────────────────────────────────────────────────────────────────
+     BORDER SYSTEM — Subtle Structure
+  ───────────────────────────────────────────────────────────────────── */
+  
+  --pf-border-transparent: transparent;
+  --pf-border-subtle: var(--mono-238);            /* #EEEEEE - Subtle dividers */
+  --pf-border-default: var(--mono-229);           /* #E5E5E5 - Standard borders */
+  --pf-border-medium: var(--mono-215);            /* #D7D7D7 - Medium emphasis */
+  --pf-border-strong: var(--mono-200);            /* #C8C8C8 - Strong borders */
+  --pf-border-hover: var(--mono-176);             /* #B0B0B0 - Hover borders */
+  --pf-border-focus: var(--mono-15);              /* #0F0F0F - Focus rings */
+  
+  /* ─────────────────────────────────────────────────────────────────────
+     SHADOW SYSTEM — Depth & Elevation
+  ───────────────────────────────────────────────────────────────────── */
+  
+  --pf-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  --pf-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  --pf-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  --pf-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+  --pf-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --pf-shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  --pf-shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.04);
+  
+  /* ─────────────────────────────────────────────────────────────────────
+     BUTTON SYSTEM — Premium Interaction
+  ───────────────────────────────────────────────────────────────────── */
+  
+  /* Primary - Dark button on light background */
+  --pf-button-primary-bg: var(--mono-0);          /* #000000 */
+  --pf-button-primary-hover: var(--mono-15);      /* #0F0F0F */
+  --pf-button-primary-text: var(--mono-255);      /* #FFFFFF */
+  --pf-button-primary-border: transparent;
+  
+  /* Secondary - Neutral with border */
+  --pf-button-secondary-bg: var(--mono-255);      /* #FFFFFF */
+  --pf-button-secondary-hover: var(--mono-247);   /* #F7F7F7 */
+  --pf-button-secondary-text: var(--mono-15);     /* #0F0F0F */
+  --pf-button-secondary-border: var(--mono-229);  /* #E5E5E5 */
+  --pf-button-secondary-border-hover: var(--mono-200); /* #C8C8C8 */
+  
+  /* Ghost - Minimal */
+  --pf-button-ghost-hover: var(--mono-247);       /* #F7F7F7 */
+  --pf-button-ghost-active: var(--mono-242);      /* #F2F2F2 */
+  --pf-button-ghost-text: var(--mono-82);         /* #525252 */
+  --pf-button-ghost-text-hover: var(--mono-15);   /* #0F0F0F */
+  
+  /* ─────────────────────────────────────────────────────────────────────
+     INPUT SYSTEM — Clean Forms
+  ───────────────────────────────────────────────────────────────────── */
+  
+  --pf-input-bg: var(--mono-255);                 /* #FFFFFF */
+  --pf-input-bg-disabled: var(--mono-247);        /* #F7F7F7 */
+  --pf-input-border: var(--mono-229);             /* #E5E5E5 */
+  --pf-input-border-hover: var(--mono-200);       /* #C8C8C8 */
+  --pf-input-border-focus: var(--mono-82);        /* #525252 */
+  --pf-input-text: var(--mono-15);                /* #0F0F0F */
+  --pf-input-placeholder: var(--mono-133);        /* #858585 */
+  --pf-input-shadow-focus: 0 0 0 3px rgba(0, 0, 0, 0.05);
+  
+  /* ─────────────────────────────────────────────────────────────────────
+     CARD SYSTEM — Elevated Components
+  ───────────────────────────────────────────────────────────────────── */
+  
+  --pf-card-bg: var(--mono-255);                  /* #FFFFFF */
+  --pf-card-bg-hover: var(--mono-250);            /* #FAFAFA */
+  --pf-card-border: var(--mono-229);              /* #E5E5E5 */
+  --pf-card-border-hover: var(--mono-215);        /* #D7D7D7 */
+  --pf-card-shadow: var(--pf-shadow-sm);
+  --pf-card-shadow-hover: var(--pf-shadow-md);
+  
+  /* ─────────────────────────────────────────────────────────────────────
+     STATUS SYSTEM — Monochrome Indicators
+  ───────────────────────────────────────────────────────────────────── */
+  
+  --pf-status-neutral: var(--mono-82);            /* #525252 */
+  --pf-status-neutral-bg: var(--mono-247);        /* #F7F7F7 */
+  --pf-status-neutral-border: var(--mono-229);    /* #E5E5E5 */
+  
+  --pf-status-success: var(--mono-15);            /* #0F0F0F */
+  --pf-status-success-bg: var(--mono-247);        /* #F7F7F7 */
+  --pf-status-success-border: var(--mono-215);    /* #D7D7D7 */
+  
+  --pf-status-warning: var(--mono-15);            /* #0F0F0F */
+  --pf-status-warning-bg: var(--mono-247);        /* #F7F7F7 */
+  --pf-status-warning-border: var(--mono-215);    /* #D7D7D7 */
+  
+  --pf-status-error: var(--mono-0);               /* #000000 */
+  --pf-status-error-bg: var(--mono-247);          /* #F7F7F7 */
+  --pf-status-error-border: var(--mono-215);      /* #D7D7D7 */
+  
+  /* ─────────────────────────────────────────────────────────────────────
+     INTERACTION STATES
+  ───────────────────────────────────────────────────────────────────── */
+  
+  --pf-state-hover: rgba(0, 0, 0, 0.04);
+  --pf-state-active: rgba(0, 0, 0, 0.08);
+  --pf-state-focus: var(--mono-15);               /* #0F0F0F */
+  --pf-state-selected: var(--mono-242);           /* #F2F2F2 */
+  
+  /* ─────────────────────────────────────────────────────────────────────
+     GRADIENTS — Subtle Monochrome Only
+  ───────────────────────────────────────────────────────────────────── */
+  
+  --pf-gradient-subtle: linear-gradient(180deg, var(--mono-255) 0%, var(--mono-250) 100%);
+  --pf-gradient-overlay: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.02) 100%);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TYPOGRAPHY & SPACING — Preserved System
+   
+   Keeping existing scales, only improving contrast and hierarchy
+═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Font Sizes - Preserved */
+  --pf-font-xs: 0.75rem;
+  --pf-font-sm: 0.875rem;
+  --pf-font-base: 1rem;
+  --pf-font-lg: 1.125rem;
+  --pf-font-xl: 1.25rem;
+  --pf-font-2xl: 1.5rem;
+  --pf-font-3xl: 1.875rem;
+  --pf-font-4xl: 2.25rem;
+  --pf-font-5xl: 3rem;
+
+  /* Font Weights - Preserved */
+  --pf-font-normal: 400;
+  --pf-font-medium: 500;
+  --pf-font-semibold: 600;
+  --pf-font-bold: 700;
+  
+  /* Line Heights - Preserved */
+  --pf-leading-tight: 1.25;
+  --pf-leading-snug: 1.375;
+  --pf-leading-normal: 1.5;
+  --pf-leading-relaxed: 1.625;
+  --pf-leading-loose: 2;
+
+  /* Spacing Scale - Preserved */
+  --pf-space-0: 0;
+  --pf-space-1: 0.25rem;
+  --pf-space-2: 0.5rem;
+  --pf-space-3: 0.75rem;
+  --pf-space-4: 1rem;
+  --pf-space-5: 1.25rem;
+  --pf-space-6: 1.5rem;
+  --pf-space-7: 1.75rem;
+  --pf-space-8: 2rem;
+  --pf-space-10: 2.5rem;
+  --pf-space-12: 3rem;
+  --pf-space-14: 3.5rem;
+  --pf-space-16: 4rem;
+  --pf-space-20: 5rem;
+  --pf-space-24: 6rem;
+
+  /* Border Radius - Preserved */
+  --pf-radius-none: 0;
+  --pf-radius-sm: 0.375rem;
+  --pf-radius-md: 0.5rem;
+  --pf-radius-lg: 0.75rem;
+  --pf-radius-xl: 1rem;
+  --pf-radius-2xl: 1.5rem;
+  --pf-radius-full: 9999px;
+
+  /* Transitions - Preserved */
+  --pf-transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --pf-transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --pf-transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --pf-transition-slower: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Z-Index - Preserved */
+  --pf-z-base: 0;
+  --pf-z-dropdown: 1000;
+  --pf-z-sticky: 1100;
+  --pf-z-fixed: 1200;
+  --pf-z-modal-backdrop: 1300;
+  --pf-z-modal: 1400;
+  --pf-z-popover: 1500;
+  --pf-z-tooltip: 1600;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   COMPONENT-SPECIFIC REFINEMENTS
+   
+   Ensuring consistent visual language across all components
+═══════════════════════════════════════════════════════════════════════════ */
+
+/* Sidebar Specific Tokens */
+:root,
+[data-theme="light"] {
+  --pf-sidebar-text: var(--mono-82);              /* #525252 */
+  --pf-sidebar-text-hover: var(--mono-15);        /* #0F0F0F */
+  --pf-sidebar-text-active: var(--mono-0);        /* #000000 */
+  --pf-sidebar-border: var(--mono-238);           /* #EEEEEE */
+  --pf-sidebar-accent-bg: var(--mono-0);          /* #000000 */
+  --pf-sidebar-accent-text: var(--mono-255);      /* #FFFFFF */
+}
+
+[data-theme="dark"] {
+  --pf-sidebar-text: var(--mono-176);             /* #B0B0B0 */
+  --pf-sidebar-text-hover: var(--mono-245);       /* #F5F5F5 */
+  --pf-sidebar-text-active: var(--mono-255);      /* #FFFFFF */
+  --pf-sidebar-border: var(--mono-38);            /* #262626 */
+  --pf-sidebar-accent-bg: var(--mono-245);        /* #F5F5F5 */
+  --pf-sidebar-accent-text: var(--mono-0);        /* #000000 */
+}

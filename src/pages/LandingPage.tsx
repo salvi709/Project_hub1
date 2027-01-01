@@ -15,7 +15,7 @@ export const LandingPage: React.FC = () => {
   const getStartedPath = isLiveAuthenticated ? '/overview' : '/signup';
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[var(--pf-bg-page)] text-[var(--pf-text-primary)]">
+    <div className="landing-page-dark min-h-screen overflow-x-clip bg-[var(--landing-bg)] text-[var(--landing-text-primary)]">
       <LandingNavbar getStartedPath={getStartedPath} isAuthenticated={isLiveAuthenticated} />
       <main>
         <LandingHero getStartedPath={getStartedPath} />

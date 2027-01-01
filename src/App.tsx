@@ -10,6 +10,7 @@ import { TooltipProvider } from './components/ui/Tooltip';
 import { AuthProvider } from './features/auth/AuthContext';
 import { ProtectedRoute } from './features/auth/ProtectedRoute';
 import { WorkspaceProvider } from './features/workspace/WorkspaceContext';
+import { ThemeProvider } from './features/theme/ThemeContext';
 
 const LandingPage = lazy(() =>
   import('./pages/LandingPage').then((m) => ({ default: m.LandingPage }))
@@ -66,13 +67,14 @@ const RouteScreenFallback: React.FC = () => (
 export default function App() {
   return (
     <ErrorBoundary variant="app">
-      <MotionConfig reducedMotion="user">
-        <TooltipProvider delayDuration={200}>
-          <ToastProvider>
-            <QueryClientProvider client={queryClient}>
-              <AuthProvider>
-                <WorkspaceProvider>
-                <BrowserRouter>
+      <ThemeProvider>
+        <MotionConfig reducedMotion="user">
+          <TooltipProvider delayDuration={200}>
+            <ToastProvider>
+              <QueryClientProvider client={queryClient}>
+                <AuthProvider>
+                  <WorkspaceProvider>
+                  <BrowserRouter>
                   <Routes>
                     {/* Public SaaS Landing & Auth Routes */}
                     <Route
@@ -215,6 +217,7 @@ export default function App() {
           </ToastProvider>
         </TooltipProvider>
       </MotionConfig>
+      </ThemeProvider>
     </ErrorBoundary>
   );
 }

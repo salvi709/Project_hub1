@@ -1,7 +1,28 @@
 @import "tailwindcss";
 @import "./styles/tokens.css";
-@import "./styles/monochrome-tokens.css";
+@import "./styles/premium-monochrome-system.css";
 @import "./styles/premium-overrides.css";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LANDING PAGE — PERMANENT DARK THEME
+   Independent of application theme, always displays in premium dark
+═══════════════════════════════════════════════════════════════════════════ */
+
+.landing-page-dark {
+  /* Landing page CSS variables - always dark */
+  --landing-bg: #0A0A0A;
+  --landing-bg-secondary: #111111;
+  --landing-bg-elevated: #1C1C1C;
+  --landing-text-primary: #FFFFFF;
+  --landing-text-secondary: #B0B0B0;
+  --landing-text-muted: #737373;
+  --landing-border: #303030;
+}
+
+/* Force landing page children to use landing variables */
+.landing-page-dark * {
+  border-color: var(--landing-border);
+}
 
 @layer base {
   :root {
@@ -13,12 +34,17 @@
   html {
     font-family: var(--font-sans);
     font-size: 16px;
-    background-color: var(--pf-bg-primary);
+    background-color: var(--pf-bg-page);
     color: var(--pf-text-primary);
-    color-scheme: light;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--pf-bg-app);
+    color: var(--pf-text-primary);
+    transition: background-color 200ms ease, color 200ms ease;
   }
 
   @media (min-width: 1024px) {
@@ -27,18 +53,13 @@
     }
   }
 
-  @media (prefers-color-scheme: dark) {
-    html {
-      color-scheme: dark;
-    }
-  }
-
   body {
-    background-color: var(--pf-bg-primary);
+    background-color: var(--pf-bg-app);
     color: var(--pf-text-primary);
     line-height: 1.5;
     min-height: 100vh;
     overflow-x: hidden;
+    transition: background-color 200ms ease, color 200ms ease;
   }
 
   h1, h2, h3, h4 {

@@ -7,29 +7,49 @@ Write-Host "══════════════════════�
 
 $approvedColors = @(
     '#000000',  # Pure Black
-    '#0A0A0A',  # Deep Black
-    '#0F0F0F',  # Darker Grey (new)
+    '#050505',  # Mono-5
+    '#0A0A0A',  # Deep Black / Mono-10
+    '#0F0F0F',  # Darker Grey / Mono-15
+    '#101010',  # Mono-16 (Dark theme main bg)
     '#111111',  # Primary Dark
-    '#1A1A1A',  # Charcoal
-    '#1F1F1F',  # Dark Charcoal (new)
-    '#262626',  # Dark Grey
+    '#141414',  # Mono-20
+    '#161616',  # Mono-22 (Dark theme content)
+    '#1A1A1A',  # Charcoal / Mono-26
+    '#1C1C1C',  # Mono-28 (Dark theme elevated)
+    '#1E1E1E',  # Mono-30
+    '#1F1F1F',  # Dark Charcoal
+    '#222222',  # Mono-34 (Dark theme secondary)
+    '#262626',  # Dark Grey / Mono-38
+    '#292929',  # Mono-41 (Dark theme hover)
+    '#303030',  # Mono-48 (Dark theme borders)
     '#404040',  # Medium Dark Grey
-    '#595959',  # Tertiary Grey (new)
-    '#666666',  # Medium Grey (new)
-    '#737373',  # Neutral Grey
-    '#999999',  # Placeholder Grey (new)
+    '#525252',  # Mono-82 (Light theme secondary text)
+    '#595959',  # Tertiary Grey
+    '#5C5C5C',  # Mono-92
+    '#666666',  # Medium Grey
+    '#717171',  # Mono-113
+    '#737373',  # Neutral Grey / Mono-115
+    '#858585',  # Mono-133 (Muted text)
+    '#999999',  # Placeholder Grey
     '#A3A3A3',  # Medium Light Grey
-    '#B3B3B3',  # Light Medium Grey (new)
-    '#BFBFBF',  # Border Strong (new)
+    '#B0B0B0',  # Mono-176 (Dark theme secondary text)
+    '#B3B3B3',  # Light Medium Grey
+    '#BFBFBF',  # Border Strong
+    '#C8C8C8',  # Mono-200
     '#D4D4D4',  # Light Grey
-    '#E5E5E5',  # Border Grey
-    '#EFEFEF',  # Tertiary Background (new)
-    '#F0F0F0',  # Subtle Border (new)
-    '#F5F5F5',  # Off White
-    '#F8F8F8',  # App Background (new)
-    '#FAFAFA',  # Soft White
-    '#FCFCFC',  # Subtle Background (new)
-    '#FFFFFF'   # Pure White
+    '#D7D7D7',  # Mono-215
+    '#E5E5E5',  # Border Grey / Mono-229
+    '#EAEAEA',  # Mono-234 (Light theme hover)
+    '#EEEEEE',  # Mono-238 (Light theme subtle dividers)
+    '#EFEFEF',  # Tertiary Background
+    '#F0F0F0',  # Subtle Border
+    '#F2F2F2',  # Mono-242 (Light theme secondary)
+    '#F5F5F5',  # Off White / Mono-245
+    '#F7F7F7',  # Mono-247 (Light theme main bg)
+    '#F8F8F8',  # App Background
+    '#FAFAFA',  # Soft White / Mono-250
+    '#FCFCFC',  # Subtle Background / Mono-252
+    '#FFFFFF'   # Pure White / Mono-255
 )
 
 Write-Host "Approved Palette: $($approvedColors.Count) colors" -ForegroundColor Green

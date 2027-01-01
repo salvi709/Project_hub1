@@ -9,12 +9,268 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 /* Main application layout */
 #root {
   min-height: 100vh;
   background-color: var(--pf-bg-app);
+}
+
+/* ===== ENHANCED TYPOGRAPHY ===== */
+
+/* Page titles - Maximum impact */
+h1, .pf-h1 {
+  font-size: var(--pf-font-3xl);
+  font-weight: var(--pf-font-bold);
+  color: var(--pf-text-heading);
+  line-height: var(--pf-leading-tight);
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+/* Section headings */
+h2, .pf-h2 {
+  font-size: var(--pf-font-2xl);
+  font-weight: var(--pf-font-bold);
+  color: var(--pf-text-heading);
+  line-height: var(--pf-leading-tight);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+/* Subsection headings */
+h3, .pf-h3 {
+  font-size: var(--pf-font-xl);
+  font-weight: var(--pf-font-semibold);
+  color: var(--pf-text-primary);
+  line-height: var(--pf-leading-snug);
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+/* Card/component titles */
+h4, .pf-h4 {
+  font-size: var(--pf-font-lg);
+  font-weight: var(--pf-font-semibold);
+  color: var(--pf-text-primary);
+  line-height: var(--pf-leading-snug);
+  margin: 0;
+}
+
+/* Small headings */
+h5, .pf-h5 {
+  font-size: var(--pf-font-base);
+  font-weight: var(--pf-font-semibold);
+  color: var(--pf-text-primary);
+  line-height: var(--pf-leading-normal);
+  margin: 0;
+}
+
+/* Body text */
+p {
+  color: var(--pf-text-secondary);
+  line-height: var(--pf-leading-relaxed);
+  margin: 0;
+}
+
+/* Strong contrast for important text */
+strong, b {
+  font-weight: var(--pf-font-semibold);
+  color: var(--pf-text-primary);
+}
+
+/* Links */
+a {
+  color: var(--pf-text-primary);
+  text-decoration: none;
+  transition: color var(--pf-transition-fast);
+}
+
+a:hover {
+  color: var(--pf-text-heading);
+}
+
+/* ===== CARD & SURFACE IMPROVEMENTS ===== */
+
+/* Premium card styling */
+.pf-card-premium {
+  background-color: var(--pf-card-bg);
+  border: 1px solid var(--pf-card-border);
+  border-radius: var(--pf-radius-xl);
+  box-shadow: var(--pf-card-shadow);
+  transition: all var(--pf-transition-base);
+}
+
+.pf-card-premium:hover {
+  background-color: var(--pf-card-bg-hover);
+  border-color: var(--pf-card-border-hover);
+  box-shadow: var(--pf-card-shadow-hover);
+}
+
+/* ===== TABLE IMPROVEMENTS ===== */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+thead {
+  background-color: var(--pf-bg-secondary);
+  border-bottom: 1px solid var(--pf-border-default);
+}
+
+thead th {
+  font-weight: var(--pf-font-semibold);
+  color: var(--pf-text-primary);
+  text-align: left;
+  padding: var(--pf-space-3) var(--pf-space-4);
+  font-size: var(--pf-font-sm);
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--pf-border-subtle);
+  transition: background-color var(--pf-transition-fast);
+}
+
+tbody tr:hover {
+  background-color: var(--pf-bg-hover);
+}
+
+tbody td {
+  padding: var(--pf-space-4);
+  color: var(--pf-text-secondary);
+  font-size: var(--pf-font-sm);
+}
+
+/* ===== FORM INPUT IMPROVEMENTS ===== */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="url"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+textarea,
+select {
+  background-color: var(--pf-input-bg);
+  border: 1px solid var(--pf-input-border);
+  color: var(--pf-input-text);
+  border-radius: var(--pf-radius-lg);
+  padding: var(--pf-space-2) var(--pf-space-3);
+  font-size: var(--pf-font-sm);
+  line-height: var(--pf-leading-normal);
+  transition: all var(--pf-transition-fast);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--pf-input-placeholder);
+  opacity: 1;
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: var(--pf-input-border-hover);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--pf-input-border-focus);
+  box-shadow: var(--pf-input-shadow-focus);
+}
+
+input:disabled,
+textarea:disabled,
+select:disabled {
+  background-color: var(--pf-input-bg-disabled);
+  color: var(--pf-text-disabled);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ===== BADGE IMPROVEMENTS ===== */
+.pf-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--pf-space-1) var(--pf-space-3);
+  border-radius: var(--pf-radius-full);
+  font-size: var(--pf-font-xs);
+  font-weight: var(--pf-font-medium);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pf-badge-neutral {
+  background-color: var(--pf-status-neutral-bg);
+  color: var(--pf-status-neutral);
+  border: 1px solid var(--pf-status-neutral-border);
+}
+
+.pf-badge-success {
+  background-color: var(--pf-status-success-bg);
+  color: var(--pf-status-success);
+  border: 1px solid var(--pf-status-success-border);
+}
+
+.pf-badge-warning {
+  background-color: var(--pf-status-warning-bg);
+  color: var(--pf-status-warning);
+  border: 1px solid var(--pf-status-warning-border);
+}
+
+.pf-badge-error {
+  background-color: var(--pf-status-error-bg);
+  color: var(--pf-status-error);
+  border: 1px solid var(--pf-status-error-border);
+  font-weight: var(--pf-font-semibold);
+}
+
+/* ===== SCROLLBAR STYLING ===== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--pf-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pf-border-medium);
+  border-radius: var(--pf-radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pf-border-hover);
+}
+
+/* ===== SELECTION STYLING ===== */
+::selection {
+  background-color: var(--pf-state-selected);
+  color: var(--pf-text-primary);
+}
+
+/* ===== FOCUS VISIBLE IMPROVEMENTS ===== */
+*:focus-visible {
+  outline: 2px solid var(--pf-border-focus);
+  outline-offset: 2px;
+}
+
+/* ===== ACCESSIBILITY IMPROVEMENTS ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* ===== ENHANCED TYPOGRAPHY ===== */
