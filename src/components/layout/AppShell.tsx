@@ -12,6 +12,11 @@ import { WorkspaceStatusBanner } from './WorkspaceStatusBanner';
 const SearchCommandModal = lazy(() =>
   import('./SearchCommandModal').then((m) => ({ default: m.SearchCommandModal }))
 );
+const ProjectFlowAssistant = lazy(() =>
+  import('../assistant/ProjectFlowAssistant').then((m) => ({
+    default: m.ProjectFlowAssistant,
+  }))
+);
 
 const SIDEBAR_STORAGE_KEY = 'projecthub-sidebar-collapsed';
 
@@ -87,7 +92,7 @@ export const AppShell: React.FC = () => {
         <main
           id="main-content"
           tabIndex={-1}
-          className="mx-auto w-full max-w-[1360px] flex-1 px-4 py-6 outline-none sm:px-6 lg:px-8 lg:py-7"
+          className="mx-auto w-full max-w-[1360px] flex-1 px-4 pt-6 pb-20 outline-none sm:px-6 lg:px-8 lg:pt-7 lg:pb-20"
         >
           <AnimatePresence mode="wait">
             <motion.div
@@ -116,6 +121,9 @@ export const AppShell: React.FC = () => {
         </Suspense>
       )}
       <OfflineBanner />
+      <Suspense fallback={null}>
+        <ProjectFlowAssistant />
+      </Suspense>
     </div>
   );
 };
