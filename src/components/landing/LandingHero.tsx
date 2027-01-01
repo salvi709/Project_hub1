@@ -1,6 +1,12 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion } from 'motion/react';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'motion/react';
 import {
   ArrowRight,
   Calendar,
@@ -14,9 +20,11 @@ import {
   Kanban,
   Layers,
   LayoutDashboard,
+  Sparkles,
   Users,
 } from 'lucide-react';
 import { useAuth } from '../../features/auth/AuthContext';
+import { FloatingPaths } from '../ui/background-paths';
 import { PH_EASE } from '../ui/MotionPrimitives';
 
 interface LandingHeroProps {
@@ -111,6 +119,16 @@ const SCHEDULE_ITEMS = [
 export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
   const navigate = useNavigate();
   const { enterGuestMode } = useAuth();
+  const prefersReduced = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const tagLeftY = useTransform(scrollYProgress, [0, 1], [0, -36]);
+  const tagRightY = useTransform(scrollYProgress, [0, 1], [0, -24]);
+
   const [osView, setOsView] = useState<HeroOsView>('overview');
   const [activeNavLabel, setActiveNavLabel] = useState<string>('Overview');
   const [previewTasks, setPreviewTasks] = useState(INITIAL_TODAY_TASKS);
@@ -161,45 +179,112 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
 
   return (
     <section
+      ref={sectionRef}
       id="top"
-      className="relative overflow-hidden border-b border-[#1E1E1E] bg-[#050505] pt-14 pb-20 sm:pt-20 sm:pb-28"
+      className="relative isolate overflow-hidden border-b border-[#1E1E1E] bg-[#050505] pt-14 pb-20 sm:pt-20 sm:pb-28"
     >
-      {/* Subtle monochrome hairline grid */}
+      {/* Signature Monochrome Background Paths (@kokonutd/background-paths) — isolated static GPU layer */}
       <div
         aria-hidden="true"
-        className="landing-grid landing-radial-mask pointer-events-none absolute inset-0"
-      />
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        style={{ transform: 'translateZ(0)', contain: 'layout paint style' }}
+      >
+        <FloatingPaths position={1} pathCount={32} maxOpacity={0.38} />
+        <FloatingPaths position={-1} pathCount={32} maxOpacity={0.3} />
+      </div>
 
-      {/* Subtle ambient monochrome glow */}
+      {/* Soft center-only dark scrim so headline stays razor sharp while side/top ribbons shine */}
       <div
         aria-hidden="true"
-        className="pf-drift pointer-events-none absolute left-1/2 top-0 h-[440px] w-[760px] -translate-x-1/2 -translate-y-1/3 rounded-full"
+        className="pointer-events-none absolute inset-0"
         style={{
+          transform: 'translateZ(0)',
           background:
-            'radial-gradient(ellipse at center, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.03) 45%, transparent 72%)',
+            'radial-gradient(ellipse 46% 36% at 50% 24%, rgba(5,5,5,0.72) 0%, rgba(5,5,5,0.28) 58%, transparent 100%)',
         }}
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      {/* Subtle bottom fade into next section */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#050505] to-transparent"
+        style={{ transform: 'translateZ(0)' }}
+      />
+
+      <div
+        className="relative z-10 isolate mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"
+        style={{ transform: 'translateZ(0)' }}
+      >
+        {/* Subtle floating monochrome marketing tags (scroll parallax only — rock-solid on hover) */}
+        <motion.div
+          style={prefersReduced ? undefined : { y: tagLeftY }}
+          className="pointer-events-none absolute left-4 top-20 hidden lg:block"
+        >
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#2C2C2C] bg-[#0D0D0D] px-3.5 py-1.5 text-[11px] font-medium text-[#D4D4D4] shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+            <span>Built for Better Collaboration</span>
+          </div>
+        </motion.div>
+
+        <motion.div
+          style={prefersReduced ? undefined : { y: tagRightY }}
+          className="pointer-events-none absolute right-4 top-32 hidden lg:block"
+        >
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#2C2C2C] bg-[#0D0D0D] px-3.5 py-1.5 text-[11px] font-medium text-[#D4D4D4] shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
+            <Sparkles className="h-3 w-3 text-white/80" />
+            <span>Stay Organized. Move Faster.</span>
+          </div>
+        </motion.div>
+
         {/* Centered Editorial Hero Copy */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: PH_EASE }}
+          transition={{ duration: 0.45, ease: PH_EASE }}
           className="mx-auto max-w-3xl text-center"
         >
-          <p className="text-xs font-medium tracking-[0.08em] text-[#A3A3A3]">
-            Personal &amp; Collaborative Project Operating System
-          </p>
+          {/* Marketing pill badge */}
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#2E2E2E] bg-[#111111] px-3.5 py-1.5 text-[11px] font-medium tracking-[0.04em] text-[#D4D4D4]">
+            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+            <span>Your Workspace. Your Flow.</span>
+            <span className="text-[#525252]" aria-hidden="true">|</span>
+            <span className="text-[#8C8C8C]">Project Operating System</span>
+          </div>
 
+          {/* Signature @kokonutd/background-paths letter-by-letter spring headline (solid crisp ink — zero clip-text flicker) */}
           <h1
-            className="mt-4 font-display font-bold tracking-[-0.035em] text-white"
-            style={{ fontSize: 'clamp(2.5rem, 5vw, 4.1rem)', lineHeight: 1.05 }}
+            className="font-display font-bold tracking-[-0.04em] text-white"
+            style={{ fontSize: 'clamp(3rem, 7vw, 5.2rem)', lineHeight: 1.02 }}
           >
-            Your projects, tasks, and code in one sharp workspace.
+            {['ProjectFlow', 'OS'].map((word, wordIndex) => (
+              <span key={word} className="mr-3.5 inline-block last:mr-0 sm:mr-5">
+                {word.split('').map((letter, letterIndex) => (
+                  <motion.span
+                    key={`${wordIndex}-${letterIndex}`}
+                    initial={prefersReduced ? false : { y: 42, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{
+                      delay: wordIndex * 0.12 + letterIndex * 0.024,
+                      type: 'spring',
+                      stiffness: 170,
+                      damping: 25,
+                    }}
+                    className={
+                      wordIndex === 1 ? 'inline-block text-[#B0B0B0]' : 'inline-block text-white'
+                    }
+                  >
+                    {letter}
+                  </motion.span>
+                ))}
+              </span>
+            ))}
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#B8B8B8] sm:text-[17px]">
+          <p className="mx-auto mt-4 max-w-2xl font-display text-lg font-medium tracking-tight text-white/90 sm:text-2xl">
+            Your projects, tasks, and code in one sharp workspace.
+          </p>
+
+          <p className="mx-auto mt-3.5 max-w-xl text-sm leading-relaxed text-[#B8B8B8] sm:text-base">
             Plan personal milestones, coordinate inside dedicated Collab Workspaces, move work
             across Kanban stages, and link GitHub repositories with zero visual noise.
           </p>
@@ -207,39 +292,45 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               to={getStartedPath}
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-white px-7 text-sm font-semibold text-[#050505] transition-all hover:bg-[#E5E5E5] active:scale-[0.985] sm:w-auto"
+              className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white px-7 text-sm font-semibold text-[#050505] transition-colors duration-200 hover:bg-[#EAEAEA] active:scale-[0.985] sm:w-auto"
             >
               <span>Get Started</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
             <a
               href="#platform"
               onClick={handleExplorePlatform}
-              className="inline-flex h-12 w-full items-center justify-center rounded-xl border border-[#363636] bg-[#111111] px-7 text-sm font-semibold text-white transition-all hover:border-[#666666] hover:bg-[#1A1A1A] active:scale-[0.985] sm:w-auto"
+              className="inline-flex h-12 w-full items-center justify-center rounded-xl border border-[#363636] bg-[#111111] px-7 text-sm font-semibold text-white transition-colors duration-200 hover:border-[#666666] hover:bg-[#1A1A1A] active:scale-[0.985] sm:w-auto"
             >
               Explore the OS
             </a>
           </div>
 
-          <button
-            type="button"
-            onClick={handleTryGuestPreview}
-            className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-[#A3A3A3] transition-colors hover:text-white cursor-pointer"
-          >
-            <Eye className="h-3.5 w-3.5" />
-            <span>Preview live workspace as Guest</span>
-            <ArrowRight className="h-3 w-3 opacity-75" />
-          </button>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <button
+              type="button"
+              onClick={handleTryGuestPreview}
+              className="group inline-flex items-center gap-1.5 text-xs font-medium text-[#A3A3A3] transition-colors hover:text-white cursor-pointer"
+            >
+              <Eye className="h-3.5 w-3.5" />
+              <span>Preview live workspace as Guest</span>
+              <ArrowRight className="h-3 w-3 opacity-75 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </button>
+            <span className="hidden sm:inline text-[#303030]" aria-hidden="true">·</span>
+            <span className="text-[11px] font-medium text-[#737373]">
+              Less Chaos. More Progress.
+            </span>
+          </div>
         </motion.div>
 
         {/* Interactive Dark Monochrome ProjectFlow OS Deck */}
         <motion.div
-          initial={{ opacity: 0, y: 26 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.14, ease: PH_EASE }}
+          transition={{ duration: 0.52, delay: 0.1, ease: PH_EASE }}
           className="mx-auto mt-14 max-w-5xl"
         >
-          <div className="relative overflow-hidden rounded-2xl border border-[#2A2A2A] bg-[#0D0D0D] shadow-[0_32px_90px_rgba(0,0,0,0.8)]">
+          <div className="relative overflow-hidden rounded-2xl border border-[#2C2C2C] bg-[#0D0D0D] shadow-[0_32px_90px_rgba(0,0,0,0.85)] transition-colors duration-300 hover:border-[#3D3D3D]">
             {/* Subtle top shimmer hairline */}
             <div aria-hidden="true" className="relative h-px w-full overflow-hidden bg-[#242424]">
               <div className="pf-shimmer-line h-full w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent" />

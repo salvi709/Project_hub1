@@ -83,10 +83,8 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
   return (
     <header
       className={cn(
-        'sticky top-0 z-40 transition-all duration-200',
-        scrolled
-          ? 'border-b border-[#242424] bg-[#050505]/90 backdrop-blur-md'
-          : 'border-b border-transparent bg-[#050505]/70 backdrop-blur-sm'
+        'sticky top-0 z-40 bg-[#050505] transition-colors duration-200',
+        scrolled ? 'border-b border-[#242424]' : 'border-b border-transparent'
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">

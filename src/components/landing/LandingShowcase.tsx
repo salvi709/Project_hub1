@@ -67,10 +67,14 @@ export const LandingShowcase: React.FC = () => {
         <SectionReveal>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold tracking-[0.06em] text-[#A3A3A3]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#2A2A2A] bg-[#111111] px-3 py-1 text-[11px] font-medium tracking-[0.04em] text-[#D4D4D4]">
+                <span className="h-1.5 w-1.5 rounded-full bg-white pf-live-dot" />
+                <span>Less Chaos. More Progress.</span>
+              </div>
+              <p className="mt-3 text-xs font-semibold tracking-[0.06em] text-[#8C8C8C]">
                 Inside the operating system
               </p>
-              <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
                 Every workflow unified in one clear surface.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#B8B8B8] sm:text-base">
@@ -119,7 +123,7 @@ export const LandingShowcase: React.FC = () => {
         <SectionReveal delay={0.06} className="mt-8">
           <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
             {/* Left Interactive Dark Module Canvas */}
-            <div className="flex flex-col justify-between rounded-2xl border border-[#242424] bg-[#0D0D0D] p-5 sm:p-6 lg:col-span-7">
+            <div className="flex flex-col justify-between rounded-2xl border border-[#262626] bg-[linear-gradient(160deg,#121212_0%,#0B0B0B_100%)] p-5 shadow-[0_14px_40px_rgba(0,0,0,0.45)] transition-colors duration-200 hover:border-[#3A3A3A] sm:p-6 lg:col-span-7">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#222222] pb-3 text-xs">
                 <span className="font-display font-semibold text-white">
                   Interactive Workspace Module
@@ -400,7 +404,11 @@ export const LandingShowcase: React.FC = () => {
             </div>
 
             {/* Right Editorial Studio Card */}
-            <div className="relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl border border-[#242424] bg-[#111111] lg:col-span-5 lg:h-full">
+            <div className="group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl border border-[#262626] bg-[#111111] transition-colors duration-200 hover:border-[#404040] lg:col-span-5 lg:h-full">
+              <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#050505]/70 px-3 py-1 text-[10px] font-medium text-[#E5E5E5] backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                <span>Your Workspace. Your Flow.</span>
+              </div>
               {!studioImgError ? (
                 <img
                   src={workspaceStudioImg}
@@ -411,7 +419,7 @@ export const LandingShowcase: React.FC = () => {
                   decoding="async"
                   referrerPolicy="no-referrer"
                   onError={() => setStudioImgError(true)}
-                  className="absolute inset-0 h-full w-full object-cover grayscale contrast-110 brightness-75"
+                  className="absolute inset-0 h-full w-full object-cover grayscale contrast-110 brightness-75 transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center">

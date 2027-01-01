@@ -28,7 +28,6 @@
   body {
     background-color: var(--pf-bg-app);
     background-image: var(--pf-texture-page);
-    background-attachment: fixed;
     color: var(--pf-text-primary);
     line-height: 1.5;
     min-height: 100vh;
