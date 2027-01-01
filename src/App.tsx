@@ -60,7 +60,7 @@ const NotFoundPage = lazy(() =>
 
 const RouteScreenFallback: React.FC = () => (
   <div className="flex min-h-screen items-center justify-center bg-[var(--pf-bg-page)]">
-    <div className="h-7 w-7 animate-spin rounded-full border-2 border-[var(--pf-border-default)] border-t-[var(--pf-sidebar-accent-bg)]" />
+    <div className="h-7 w-7 animate-spin rounded-full border-2 border-[var(--pf-border-default)] border-t-[var(--pf-primary)]" />
   </div>
 );
 

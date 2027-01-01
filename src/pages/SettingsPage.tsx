@@ -12,11 +12,13 @@ import {
   LogIn,
   LogOut,
   Mail,
+  Moon,
   Plug,
   RefreshCw,
   RotateCcw,
   ShieldAlert,
   Smartphone,
+  Sun,
   Trash2,
   User,
 } from 'lucide-react';
@@ -26,8 +28,10 @@ import { type NotificationPrefs, useNotificationPrefs } from '../lib/notificatio
 import type { LocalMigrationResult } from '../services/localMigrationService';
 import { profileService } from '../services/profileService';
 import { useAuth } from '../features/auth/AuthContext';
+import { useTheme } from '../features/theme/ThemeContext';
 import { useWorkspace } from '../features/workspace/WorkspaceContext';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
+import { SegmentedControl } from '../components/dashboard/CorbelWidgets';
 import { PWAInstallButton } from '../components/layout/PWAInstallButton';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
@@ -67,6 +71,7 @@ export const SettingsPage: React.FC = () => {
   const isOnline = useOnlineStatus();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { theme, setTheme } = useTheme();
 
   const [fullName, setFullName] = useState(profile?.full_name ?? '');
   const [roleTitle, setRoleTitle] = useState(profile?.role_title ?? 'Builder');
@@ -203,6 +208,39 @@ export const SettingsPage: React.FC = () => {
         </p>
       </div>
 
+      {/* Appearance */}
+      <Card>
+        <CardHeader className="border-b border-[var(--pf-border-default)] pb-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--pf-bg-secondary)] text-[var(--pf-text-heading)]">
+              {theme === 'dark' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+            </div>
+            <div>
+              <CardTitle>Appearance</CardTitle>
+              <CardDescription>Choose Light or Dark monochrome theme</CardDescription>
+            </div>
+          </div>
+          <SegmentedControl<'light' | 'dark'>
+            size="sm"
+            ariaLabel="Theme mode"
+            layoutId="settings-theme-pill"
+            value={theme}
+            onChange={setTheme}
+            options={[
+              { value: 'light', label: 'Light' },
+              { value: 'dark', label: 'Dark' },
+            ]}
+          />
+        </CardHeader>
+        <CardContent className="pt-4">
+          <p className="text-xs text-[var(--pf-text-secondary)]">
+            {theme === 'dark'
+              ? 'Dark mode is active with pure charcoal backgrounds and high-contrast white typography. The landing page always remains black.'
+              : 'Light mode is active with crisp white cards, off-white canvas, and near-black typography. The landing page always remains black.'}
+          </p>
+        </CardContent>
+      </Card>
+
       {/* 1. Profile Settings */}
       <Card>
         <CardHeader className="border-b border-[var(--pf-border-default)] pb-4">
@@ -215,7 +253,7 @@ export const SettingsPage: React.FC = () => {
               <CardDescription>Update your display name and role</CardDescription>
             </div>
           </div>
-          <Button asChild variant="outline" size="sm" className="bg-white shrink-0">
+          <Button asChild variant="outline" size="sm" className="shrink-0">
             <Link to="/profile">
               <span>View Profile</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -433,7 +471,7 @@ export const SettingsPage: React.FC = () => {
                 />
               </svg>
             }
-            iconBg="bg-white border border-[var(--pf-border-default)]"
+            iconBg="bg-[var(--pf-bg-elevated)] border border-[var(--pf-border-default)]"
             title="Google Sign-In (Firebase Authentication)"
             subtitle="Future authentication option · Frontend-ready"
             description="UI placeholder prepared for future Firebase Google authentication. No Firebase SDK or credentials are configured in this frontend phase."
@@ -621,7 +659,7 @@ export const SettingsPage: React.FC = () => {
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="flex items-center gap-1.5 text-sm font-medium text-[var(--pf-text-primary)]">
-                    <CloudUpload className="h-4 w-4 text-[var(--pf-sidebar-accent-bg)]" />
+                    <CloudUpload className="h-4 w-4 text-[var(--pf-primary)]" />
                     One-Time Local Browser Import
                   </p>
                   <p className="mt-0.5 text-xs text-[var(--pf-text-secondary)]">
@@ -655,7 +693,7 @@ export const SettingsPage: React.FC = () => {
               ) : localMigrationInspection.hasLocalData ? (
                 <div className="rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-secondary)] p-3.5 space-y-3 text-xs">
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    <div className="rounded-lg bg-white p-2.5 border border-[var(--pf-border-default)]">
+                    <div className="rounded-lg bg-[var(--pf-bg-elevated)] p-2.5 border border-[var(--pf-border-default)]">
                       <p className="font-semibold text-[var(--pf-text-primary)]">Custom user records</p>
                       <p className="mt-0.5 text-[var(--pf-text-secondary)] tabular-nums">
                         {localMigrationInspection.customCounts.projects} projects ·{' '}
@@ -666,7 +704,7 @@ export const SettingsPage: React.FC = () => {
                         {localMigrationInspection.customCounts.activity} activity
                       </p>
                     </div>
-                    <div className="rounded-lg bg-white p-2.5 border border-[var(--pf-border-default)]">
+                    <div className="rounded-lg bg-[var(--pf-bg-elevated)] p-2.5 border border-[var(--pf-border-default)]">
                       <p className="font-semibold text-[var(--pf-text-primary)]">Sample / demo records</p>
                       <p className="mt-0.5 text-[var(--pf-text-secondary)] tabular-nums">
                         {localMigrationInspection.sampleCounts.projects} projects ·{' '}
@@ -714,7 +752,7 @@ export const SettingsPage: React.FC = () => {
                       type="checkbox"
                       checked={includeSampleInImport}
                       onChange={(e) => setIncludeSampleInImport(e.target.checked)}
-                      className="h-3.5 w-3.5 rounded border-[var(--pf-border-hover)] accent-[var(--pf-sidebar-accent-bg)]"
+                      className="h-3.5 w-3.5 rounded border-[var(--pf-border-hover)] accent-[var(--pf-primary)]"
                     />
                     Also include sample/demo starter records (off by default)
                   </label>

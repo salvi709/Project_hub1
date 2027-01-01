@@ -15,7 +15,7 @@ export const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      'ph-overlay-anim fixed inset-0 z-50 bg-[#000000]/40 backdrop-blur-[2px] transition-opacity',
+      'ph-overlay-anim fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] transition-opacity',
       className
     )}
     {...props}
@@ -32,7 +32,7 @@ export const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'ph-dialog-anim fixed left-1/2 top-1/2 z-50 max-h-[88vh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-[var(--pf-border-medium)] bg-[var(--pf-bg-elevated)] p-6 text-[var(--pf-text-primary)] shadow-[0_18px_48px_rgba(0, 0, 0, 0.18)] focus:outline-none',
+        'ph-dialog-anim fixed left-1/2 top-1/2 z-50 max-h-[88vh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-[var(--pf-border-medium)] bg-[var(--pf-bg-elevated)] p-6 text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-xl)] focus:outline-none',
         className
       )}
       {...props}
@@ -40,7 +40,7 @@ export const DialogContent = React.forwardRef<
       {children}
       <DialogPrimitive.Close
         aria-label="Close dialog"
-        className="absolute right-4 top-4 rounded-lg p-1.5 text-[var(--pf-text-secondary)] transition-colors hover:bg-[var(--pf-bg-secondary)] hover:text-[var(--pf-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-accent-bg)] cursor-pointer"
+        className="absolute right-4 top-4 rounded-lg p-1.5 text-[var(--pf-text-secondary)] transition-colors hover:bg-[var(--pf-bg-secondary)] hover:text-[var(--pf-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-state-focus)] cursor-pointer"
       >
         <X className="h-4 w-4" />
       </DialogPrimitive.Close>
@@ -55,7 +55,7 @@ export const DialogTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn('font-display text-base font-bold tracking-tight text-[var(--pf-text-primary)]', className)}
+    className={cn('font-display text-base font-bold tracking-tight text-[var(--pf-text-heading)]', className)}
     {...props}
   />
 ));

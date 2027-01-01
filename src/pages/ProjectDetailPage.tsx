@@ -171,7 +171,7 @@ export const ProjectDetailPage: React.FC = () => {
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex items-start gap-4">
             <div
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white shadow-[var(--pf-shadow-sm)]"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--pf-bg-elevated)] shadow-[var(--pf-shadow-sm)]"
               style={{ color: visual.inkColor }}
             >
               <Icon className="h-6 w-6" />
@@ -210,8 +210,8 @@ export const ProjectDetailPage: React.FC = () => {
                   Deadline: {formatFullDate(project.targetDate)}
                 </span>
                 {project.githubRepo && (
-                  <span className="inline-flex items-center gap-1.5 rounded-md bg-white/80 px-2 py-0.5 font-mono text-[11px] text-[var(--pf-text-primary)]">
-                    <GitBranch className="h-3.5 w-3.5 text-[var(--pf-sidebar-accent-bg)]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-md bg-[var(--pf-bg-elevated)]/90 px-2 py-0.5 font-mono text-[11px] text-[var(--pf-text-primary)]">
+                    <GitBranch className="h-3.5 w-3.5 text-[var(--pf-primary)]" />
                     {project.githubRepo}
                   </span>
                 )}
@@ -224,7 +224,7 @@ export const ProjectDetailPage: React.FC = () => {
               variant="outline"
               size="sm"
               onClick={() => setEditProjectOpen(true)}
-              className="bg-white/90 hover:bg-white"
+              className="bg-[var(--pf-bg-elevated)]/90 hover:bg-[var(--pf-bg-elevated)]"
             >
               <Edit3 className="h-3.5 w-3.5" />
               Edit Project
@@ -246,7 +246,7 @@ export const ProjectDetailPage: React.FC = () => {
         </div>
 
         {/* Completion Progress */}
-        <div className="mt-6 rounded-xl border border-[var(--pf-border-default)] bg-white/90 p-4">
+        <div className="mt-6 rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)]/90 p-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-xs font-semibold text-[var(--pf-text-primary)]">
@@ -305,7 +305,7 @@ export const ProjectDetailPage: React.FC = () => {
                   return (
                     <div
                       key={task.id}
-                      className="flex flex-col gap-3 p-4 transition-colors hover:bg-[#FAFAFA] sm:flex-row sm:items-center sm:justify-between"
+                      className="flex flex-col gap-3 p-4 transition-colors hover:bg-[var(--pf-bg-hover)] sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="flex min-w-0 items-start gap-3">
                         <button
@@ -316,8 +316,8 @@ export const ProjectDetailPage: React.FC = () => {
                           aria-label={`Toggle completion for ${task.title}`}
                           className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors cursor-pointer ${
                             isDone
-                              ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-sidebar-accent-bg)] text-white'
-                              : 'border-[var(--pf-border-hover)] hover:border-[var(--pf-sidebar-accent-bg)]'
+                              ? 'border-[var(--pf-inverted-bg)] bg-[var(--pf-inverted-bg)] text-[var(--pf-inverted-text)]'
+                              : 'border-[var(--pf-border-hover)] hover:border-[var(--pf-primary)]'
                           }`}
                         >
                           {isDone && <Check className="h-3 w-3" />}
@@ -326,7 +326,7 @@ export const ProjectDetailPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => openEditTask(task)}
-                            className={`text-left text-sm font-medium hover:text-[var(--pf-sidebar-accent-bg-hover)] hover:underline cursor-pointer ${
+                            className={`text-left text-sm font-medium hover:text-[var(--pf-primary-hover)] hover:underline cursor-pointer ${
                               isDone
                                 ? 'line-through text-[var(--pf-text-muted)]'
                                 : 'text-[var(--pf-text-primary)]'
@@ -370,9 +370,9 @@ export const ProjectDetailPage: React.FC = () => {
                         <span
                           className={`font-mono text-xs tabular-nums ${
                             overdue
-                              ? 'font-semibold text-[#000000]'
+                              ? 'font-semibold text-[var(--pf-text-heading)]'
                               : dueToday
-                              ? 'font-semibold text-[var(--pf-sidebar-accent-bg-hover)]'
+                              ? 'font-semibold text-[var(--pf-primary-hover)]'
                               : 'text-[var(--pf-text-secondary)]'
                           }`}
                         >
@@ -524,7 +524,7 @@ export const ProjectDetailPage: React.FC = () => {
                 />
               ) : linkedRepo ? (
                 <div className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--pf-border-default)] bg-[#FAFAFA] p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-subtle)] p-4">
                     <div>
                       <p className="font-mono text-sm font-semibold text-[var(--pf-text-primary)]">
                         {linkedRepo.fullName}
@@ -551,10 +551,10 @@ export const ProjectDetailPage: React.FC = () => {
                     {linkedRepo.recentCommits.map((commit) => (
                       <div
                         key={commit.sha}
-                        className="flex items-center justify-between gap-3 rounded-lg border border-[var(--pf-border-default)] px-3 py-2 text-xs transition-colors hover:border-[var(--pf-border-hover)] hover:bg-[#FAFAFA]"
+                        className="flex items-center justify-between gap-3 rounded-lg border border-[var(--pf-border-default)] px-3 py-2 text-xs transition-colors hover:border-[var(--pf-border-hover)] hover:bg-[var(--pf-bg-hover)]"
                       >
                         <div className="flex min-w-0 items-center gap-2">
-                          <GitCommit className="h-3.5 w-3.5 shrink-0 text-[var(--pf-sidebar-accent-bg)]" />
+                          <GitCommit className="h-3.5 w-3.5 shrink-0 text-[var(--pf-primary)]" />
                           <span className="font-mono text-[11px] text-[var(--pf-text-muted)]">
                             {commit.sha}
                           </span>
@@ -609,7 +609,7 @@ export const ProjectDetailPage: React.FC = () => {
                       key={task.id}
                       type="button"
                       onClick={() => openEditTask(task)}
-                      className="flex w-full items-center justify-between gap-2 py-3 text-left transition-colors hover:bg-[#FAFAFA] cursor-pointer"
+                      className="flex w-full items-center justify-between gap-2 py-3 text-left transition-colors hover:bg-[var(--pf-bg-hover)] cursor-pointer"
                     >
                       <div className="min-w-0">
                         <p
@@ -627,7 +627,7 @@ export const ProjectDetailPage: React.FC = () => {
                       </div>
                       <span
                         className={`shrink-0 font-mono text-[11px] tabular-nums ${
-                          overdue ? 'font-semibold text-[#000000]' : 'text-[var(--pf-text-secondary)]'
+                          overdue ? 'font-semibold text-[var(--pf-text-heading)]' : 'text-[var(--pf-text-secondary)]'
                         }`}
                       >
                         {formatShortDate(task.dueDate)}

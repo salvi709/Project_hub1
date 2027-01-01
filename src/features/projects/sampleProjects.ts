@@ -6,7 +6,7 @@ export const SAMPLE_PROJECTS: WorkspaceProject[] = [
     id: 'proj-sample-1',
     name: 'ProjectFlow Core',
     description:
-      'Unified personal and collaborative workspace with Fresh Lavender light-only tokens, Supabase persistence readiness, and responsive productivity tools.',
+      'Unified personal and collaborative workspace with monochrome design tokens, Supabase persistence readiness, and responsive productivity tools.',
     category: 'Web App',
     status: 'active',
     priority: 'high',

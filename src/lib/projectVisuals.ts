@@ -23,28 +23,28 @@ export interface ProjectVisualTheme {
 
 const TONE_MAP: Record<PastelTone, Omit<ProjectVisualTheme, 'tone' | 'Icon'>> = {
   lavender: {
-    softBg: '#F5F5F5',
-    inkColor: '#111111',
-    barColor: '#111111',
-    surfaceTint: '#FAFAFA',
+    softBg: 'var(--pf-inverted-bg)',
+    inkColor: 'var(--pf-inverted-text)',
+    barColor: 'var(--cb-donut-1)',
+    surfaceTint: 'var(--pf-bg-subtle)',
   },
   sky: {
-    softBg: '#F5F5F5',
-    inkColor: '#262626',
-    barColor: '#404040',
-    surfaceTint: '#FAFAFA',
+    softBg: 'var(--pf-bg-secondary)',
+    inkColor: 'var(--pf-text-heading)',
+    barColor: 'var(--cb-donut-2)',
+    surfaceTint: 'var(--pf-bg-subtle)',
   },
   peach: {
-    softBg: '#F5F5F5',
-    inkColor: '#404040',
-    barColor: '#404040',
-    surfaceTint: '#F5F5F5',
+    softBg: 'var(--pf-bg-tertiary)',
+    inkColor: 'var(--pf-text-heading)',
+    barColor: 'var(--cb-donut-1)',
+    surfaceTint: 'var(--pf-bg-subtle)',
   },
   mint: {
-    softBg: '#F5F5F5',
-    inkColor: '#111111',
-    barColor: '#262626',
-    surfaceTint: '#FAFAFA',
+    softBg: 'var(--pf-bg-secondary)',
+    inkColor: 'var(--pf-text-primary)',
+    barColor: 'var(--cb-donut-2)',
+    surfaceTint: 'var(--pf-bg-subtle)',
   },
 };
 

@@ -10,7 +10,7 @@ export const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ childr
     return (
       <div className="flex min-h-screen items-center justify-center bg-[var(--pf-bg-page)] text-[var(--pf-text-secondary)]">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-7 w-7 animate-spin rounded-full border-2 border-[var(--pf-border-default)] border-t-[var(--pf-sidebar-accent-bg)]" />
+          <div className="h-7 w-7 animate-spin rounded-full border-2 border-[var(--pf-border-default)] border-t-[var(--pf-primary)]" />
           <p className="text-sm">Verifying workspace session...</p>
         </div>
       </div>

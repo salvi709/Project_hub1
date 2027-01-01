@@ -32,11 +32,11 @@ export const AnalyticsPage: React.FC = () => {
 
     const projectStatusBreakdown = (
       [
-        { status: 'active', bar: '#111111' },
-        { status: 'planning', bar: '#404040' },
-        { status: 'on_hold', bar: '#404040' },
-        { status: 'completed', bar: '#262626' },
-        { status: 'archived', bar: '#737373' },
+        { status: 'active', bar: 'var(--cb-donut-1)' },
+        { status: 'planning', bar: 'var(--cb-donut-2)' },
+        { status: 'on_hold', bar: 'var(--cb-donut-2)' },
+        { status: 'completed', bar: 'var(--cb-donut-1)' },
+        { status: 'archived', bar: 'var(--cb-donut-3)' },
       ] as const
     ).map((item) => ({
       status: item.status,
@@ -48,11 +48,11 @@ export const AnalyticsPage: React.FC = () => {
 
     const taskStatusBreakdown = (
       [
-        { status: 'backlog', bg: '#F5F5F5', ink: '#262626' },
-        { status: 'todo', bg: '#F5F5F5', ink: '#111111' },
-        { status: 'in_progress', bg: '#F5F5F5', ink: '#262626' },
-        { status: 'review', bg: '#F5F5F5', ink: '#404040' },
-        { status: 'done', bg: '#F5F5F5', ink: '#111111' },
+        { status: 'backlog', bg: 'var(--pf-bg-secondary)', ink: 'var(--pf-text-secondary)' },
+        { status: 'todo', bg: 'var(--pf-bg-secondary)', ink: 'var(--pf-text-heading)' },
+        { status: 'in_progress', bg: 'var(--pf-bg-secondary)', ink: 'var(--pf-text-primary)' },
+        { status: 'review', bg: 'var(--pf-bg-secondary)', ink: 'var(--pf-text-secondary)' },
+        { status: 'done', bg: 'var(--pf-bg-secondary)', ink: 'var(--pf-text-heading)' },
       ] as const
     ).map((item) => ({
       ...item,
@@ -135,7 +135,7 @@ export const AnalyticsPage: React.FC = () => {
 
               <div className="mt-5 space-y-3">
                 <div className="flex items-center gap-2.5 text-xs">
-                  <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--pf-sidebar-accent-bg)]" />
+                  <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--pf-primary)]" />
                   <span className="text-[var(--pf-text-secondary)]">Task Completion</span>
                   <span className="ml-auto font-mono font-bold text-[var(--pf-text-primary)] tabular-nums">
                     {stats.taskCompletionPct}%
@@ -165,7 +165,7 @@ export const AnalyticsPage: React.FC = () => {
                 cy="66"
                 r={r1}
                 fill="none"
-                stroke="#F5F5F5"
+                stroke="var(--cb-track)"
                 strokeWidth="10"
               />
               <circle
@@ -173,7 +173,7 @@ export const AnalyticsPage: React.FC = () => {
                 cy="66"
                 r={r1}
                 fill="none"
-                stroke="#111111"
+                stroke="var(--cb-donut-1)"
                 strokeWidth="10"
                 strokeLinecap="round"
                 strokeDasharray={c1}
@@ -185,7 +185,7 @@ export const AnalyticsPage: React.FC = () => {
                 cy="66"
                 r={r2}
                 fill="none"
-                stroke="#F5F5F5"
+                stroke="var(--cb-track)"
                 strokeWidth="10"
               />
               <circle
@@ -193,7 +193,7 @@ export const AnalyticsPage: React.FC = () => {
                 cy="66"
                 r={r2}
                 fill="none"
-                stroke="#262626"
+                stroke="var(--cb-donut-2)"
                 strokeWidth="10"
                 strokeLinecap="round"
                 strokeDasharray={c2}
@@ -204,7 +204,8 @@ export const AnalyticsPage: React.FC = () => {
                 x="66"
                 y="70"
                 textAnchor="middle"
-                className="fill-[#000000] font-display text-base font-bold"
+                style={{ fill: 'var(--pf-text-heading)' }}
+                className="font-display text-base font-bold"
               >
                 {stats.taskCompletionPct}%
               </text>
@@ -221,14 +222,14 @@ export const AnalyticsPage: React.FC = () => {
             </div>
             <div className="flex items-center gap-3 text-[11px] text-[var(--pf-text-secondary)]">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--pf-sidebar-accent-bg)]" />
+                <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--pf-primary)]" />
                 Done
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--ph-sky-solid)]" />
                 Open
               </span>
-              <BarChart3 className="h-4 w-4 text-[var(--pf-sidebar-accent-bg)]" />
+              <BarChart3 className="h-4 w-4 text-[var(--pf-primary)]" />
             </div>
           </CardHeader>
           <CardContent className="pt-5">
@@ -253,16 +254,16 @@ export const AnalyticsPage: React.FC = () => {
                       onMouseLeave={() => setHoveredDayIndex(null)}
                       onFocus={() => setHoveredDayIndex(index)}
                       onBlur={() => setHoveredDayIndex(null)}
-                      className="relative flex flex-col items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-accent-bg)]"
+                      className="relative flex flex-col items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-primary)]"
                     >
                       {isHovered && (
-                        <div className="pointer-events-none absolute -top-9 z-10 whitespace-nowrap rounded-lg border border-[var(--pf-border-default)] bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-md)]">
+                        <div className="pointer-events-none absolute -top-9 z-10 whitespace-nowrap rounded-lg border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-md)]">
                           {day.completed} done · {day.open} open
                         </div>
                       )}
                       <div className="flex h-36 w-full items-end justify-center gap-1.5 rounded-xl bg-[var(--ph-bg-subtle)] px-1.5 pb-2 transition-colors hover:bg-[var(--pf-bg-secondary)]">
                         <div
-                          className="w-3.5 rounded-full bg-[var(--pf-sidebar-accent-bg)] transition-all duration-300 ease-out"
+                          className="w-3.5 rounded-full bg-[var(--pf-primary)] transition-all duration-300 ease-out"
                           style={{
                             height: `${day.completed > 0 ? Math.max(12, doneH) : 6}px`,
                             opacity: day.completed > 0 ? 1 : 0.25,
@@ -279,7 +280,7 @@ export const AnalyticsPage: React.FC = () => {
                       <span
                         className={`text-[11px] font-medium ${
                           day.label === 'Today'
-                            ? 'font-semibold text-[var(--pf-sidebar-accent-bg-hover)]'
+                            ? 'font-semibold text-[var(--pf-primary-hover)]'
                             : 'text-[var(--pf-text-secondary)]'
                         }`}
                       >
@@ -360,7 +361,7 @@ export const AnalyticsPage: React.FC = () => {
               <CardTitle>Deadline Health &amp; Time Tracking</CardTitle>
               <CardDescription>Live due-date workload and focus-session logs</CardDescription>
             </div>
-            <Clock className="h-4 w-4 text-[var(--pf-sidebar-accent-bg)]" />
+            <Clock className="h-4 w-4 text-[var(--pf-primary)]" />
           </CardHeader>
           <CardContent className="space-y-4 pt-5">
             <div className="grid grid-cols-3 gap-2.5">

@@ -163,13 +163,13 @@ export const NotificationsPopover: React.FC = () => {
           aria-label={
             unreadCount > 0 ? `Open reminders (${unreadCount} unread)` : 'Open reminders'
           }
-          className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] text-[var(--pf-text-secondary)] shadow-[var(--pf-shadow-sm)] transition-colors hover:border-[var(--pf-border-hover)] hover:bg-[var(--pf-bg-hover)] hover:text-[var(--pf-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-accent-bg)] cursor-pointer"
+          className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] text-[var(--pf-text-secondary)] shadow-[var(--pf-shadow-sm)] transition-colors hover:border-[var(--pf-border-hover)] hover:bg-[var(--pf-bg-hover)] hover:text-[var(--pf-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-primary)] cursor-pointer"
         >
           <Bell className="h-4 w-4" />
           {unreadCount > 0 && (
             <span
               aria-hidden="true"
-              className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[var(--pf-sidebar-accent-bg)] px-1 font-mono text-[10px] font-bold text-white ring-2 ring-[var(--pf-bg-page)] tabular-nums"
+              className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[var(--pf-inverted-bg)] px-1 font-mono text-[10px] font-bold text-[var(--pf-inverted-text)] ring-2 ring-[var(--pf-bg-page)] tabular-nums"
             >
               {unreadCount}
             </span>
@@ -184,7 +184,7 @@ export const NotificationsPopover: React.FC = () => {
             <button
               type="button"
               onClick={markAllRead}
-              className="flex items-center gap-1 text-[11px] font-medium text-[var(--pf-sidebar-accent-text)] hover:underline cursor-pointer"
+              className="flex items-center gap-1 text-[11px] font-medium text-[var(--pf-primary)] hover:underline cursor-pointer"
             >
               <CheckCheck className="h-3 w-3" />
               Mark all read
@@ -209,7 +209,7 @@ export const NotificationsPopover: React.FC = () => {
                   onClick={() => handleSelectReminder(item)}
                   className={cn(
                     'flex w-full items-start gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-[var(--pf-bg-hover)] cursor-pointer',
-                    !isRead && 'bg-[var(--pf-sidebar-accent-bg-soft)]/50'
+                    !isRead && 'bg-[var(--pf-bg-secondary)]/50'
                   )}
                 >
                   <span
@@ -254,7 +254,7 @@ export const NotificationsPopover: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/settings')}
-            className="font-medium text-[var(--pf-sidebar-accent-text)] hover:underline cursor-pointer"
+            className="font-medium text-[var(--pf-primary)] hover:underline cursor-pointer"
           >
             Manage
           </button>

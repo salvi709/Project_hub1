@@ -48,7 +48,7 @@ export const WorkspaceStatusBanner: React.FC = () => {
             size="sm"
             onClick={() => void refetchWorkspace()}
             disabled={isFetching}
-            className="shrink-0 bg-white"
+            className="shrink-0 bg-[var(--pf-bg-elevated)]"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? 'animate-spin' : ''}`} />
             Retry
@@ -82,7 +82,7 @@ export const WorkspaceStatusBanner: React.FC = () => {
               type="button"
               onClick={dismissLocalMigrationBanner}
               aria-label="Dismiss local import notice"
-              className="rounded-md p-1.5 text-[var(--pf-text-muted)] transition-colors hover:bg-white/70 hover:text-[var(--pf-text-primary)] cursor-pointer"
+              className="rounded-md p-1.5 text-[var(--pf-text-muted)] transition-colors hover:bg-[var(--pf-bg-hover)] hover:text-[var(--pf-text-primary)] cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
             </button>

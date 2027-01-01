@@ -125,7 +125,7 @@ export const IntegrationCard: React.FC<IntegrationCardProps> = ({
   return (
     <div
       className={cn(
-        'flex flex-col gap-4 rounded-xl border border-[var(--pf-border-default)] bg-white p-4 transition-colors hover:border-[var(--pf-border-hover)] sm:flex-row sm:items-start sm:justify-between',
+        'flex flex-col gap-4 rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-4 transition-colors hover:border-[var(--pf-border-hover)] sm:flex-row sm:items-start sm:justify-between',
         className
       )}
     >

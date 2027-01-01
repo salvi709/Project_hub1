@@ -153,7 +153,7 @@ export const ContributionCalendar: React.FC<ContributionCalendarProps> = ({
                         onMouseLeave={() => setHoveredDay(null)}
                         onBlur={() => setHoveredDay(null)}
                         aria-label={`${day.count} contributions on ${formatFullDate(day.date)}`}
-                        className="h-[13px] w-[13px] rounded-[3px] transition-transform duration-100 hover:scale-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-accent-bg)] cursor-pointer"
+                        className="h-[13px] w-[13px] rounded-[3px] transition-transform duration-100 hover:scale-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-primary)] cursor-pointer"
                         style={{
                           backgroundColor: LEVEL_COLORS[day.level],
                           boxShadow: isHovered ? '0 0 0 1px #000000' : undefined,

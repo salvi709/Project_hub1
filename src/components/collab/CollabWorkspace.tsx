@@ -69,7 +69,7 @@ const HEADER_GRADIENTS: Record<CollabAccentPreset, string> = {
 };
 
 const ACTIVE_PILL_STYLES: Record<CollabAccentPreset, string> = {
-  lavender: 'bg-[var(--pf-sidebar-accent-bg)] text-white shadow-[var(--pf-shadow-sm)]',
+  lavender: 'bg-[var(--pf-inverted-bg)] text-[var(--pf-inverted-text)] shadow-[var(--pf-shadow-sm)]',
   sky: 'bg-[var(--ph-sky-solid)] text-white shadow-[var(--pf-shadow-sm)]',
   mint: 'bg-[var(--ph-mint-solid)] text-white shadow-[var(--pf-shadow-sm)]',
   peach: 'bg-[var(--ph-peach-solid)] text-white shadow-[var(--pf-shadow-sm)]',
@@ -133,7 +133,7 @@ export const CollabWorkspace: React.FC<CollabWorkspaceProps> = ({ project, meta 
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex items-start gap-4">
             <div
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white shadow-[var(--pf-shadow-sm)]"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--pf-bg-elevated)] shadow-[var(--pf-shadow-sm)]"
               style={{ color: visual.inkColor }}
             >
               <ProjectIcon className="h-6 w-6" />
@@ -143,7 +143,7 @@ export const CollabWorkspace: React.FC<CollabWorkspaceProps> = ({ project, meta 
               <div className="flex flex-wrap items-center gap-2">
                 <Link
                   to="/projects?tab=collab"
-                  className="inline-flex items-center gap-1 rounded-md border border-[var(--pf-border-default)] bg-white px-2.5 py-1 text-xs font-semibold text-[var(--ph-sky-ink)] shadow-[var(--pf-shadow-sm)] hover:bg-[var(--ph-bg-subtle)] transition-colors"
+                  className="inline-flex items-center gap-1 rounded-md border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] px-2.5 py-1 text-xs font-semibold text-[var(--ph-sky-ink)] shadow-[var(--pf-shadow-sm)] hover:bg-[var(--ph-bg-subtle)] transition-colors"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   <span>Collab Projects</span>
@@ -179,7 +179,7 @@ export const CollabWorkspace: React.FC<CollabWorkspaceProps> = ({ project, meta 
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0 lg:flex-col lg:items-end">
-            <div className="flex items-center gap-2.5 rounded-xl border border-[var(--pf-border-default)] bg-white/90 px-3 py-2 shadow-[var(--pf-shadow-sm)]">
+            <div className="flex items-center gap-2.5 rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)]/90 px-3 py-2 shadow-[var(--pf-shadow-sm)]">
               <CollabAvatarGroup members={data.members} max={4} size="xs" />
               <div className="text-left">
                 <p className="font-mono text-xs font-bold text-[var(--pf-text-primary)] tabular-nums leading-none">
@@ -196,7 +196,7 @@ export const CollabWorkspace: React.FC<CollabWorkspaceProps> = ({ project, meta 
                 variant="outline"
                 size="sm"
                 onClick={() => setActiveSection('members')}
-                className="bg-white/90 hover:bg-white"
+                className="bg-[var(--pf-bg-elevated)]/90 hover:bg-[var(--pf-bg-elevated)]"
               >
                 <Users className="h-3.5 w-3.5" />
                 <span>Team</span>
@@ -226,7 +226,7 @@ export const CollabWorkspace: React.FC<CollabWorkspaceProps> = ({ project, meta 
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-[13px] font-semibold transition-all whitespace-nowrap cursor-pointer ${
                   active
                     ? ACTIVE_PILL_STYLES[accent]
-                    : 'border border-[var(--pf-border-medium)] bg-white text-[var(--pf-text-secondary)] hover:bg-[var(--ph-bg-subtle)] hover:text-[var(--pf-text-primary)]'
+                    : 'border border-[var(--pf-border-medium)] bg-[var(--pf-bg-elevated)] text-[var(--pf-text-secondary)] hover:bg-[var(--ph-bg-subtle)] hover:text-[var(--pf-text-primary)]'
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" />

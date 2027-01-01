@@ -412,7 +412,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
   return (
     <div className="space-y-5">
       {/* Toolbar & Filters */}
-      <div className="space-y-3 rounded-xl border border-[var(--pf-border-default)] bg-white p-3.5 shadow-[var(--pf-shadow-sm)]">
+      <div className="space-y-3 rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-3.5 shadow-[var(--pf-shadow-sm)]">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative w-full sm:w-64">
@@ -447,7 +447,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
                 onClick={() => setViewMode('kanban')}
                 className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   viewMode === 'kanban'
-                    ? 'bg-white text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)]'
+                    ? 'bg-[var(--pf-bg-elevated)] text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)]'
                     : 'text-[var(--pf-text-secondary)] hover:text-[var(--pf-text-primary)]'
                 }`}
               >
@@ -459,7 +459,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
                 onClick={() => setViewMode('list')}
                 className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   viewMode === 'list'
-                    ? 'bg-white text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)]'
+                    ? 'bg-[var(--pf-bg-elevated)] text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)]'
                     : 'text-[var(--pf-text-secondary)] hover:text-[var(--pf-text-primary)]'
                 }`}
               >
@@ -485,7 +485,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
                 onClick={() => setScope(btn.id)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                   scope === btn.id
-                    ? 'bg-[var(--pf-sidebar-accent-bg)] text-white shadow-[var(--pf-shadow-sm)]'
+                    ? 'bg-[var(--pf-inverted-bg)] text-[var(--pf-inverted-text)] shadow-[var(--pf-shadow-sm)]'
                     : 'bg-[var(--pf-bg-secondary)]/75 text-[var(--pf-text-secondary)] hover:bg-[var(--pf-bg-selected)] hover:text-[var(--pf-text-primary)]'
                 }`}
               >
@@ -521,7 +521,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
                         setDraggedTaskId(null);
                       }
                     }}
-                    className="flex min-h-[260px] flex-col rounded-2xl border border-[var(--pf-border-default)] bg-white/75 p-3"
+                    className="flex min-h-[260px] flex-col rounded-2xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)]/90 p-3"
                   >
                     <div className="mb-3 flex items-center justify-between gap-2 px-1">
                       <div className="flex items-center gap-2">
@@ -573,7 +573,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
                               draggable
                               onDragStart={() => setDraggedTaskId(task.id)}
                               onClick={() => openEditTask(task)}
-                              className="rounded-xl border border-[var(--pf-border-default)] bg-white p-3.5 shadow-[var(--pf-shadow-sm)] transition-all hover:border-[var(--pf-border-hover)] hover:shadow-[var(--pf-shadow-md)] cursor-pointer"
+                              className="rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-3.5 shadow-[var(--pf-shadow-sm)] transition-all hover:border-[var(--pf-border-hover)] hover:shadow-[var(--pf-shadow-md)] cursor-pointer"
                             >
                               <div className="flex items-start justify-between gap-2">
                                 <p
@@ -619,7 +619,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
                                   </div>
                                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--pf-bg-secondary)]">
                                     <div
-                                      className="h-full rounded-full bg-[var(--pf-sidebar-accent-bg)]"
+                                      className="h-full rounded-full bg-[var(--pf-primary)]"
                                       style={{ width: `${taskPct}%` }}
                                     />
                                   </div>
@@ -665,7 +665,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
               }
             />
           ) : (
-            <div className="overflow-hidden rounded-2xl border border-[var(--pf-border-default)] bg-white shadow-[var(--pf-shadow-sm)]">
+            <div className="overflow-hidden rounded-2xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] shadow-[var(--pf-shadow-sm)]">
               <div className="divide-y divide-[var(--pf-border-default)]">
                 {filteredTasks.map((task) => {
                   const done = isTaskDone(task.status);
@@ -690,8 +690,8 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
                           aria-label={`Toggle ${task.title}`}
                           className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors cursor-pointer ${
                             done
-                              ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-sidebar-accent-bg)] text-white'
-                              : 'border-[var(--pf-border-hover)] hover:border-[var(--pf-sidebar-accent-bg)]'
+                              ? 'border-[var(--pf-inverted-bg)] bg-[var(--pf-inverted-bg)] text-[var(--pf-inverted-text)]'
+                              : 'border-[var(--pf-border-hover)] hover:border-[var(--pf-primary)]'
                           }`}
                         >
                           {done && <Check className="h-3 w-3" />}
@@ -700,7 +700,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
                           <button
                             type="button"
                             onClick={() => openEditTask(task)}
-                            className={`text-left text-sm font-semibold hover:text-[var(--pf-sidebar-accent-bg-hover)] hover:underline cursor-pointer ${
+                            className={`text-left text-sm font-semibold hover:text-[var(--pf-primary-hover)] hover:underline cursor-pointer ${
                               done
                                 ? 'line-through text-[var(--pf-text-muted)]'
                                 : 'text-[var(--pf-text-primary)]'
@@ -759,7 +759,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
 
         {/* Right Productivity Overview Rail */}
         <div className="space-y-4 xl:col-span-3">
-          <div className="rounded-2xl border border-[var(--pf-border-default)] bg-white p-5 shadow-[var(--pf-shadow-sm)]">
+          <div className="rounded-2xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-5 shadow-[var(--pf-shadow-sm)]">
             <h4 className="font-display text-sm font-bold text-[var(--pf-text-primary)]">
               Productivity Overview
             </h4>
@@ -808,7 +808,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[var(--pf-border-default)] bg-white p-5 shadow-[var(--pf-shadow-sm)]">
+          <div className="rounded-2xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-5 shadow-[var(--pf-shadow-sm)]">
             <h4 className="font-display text-sm font-bold text-[var(--pf-text-primary)]">
               Team Contributors
             </h4>
@@ -929,8 +929,8 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
                       onClick={() => toggleAssignee(member.id)}
                       className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-all cursor-pointer ${
                         selected
-                          ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
-                          : 'border-[var(--pf-border-default)] bg-white text-[var(--pf-text-secondary)] hover:border-[var(--pf-border-hover)]'
+                          ? 'border-[var(--pf-primary)] bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
+                          : 'border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] text-[var(--pf-text-secondary)] hover:border-[var(--pf-border-hover)]'
                       }`}
                     >
                       <CollabAvatar member={member} size="xs" />
@@ -963,7 +963,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
                             )
                           )
                         }
-                        className="accent-[var(--pf-sidebar-accent-bg)]"
+                        className="accent-[var(--pf-primary)]"
                       />
                       <span
                         className={`truncate ${
@@ -995,7 +995,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
                       handleAddSubtask();
                     }
                   }}
-                  className="bg-white"
+                  className="bg-[var(--pf-bg-elevated)]"
                 />
                 <Button type="button" variant="outline" size="sm" onClick={handleAddSubtask}>
                   Add
@@ -1062,7 +1062,7 @@ export const CollabTasksTab: React.FC<CollabTasksTabProps> = ({ data, updateWork
                           className="flex items-center justify-between gap-2 rounded-lg bg-[var(--ph-bg-subtle)] px-2.5 py-1.5 text-[11px]"
                         >
                           <span className="inline-flex min-w-0 items-center gap-1.5">
-                            <Paperclip className="h-3 w-3 shrink-0 text-[var(--pf-sidebar-accent-bg)]" />
+                            <Paperclip className="h-3 w-3 shrink-0 text-[var(--pf-primary)]" />
                             <span className="truncate font-medium">{att.name}</span>
                           </span>
                           <span className="shrink-0 text-[var(--pf-text-muted)]">{att.size}</span>

@@ -40,19 +40,22 @@ const GoogleGlyph: React.FC<{ className?: string }> = ({ className }) => (
     aria-hidden="true"
   >
     <path
-      fill="#404040"
+      fill="currentColor"
+      fillOpacity="0.65"
       d="M23.52 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.58-5.17 3.58-8.83z"
     />
     <path
-      fill="#262626"
+      fill="currentColor"
+      fillOpacity="0.85"
       d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.88-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.28v3.1A12 12 0 0 0 12 24z"
     />
     <path
-      fill="#404040"
+      fill="currentColor"
+      fillOpacity="0.55"
       d="M5.29 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.28a12 12 0 0 0 0 10.8l4.01-3.1z"
     />
     <path
-      fill="#111111"
+      fill="currentColor"
       d="M12 4.75c1.76 0 3.34.6 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.6l4.01 3.1c.94-2.84 3.59-4.95 6.71-4.95z"
     />
   </svg>
@@ -214,7 +217,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
         <button
           type="button"
           onClick={handleGooglePlannedClick}
-          className="flex w-full items-center justify-between gap-3 rounded-lg border border-[var(--pf-border-medium)] bg-white px-4 py-2.5 text-sm font-medium text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)] transition-all duration-150 hover:border-[var(--pf-border-hover)] hover:bg-[var(--ph-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-accent-bg)] cursor-pointer"
+          className="flex w-full items-center justify-between gap-3 rounded-lg border border-[var(--pf-border-medium)] bg-[var(--pf-bg-elevated)] px-4 py-2.5 text-sm font-medium text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)] transition-all duration-150 hover:border-[var(--pf-border-hover)] hover:bg-[var(--ph-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-primary)] cursor-pointer"
         >
           <span className="inline-flex items-center gap-2.5 whitespace-nowrap">
             <GoogleGlyph className="h-4 w-4 shrink-0" />
@@ -339,7 +342,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
         <button
           type="button"
           onClick={handlePreviewAsGuest}
-          className="group flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--ph-lavender-border)] bg-[var(--pf-bg-selected)] px-4 py-2.5 text-sm font-semibold text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)] transition-all duration-150 hover:border-[var(--pf-sidebar-accent-bg)] hover:bg-[#E5E5E5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-accent-bg)] cursor-pointer"
+          className="group flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--ph-lavender-border)] bg-[var(--pf-bg-selected)] px-4 py-2.5 text-sm font-semibold text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)] transition-all duration-150 hover:border-[var(--pf-primary)] hover:bg-[var(--pf-bg-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-primary)] cursor-pointer"
         >
           <Eye className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:scale-105" />
           <span>Preview as Guest</span>
@@ -351,7 +354,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'signin' }) =>
 
       {/* Optional GitHub explanation note (not mandatory at sign-in) */}
       <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[var(--pf-border-default)] bg-[var(--ph-bg-subtle)] p-3.5 text-xs text-[var(--pf-text-secondary)]">
-        <GitBranch className="mt-0.5 h-4 w-4 shrink-0 text-[var(--pf-sidebar-accent-bg)]" />
+        <GitBranch className="mt-0.5 h-4 w-4 shrink-0 text-[var(--pf-primary)]" />
         <p className="leading-relaxed">
           <span className="font-semibold text-[var(--pf-text-primary)]">GitHub is optional.</span>{' '}
           You can connect your GitHub account after signing in to import repositories and track

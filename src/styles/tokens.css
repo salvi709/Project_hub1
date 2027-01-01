@@ -1,93 +1,545 @@
-/* ProjectFlow Design Tokens — STRICT BLACK WHITE GREY ONLY */
+/* ProjectFlow Design System — Unified Dual-Theme Strict Monochrome Tokens (R=G=B Only)
+ * Light theme is declared first on :root, [data-theme="light"].
+ * Dark theme is declared strictly AFTER light on [data-theme="dark"], .dark
+ * so dark overrides always win when toggled on <html>.
+ */
 
-:root {
-  /* Pure Monochrome Base Colors */
-  --ph-pure-black: #000000;
-  --ph-deep-black: #0A0A0A;
-  --ph-primary-dark: #111111;
-  --ph-charcoal: #1A1A1A;
-  --ph-dark-grey: #262626;
-  --ph-medium-dark-grey: #404040;
-  --ph-neutral-grey: #737373;
-  --ph-medium-light-grey: #A3A3A3;
-  --ph-light-grey: #D4D4D4;
-  --pf-border-default-grey: #E5E5E5;
-  --ph-off-white: #F5F5F5;
-  --ph-soft-white: #FAFAFA;
-  --ph-pure-white: #FFFFFF;
+:root,
+[data-theme="light"] {
+  color-scheme: light;
 
-  /* Surfaces - Strictly Monochrome */
-  --pf-bg-page: #FAFAFA;
-  --pf-bg-secondary: #F5F5F5;
-  --pf-sidebar-bg: #FFFFFF;
+  /* Core Monochrome Scale */
+  --pf-black: #000000;
+  --pf-gray-950: #0A0A0A;
+  --pf-gray-900: #111111;
+  --pf-gray-850: #1A1A1A;
+  --pf-gray-800: #262626;
+  --pf-gray-700: #404040;
+  --pf-gray-600: #525252;
+  --pf-gray-500: #666666;
+  --pf-gray-400: #737373;
+  --pf-gray-350: #8C8C8C;
+  --pf-gray-300: #A3A3A3;
+  --pf-gray-200: #D4D4D4;
+  --pf-gray-150: #E5E5E5;
+  --pf-gray-100: #EDEDED;
+  --pf-gray-75: #F4F4F4;
+  --pf-gray-50: #F8F8F8;
+  --pf-white: #FFFFFF;
+
+  /* Surfaces */
+  --pf-bg-app: #F4F4F4;
+  --pf-bg-page: #F4F4F4;
+  --pf-bg-primary: #F4F4F4;
+  --pf-bg-secondary: #EDEDED;
+  --pf-bg-tertiary: #E5E5E5;
+  --pf-bg-subtle: #F8F8F8;
   --pf-bg-elevated: #FFFFFF;
-  --pf-bg-hover: #F5F5F5;
-  --ph-bg-subtle: #FAFAFA;
+  --pf-bg-hover: #EFEFEF;
+  --pf-bg-active: #E5E5E5;
+  --pf-bg-selected: #EAEAEA;
 
-  /* Primary Brand - Black/Grey Only */
+  /* Cards */
+  --pf-card-bg: #FFFFFF;
+  --pf-card-border: #E5E5E5;
+  --pf-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.03);
+  --pf-card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+
+  /* Header */
+  --pf-header-bg: rgba(255, 255, 255, 0.92);
+  --pf-header-border: #E5E5E5;
+
+  /* Sidebar — Crisp Light Monochrome Surface with Subtle Vertical Sheen */
+  --pf-sidebar-bg: #FAFAFA;
+  --pf-sidebar-bg-gradient: radial-gradient(120% 55% at 0% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(250, 250, 250, 0) 60%), linear-gradient(180deg, #FFFFFF 0%, #F7F7F7 55%, #F1F1F1 100%);
+  --pf-sidebar-border: #E5E5E5;
+  --pf-sidebar-hover: #EDEDED;
+  --pf-sidebar-active: #111111;
+  --pf-sidebar-text: #404040;
+  --pf-sidebar-text-hover: #0A0A0A;
+  --pf-sidebar-text-active: #FFFFFF;
+  --pf-sidebar-text-muted: #737373;
+  --pf-sidebar-surface: #FFFFFF;
+  --pf-sidebar-surface-border: #E4E4E4;
+  --pf-sidebar-chip-bg: #111111;
+  --pf-sidebar-chip-fg: #FFFFFF;
+  --pf-sidebar-avatar-bg: #ECECEC;
+  --pf-sidebar-avatar-border: #D4D4D4;
+  --pf-sidebar-avatar-fg: #111111;
+  --pf-sidebar-focus: rgba(0, 0, 0, 0.25);
+
+  /* Subtle Monochrome Gradient Texture Helpers (Light) */
+  --pf-texture-page: radial-gradient(900px 420px at 85% -10%, rgba(0, 0, 0, 0.032) 0%, transparent 65%), radial-gradient(700px 360px at 0% 100%, rgba(0, 0, 0, 0.025) 0%, transparent 60%);
+  --pf-texture-card: linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 248, 248, 0.92) 55%, rgba(242, 242, 242, 0.9) 100%);
+  --pf-texture-collab-hero: radial-gradient(640px 220px at 100% 0%, rgba(0, 0, 0, 0.045) 0%, transparent 65%), radial-gradient(480px 200px at 0% 100%, rgba(0, 0, 0, 0.028) 0%, transparent 70%), linear-gradient(135deg, #FFFFFF 0%, #F9F9F9 52%, #F3F3F3 100%);
+  --pf-texture-grain-dot: rgba(0, 0, 0, 0.038);
+  --pf-texture-sheen: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+
+  /* Primary Action Accent (crisp black on light canvas) */
   --pf-sidebar-accent-bg: #111111;
   --pf-sidebar-accent-bg-hover: #000000;
   --pf-sidebar-accent-bg-active: #000000;
-  --pf-button-primary-text: #FFFFFF;
-  --pf-sidebar-accent-bg-soft: #F5F5F5;
+  --pf-sidebar-accent-bg-soft: #EFEFEF;
   --pf-sidebar-accent-bg-border: #D4D4D4;
   --pf-sidebar-accent-text: #111111;
 
-  /* Supporting Monochrome Palette */
-  --pf-bg-selected: #F5F5F5;
+  --pf-primary: #111111;
+  --pf-primary-hover: #000000;
+  --pf-primary-active: #000000;
+  --pf-primary-foreground: #FFFFFF;
+
+  /* Inverted surface helper (e.g. hero pills, badges, account chip) */
+  --pf-inverted-bg: #111111;
+  --pf-inverted-bg-hover: #000000;
+  --pf-inverted-text: #FFFFFF;
+  --pf-inverted-muted: #B8B8B8;
+  --pf-inverted-border: #262626;
+
+  /* Buttons */
+  --pf-button-primary-bg: #111111;
+  --pf-button-primary-hover: #000000;
+  --pf-button-primary-text: #FFFFFF;
+  --pf-button-secondary-bg: #FFFFFF;
+  --pf-button-secondary-hover: #F4F4F4;
+  --pf-button-secondary-text: #111111;
+  --pf-button-ghost-hover: #EDEDED;
+
+  /* Typography — WCAG AA Compliant on White & Off-White */
+  --pf-text-heading: #0A0A0A;
   --pf-text-primary: #111111;
+  --pf-text-secondary: #404040;
+  --pf-text-muted: #666666;
+  --pf-text-disabled: #8C8C8C;
+
+  /* Borders */
+  --pf-border-subtle: #EAEAEA;
+  --pf-border-default: #E5E5E5;
+  --pf-border-medium: #D4D4D4;
+  --pf-border-strong: #C7C7C7;
+  --pf-border-hover: #8C8C8C;
+  --pf-border-focus: #111111;
+  --pf-state-focus: #111111;
+
+  /* Inputs */
+  --pf-input-bg: #FFFFFF;
+  --pf-input-bg-disabled: #F4F4F4;
+  --pf-input-text: #111111;
+  --pf-input-placeholder: #737373;
+  --pf-input-border: #D4D4D4;
+  --pf-input-border-hover: #8C8C8C;
+  --pf-input-border-focus: #111111;
+  --pf-input-shadow-focus: 0 0 0 3px rgba(0, 0, 0, 0.08);
+
+  /* Semantic Status — Strict Monochrome Hierarchy */
+  --pf-status-success: #111111;
+  --pf-status-success-bg: #EFEFEF;
+  --pf-status-success-border: #CCCCCC;
+
+  --pf-status-warning: #404040;
+  --pf-status-warning-bg: #F4F4F4;
+  --pf-status-warning-border: #D4D4D4;
+
+  --pf-status-error: #111111;
+  --pf-status-error-bg: #EDEDED;
+  --pf-status-error-border: #8C8C8C;
+
+  --pf-status-info: #404040;
+  --pf-status-info-bg: #F4F4F4;
+  --pf-status-info-border: #D4D4D4;
+
+  --pf-status-neutral: #525252;
+  --pf-status-neutral-bg: #F4F4F4;
+  --pf-status-neutral-border: #E5E5E5;
+
+  /* Corbel-Inspired Monochrome Dashboard Tokens (Light) */
+  --cb-pane: #FFFFFF;
+  --cb-pane-subtle: #F7F7F7;
+  --cb-pane-muted: #EFEFEF;
+  --cb-pane-border: #E5E5E5;
+  --cb-pane-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 20px rgba(0, 0, 0, 0.03);
+  --cb-track: #EDEDED;
+  --cb-hatch-a: #E8E8E8;
+  --cb-hatch-b: #CFCFCF;
+  --cb-lens-a: #111111;
+  --cb-lens-b: #2A2A2A;
+  --cb-lens-text: #FFFFFF;
+  --cb-avg-line: #8C8C8C;
+  --cb-gauge-bg: #111111;
+  --cb-gauge-bg-2: #1E1E1E;
+  --cb-gauge-fg: #FFFFFF;
+  --cb-gauge-muted: #A3A3A3;
+  --cb-gauge-track: #333333;
+  --cb-gauge-arc: #FFFFFF;
+  --cb-gauge-tick: #404040;
+  --cb-gauge-tick-on: #FFFFFF;
+  --cb-heat-0: #EFEFEF;
+  --cb-heat-1: #CFCFCF;
+  --cb-heat-2: #9E9E9E;
+  --cb-heat-3: #595959;
+  --cb-heat-4: #111111;
+  --cb-tile-a-bg: #111111;
+  --cb-tile-a-fg: #FFFFFF;
+  --cb-tile-a-muted: #B8B8B8;
+  --cb-tile-a-line: #2E2E2E;
+  --cb-tile-b-bg: #FFFFFF;
+  --cb-tile-b-fg: #0A0A0A;
+  --cb-tile-b-muted: #5C5C5C;
+  --cb-tile-b-line: #E0E0E0;
+  --cb-tile-c-bg: #EDEDED;
+  --cb-tile-c-fg: #0A0A0A;
+  --cb-tile-c-muted: #525252;
+  --cb-tile-c-line: #D4D4D4;
+  --cb-tile-d-bg: #E0E0E0;
+  --cb-tile-d-fg: #0A0A0A;
+  --cb-tile-d-muted: #4A4A4A;
+  --cb-tile-d-line: #C7C7C7;
+  --cb-donut-1: #111111;
+  --cb-donut-2: #525252;
+  --cb-donut-3: #999999;
+  --cb-donut-4: #D4D4D4;
+  --cb-seg-bg: #EAEAEA;
+  --cb-seg-pill: #FFFFFF;
+  --cb-seg-pill-fg: #0A0A0A;
+  --cb-seg-fg: #525252;
+  --cb-tooltip-bg: #111111;
+  --cb-tooltip-fg: #FFFFFF;
+  --cb-tooltip-muted: #A3A3A3;
+  --cb-tooltip-border: #2E2E2E;
+  --cb-chart-grid: #E5E5E5;
+  --cb-chart-axis: #737373;
+  --cb-mesh-dot: rgba(0, 0, 0, 0.045);
+
+  /* Radii */
+  --pf-radius-sm: 0.375rem;
+  --pf-radius-md: 0.5rem;
+  --pf-radius-lg: 0.625rem;
+  --pf-radius-xl: 0.875rem;
+  --pf-radius-2xl: 1rem;
+  --pf-radius-full: 9999px;
+
+  /* Typography Scale */
+  --pf-font-xs: 0.75rem;
+  --pf-font-sm: 0.8125rem;
+  --pf-font-base: 0.875rem;
+  --pf-font-lg: 1rem;
+  --pf-font-xl: 1.125rem;
+  --pf-font-2xl: 1.375rem;
+  --pf-font-3xl: 1.75rem;
+  --pf-font-4xl: 2.25rem;
+
+  --pf-font-normal: 400;
+  --pf-font-medium: 500;
+  --pf-font-semibold: 600;
+  --pf-font-bold: 700;
+
+  --pf-leading-tight: 1.2;
+  --pf-leading-snug: 1.35;
+  --pf-leading-normal: 1.5;
+  --pf-leading-relaxed: 1.625;
+
+  /* Spacing Scale */
+  --pf-space-1: 0.25rem;
+  --pf-space-2: 0.5rem;
+  --pf-space-3: 0.75rem;
+  --pf-space-4: 1rem;
+  --pf-space-6: 1.5rem;
+  --pf-space-8: 2rem;
+
+  /* Elevation Shadows */
+  --pf-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --pf-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --pf-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.09), 0 2px 6px rgba(0, 0, 0, 0.05);
+  --pf-shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06);
+  --pf-shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.15), 0 6px 16px rgba(0, 0, 0, 0.07);
+  --pf-shadow-2xl: 0 24px 64px rgba(0, 0, 0, 0.2);
+
+  /* Transitions */
+  --pf-transition-fast: 120ms;
+  --pf-transition-base: 160ms;
+
+  /* Compatibility Aliases (--ph-* mapped strictly to monochrome) */
+  --ph-bg-subtle: #F8F8F8;
   --ph-lavender-border: #D4D4D4;
 
-  --ph-peach-soft: #F5F5F5;
-  --ph-peach-ink: #262626;
+  --ph-peach-soft: #EFEFEF;
+  --ph-peach-ink: #1A1A1A;
   --ph-peach-border: #D4D4D4;
   --ph-peach-solid: #404040;
 
-  --ph-mint-soft: #F5F5F5;
-  --ph-mint-ink: #262626;
-  --ph-mint-border: #D4D4D4;
-  --ph-mint-solid: #404040;
+  --ph-mint-soft: #EFEFEF;
+  --ph-mint-ink: #111111;
+  --ph-mint-border: #CCCCCC;
+  --ph-mint-solid: #262626;
 
-  --ph-sky-soft: #F5F5F5;
+  --ph-sky-soft: #F4F4F4;
   --ph-sky-ink: #262626;
   --ph-sky-border: #D4D4D4;
-  --ph-sky-solid: #404040;
+  --ph-sky-solid: #525252;
 
-  /* Typography & Borders */
-  --pf-text-primary: #111111;
-  --pf-text-secondary: #404040;
-  --pf-text-muted: #737373;
-
-  --pf-border-default: #E5E5E5;
-  --pf-border-medium: #D4D4D4;
-  --pf-border-hover: #A3A3A3;
-
-  /* Semantic Status Colors - Monochrome Only */
-  --ph-success: #262626;
-  --ph-success-hover: #111111;
-  --ph-success-soft: #F5F5F5;
+  --ph-success: #111111;
+  --ph-success-hover: #000000;
+  --ph-success-soft: #EFEFEF;
   --ph-success-ink: #111111;
-  --ph-success-border: #D4D4D4;
+  --ph-success-border: #CCCCCC;
 
   --ph-warning: #404040;
   --ph-warning-hover: #262626;
-  --ph-warning-soft: #F5F5F5;
+  --ph-warning-soft: #F4F4F4;
   --ph-warning-ink: #262626;
   --ph-warning-border: #D4D4D4;
 
   --ph-error: #111111;
   --ph-error-hover: #000000;
-  --ph-error-soft: #F5F5F5;
-  --ph-error-ink: #000000;
-  --ph-error-border: #D4D4D4;
+  --ph-error-soft: #EDEDED;
+  --ph-error-ink: #0A0A0A;
+  --ph-error-border: #A3A3A3;
 
   --ph-info: #404040;
   --ph-info-hover: #262626;
-  --ph-info-soft: #F5F5F5;
+  --ph-info-soft: #F4F4F4;
   --ph-info-ink: #262626;
   --ph-info-border: #D4D4D4;
+}
 
-  /* Monochrome Shadows Only */
-  --pf-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.05);
-  --pf-shadow-md: 0 10px 26px rgba(0, 0, 0, 0.1), 0 3px 8px rgba(0, 0, 0, 0.08);
+/* ═══════════════════════════════════════════════════════════════════════════
+ * DARK THEME — Strictly AFTER light theme so it always takes precedence
+ * Pure charcoal/black surfaces with crisp white & light-grey text (WCAG AA+)
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --pf-bg-app: #0A0A0A;
+  --pf-bg-page: #0A0A0A;
+  --pf-bg-primary: #0A0A0A;
+  --pf-bg-secondary: #1A1A1A;
+  --pf-bg-tertiary: #242424;
+  --pf-bg-subtle: #141414;
+  --pf-bg-elevated: #171717;
+  --pf-bg-hover: #222222;
+  --pf-bg-active: #2B2B2B;
+  --pf-bg-selected: #262626;
+
+  /* Cards */
+  --pf-card-bg: #141414;
+  --pf-card-border: #262626;
+  --pf-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 4px 16px rgba(0, 0, 0, 0.25);
+  --pf-card-shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+
+  /* Header */
+  --pf-header-bg: rgba(10, 10, 10, 0.9);
+  --pf-header-border: #242424;
+
+  /* Sidebar — Deep Obsidian with Subtle Charcoal Gradient Sheen */
+  --pf-sidebar-bg: #070707;
+  --pf-sidebar-bg-gradient: radial-gradient(120% 55% at 0% 0%, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #0E0E0E 0%, #070707 58%, #030303 100%);
+  --pf-sidebar-border: #1F1F1F;
+  --pf-sidebar-hover: #171717;
+  --pf-sidebar-active: #FFFFFF;
+  --pf-sidebar-text: #C7C7C7;
+  --pf-sidebar-text-hover: #FFFFFF;
+  --pf-sidebar-text-active: #0A0A0A;
+  --pf-sidebar-text-muted: #808080;
+  --pf-sidebar-surface: #121212;
+  --pf-sidebar-surface-border: #262626;
+  --pf-sidebar-chip-bg: #FFFFFF;
+  --pf-sidebar-chip-fg: #0A0A0A;
+  --pf-sidebar-avatar-bg: #222222;
+  --pf-sidebar-avatar-border: #333333;
+  --pf-sidebar-avatar-fg: #FFFFFF;
+  --pf-sidebar-focus: rgba(255, 255, 255, 0.35);
+
+  /* Subtle Monochrome Gradient Texture Helpers (Dark) */
+  --pf-texture-page: radial-gradient(900px 420px at 85% -10%, rgba(255, 255, 255, 0.045) 0%, transparent 65%), radial-gradient(700px 360px at 0% 100%, rgba(255, 255, 255, 0.025) 0%, transparent 60%);
+  --pf-texture-card: linear-gradient(160deg, rgba(26, 26, 26, 0.96) 0%, rgba(20, 20, 20, 0.96) 55%, rgba(16, 16, 16, 0.98) 100%);
+  --pf-texture-collab-hero: radial-gradient(640px 220px at 100% 0%, rgba(255, 255, 255, 0.06) 0%, transparent 65%), radial-gradient(480px 200px at 0% 100%, rgba(255, 255, 255, 0.03) 0%, transparent 70%), linear-gradient(135deg, #171717 0%, #121212 52%, #0E0E0E 100%);
+  --pf-texture-grain-dot: rgba(255, 255, 255, 0.042);
+  --pf-texture-sheen: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.06) 50%, transparent 70%);
+
+  /* Primary Action Accent (crisp white on dark canvas) */
+  --pf-sidebar-accent-bg: #FFFFFF;
+  --pf-sidebar-accent-bg-hover: #E5E5E5;
+  --pf-sidebar-accent-bg-active: #D4D4D4;
+  --pf-sidebar-accent-bg-soft: #242424;
+  --pf-sidebar-accent-bg-border: #383838;
+  --pf-sidebar-accent-text: #FFFFFF;
+
+  --pf-primary: #FFFFFF;
+  --pf-primary-hover: #E5E5E5;
+  --pf-primary-active: #D4D4D4;
+  --pf-primary-foreground: #0A0A0A;
+
+  /* Inverted surface helper (white surface / black text in dark mode) */
+  --pf-inverted-bg: #FFFFFF;
+  --pf-inverted-bg-hover: #E5E5E5;
+  --pf-inverted-text: #0A0A0A;
+  --pf-inverted-muted: #4A4A4A;
+  --pf-inverted-border: #D4D4D4;
+
+  /* Buttons — Clean White Primary / Charcoal Secondary */
+  --pf-button-primary-bg: #FFFFFF;
+  --pf-button-primary-hover: #E5E5E5;
+  --pf-button-primary-text: #0A0A0A;
+  --pf-button-secondary-bg: #171717;
+  --pf-button-secondary-hover: #242424;
+  --pf-button-secondary-text: #F5F5F5;
+  --pf-button-ghost-hover: #222222;
+
+  /* Typography — High Contrast White & Neutral Greys */
+  --pf-text-heading: #FFFFFF;
+  --pf-text-primary: #F2F2F2;
+  --pf-text-secondary: #B8B8B8;
+  --pf-text-muted: #8C8C8C;
+  --pf-text-disabled: #666666;
+
+  /* Borders */
+  --pf-border-subtle: #1E1E1E;
+  --pf-border-default: #262626;
+  --pf-border-medium: #363636;
+  --pf-border-strong: #404040;
+  --pf-border-hover: #666666;
+  --pf-border-focus: #FFFFFF;
+  --pf-state-focus: #FFFFFF;
+
+  /* Inputs */
+  --pf-input-bg: #121212;
+  --pf-input-bg-disabled: #1A1A1A;
+  --pf-input-text: #F5F5F5;
+  --pf-input-placeholder: #737373;
+  --pf-input-border: #333333;
+  --pf-input-border-hover: #525252;
+  --pf-input-border-focus: #FFFFFF;
+  --pf-input-shadow-focus: 0 0 0 3px rgba(255, 255, 255, 0.12);
+
+  /* Semantic Status — Monochrome Dark Hierarchy */
+  --pf-status-success: #FFFFFF;
+  --pf-status-success-bg: #242424;
+  --pf-status-success-border: #404040;
+
+  --pf-status-warning: #D4D4D4;
+  --pf-status-warning-bg: #1C1C1C;
+  --pf-status-warning-border: #3A3A3A;
+
+  --pf-status-error: #FFFFFF;
+  --pf-status-error-bg: #242424;
+  --pf-status-error-border: #666666;
+
+  --pf-status-info: #D4D4D4;
+  --pf-status-info-bg: #1C1C1C;
+  --pf-status-info-border: #3A3A3A;
+
+  --pf-status-neutral: #B8B8B8;
+  --pf-status-neutral-bg: #1C1C1C;
+  --pf-status-neutral-border: #303030;
+
+  /* Corbel-Inspired Monochrome Dashboard Tokens (Dark) */
+  --cb-pane: #141414;
+  --cb-pane-subtle: #1A1A1A;
+  --cb-pane-muted: #222222;
+  --cb-pane-border: #282828;
+  --cb-pane-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 28px rgba(0, 0, 0, 0.35);
+  --cb-track: #262626;
+  --cb-hatch-a: #1F1F1F;
+  --cb-hatch-b: #383838;
+  --cb-lens-a: #FFFFFF;
+  --cb-lens-b: #E0E0E0;
+  --cb-lens-text: #0A0A0A;
+  --cb-avg-line: #737373;
+  --cb-gauge-bg: #1B1B1B;
+  --cb-gauge-bg-2: #0F0F0F;
+  --cb-gauge-fg: #FFFFFF;
+  --cb-gauge-muted: #A3A3A3;
+  --cb-gauge-track: #333333;
+  --cb-gauge-arc: #FFFFFF;
+  --cb-gauge-tick: #404040;
+  --cb-gauge-tick-on: #FFFFFF;
+  --cb-heat-0: #1E1E1E;
+  --cb-heat-1: #3D3D3D;
+  --cb-heat-2: #6B6B6B;
+  --cb-heat-3: #B0B0B0;
+  --cb-heat-4: #FFFFFF;
+  --cb-tile-a-bg: #FFFFFF;
+  --cb-tile-a-fg: #0A0A0A;
+  --cb-tile-a-muted: #525252;
+  --cb-tile-a-line: #D4D4D4;
+  --cb-tile-b-bg: #171717;
+  --cb-tile-b-fg: #FFFFFF;
+  --cb-tile-b-muted: #A3A3A3;
+  --cb-tile-b-line: #2E2E2E;
+  --cb-tile-c-bg: #1E1E1E;
+  --cb-tile-c-fg: #FFFFFF;
+  --cb-tile-c-muted: #A3A3A3;
+  --cb-tile-c-line: #333333;
+  --cb-tile-d-bg: #262626;
+  --cb-tile-d-fg: #FFFFFF;
+  --cb-tile-d-muted: #B8B8B8;
+  --cb-tile-d-line: #3A3A3A;
+  --cb-donut-1: #FFFFFF;
+  --cb-donut-2: #B0B0B0;
+  --cb-donut-3: #666666;
+  --cb-donut-4: #363636;
+  --cb-seg-bg: #1A1A1A;
+  --cb-seg-pill: #FFFFFF;
+  --cb-seg-pill-fg: #0A0A0A;
+  --cb-seg-fg: #A3A3A3;
+  --cb-tooltip-bg: #FFFFFF;
+  --cb-tooltip-fg: #0A0A0A;
+  --cb-tooltip-muted: #525252;
+  --cb-tooltip-border: #E5E5E5;
+  --cb-chart-grid: #262626;
+  --cb-chart-axis: #8C8C8C;
+  --cb-mesh-dot: rgba(255, 255, 255, 0.045);
+
+  /* Elevation Shadows (Dark) */
+  --pf-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --pf-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.45);
+  --pf-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.55);
+  --pf-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.65);
+  --pf-shadow-xl: 0 24px 56px rgba(0, 0, 0, 0.75);
+  --pf-shadow-2xl: 0 28px 72px rgba(0, 0, 0, 0.85);
+
+  /* Compatibility Aliases (--ph-* dark monochrome) */
+  --ph-bg-subtle: #141414;
+  --ph-lavender-border: #363636;
+
+  --ph-peach-soft: #222222;
+  --ph-peach-ink: #F2F2F2;
+  --ph-peach-border: #3A3A3A;
+  --ph-peach-solid: #B8B8B8;
+
+  --ph-mint-soft: #242424;
+  --ph-mint-ink: #FFFFFF;
+  --ph-mint-border: #404040;
+  --ph-mint-solid: #D4D4D4;
+
+  --ph-sky-soft: #1E1E1E;
+  --ph-sky-ink: #E5E5E5;
+  --ph-sky-border: #383838;
+  --ph-sky-solid: #A3A3A3;
+
+  --ph-success: #FFFFFF;
+  --ph-success-hover: #E5E5E5;
+  --ph-success-soft: #242424;
+  --ph-success-ink: #FFFFFF;
+  --ph-success-border: #404040;
+
+  --ph-warning: #D4D4D4;
+  --ph-warning-hover: #FFFFFF;
+  --ph-warning-soft: #1E1E1E;
+  --ph-warning-ink: #E5E5E5;
+  --ph-warning-border: #3A3A3A;
+
+  --ph-error: #FFFFFF;
+  --ph-error-hover: #E5E5E5;
+  --ph-error-soft: #262626;
+  --ph-error-ink: #FFFFFF;
+  --ph-error-border: #595959;
+
+  --ph-info: #D4D4D4;
+  --ph-info-hover: #FFFFFF;
+  --ph-info-soft: #1E1E1E;
+  --ph-info-ink: #E5E5E5;
+  --ph-info-border: #3A3A3A;
 }

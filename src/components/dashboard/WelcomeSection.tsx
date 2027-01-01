@@ -86,14 +86,14 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
   const ringOffset = ringCircumference * (1 - completionPct / 100);
 
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-[var(--pf-border-medium)] bg-[var(--pf-sidebar-bg)] p-5 shadow-[var(--pf-shadow-sm)] sm:p-6">
+    <section className="relative overflow-hidden rounded-2xl border border-[var(--pf-card-border)] bg-[var(--pf-bg-elevated)] p-5 shadow-[var(--pf-card-shadow)] sm:p-6">
       <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <p className="text-xs font-medium text-[var(--pf-text-secondary)]">
+          <p className="text-xs font-medium text-[var(--pf-text-muted)]">
             {formatTodayBanner()}
             {isGuestMode ? ' · Guest Preview' : isPreviewMode ? ' · Local Preview' : ''}
           </p>
-          <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-[var(--pf-text-primary)] sm:text-[30px]">
+          <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-[var(--pf-text-heading)] sm:text-[28px]">
             {getGreeting()}, {firstName}
           </h2>
           <p className="mt-1 max-w-xl text-sm text-[var(--pf-text-secondary)]">
@@ -104,13 +104,8 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          <Button
-            variant="outline"
-            size="md"
-            onClick={onNewProject}
-            className="bg-white hover:bg-[var(--ph-bg-subtle)]"
-          >
-            <FolderPlus className="h-4 w-4 text-[var(--pf-sidebar-accent-bg)]" />
+          <Button variant="outline" size="md" onClick={onNewProject}>
+            <FolderPlus className="h-4 w-4 text-[var(--pf-primary)]" />
             <span>New Project</span>
           </Button>
           <Button variant="primary" size="md" onClick={onNewTask}>
@@ -121,7 +116,7 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
       </div>
 
       {/* Balanced Overview Strip */}
-      <div className="relative mt-5 grid grid-cols-2 gap-3 rounded-xl border border-[var(--pf-border-medium)] bg-white p-3 shadow-[var(--pf-shadow-sm)] sm:grid-cols-4 sm:divide-x sm:divide-[var(--pf-border-default)] sm:gap-0 sm:p-0">
+      <div className="relative mt-5 grid grid-cols-2 gap-3 rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-subtle)] p-2.5 sm:grid-cols-4 sm:divide-x sm:divide-[var(--pf-border-default)] sm:gap-0 sm:p-0">
         {overviewItems.map((item) => {
           const Icon = item.icon;
           const isCompletedCard = item.label === 'Completed';
@@ -129,18 +124,18 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
             <Link
               key={item.label}
               to={item.to}
-              className="group flex items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-[var(--ph-bg-subtle)] sm:rounded-none sm:first:rounded-l-xl sm:last:rounded-r-xl sm:px-4 sm:py-3.5"
+              className="group flex items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-[var(--pf-bg-hover)] sm:rounded-none sm:first:rounded-l-xl sm:last:rounded-r-xl sm:px-4 sm:py-3.5"
             >
               {isCompletedCard ? (
-                <div className="relative flex h-10 w-10 shrink-0 items-center justify-center transition-transform duration-150 group-hover:scale-105">
+                <div className="relative flex h-10 w-10 shrink-0 items-center justify-center">
                   <svg className="h-10 w-10 -rotate-90" viewBox="0 0 38 38" aria-hidden="true">
-                    <circle cx="19" cy="19" r={ringRadius} fill="none" stroke="#F5F5F5" strokeWidth="3.5" />
+                    <circle cx="19" cy="19" r={ringRadius} fill="none" stroke="var(--cb-track)" strokeWidth="3.5" />
                     <circle
                       cx="19"
                       cy="19"
                       r={ringRadius}
                       fill="none"
-                      stroke="#262626"
+                      stroke="var(--cb-donut-1)"
                       strokeWidth="3.5"
                       strokeLinecap="round"
                       strokeDasharray={ringCircumference}
@@ -148,15 +143,12 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
                       className="transition-all duration-300"
                     />
                   </svg>
-                  <span className="absolute font-mono text-[9.5px] font-bold text-[#111111] tabular-nums">
+                  <span className="absolute font-mono text-[9.5px] font-bold text-[var(--pf-text-heading)] tabular-nums">
                     {completionPct}%
                   </span>
                 </div>
               ) : (
-                <div
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-transform duration-150 group-hover:scale-105"
-                  style={{ backgroundColor: item.bg, color: item.ink }}
-                >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] text-[var(--pf-text-heading)]">
                   <Icon className="h-[18px] w-[18px]" />
                 </div>
               )}
@@ -165,7 +157,7 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
                   {item.label}
                 </p>
                 <div className="flex items-baseline gap-1.5">
-                  <span className="font-display text-xl font-bold text-[var(--pf-text-primary)] tabular-nums">
+                  <span className="font-display text-xl font-bold text-[var(--pf-text-heading)] tabular-nums">
                     {item.value}
                   </span>
                   <span className="hidden xl:inline truncate text-[11px] text-[var(--pf-text-muted)]">

@@ -94,7 +94,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
             <AlertTriangle className="h-6 w-6" />
           </div>
 
-          <p className="font-mono text-xs font-semibold text-[var(--pf-sidebar-accent-text)]">
+          <p className="font-mono text-xs font-semibold text-[var(--pf-primary)]">
             {chunkFailure ? 'Module load interruption' : 'Unexpected error'}
           </p>
 

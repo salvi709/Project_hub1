@@ -129,11 +129,11 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="ph-overlay-anim fixed inset-0 z-50 bg-[#000000]/40 backdrop-blur-[2px]" />
+        <DialogPrimitive.Overlay className="ph-overlay-anim fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px]" />
         <DialogPrimitive.Content
           onKeyDown={handleKeyDown}
           aria-label="Global workspace search"
-          className="ph-popover-anim fixed left-1/2 top-[14%] z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border border-[var(--pf-border-medium)] bg-[var(--pf-bg-elevated)] text-[var(--pf-text-primary)] shadow-[0_18px_48px_rgba(0, 0, 0, 0.18)] focus:outline-none"
+          className="ph-popover-anim fixed left-1/2 top-[14%] z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border border-[var(--pf-border-medium)] bg-[var(--pf-bg-elevated)] text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-xl)] focus:outline-none"
         >
           <DialogPrimitive.Title className="sr-only">
             Search ProjectFlow workspace
@@ -170,34 +170,48 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
                       onMouseEnter={() => setSelectedIndex(idx)}
                       className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
-                          : 'hover:bg-[var(--pf-bg-hover)]'
+                          ? 'bg-[var(--pf-inverted-bg)] text-[var(--pf-inverted-text)]'
+                          : 'text-[var(--pf-text-primary)] hover:bg-[var(--pf-bg-hover)]'
                       }`}
                     >
                       <div className="flex min-w-0 items-center gap-3">
                         <span
                           className={
-                            isSelected
-                              ? 'text-[var(--pf-sidebar-accent-text)]'
-                              : 'text-[var(--pf-text-secondary)]'
+                            isSelected ? 'text-[var(--pf-inverted-text)]' : 'text-[var(--pf-text-secondary)]'
                           }
                         >
                           {item.icon}
                         </span>
                         <div className="min-w-0">
-                          <div className="truncate text-sm font-medium text-[var(--pf-text-primary)]">
+                          <div
+                            className={`truncate text-sm font-medium ${
+                              isSelected ? 'text-[var(--pf-inverted-text)]' : 'text-[var(--pf-text-primary)]'
+                            }`}
+                          >
                             {item.label}
                           </div>
-                          <div className="truncate text-[11px] text-[var(--pf-text-secondary)]">
+                          <div
+                            className={`truncate text-[11px] ${
+                              isSelected ? 'text-[var(--pf-inverted-muted)]' : 'text-[var(--pf-text-secondary)]'
+                            }`}
+                          >
                             {item.subtitle}
                           </div>
                         </div>
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
-                        <span className="text-[11px] font-medium text-[var(--pf-text-muted)]">
+                        <span
+                          className={`text-[11px] font-medium ${
+                            isSelected ? 'text-[var(--pf-inverted-muted)]' : 'text-[var(--pf-text-muted)]'
+                          }`}
+                        >
                           {item.group}
                         </span>
-                        <ArrowRight className="h-3.5 w-3.5 text-[var(--pf-text-muted)]" />
+                        <ArrowRight
+                          className={`h-3.5 w-3.5 ${
+                            isSelected ? 'text-[var(--pf-inverted-text)]' : 'text-[var(--pf-text-muted)]'
+                          }`}
+                        />
                       </div>
                     </button>
                   );

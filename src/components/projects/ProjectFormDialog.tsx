@@ -189,14 +189,14 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
                 onClick={() => setProjectType('personal')}
                 className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
                   projectType === 'personal'
-                    ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-bg-selected)]/55 ring-1 ring-[var(--pf-sidebar-accent-bg)]'
-                    : 'border-[var(--pf-border-default)] bg-white hover:border-[var(--pf-border-hover)] hover:bg-[var(--ph-bg-subtle)]'
+                    ? 'border-[var(--pf-primary)] bg-[var(--pf-bg-selected)]/55 ring-1 ring-[var(--pf-primary)]'
+                    : 'border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] hover:border-[var(--pf-border-hover)] hover:bg-[var(--ph-bg-subtle)]'
                 }`}
               >
                 <span
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
                     projectType === 'personal'
-                      ? 'bg-[var(--pf-sidebar-accent-bg)] text-white'
+                      ? 'bg-[var(--pf-inverted-bg)] text-[var(--pf-inverted-text)]'
                       : 'bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
                   }`}
                 >
@@ -220,7 +220,7 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
                 className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
                   projectType === 'collab'
                     ? 'border-[var(--ph-sky-solid)] bg-[var(--ph-sky-soft)]/70 ring-1 ring-[var(--ph-sky-solid)]'
-                    : 'border-[var(--pf-border-default)] bg-white hover:border-[var(--pf-border-hover)] hover:bg-[var(--ph-bg-subtle)]'
+                    : 'border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] hover:border-[var(--pf-border-hover)] hover:bg-[var(--ph-bg-subtle)]'
                 }`}
               >
                 <span
@@ -350,7 +350,7 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
 
           {/* Collaborators / Team Members (Collab only) */}
           {projectType === 'collab' && (
-            <div className="space-y-3 rounded-xl border border-[var(--ph-sky-border)] bg-[#FAFAFA] p-3.5">
+            <div className="space-y-3 rounded-xl border border-[var(--ph-sky-border)] bg-[var(--pf-bg-subtle)] p-3.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ph-sky-ink)]">
                   <Users className="h-3.5 w-3.5" />
@@ -366,7 +366,7 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
                   {collaborators.map((member) => (
                     <span
                       key={member.id}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--pf-border-default)] bg-white px-2.5 py-1 text-xs text-[var(--pf-text-primary)]"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] px-2.5 py-1 text-xs text-[var(--pf-text-primary)]"
                     >
                       <span className="font-medium">{member.name}</span>
                       <span className="text-[10px] text-[var(--pf-text-muted)]">
@@ -396,20 +396,20 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
                       handleAddCollaborator();
                     }
                   }}
-                  className="h-8 bg-white text-xs sm:col-span-4"
+                  className="h-8 bg-[var(--pf-bg-elevated)] text-xs sm:col-span-4"
                 />
                 <Input
                   placeholder="Email (optional)"
                   type="email"
                   value={collabEmail}
                   onChange={(e) => setCollabEmail(e.target.value)}
-                  className="h-8 bg-white text-xs sm:col-span-4"
+                  className="h-8 bg-[var(--pf-bg-elevated)] text-xs sm:col-span-4"
                 />
                 <Input
                   placeholder="Role"
                   value={collabRole}
                   onChange={(e) => setCollabRole(e.target.value)}
-                  className="h-8 bg-white text-xs sm:col-span-2"
+                  className="h-8 bg-[var(--pf-bg-elevated)] text-xs sm:col-span-2"
                 />
                 <Button
                   type="button"
@@ -417,7 +417,7 @@ export const ProjectFormDialog: React.FC<ProjectFormDialogProps> = ({
                   size="sm"
                   onClick={handleAddCollaborator}
                   disabled={!collabName.trim()}
-                  className="h-8 bg-white sm:col-span-2"
+                  className="h-8 bg-[var(--pf-bg-elevated)] sm:col-span-2"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Add

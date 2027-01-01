@@ -192,7 +192,7 @@ export const TaskFormDialog: React.FC<TaskFormDialogProps> = ({
                       onClick={() => setDueDate(preset.value)}
                       className={`rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors cursor-pointer ${
                         isActive
-                          ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
+                          ? 'border-[var(--pf-primary)] bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
                           : 'border-[var(--pf-border-default)] bg-[var(--pf-bg-secondary)] text-[var(--pf-text-secondary)] hover:border-[var(--pf-border-hover)] hover:text-[var(--pf-text-primary)]'
                       }`}
                     >
@@ -267,7 +267,7 @@ export const TaskFormDialog: React.FC<TaskFormDialogProps> = ({
                       <span
                         className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
                           sub.completed
-                            ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-sidebar-accent-bg)] text-[var(--pf-button-primary-text)]'
+                            ? 'border-[var(--pf-primary)] bg-[var(--pf-primary)] text-[var(--pf-button-primary-text)]'
                             : 'border-[var(--pf-border-hover)] bg-transparent'
                         }`}
                       >

@@ -17,7 +17,6 @@ import {
   Users,
 } from 'lucide-react';
 import { useAuth } from '../../features/auth/AuthContext';
-import { Button } from '../ui/Button';
 import { PH_EASE } from '../ui/MotionPrimitives';
 
 interface LandingHeroProps {
@@ -35,10 +34,10 @@ const OS_VIEWS: { id: HeroOsView; label: string; icon: React.ComponentType<{ cla
   ];
 
 const HERO_COLLAB_MEMBERS = [
-  { initials: 'RS', name: 'Riya Sharma', role: 'Backend', bg: '#F5F5F5', ink: '#262626' },
-  { initials: 'AM', name: 'Arjun Mehta', role: 'Reviewer', bg: '#F5F5F5', ink: '#111111' },
-  { initials: 'AP', name: 'Ananya Patel', role: 'Design Lead', bg: '#F5F5F5', ink: '#404040' },
-  { initials: 'KV', name: 'Kabir Verma', role: 'Frontend', bg: '#F5F5F5', ink: '#111111' },
+  { initials: 'RS', name: 'Riya Sharma', role: 'Backend' },
+  { initials: 'AM', name: 'Arjun Mehta', role: 'Reviewer' },
+  { initials: 'AP', name: 'Ananya Patel', role: 'Design Lead' },
+  { initials: 'KV', name: 'Kabir Verma', role: 'Frontend' },
 ];
 
 const HERO_COLLAB_MESSAGES = [
@@ -47,17 +46,13 @@ const HERO_COLLAB_MESSAGES = [
     channel: 'development',
     time: '10:14 AM',
     text: 'Rate limiter middleware tests are green — ready for review before the release tag.',
-    bg: '#F5F5F5',
-    ink: '#262626',
     initials: 'RS',
   },
   {
     sender: 'Ananya',
     channel: 'design',
     time: '10:28 AM',
-    text: 'Uploaded updated spacing tokens to Design References for the Collab Workspace view.',
-    bg: '#F5F5F5',
-    ink: '#404040',
+    text: 'Uploaded updated monochrome tokens to Design References for the Collab Workspace view.',
     initials: 'AP',
   },
 ];
@@ -69,8 +64,6 @@ const PREVIEW_PROJECTS = [
     progress: 78,
     tasksLabel: '7/9 tasks',
     repo: 'project_hub',
-    bar: '#111111',
-    soft: '#F5F5F5',
   },
   {
     name: 'Edge API Gateway',
@@ -78,36 +71,13 @@ const PREVIEW_PROJECTS = [
     progress: 54,
     tasksLabel: '4/7 tasks',
     repo: 'edge-gateway',
-    bar: '#404040',
-    soft: '#F5F5F5',
   },
 ];
 
 const INITIAL_TODAY_TASKS = [
-  {
-    id: 'hero-t1',
-    title: 'Finalize milestone timeline',
-    project: 'ProjectFlow Core',
-    priority: 'High',
-    bg: '#F5F5F5',
-    done: false,
-  },
-  {
-    id: 'hero-t2',
-    title: 'Review API gateway rate limits',
-    project: 'Edge API Gateway',
-    priority: 'Urgent',
-    bg: '#F5F5F5',
-    done: false,
-  },
-  {
-    id: 'hero-t3',
-    title: 'Ship release checklist notes',
-    project: 'Design System',
-    priority: 'Medium',
-    bg: '#F5F5F5',
-    done: true,
-  },
+  { id: 'hero-t1', title: 'Finalize milestone timeline', project: 'ProjectFlow Core', priority: 'High', done: false },
+  { id: 'hero-t2', title: 'Review API gateway rate limits', project: 'Edge API Gateway', priority: 'Urgent', done: false },
+  { id: 'hero-t3', title: 'Ship release checklist notes', project: 'Design System', priority: 'Medium', done: true },
 ];
 
 const INITIAL_BOARD_TASKS: {
@@ -118,14 +88,9 @@ const INITIAL_BOARD_TASKS: {
 }[] = [
   { id: 'b1', title: 'Document Supabase RLS rules', project: 'ProjectFlow Core', stage: 'todo' },
   { id: 'b2', title: 'Verify webhook retry backoff', project: 'Edge API Gateway', stage: 'todo' },
-  {
-    id: 'b3',
-    title: 'Polish weekly productivity chart',
-    project: 'ProjectFlow Core',
-    stage: 'in_progress',
-  },
+  { id: 'b3', title: 'Polish weekly productivity chart', project: 'ProjectFlow Core', stage: 'in_progress' },
   { id: 'b4', title: 'Sync GitHub branch metadata', project: 'Edge API Gateway', stage: 'in_progress' },
-  { id: 'b5', title: 'Lock Fresh Lavender color tokens', project: 'Design System', stage: 'completed' },
+  { id: 'b5', title: 'Lock monochrome color tokens', project: 'Design System', stage: 'completed' },
 ];
 
 const CAPSULE_DAYS = [
@@ -137,10 +102,10 @@ const CAPSULE_DAYS = [
 ];
 
 const SCHEDULE_ITEMS = [
-  { date: 'Today', title: 'Finalize milestone timeline', project: 'ProjectFlow Core', kind: 'Task', tint: '#F5F5F5', ink: '#111111' },
-  { date: 'Tomorrow', title: 'Edge API Gateway beta milestone', project: 'Release 1.4', kind: 'Milestone', tint: '#F5F5F5', ink: '#111111' },
-  { date: 'Thu', title: 'Architecture notes & spec review', project: 'Design System', kind: 'Note', tint: '#F5F5F5', ink: '#404040' },
-  { date: 'Fri', title: 'Repository branch cleanup', project: 'salvi709/project_hub', kind: 'GitHub', tint: '#F5F5F5', ink: '#262626' },
+  { date: 'Today', title: 'Finalize milestone timeline', project: 'ProjectFlow Core', kind: 'Task' },
+  { date: 'Tomorrow', title: 'Edge API Gateway beta milestone', project: 'Release 1.4', kind: 'Milestone' },
+  { date: 'Thu', title: 'Architecture notes & spec review', project: 'Design System', kind: 'Note' },
+  { date: 'Fri', title: 'Repository branch cleanup', project: 'salvi709/project_hub', kind: 'GitHub' },
 ];
 
 export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
@@ -168,8 +133,8 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
           item.stage === 'todo'
             ? 'in_progress'
             : item.stage === 'in_progress'
-              ? 'completed'
-              : 'todo';
+            ? 'completed'
+            : 'todo';
         return { ...item, stage: nextStage };
       })
     );
@@ -180,22 +145,10 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
     INITIAL_TODAY_TASKS.filter((t) => t.done).length;
 
   const previewMetrics = [
-    { label: 'Projects', value: 4, icon: Layers, bg: '#F5F5F5', ink: '#111111' },
-    { label: 'Active', value: 2, icon: FolderKanban, bg: '#F5F5F5', ink: '#262626' },
-    {
-      label: 'Completed',
-      value: 12 + completedDelta,
-      icon: CheckCircle2,
-      bg: '#F5F5F5',
-      ink: '#111111',
-    },
-    {
-      label: 'Upcoming',
-      value: 5 - completedDelta,
-      icon: Clock,
-      bg: '#F5F5F5',
-      ink: '#404040',
-    },
+    { label: 'Projects', value: 4, icon: Layers },
+    { label: 'Active', value: 2, icon: FolderKanban },
+    { label: 'Completed', value: 12 + completedDelta, icon: CheckCircle2 },
+    { label: 'Upcoming', value: 5 - completedDelta, icon: Clock },
   ];
 
   const handleExplorePlatform = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -209,98 +162,101 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b border-[var(--pf-border-medium)] bg-[var(--pf-sidebar-bg)] pt-12 pb-16 sm:pt-16 sm:pb-24"
+      className="relative overflow-hidden border-b border-[#1E1E1E] bg-[#050505] pt-14 pb-20 sm:pt-20 sm:pb-28"
     >
-      {/* Subtle architectural hairline grid */}
+      {/* Subtle monochrome hairline grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.45]"
+        className="landing-grid landing-radial-mask pointer-events-none absolute inset-0"
+      />
+
+      {/* Subtle ambient monochrome glow */}
+      <div
+        aria-hidden="true"
+        className="pf-drift pointer-events-none absolute left-1/2 top-0 h-[440px] w-[760px] -translate-x-1/2 -translate-y-1/3 rounded-full"
         style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px)',
-          backgroundSize: '44px 44px',
-          maskImage: 'radial-gradient(ellipse 80% 70% at 50% 25%, #000 45%, transparent 100%)',
+          background:
+            'radial-gradient(ellipse at center, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.03) 45%, transparent 72%)',
         }}
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Centered Editorial Hero Copy */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.24, ease: PH_EASE }}
+          transition={{ duration: 0.55, ease: PH_EASE }}
           className="mx-auto max-w-3xl text-center"
         >
-          <p className="text-sm font-medium text-[var(--pf-sidebar-accent-text)]">
-            Personal &amp; team project operating system
+          <p className="text-xs font-medium tracking-[0.08em] text-[#A3A3A3]">
+            Personal &amp; Collaborative Project Operating System
           </p>
 
           <h1
-            className="mt-3 font-display font-bold tracking-tight text-[var(--pf-text-primary)]"
-            style={{ fontSize: 'clamp(2.35rem, 4.5vw, 3.75rem)', lineHeight: 1.07 }}
+            className="mt-4 font-display font-bold tracking-[-0.035em] text-white"
+            style={{ fontSize: 'clamp(2.5rem, 5vw, 4.1rem)', lineHeight: 1.05 }}
           >
-            Your projects, tasks, and code in one calm operating system.
+            Your projects, tasks, and code in one sharp workspace.
           </h1>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--pf-text-secondary)] sm:text-[17px]">
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#B8B8B8] sm:text-[17px]">
             Plan personal milestones, coordinate inside dedicated Collab Workspaces, move work
-            across Kanban stages, and link GitHub repositories from one organized interface.
+            across Kanban stages, and link GitHub repositories with zero visual noise.
           </p>
 
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button asChild size="lg" className="h-11 w-full px-6 text-sm sm:w-auto">
-              <Link to={getStartedPath}>
-                <span>Get Started</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="h-11 w-full bg-white/90 px-6 text-sm hover:bg-white sm:w-auto"
+          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Link
+              to={getStartedPath}
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-white px-7 text-sm font-semibold text-[#050505] transition-all hover:bg-[#E5E5E5] active:scale-[0.985] sm:w-auto"
             >
-              <a href="#platform" onClick={handleExplorePlatform}>
-                Explore the OS
-              </a>
-            </Button>
+              <span>Get Started</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <a
+              href="#platform"
+              onClick={handleExplorePlatform}
+              className="inline-flex h-12 w-full items-center justify-center rounded-xl border border-[#363636] bg-[#111111] px-7 text-sm font-semibold text-white transition-all hover:border-[#666666] hover:bg-[#1A1A1A] active:scale-[0.985] sm:w-auto"
+            >
+              Explore the OS
+            </a>
           </div>
 
           <button
             type="button"
             onClick={handleTryGuestPreview}
-            className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--pf-text-secondary)] transition-colors hover:text-[var(--pf-sidebar-accent-bg-hover)] cursor-pointer"
+            className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-[#A3A3A3] transition-colors hover:text-white cursor-pointer"
           >
-            <Eye className="h-3.5 w-3.5 text-[var(--pf-sidebar-accent-bg)]" />
-            <span>Try Guest Preview with sample data</span>
+            <Eye className="h-3.5 w-3.5" />
+            <span>Preview live workspace as Guest</span>
             <ArrowRight className="h-3 w-3 opacity-75" />
           </button>
         </motion.div>
 
-        {/* Interactive ProjectFlow OS Deck */}
+        {/* Interactive Dark Monochrome ProjectFlow OS Deck */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.28, delay: 0.08, ease: PH_EASE }}
-          className="mx-auto mt-12 max-w-5xl"
+          transition={{ duration: 0.65, delay: 0.14, ease: PH_EASE }}
+          className="mx-auto mt-14 max-w-5xl"
         >
-          <div className="overflow-hidden rounded-2xl border border-[var(--pf-border-default)] bg-white shadow-[0_22px_54px_rgba(0, 0, 0, 0.08),0_4px_16px_rgba(146,114,232,0.08)]">
-            {/* OS Window Chrome with Interactive Mode Switcher */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--pf-border-default)] bg-[#FAFAFA] px-4 py-2.5">
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-[11px] font-medium text-[var(--pf-text-primary)]">
-                  ProjectFlow OS
-                </span>
-                <span className="hidden sm:inline text-[var(--pf-text-muted)]">/</span>
-                <span className="hidden sm:inline text-[11px] text-[var(--pf-text-muted)]">
-                  Interactive sample workspace
-                </span>
+          <div className="relative overflow-hidden rounded-2xl border border-[#2A2A2A] bg-[#0D0D0D] shadow-[0_32px_90px_rgba(0,0,0,0.8)]">
+            {/* Subtle top shimmer hairline */}
+            <div aria-hidden="true" className="relative h-px w-full overflow-hidden bg-[#242424]">
+              <div className="pf-shimmer-line h-full w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent" />
+            </div>
+
+            {/* OS Window Chrome */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#222222] bg-[#0A0A0A] px-4 py-3">
+              <div className="flex items-center gap-2.5 text-[11px]">
+                <span className="font-mono font-semibold text-white">ProjectFlow OS</span>
+                <span className="hidden sm:inline text-[#525252]">/</span>
+                <span className="hidden sm:inline text-[#8C8C8C]">Interactive preview</span>
               </div>
 
               <div
                 role="tablist"
                 aria-label="Hero workspace view mode"
-                className="inline-flex items-center rounded-lg border border-[var(--pf-border-default)] bg-[var(--pf-bg-secondary)] p-0.5"
+                className="inline-flex items-center rounded-lg border border-[#262626] bg-[#141414] p-0.5"
               >
                 {OS_VIEWS.map((view) => {
                   const Icon = view.icon;
@@ -324,20 +280,18 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                         );
                       }}
                       className={`relative inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                        active
-                          ? 'text-[var(--pf-text-primary)]'
-                          : 'text-[var(--pf-text-secondary)] hover:text-[var(--pf-text-primary)]'
+                        active ? 'text-[#050505]' : 'text-[#A3A3A3] hover:text-white'
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="hero-os-tab"
-                          transition={{ duration: 0.18, ease: PH_EASE }}
-                          className="absolute inset-0 rounded-md bg-white shadow-[var(--pf-shadow-sm)]"
+                          transition={{ duration: 0.22, ease: PH_EASE }}
+                          className="absolute inset-0 rounded-md bg-white"
                         />
                       )}
                       <span className="relative z-10 inline-flex items-center gap-1.5">
-                        <Icon className="h-3 w-3 text-[var(--pf-sidebar-accent-text)]" />
+                        <Icon className="h-3 w-3" />
                         {view.label}
                       </span>
                     </button>
@@ -345,29 +299,27 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                 })}
               </div>
 
-              <span className="hidden md:inline text-[11px] font-medium text-[var(--pf-sidebar-accent-text)]">
+              <span className="hidden md:inline text-[11px] text-[#8C8C8C]">
                 {osView === 'overview'
                   ? 'Click a task to check it off'
                   : osView === 'kanban'
-                    ? 'Click a card to advance stage'
-                    : osView === 'collab'
-                      ? 'Team roles, channels & files'
-                      : 'Weekly deadline timeline'}
+                  ? 'Click a card to advance stage'
+                  : osView === 'collab'
+                  ? 'Team roles, channels & files'
+                  : 'Weekly deadline timeline'}
               </span>
             </div>
 
-            {/* Simulated App Frame */}
-            <div className="grid grid-cols-1 bg-[var(--pf-bg-page)] md:grid-cols-12">
+            {/* Simulated Dark App Frame */}
+            <div className="grid grid-cols-1 bg-[#080808] md:grid-cols-12">
               {/* Mini Sidebar */}
-              <div className="hidden border-r border-[var(--pf-border-default)] bg-white p-4 md:col-span-3 md:flex md:flex-col md:justify-between">
+              <div className="hidden border-r border-[#1F1F1F] bg-[#050505] p-4 md:col-span-3 md:flex md:flex-col md:justify-between">
                 <div className="space-y-4">
-                  <div className="rounded-xl border border-[var(--pf-border-default)] bg-[#FAFAFA] px-3 py-2.5">
-                    <p className="font-display text-xs font-semibold text-[var(--pf-text-primary)]">
+                  <div className="rounded-xl border border-[#262626] bg-[#111111] px-3 py-2.5">
+                    <p className="font-display text-xs font-semibold text-white">
                       Personal Workspace
                     </p>
-                    <p className="text-[11px] text-[var(--pf-text-muted)]">
-                      2 active · 12 completed
-                    </p>
+                    <p className="text-[11px] text-[#8C8C8C]">2 active · 12 completed</p>
                   </div>
                   <div className="space-y-1 text-xs">
                     {[
@@ -389,8 +341,8 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                           }}
                           className={`flex w-full items-center rounded-lg px-2.5 py-2 text-left font-medium transition-colors cursor-pointer ${
                             isActive
-                              ? 'bg-[var(--pf-bg-selected)] font-semibold text-[var(--pf-text-primary)]'
-                              : 'text-[var(--pf-text-secondary)] hover:bg-[var(--pf-bg-hover)] hover:text-[var(--pf-text-primary)]'
+                              ? 'bg-white font-semibold text-[#050505]'
+                              : 'text-[#A3A3A3] hover:bg-[#161616] hover:text-white'
                           }`}
                         >
                           {item.label}
@@ -401,24 +353,16 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                 </div>
 
                 {/* Mini 5-day Cadence Strip */}
-                <div className="rounded-xl border border-[var(--pf-border-default)] bg-[#FAFAFA] p-3">
-                  <p className="text-[10px] font-semibold text-[var(--pf-text-secondary)]">
-                    Weekly Cadence
-                  </p>
+                <div className="rounded-xl border border-[#262626] bg-[#111111] p-3">
+                  <p className="text-[10px] font-semibold text-[#D4D4D4]">Weekly Cadence</p>
                   <div className="mt-2 grid grid-cols-5 gap-1.5">
                     {CAPSULE_DAYS.map((d) => (
                       <div key={d.day} className="flex flex-col items-center gap-1">
-                        <div className="flex h-11 w-full items-end justify-center gap-0.5 rounded-md bg-white p-1">
-                          <div
-                            className="w-1.5 rounded-full bg-[var(--pf-sidebar-accent-bg)]"
-                            style={{ height: `${d.done}px` }}
-                          />
-                          <div
-                            className="w-1.5 rounded-full bg-[#404040]"
-                            style={{ height: `${d.open}px` }}
-                          />
+                        <div className="flex h-11 w-full items-end justify-center gap-0.5 rounded-md bg-[#1C1C1C] p-1">
+                          <div className="w-1.5 rounded-sm bg-white" style={{ height: `${d.done}px` }} />
+                          <div className="w-1.5 rounded-sm bg-[#595959]" style={{ height: `${d.open}px` }} />
                         </div>
-                        <span className="text-[9px] text-[var(--pf-text-muted)]">{d.day}</span>
+                        <span className="text-[9px] text-[#8C8C8C]">{d.day}</span>
                       </div>
                     ))}
                   </div>
@@ -434,29 +378,20 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
-                      transition={{ duration: 0.16, ease: PH_EASE }}
+                      transition={{ duration: 0.18, ease: PH_EASE }}
                       className="space-y-4"
                     >
-                      {/* Compact Metrics Strip */}
-                      <div className="grid grid-cols-2 gap-2.5 rounded-xl border border-[var(--pf-border-default)] bg-white p-2.5 sm:grid-cols-4">
+                      <div className="grid grid-cols-2 gap-2.5 rounded-xl border border-[#222222] bg-[#111111] p-2.5 sm:grid-cols-4">
                         {previewMetrics.map((m) => {
                           const Icon = m.icon;
                           return (
-                            <div
-                              key={m.label}
-                              className="flex items-center gap-2.5 rounded-lg px-2 py-1"
-                            >
-                              <div
-                                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-                                style={{ backgroundColor: m.bg, color: m.ink }}
-                              >
+                            <div key={m.label} className="flex items-center gap-2.5 rounded-lg px-2 py-1">
+                              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1F1F1F] text-white">
                                 <Icon className="h-4 w-4" />
                               </div>
                               <div>
-                                <p className="text-[10px] font-medium text-[var(--pf-text-secondary)]">
-                                  {m.label}
-                                </p>
-                                <p className="font-display text-sm font-bold text-[var(--pf-text-primary)] tabular-nums">
+                                <p className="text-[10px] font-medium text-[#8C8C8C]">{m.label}</p>
+                                <p className="font-display text-sm font-bold text-white tabular-nums">
                                   {m.value}
                                 </p>
                               </div>
@@ -465,45 +400,35 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                         })}
                       </div>
 
-                      {/* Two-Column Preview Body */}
                       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-                        {/* Active Projects */}
-                        <div className="rounded-xl border border-[var(--pf-border-default)] bg-white p-4 lg:col-span-7">
-                          <div className="flex items-center justify-between border-b border-[var(--pf-border-default)] pb-2.5">
-                            <span className="font-display text-xs font-bold text-[var(--pf-text-primary)]">
-                              Active Projects
-                            </span>
-                            <span className="text-[11px] text-[var(--pf-text-muted)]">
-                              2 running
-                            </span>
+                        <div className="rounded-xl border border-[#222222] bg-[#111111] p-4 lg:col-span-7">
+                          <div className="flex items-center justify-between border-b border-[#222222] pb-2.5">
+                            <span className="font-display text-xs font-bold text-white">Active Projects</span>
+                            <span className="text-[11px] text-[#8C8C8C]">2 running</span>
                           </div>
                           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                             {PREVIEW_PROJECTS.map((proj) => (
                               <div
                                 key={proj.name}
-                                className="rounded-xl border border-[var(--pf-border-default)] bg-white p-3"
+                                className="rounded-xl border border-[#262626] bg-[#171717] p-3"
                               >
-                                <p className="text-[10px] font-medium text-[var(--pf-text-secondary)]">
-                                  {proj.category}
-                                </p>
-                                <p className="mt-1 font-display text-sm font-semibold text-[var(--pf-text-primary)]">
+                                <p className="text-[10px] font-medium text-[#A3A3A3]">{proj.category}</p>
+                                <p className="mt-1 font-display text-sm font-semibold text-white">
                                   {proj.name}
                                 </p>
                                 <div className="mt-3 flex items-center justify-between text-[11px]">
-                                  <span className="text-[var(--pf-text-secondary)]">
-                                    {proj.tasksLabel}
-                                  </span>
-                                  <span className="font-mono font-semibold text-[var(--pf-text-primary)] tabular-nums">
+                                  <span className="text-[#A3A3A3]">{proj.tasksLabel}</span>
+                                  <span className="font-mono font-semibold text-white tabular-nums">
                                     {proj.progress}%
                                   </span>
                                 </div>
-                                <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--pf-bg-secondary)]">
+                                <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#2A2A2A]">
                                   <div
-                                    className="h-full rounded-full"
-                                    style={{ width: `${proj.progress}%`, backgroundColor: proj.bar }}
+                                    className="h-full rounded-full bg-white"
+                                    style={{ width: `${proj.progress}%` }}
                                   />
                                 </div>
-                                <div className="mt-2.5 flex items-center justify-between text-[10px] text-[var(--pf-text-muted)]">
+                                <div className="mt-2.5 flex items-center justify-between text-[10px] text-[#8C8C8C]">
                                   <span className="inline-flex items-center gap-1">
                                     <Calendar className="h-3 w-3" />
                                     This week
@@ -518,29 +443,28 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                           </div>
                         </div>
 
-                        {/* Interactive Today's Priorities */}
-                        <div className="rounded-xl border border-[var(--pf-border-default)] bg-white p-4 lg:col-span-5">
-                          <div className="flex items-center justify-between border-b border-[var(--pf-border-default)] pb-2.5">
-                            <span className="font-display text-xs font-bold text-[var(--pf-text-primary)]">
+                        <div className="rounded-xl border border-[#222222] bg-[#111111] p-4 lg:col-span-5">
+                          <div className="flex items-center justify-between border-b border-[#222222] pb-2.5">
+                            <span className="font-display text-xs font-bold text-white">
                               Today&apos;s Priorities
                             </span>
                             {previewTasks.filter((t) => !t.done).length === 0 ? (
                               <button
                                 type="button"
                                 onClick={() => setPreviewTasks(INITIAL_TODAY_TASKS)}
-                                className="text-[11px] font-semibold text-[var(--pf-sidebar-accent-text)] hover:underline cursor-pointer"
+                                className="text-[11px] font-semibold text-white hover:underline cursor-pointer"
                               >
                                 All caught up · Reset
                               </button>
                             ) : (
-                              <span className="text-[11px] font-medium text-[var(--pf-sidebar-accent-text)] tabular-nums">
+                              <span className="text-[11px] font-medium text-[#A3A3A3] tabular-nums">
                                 {previewTasks.filter((t) => !t.done).length} remaining
                               </span>
                             )}
                           </div>
-                          <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-[var(--pf-bg-secondary)]">
+                          <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-[#262626]">
                             <div
-                              className="h-full rounded-full bg-[var(--pf-sidebar-accent-bg)] transition-all duration-300 ease-out"
+                              className="h-full rounded-full bg-white transition-all duration-300 ease-out"
                               style={{
                                 width: `${Math.round(
                                   (previewTasks.filter((t) => t.done).length /
@@ -556,15 +480,14 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                                 key={task.id}
                                 type="button"
                                 onClick={() => togglePreviewTask(task.id)}
-                                className="flex w-full items-center justify-between gap-2.5 rounded-lg p-2.5 text-left transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
-                                style={{ backgroundColor: task.bg }}
+                                className="flex w-full items-center justify-between gap-2.5 rounded-lg border border-[#262626] bg-[#171717] p-2.5 text-left transition-colors hover:border-[#404040] cursor-pointer"
                               >
                                 <div className="flex min-w-0 items-center gap-2.5">
                                   <span
                                     className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
                                       task.done
-                                        ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-sidebar-accent-bg)] text-white'
-                                        : 'border-[#000000]/20 bg-white'
+                                        ? 'border-white bg-white text-[#050505]'
+                                        : 'border-[#525252] bg-transparent'
                                     }`}
                                   >
                                     {task.done && <Check className="h-2.5 w-2.5" />}
@@ -572,19 +495,15 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                                   <div className="min-w-0">
                                     <p
                                       className={`truncate text-xs font-semibold ${
-                                        task.done
-                                          ? 'line-through text-[var(--pf-text-muted)]'
-                                          : 'text-[var(--pf-text-primary)]'
+                                        task.done ? 'line-through text-[#737373]' : 'text-white'
                                       }`}
                                     >
                                       {task.title}
                                     </p>
-                                    <p className="truncate text-[10px] text-[var(--pf-text-secondary)]">
-                                      {task.project}
-                                    </p>
+                                    <p className="truncate text-[10px] text-[#8C8C8C]">{task.project}</p>
                                   </div>
                                 </div>
-                                <span className="shrink-0 font-mono text-[10px] font-medium text-[var(--pf-text-secondary)]">
+                                <span className="shrink-0 font-mono text-[10px] font-medium text-[#A3A3A3]">
                                   {task.priority}
                                 </span>
                               </button>
@@ -601,47 +520,25 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
-                      transition={{ duration: 0.16, ease: PH_EASE }}
+                      transition={{ duration: 0.18, ease: PH_EASE }}
                       className="grid grid-cols-1 gap-3 sm:grid-cols-3"
                     >
                       {(
                         [
-                          {
-                            stage: 'todo' as const,
-                            title: 'To Do',
-                            surface: '#FAFAFA',
-                            head: '#F5F5F5',
-                            ink: '#111111',
-                          },
-                          {
-                            stage: 'in_progress' as const,
-                            title: 'In Progress',
-                            surface: '#FAFAFA',
-                            head: '#F5F5F5',
-                            ink: '#262626',
-                          },
-                          {
-                            stage: 'completed' as const,
-                            title: 'Completed',
-                            surface: '#FAFAFA',
-                            head: '#F5F5F5',
-                            ink: '#111111',
-                          },
+                          { stage: 'todo' as const, title: 'To Do' },
+                          { stage: 'in_progress' as const, title: 'In Progress' },
+                          { stage: 'completed' as const, title: 'Completed' },
                         ] as const
                       ).map((col) => {
                         const items = boardTasks.filter((t) => t.stage === col.stage);
                         return (
                           <div
                             key={col.stage}
-                            className="rounded-xl border border-[var(--pf-border-default)] p-3"
-                            style={{ backgroundColor: col.surface }}
+                            className="rounded-xl border border-[#222222] bg-[#111111] p-3"
                           >
-                            <div
-                              className="mb-2.5 flex items-center justify-between rounded-lg px-2.5 py-1.5"
-                              style={{ backgroundColor: col.head, color: col.ink }}
-                            >
+                            <div className="mb-2.5 flex items-center justify-between rounded-lg bg-[#1A1A1A] px-2.5 py-1.5 text-white">
                               <span className="font-display text-xs font-bold">{col.title}</span>
-                              <span className="font-mono text-[11px] font-semibold tabular-nums">
+                              <span className="font-mono text-[11px] font-semibold tabular-nums text-[#A3A3A3]">
                                 {items.length}
                               </span>
                             </div>
@@ -651,18 +548,18 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                                   key={item.id}
                                   type="button"
                                   onClick={() => advanceBoardTask(item.id)}
-                                  className="w-full rounded-lg border border-[var(--pf-border-default)] bg-white p-2.5 text-left shadow-[var(--pf-shadow-sm)] transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
+                                  className="w-full rounded-lg border border-[#262626] bg-[#171717] p-2.5 text-left transition-colors hover:border-[#4A4A4A] cursor-pointer"
                                 >
                                   <p
                                     className={`font-display text-xs font-semibold ${
                                       item.stage === 'completed'
-                                        ? 'line-through text-[var(--pf-text-muted)]'
-                                        : 'text-[var(--pf-text-primary)]'
+                                        ? 'line-through text-[#737373]'
+                                        : 'text-white'
                                     }`}
                                   >
                                     {item.title}
                                   </p>
-                                  <p className="mt-1 text-[10px] text-[var(--pf-text-secondary)]">
+                                  <p className="mt-1 text-[10px] text-[#8C8C8C]">
                                     {item.project} · Tap to move
                                   </p>
                                 </button>
@@ -680,78 +577,56 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
-                      transition={{ duration: 0.16, ease: PH_EASE }}
+                      transition={{ duration: 0.18, ease: PH_EASE }}
                       className="grid grid-cols-1 gap-4 lg:grid-cols-12"
                     >
-                      <div className="rounded-xl border border-[var(--pf-border-default)] bg-white p-4 lg:col-span-5">
-                        <div className="flex items-center justify-between border-b border-[var(--pf-border-default)] pb-2.5">
-                          <span className="font-display text-xs font-bold text-[var(--pf-text-primary)]">
+                      <div className="rounded-xl border border-[#222222] bg-[#111111] p-4 lg:col-span-5">
+                        <div className="flex items-center justify-between border-b border-[#222222] pb-2.5">
+                          <span className="font-display text-xs font-bold text-white">
                             Edge API Gateway · Team
                           </span>
-                          <span className="font-mono text-[10px] font-medium text-[var(--ph-sky-ink)] tabular-nums">
+                          <span className="font-mono text-[10px] font-medium text-[#A3A3A3] tabular-nums">
                             {HERO_COLLAB_MEMBERS.length} members
                           </span>
                         </div>
                         <div className="mt-3 space-y-2.5">
                           {HERO_COLLAB_MEMBERS.map((member) => (
-                            <div
-                              key={member.name}
-                              className="flex items-center justify-between gap-2.5 text-xs"
-                            >
+                            <div key={member.name} className="flex items-center justify-between gap-2.5 text-xs">
                               <div className="flex min-w-0 items-center gap-2.5">
-                                <span
-                                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-display text-[10px] font-bold"
-                                  style={{ backgroundColor: member.bg, color: member.ink }}
-                                >
+                                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#333333] bg-[#1F1F1F] font-display text-[10px] font-bold text-white">
                                   {member.initials}
                                 </span>
-                                <span className="truncate font-medium text-[var(--pf-text-primary)]">
-                                  {member.name}
-                                </span>
+                                <span className="truncate font-medium text-white">{member.name}</span>
                               </div>
-                              <span className="shrink-0 text-[11px] text-[var(--pf-text-secondary)]">
-                                {member.role}
-                              </span>
+                              <span className="shrink-0 text-[11px] text-[#8C8C8C]">{member.role}</span>
                             </div>
                           ))}
                         </div>
                       </div>
 
-                      <div className="rounded-xl border border-[var(--pf-border-default)] bg-white p-4 lg:col-span-7">
-                        <div className="flex items-center justify-between border-b border-[var(--pf-border-default)] pb-2.5">
-                          <span className="font-display text-xs font-bold text-[var(--pf-text-primary)]">
-                            Team Discussions
-                          </span>
-                          <span className="inline-flex items-center gap-1 text-[11px] text-[var(--pf-text-muted)]">
-                            <Hash className="h-3 w-3" />
-                            6 channels
+                      <div className="rounded-xl border border-[#222222] bg-[#111111] p-4 lg:col-span-7">
+                        <div className="flex items-center justify-between border-b border-[#222222] pb-2.5">
+                          <span className="font-display text-xs font-bold text-white">Team Discussions</span>
+                          <span className="inline-flex items-center gap-1 text-[11px] text-[#8C8C8C]">
+                            <Hash className="h-3 w-3" />6 channels
                           </span>
                         </div>
                         <div className="mt-3 space-y-3">
                           {HERO_COLLAB_MESSAGES.map((msg) => (
                             <div
                               key={msg.time}
-                              className="flex items-start gap-2.5 rounded-lg bg-[#FAFAFA] p-3"
+                              className="flex items-start gap-2.5 rounded-lg border border-[#262626] bg-[#171717] p-3"
                             >
-                              <span
-                                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-display text-[10px] font-bold"
-                                style={{ backgroundColor: msg.bg, color: msg.ink }}
-                              >
+                              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#333333] bg-[#242424] font-display text-[10px] font-bold text-white">
                                 {msg.initials}
                               </span>
                               <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px]">
-                                  <span className="font-semibold text-[var(--pf-text-primary)]">
-                                    {msg.sender}
-                                  </span>
-                                  <span className="font-mono text-[10px] text-[var(--pf-text-primary)]">
-                                    #{msg.channel}
-                                  </span>
-                                  <span className="text-[var(--pf-text-muted)]">· {msg.time}</span>
+                                  <span className="font-semibold text-white">{msg.sender}</span>
+                                  <span className="font-mono text-[10px] text-[#B8B8B8]">#{msg.channel}</span>
+                                  <span className="text-[#737373]">· {msg.time}</span>
                                 </div>
-                                <p className="mt-1 text-xs leading-relaxed text-[var(--pf-text-secondary)]">
-                                  {msg.text}
-                                </p>
+                                <p className="mt-1 text-xs leading-relaxed text-[#B8B8B8]">{msg.text}</p>
                               </div>
                             </div>
                           ))}
@@ -766,38 +641,30 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
-                      transition={{ duration: 0.16, ease: PH_EASE }}
-                      className="rounded-xl border border-[var(--pf-border-default)] bg-white p-4"
+                      transition={{ duration: 0.18, ease: PH_EASE }}
+                      className="rounded-xl border border-[#222222] bg-[#111111] p-4"
                     >
-                      <div className="flex items-center justify-between border-b border-[var(--pf-border-default)] pb-3">
+                      <div className="flex items-center justify-between border-b border-[#222222] pb-3">
                         <div>
-                          <p className="font-display text-sm font-bold text-[var(--pf-text-primary)]">
+                          <p className="font-display text-sm font-bold text-white">
                             This Week&apos;s Deliverables
                           </p>
-                          <p className="text-[11px] text-[var(--pf-text-secondary)]">
+                          <p className="text-[11px] text-[#8C8C8C]">
                             Tasks, project milestones, and linked notes synchronized by date
                           </p>
                         </div>
-                        <Calendar className="h-4 w-4 text-[var(--pf-sidebar-accent-bg)]" />
+                        <Calendar className="h-4 w-4 text-white" />
                       </div>
-                      <div className="mt-3 divide-y divide-[var(--pf-border-default)]">
+                      <div className="mt-3 divide-y divide-[#222222]">
                         {SCHEDULE_ITEMS.map((item) => (
-                          <div
-                            key={item.title}
-                            className="flex items-center justify-between gap-3 py-3 text-xs"
-                          >
+                          <div key={item.title} className="flex items-center justify-between gap-3 py-3 text-xs">
                             <div className="min-w-0">
-                              <p className="truncate font-semibold text-[var(--pf-text-primary)]">
-                                {item.title}
-                              </p>
-                              <p className="truncate text-[11px] text-[var(--pf-text-secondary)]">
+                              <p className="truncate font-semibold text-white">{item.title}</p>
+                              <p className="truncate text-[11px] text-[#8C8C8C]">
                                 {item.project} · {item.kind}
                               </p>
                             </div>
-                            <span
-                              className="shrink-0 rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold"
-                              style={{ backgroundColor: item.tint, color: item.ink }}
-                            >
+                            <span className="shrink-0 rounded-md border border-[#303030] bg-[#1A1A1A] px-2.5 py-1 font-mono text-[11px] font-semibold text-white">
                               {item.date}
                             </span>
                           </div>

@@ -162,7 +162,7 @@ export const AuthCallbackPage: React.FC = () => {
           </div>
         ) : (
           <div className="space-y-3" role="status">
-            <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-[var(--pf-border-default)] border-t-[var(--pf-sidebar-accent-bg)]" />
+            <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-[var(--pf-border-default)] border-t-[var(--pf-primary)]" />
             <p className="text-sm text-[var(--pf-text-secondary)]">
               Completing authentication redirect...
             </p>

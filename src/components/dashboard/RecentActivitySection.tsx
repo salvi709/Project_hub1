@@ -21,20 +21,20 @@ export const RecentActivitySection: React.FC = React.memo(() => {
       case 'project':
         return {
           icon: <FolderKanban className="h-3.5 w-3.5" />,
-          bg: '#F5F5F5',
-          ink: '#111111',
+          bg: 'var(--pf-bg-secondary)',
+          ink: 'var(--pf-text-heading)',
         };
       case 'task':
         return {
           icon: <CheckSquare className="h-3.5 w-3.5" />,
-          bg: '#F5F5F5',
-          ink: '#111111',
+          bg: 'var(--pf-bg-secondary)',
+          ink: 'var(--pf-text-heading)',
         };
       case 'note':
         return {
           icon: <FileText className="h-3.5 w-3.5" />,
-          bg: '#F5F5F5',
-          ink: '#404040',
+          bg: 'var(--pf-bg-secondary)',
+          ink: 'var(--pf-text-secondary)',
         };
     }
   };
@@ -76,7 +76,7 @@ export const RecentActivitySection: React.FC = React.memo(() => {
                   <motion.span
                     layoutId="activity-filter-pill"
                     transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute inset-0 rounded-md bg-white shadow-[var(--pf-shadow-sm)]"
+                    className="absolute inset-0 rounded-md bg-[var(--pf-bg-elevated)] shadow-[var(--pf-shadow-xs)]"
                   />
                 )}
                 <span className="relative z-10">{tab}</span>
@@ -115,7 +115,7 @@ export const RecentActivitySection: React.FC = React.memo(() => {
                         {item.actor}
                       </span>{' '}
                       {item.action}{' '}
-                      <span className="font-semibold text-[var(--pf-text-primary)] group-hover:text-[var(--pf-sidebar-accent-bg-hover)] transition-colors">
+                      <span className="font-semibold text-[var(--pf-text-primary)] group-hover:text-[var(--pf-primary-hover)] transition-colors">
                         {item.target}
                       </span>
                     </p>

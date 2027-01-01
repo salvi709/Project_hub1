@@ -100,7 +100,7 @@ export const RecentProjectsSection: React.FC<RecentProjectsSectionProps> = React
                     <p className="mt-3 text-[11px] font-medium text-[var(--pf-text-muted)]">
                       {pMeta.projectType === 'collab' ? 'Collab' : 'Personal'}
                     </p>
-                    <h4 className="mt-0.5 truncate font-display text-[15px] font-semibold text-[var(--pf-text-primary)] group-hover:text-[var(--pf-sidebar-accent-bg-hover)] transition-colors">
+                    <h4 className="mt-0.5 truncate font-display text-[15px] font-semibold text-[var(--pf-text-primary)] group-hover:text-[var(--pf-primary-hover)] transition-colors">
                       {project.name}
                     </h4>
                   </div>

@@ -58,8 +58,18 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
           </CardDescription>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <span className="rounded-lg bg-[var(--pf-bg-selected)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--pf-text-primary)] tabular-nums">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="hidden sm:flex items-center gap-3 mr-1 text-[11px] font-medium text-[var(--pf-text-secondary)]">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-xs bg-[var(--cb-donut-1)]" />
+              Done
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-xs bg-[var(--cb-donut-3)]" />
+              Open
+            </span>
+          </div>
+          <span className="rounded-lg bg-[var(--pf-bg-secondary)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--pf-text-heading)] tabular-nums">
             {ratio}%
           </span>
           <Button asChild variant="ghost" size="sm" className="group">
@@ -105,10 +115,10 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
                   onMouseLeave={() => setHoveredIndex(null)}
                   onFocus={() => setHoveredIndex(index)}
                   onBlur={() => setHoveredIndex(null)}
-                  className="relative z-10 flex flex-col items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-accent-bg)]"
+                  className="relative z-10 flex flex-col items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-primary)]"
                 >
                   {isHovered && (
-                    <div className="pointer-events-none absolute -top-10 z-20 whitespace-nowrap rounded-lg border border-[var(--pf-border-default)] bg-white px-2.5 py-1 font-mono text-[10px] font-medium text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-md)]">
+                    <div className="pointer-events-none absolute -top-10 z-20 whitespace-nowrap rounded-lg border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] px-2.5 py-1 font-mono text-[10px] font-medium text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-md)]">
                       {day.fullLabel} · {day.completed} done · {day.active} open
                     </div>
                   )}
@@ -121,17 +131,17 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
                     }`}
                   >
                     <div
-                      className="w-3.5 rounded-full bg-[var(--pf-sidebar-accent-bg)] transition-all duration-300 ease-out"
+                      className="w-3.5 rounded-sm bg-[var(--cb-donut-1)] transition-all duration-300 ease-out"
                       style={{
-                        height: `${day.completed > 0 ? Math.max(14, completedHeight) : 6}px`,
-                        opacity: day.completed > 0 ? 1 : 0.25,
+                        height: `${day.completed > 0 ? Math.max(14, completedHeight) : 5}px`,
+                        opacity: day.completed > 0 ? 1 : 0.2,
                       }}
                     />
                     <div
-                      className="w-3.5 rounded-full bg-[var(--ph-sky-solid)] transition-all duration-300 ease-out"
+                      className="w-3.5 rounded-sm bg-[var(--cb-donut-3)] transition-all duration-300 ease-out"
                       style={{
-                        height: `${day.active > 0 ? Math.max(14, activeHeight) : 6}px`,
-                        opacity: day.active > 0 ? 0.92 : 0.25,
+                        height: `${day.active > 0 ? Math.max(14, activeHeight) : 5}px`,
+                        opacity: day.active > 0 ? 1 : 0.2,
                       }}
                     />
                   </div>
@@ -139,7 +149,7 @@ export const WeeklyProductivityChart: React.FC = React.memo(() => {
                   <span
                     className={`text-[11px] font-medium ${
                       isToday
-                        ? 'font-bold text-[var(--pf-sidebar-accent-bg-hover)]'
+                        ? 'font-bold text-[var(--pf-primary-hover)]'
                         : 'text-[var(--pf-text-secondary)]'
                     }`}
                   >

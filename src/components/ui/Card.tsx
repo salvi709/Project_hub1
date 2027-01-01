@@ -6,7 +6,7 @@ export const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDi
     <div
       ref={ref}
       className={cn(
-        'rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)] transition-all duration-[var(--pf-transition-base)] hover:shadow-[var(--pf-shadow-md)] hover:border-[var(--pf-border-medium)]',
+        'rounded-xl border border-[var(--pf-card-border)] bg-[var(--pf-card-bg)] text-[var(--pf-text-primary)] shadow-[var(--pf-card-shadow)] transition-[border-color,box-shadow] duration-150',
         className
       )}
       {...props}
@@ -19,7 +19,7 @@ export const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn('flex items-start justify-between gap-4 px-6 pt-6 pb-4', className)}
+      className={cn('flex items-start justify-between gap-4 px-5 pt-5 pb-3.5', className)}
       {...props}
     />
   )
@@ -33,7 +33,7 @@ export const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      'font-display text-lg font-semibold tracking-tight text-[var(--pf-text-heading)] leading-tight',
+      'font-display text-[15px] font-semibold tracking-tight text-[var(--pf-text-heading)] leading-snug',
       className
     )}
     {...props}
@@ -47,7 +47,7 @@ export const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn('mt-1 text-sm leading-relaxed text-[var(--pf-text-secondary)]', className)}
+    className={cn('mt-0.5 text-[13px] leading-relaxed text-[var(--pf-text-secondary)]', className)}
     {...props}
   />
 ));
@@ -55,7 +55,7 @@ CardDescription.displayName = 'CardDescription';
 
 export const CardContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn('px-6 pb-6', className)} {...props} />
+    <div ref={ref} className={cn('px-5 pb-5', className)} {...props} />
   )
 );
 CardContent.displayName = 'CardContent';

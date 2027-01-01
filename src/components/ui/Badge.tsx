@@ -7,24 +7,15 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        neutral:
-          'border-[var(--pf-border-default)] bg-[var(--pf-bg-secondary)] text-[var(--pf-text-secondary)]',
-        accent:
-          'border-[var(--ph-lavender-border)] bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]',
-        peach:
-          'border-[var(--ph-peach-border)] bg-[var(--ph-peach-soft)] text-[var(--ph-peach-ink)]',
-        mint:
-          'border-[var(--ph-mint-border)] bg-[var(--ph-mint-soft)] text-[var(--ph-mint-ink)]',
-        sky:
-          'border-[var(--ph-sky-border)] bg-[var(--ph-sky-soft)] text-[var(--ph-sky-ink)]',
-        success:
-          'border-[var(--ph-success-border)] bg-[var(--ph-success-soft)] text-[var(--ph-success-ink)]',
-        warning:
-          'border-[var(--ph-warning-border)] bg-[var(--ph-warning-soft)] text-[var(--ph-warning-ink)]',
-        error:
-          'border-[var(--ph-error-border)] bg-[var(--ph-error-soft)] text-[var(--ph-error-ink)]',
-        info:
-          'border-[var(--ph-info-border)] bg-[var(--ph-info-soft)] text-[var(--ph-info-ink)]',
+        neutral: 'border-[var(--pf-border-default)] bg-[var(--pf-bg-secondary)] text-[var(--pf-text-secondary)]',
+        accent: 'border-[var(--pf-inverted-bg)] bg-[var(--pf-inverted-bg)] text-[var(--pf-inverted-text)]',
+        peach: 'border-[var(--pf-border-medium)] bg-[var(--pf-bg-tertiary)] text-[var(--pf-text-primary)]',
+        mint: 'border-[var(--pf-border-strong)] bg-[var(--pf-bg-secondary)] text-[var(--pf-text-heading)]',
+        sky: 'border-[var(--pf-border-medium)] bg-[var(--pf-bg-elevated)] text-[var(--pf-text-secondary)]',
+        success: 'border-[var(--pf-inverted-bg)] bg-[var(--pf-inverted-bg)] text-[var(--pf-inverted-text)]',
+        warning: 'border-[var(--pf-border-hover)] bg-[var(--pf-bg-secondary)] text-[var(--pf-text-heading)]',
+        error: 'border-[var(--pf-text-heading)] bg-[var(--pf-bg-elevated)] text-[var(--pf-text-heading)]',
+        info: 'border-[var(--pf-border-medium)] bg-[var(--pf-bg-subtle)] text-[var(--pf-text-secondary)]',
       },
     },
     defaultVariants: {

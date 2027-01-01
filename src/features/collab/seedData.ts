@@ -104,8 +104,7 @@ function buildEdgeGatewaySeed(projectId: string): CollabWorkspaceData {
         status: 'online',
         title: 'Tech Lead',
         joinedAt: offsetISODate(-28),
-        avatarBg: '#F5F5F5',
-        avatarInk: '#111111',
+        avatarBg: '#111111', avatarInk: '#FFFFFF',
         isCurrentUser: true,
       },
       {
@@ -116,8 +115,7 @@ function buildEdgeGatewaySeed(projectId: string): CollabWorkspaceData {
         status: 'online',
         title: 'Backend Architect',
         joinedAt: offsetISODate(-25),
-        avatarBg: '#F5F5F5',
-        avatarInk: '#262626',
+        avatarBg: '#333333', avatarInk: '#FFFFFF',
       },
       {
         id: 'mem-edge-arjun',
@@ -127,8 +125,7 @@ function buildEdgeGatewaySeed(projectId: string): CollabWorkspaceData {
         status: 'away',
         title: 'Delivery Manager',
         joinedAt: offsetISODate(-22),
-        avatarBg: '#F5F5F5',
-        avatarInk: '#111111',
+        avatarBg: '#525252', avatarInk: '#FFFFFF',
       },
       {
         id: 'mem-edge-vikram',
@@ -138,8 +135,7 @@ function buildEdgeGatewaySeed(projectId: string): CollabWorkspaceData {
         status: 'online',
         title: 'Distributed Systems Engineer',
         joinedAt: offsetISODate(-18),
-        avatarBg: '#F5F5F5',
-        avatarInk: '#262626',
+        avatarBg: '#737373', avatarInk: '#FFFFFF',
       },
       {
         id: 'mem-edge-meera',
@@ -149,8 +145,7 @@ function buildEdgeGatewaySeed(projectId: string): CollabWorkspaceData {
         status: 'busy',
         title: 'Product Designer',
         joinedAt: offsetISODate(-14),
-        avatarBg: '#F5F5F5',
-        avatarInk: '#404040',
+        avatarBg: '#262626', avatarInk: '#FFFFFF',
       },
       {
         id: 'mem-edge-priya',
@@ -160,8 +155,7 @@ function buildEdgeGatewaySeed(projectId: string): CollabWorkspaceData {
         status: 'offline',
         title: 'Security Reviewer',
         joinedAt: offsetISODate(-9),
-        avatarBg: '#F5F5F5',
-        avatarInk: '#404040',
+        avatarBg: '#E5E5E5', avatarInk: '#111111',
       },
     ],
     tasks: [
@@ -256,7 +250,7 @@ function buildEdgeGatewaySeed(projectId: string): CollabWorkspaceData {
         id: 'ctask-edge-3',
         title: 'Design gateway telemetry status card',
         description:
-          'Provide airy Fresh Lavender dashboard mocks for request latency, cache hits, and error budget.',
+          'Provide airy monochrome dashboard mocks for request latency, cache hits, and error budget.',
         status: 'todo',
         priority: 'medium',
         dueDate: offsetISODate(5),
@@ -375,7 +369,7 @@ function buildEdgeGatewaySeed(projectId: string): CollabWorkspaceData {
         channelId: 'ch-general',
         memberId: 'mem-edge-meera',
         content:
-          'Uploaded the updated Fresh Lavender telemetry dashboard preview in Design References. Would love quick feedback on the p99 latency card hierarchy.',
+          'Uploaded the updated monochrome telemetry dashboard preview in Design References. Would love quick feedback on the p99 latency card hierarchy.',
         timestamp: 'Today · 10:42 AM',
         attachmentNames: ['telemetry-dashboard-v2.png'],
         reactions: [{ emoji: '❤️', memberIds: ['mem-edge-owner', 'mem-edge-arjun'] }],
@@ -455,7 +449,7 @@ function buildEdgeGatewaySeed(projectId: string): CollabWorkspaceData {
         folder: 'Design References',
         uploadedById: 'mem-edge-meera',
         uploadedAt: offsetISODate(0),
-        description: 'Fresh Lavender dashboard mockup for live latency and cache-hit metrics.',
+        description: 'monochrome dashboard mockup for live latency and cache-hit metrics.',
       },
       {
         id: 'efile-4',
@@ -573,8 +567,7 @@ function buildDesignSystemSeed(projectId: string): CollabWorkspaceData {
         status: 'online',
         title: 'Product Lead',
         joinedAt: offsetISODate(-30),
-        avatarBg: '#F5F5F5',
-        avatarInk: '#111111',
+        avatarBg: '#111111', avatarInk: '#FFFFFF',
         isCurrentUser: true,
       },
       {
@@ -585,8 +578,7 @@ function buildDesignSystemSeed(projectId: string): CollabWorkspaceData {
         status: 'online',
         title: 'Design Lead',
         joinedAt: offsetISODate(-29),
-        avatarBg: '#F5F5F5',
-        avatarInk: '#404040',
+        avatarBg: '#333333', avatarInk: '#FFFFFF',
       },
       {
         id: 'mem-ds-kabir',
@@ -596,8 +588,7 @@ function buildDesignSystemSeed(projectId: string): CollabWorkspaceData {
         status: 'online',
         title: 'Frontend Engineer',
         joinedAt: offsetISODate(-27),
-        avatarBg: '#F5F5F5',
-        avatarInk: '#262626',
+        avatarBg: '#525252', avatarInk: '#FFFFFF',
       },
       {
         id: 'mem-ds-tara',
@@ -607,8 +598,7 @@ function buildDesignSystemSeed(projectId: string): CollabWorkspaceData {
         status: 'away',
         title: 'UI Systems Designer',
         joinedAt: offsetISODate(-20),
-        avatarBg: '#F5F5F5',
-        avatarInk: '#111111',
+        avatarBg: '#737373', avatarInk: '#FFFFFF',
       },
       {
         id: 'mem-ds-sanya',
@@ -618,15 +608,14 @@ function buildDesignSystemSeed(projectId: string): CollabWorkspaceData {
         status: 'offline',
         title: 'Documentation Writer',
         joinedAt: offsetISODate(-12),
-        avatarBg: '#F5F5F5',
-        avatarInk: '#262626',
+        avatarBg: '#262626', avatarInk: '#FFFFFF',
       },
     ],
     tasks: [
       {
         id: 'ctask-ds-1',
         title: 'Publish spacing & radius guidelines',
-        description: 'Document rounded-lg controls, rounded-xl cards, and soft lavender shadows.',
+        description: 'Document rounded-lg controls, rounded-xl cards, and subtle neutral shadows.',
         status: 'done',
         priority: 'medium',
         dueDate: offsetISODate(-3),
@@ -651,7 +640,7 @@ function buildDesignSystemSeed(projectId: string): CollabWorkspaceData {
       {
         id: 'ctask-ds-2',
         title: 'Audit keyboard focus rings across dialogs',
-        description: 'Ensure visible violet focus outlines pass WCAG AA on white & lavender surfaces.',
+        description: 'Ensure visible high-contrast black focus outlines pass WCAG AA on white & off-white surfaces.',
         status: 'in_progress',
         priority: 'high',
         dueDate: offsetISODate(3),
@@ -707,9 +696,9 @@ function buildDesignSystemSeed(projectId: string): CollabWorkspaceData {
         channelId: 'ch-design',
         memberId: 'mem-ds-tara',
         content:
-          'Shared the updated Fresh Lavender spacing guide PDF in Design References for quick review.',
+          'Shared the updated monochrome spacing guide PDF in Design References for quick review.',
         timestamp: 'Today · 10:05 AM',
-        attachmentNames: ['lavender-spacing-guide.pdf'],
+        attachmentNames: ['monochrome-spacing-guide.pdf'],
         reactions: [{ emoji: '❤️', memberIds: ['mem-ds-ananya'] }],
         replies: [],
       },
@@ -717,7 +706,7 @@ function buildDesignSystemSeed(projectId: string): CollabWorkspaceData {
     files: [
       {
         id: 'dsfile-1',
-        name: 'lavender-spacing-guide.pdf',
+        name: 'monochrome-spacing-guide.pdf',
         kind: 'pdf',
         sizeLabel: '1.8 MB',
         sizeBytes: 1887436,
@@ -756,7 +745,7 @@ function buildDesignSystemSeed(projectId: string): CollabWorkspaceData {
         actorId: 'mem-ds-tara',
         actorName: 'Tara Sen',
         summary: 'uploaded file to Design References',
-        target: 'lavender-spacing-guide.pdf',
+        target: 'monochrome-spacing-guide.pdf',
         timestamp: 'Today · 10:05 AM',
       },
       {
@@ -801,8 +790,7 @@ export function createCollabWorkspaceSeed(
     status: 'online' as const,
     title: 'Project Owner',
     joinedAt: project.createdAt || today,
-    avatarBg: '#F5F5F5',
-    avatarInk: '#111111',
+    avatarBg: '#E5E5E5', avatarInk: '#111111',
     isCurrentUser: true,
   };
 

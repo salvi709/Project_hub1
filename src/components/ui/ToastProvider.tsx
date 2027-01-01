@@ -68,7 +68,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 ? 'text-[var(--ph-warning-ink)]'
                 : item.variant === 'error'
                 ? 'text-[var(--ph-error-ink)]'
-                : 'text-[var(--pf-sidebar-accent-text)]';
+                : 'text-[var(--pf-primary)]';
 
             return (
               <motion.div

@@ -183,9 +183,9 @@ export const CalendarPage: React.FC = () => {
   }, [tasks, projects, todayISO, getProjectById]);
 
   const getTaskTint = (priority: string) => {
-    if (priority === 'urgent') return { bg: '#F5F5F5', ink: '#404040' };
-    if (priority === 'high') return { bg: '#F5F5F5', ink: '#111111' };
-    return { bg: '#F5F5F5', ink: '#262626' };
+    if (priority === 'urgent') return { bg: 'var(--pf-bg-hover)', ink: 'var(--pf-text-heading)' };
+    if (priority === 'high') return { bg: 'var(--pf-bg-secondary)', ink: 'var(--pf-text-heading)' };
+    return { bg: 'var(--pf-bg-subtle)', ink: 'var(--pf-text-primary)' };
   };
 
   return (
@@ -210,7 +210,7 @@ export const CalendarPage: React.FC = () => {
                 onClick={() => setMode(m)}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium capitalize transition-colors cursor-pointer ${
                   mode === m
-                    ? 'bg-white text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)]'
+                    ? 'bg-[var(--pf-bg-elevated)] text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)]'
                     : 'text-[var(--pf-text-secondary)] hover:text-[var(--pf-text-primary)]'
                 }`}
               >
@@ -219,7 +219,7 @@ export const CalendarPage: React.FC = () => {
             ))}
           </div>
 
-          <div className="flex items-center gap-1 rounded-lg border border-[var(--pf-border-default)] bg-white p-0.5 shadow-[var(--pf-shadow-sm)]">
+          <div className="flex items-center gap-1 rounded-lg border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-0.5 shadow-[var(--pf-shadow-sm)]">
             <button
               type="button"
               onClick={() => navigatePeriod(-1)}
@@ -255,12 +255,12 @@ export const CalendarPage: React.FC = () => {
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         {/* Main Calendar Surface */}
         <Card className="overflow-hidden xl:col-span-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--pf-border-default)] bg-[#FAFAFA] px-5 py-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--pf-border-default)] bg-[var(--pf-bg-subtle)] px-5 py-3.5">
             <h3 className="font-display text-sm font-bold text-[var(--pf-text-primary)]">
               {periodLabel}
             </h3>
             <div className="flex flex-wrap items-center gap-3 text-[11px] text-[var(--pf-text-secondary)]">
-              <div className="inline-flex rounded-lg border border-[var(--pf-border-default)] bg-white p-0.5">
+              <div className="inline-flex rounded-lg border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-0.5">
                 {(
                   [
                     { id: 'all', label: 'All' },
@@ -283,15 +283,15 @@ export const CalendarPage: React.FC = () => {
                 ))}
               </div>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--ph-sky-soft)] border border-[#404040]" />
+                <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--ph-sky-soft)] border border-[var(--pf-text-secondary)]" />
                 Task
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--ph-mint-soft)] border border-[#262626]" />
+                <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--ph-mint-soft)] border border-[var(--pf-text-heading)]" />
                 Project Deadline
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--ph-peach-soft)] border border-[#404040]" />
+                <span className="h-2.5 w-2.5 rounded-[3px] bg-[var(--ph-peach-soft)] border border-[var(--pf-text-muted)]" />
                 Urgent
               </span>
             </div>
@@ -322,15 +322,15 @@ export const CalendarPage: React.FC = () => {
                       onClick={() => setSelectedISO(cell.iso)}
                       className={`min-h-[94px] p-2 text-left transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-[var(--pf-bg-selected)]/70 ring-1 ring-inset ring-[var(--pf-sidebar-accent-bg)]'
-                          : 'bg-white hover:bg-[#FAFAFA]'
+                          ? 'bg-[var(--pf-bg-selected)]/70 ring-1 ring-inset ring-[var(--pf-primary)]'
+                          : 'bg-[var(--pf-bg-elevated)] hover:bg-[var(--pf-bg-hover)]'
                       } ${!cell.inMonth ? 'opacity-40' : ''}`}
                     >
                       <div className="flex items-center justify-between">
                         <span
                           className={`inline-flex h-6 w-6 items-center justify-center rounded-lg text-xs font-semibold tabular-nums ${
                             isToday
-                              ? 'bg-[var(--pf-sidebar-accent-bg)] text-white shadow-[var(--pf-shadow-sm)]'
+                              ? 'bg-[var(--pf-inverted-bg)] text-[var(--pf-inverted-text)] shadow-[var(--pf-shadow-sm)]'
                               : isSelected
                               ? 'text-[var(--pf-text-primary)]'
                               : 'text-[var(--pf-text-primary)]'
@@ -395,10 +395,10 @@ export const CalendarPage: React.FC = () => {
                         setSelectedISO(day.iso);
                       }
                     }}
-                    className={`min-h-[280px] p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--pf-sidebar-accent-bg)] cursor-pointer ${
+                    className={`min-h-[280px] p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--pf-primary)] cursor-pointer ${
                       isSelected
-                        ? 'bg-[var(--pf-bg-selected)]/50 ring-1 ring-inset ring-[var(--pf-sidebar-accent-bg)]'
-                        : 'hover:bg-[#FAFAFA]'
+                        ? 'bg-[var(--pf-bg-selected)]/50 ring-1 ring-inset ring-[var(--pf-primary)]'
+                        : 'hover:bg-[var(--pf-bg-hover)]'
                     }`}
                   >
                     <div className="flex items-center justify-between border-b border-[var(--pf-border-default)] pb-2">
@@ -408,7 +408,7 @@ export const CalendarPage: React.FC = () => {
                       <span
                         className={`inline-flex h-6 w-6 items-center justify-center rounded-lg text-xs font-bold tabular-nums ${
                           isToday
-                            ? 'bg-[var(--pf-sidebar-accent-bg)] text-white'
+                            ? 'bg-[var(--pf-inverted-bg)] text-[var(--pf-inverted-text)]'
                             : 'text-[var(--pf-text-primary)]'
                         }`}
                       >
@@ -459,7 +459,7 @@ export const CalendarPage: React.FC = () => {
                       <Link
                         key={p.id}
                         to={`/projects/${p.id}`}
-                        className="flex items-center justify-between rounded-xl border border-[var(--pf-border-default)] p-3.5 transition-colors hover:border-[var(--pf-border-hover)] hover:bg-[#FAFAFA]"
+                        className="flex items-center justify-between rounded-xl border border-[var(--pf-border-default)] p-3.5 transition-colors hover:border-[var(--pf-border-hover)] hover:bg-[var(--pf-bg-hover)]"
                       >
                         <div className="flex items-center gap-3">
                           <div
@@ -489,7 +489,7 @@ export const CalendarPage: React.FC = () => {
                     return (
                       <div
                         key={t.id}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-[var(--pf-border-default)] p-3.5 transition-colors hover:border-[var(--pf-border-hover)] hover:bg-[#FAFAFA]"
+                        className="flex items-center justify-between gap-3 rounded-xl border border-[var(--pf-border-default)] p-3.5 transition-colors hover:border-[var(--pf-border-hover)] hover:bg-[var(--pf-bg-hover)]"
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <button
@@ -498,8 +498,8 @@ export const CalendarPage: React.FC = () => {
                             aria-label={isDone ? `Mark ${t.title} incomplete` : `Mark ${t.title} completed`}
                             className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded border transition-colors cursor-pointer ${
                               isDone
-                                ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-sidebar-accent-bg)] text-white'
-                                : 'border-[var(--pf-border-hover)] hover:border-[var(--pf-sidebar-accent-bg)]'
+                                ? 'border-[var(--pf-inverted-bg)] bg-[var(--pf-inverted-bg)] text-[var(--pf-inverted-text)]'
+                                : 'border-[var(--pf-border-hover)] hover:border-[var(--pf-primary)]'
                             }`}
                           >
                             {isDone && <Check className="h-3 w-3" />}
@@ -508,7 +508,7 @@ export const CalendarPage: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => openEditTask(t)}
-                              className={`truncate text-left font-display text-sm font-semibold hover:text-[var(--pf-sidebar-accent-bg-hover)] hover:underline cursor-pointer ${
+                              className={`truncate text-left font-display text-sm font-semibold hover:text-[var(--pf-primary-hover)] hover:underline cursor-pointer ${
                                 isDone
                                   ? 'line-through text-[var(--pf-text-muted)]'
                                   : 'text-[var(--pf-text-primary)]'
@@ -600,8 +600,8 @@ export const CalendarPage: React.FC = () => {
                               aria-label={isDone ? `Mark ${t.title} incomplete` : `Mark ${t.title} completed`}
                               className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors cursor-pointer ${
                                 isDone
-                                  ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-sidebar-accent-bg)] text-white'
-                                  : 'border-[#000000]/25 bg-white hover:border-[var(--pf-sidebar-accent-bg)]'
+                                  ? 'border-[var(--pf-inverted-bg)] bg-[var(--pf-inverted-bg)] text-[var(--pf-inverted-text)]'
+                                  : 'border-[var(--pf-border-medium)] bg-[var(--pf-bg-elevated)] hover:border-[var(--pf-primary)]'
                               }`}
                             >
                               {isDone && <Check className="h-2.5 w-2.5" />}
@@ -640,7 +640,7 @@ export const CalendarPage: React.FC = () => {
                 <CardTitle>Upcoming Deadlines</CardTitle>
                 <CardDescription>Click an item to jump to its date</CardDescription>
               </div>
-              <CalendarIcon className="h-4 w-4 text-[var(--pf-sidebar-accent-bg)]" />
+              <CalendarIcon className="h-4 w-4 text-[var(--pf-primary)]" />
             </CardHeader>
             <CardContent className="pt-3">
               {upcomingEvents.length === 0 ? (
@@ -664,7 +664,7 @@ export const CalendarPage: React.FC = () => {
                           className="h-2 w-2 shrink-0 rounded-[3px]"
                           style={{
                             backgroundColor:
-                              item.type === 'milestone' ? '#262626' : '#111111',
+                              item.type === 'milestone' ? 'var(--pf-text-secondary)' : 'var(--pf-text-heading)',
                           }}
                         />
                         <div className="min-w-0">

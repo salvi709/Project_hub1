@@ -81,7 +81,7 @@ export const CollabActivityTab: React.FC<CollabActivityTabProps> = ({ data }) =>
   return (
     <div className="space-y-4">
       {/* Toolbar */}
-      <div className="flex flex-col gap-3 rounded-xl border border-[var(--pf-border-default)] bg-white p-3 shadow-[var(--pf-shadow-sm)] sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-3 shadow-[var(--pf-shadow-sm)] sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1 max-w-md">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--pf-text-muted)]" />
           <Input
@@ -122,8 +122,8 @@ export const CollabActivityTab: React.FC<CollabActivityTabProps> = ({ data }) =>
               onClick={() => setTypeFilter(opt.value)}
               className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                 active
-                  ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
-                  : 'border-[var(--pf-border-default)] bg-white text-[var(--pf-text-secondary)] hover:border-[var(--pf-border-hover)] hover:text-[var(--pf-text-primary)]'
+                  ? 'border-[var(--pf-primary)] bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
+                  : 'border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] text-[var(--pf-text-secondary)] hover:border-[var(--pf-border-hover)] hover:text-[var(--pf-text-primary)]'
               }`}
             >
               {opt.label}
@@ -133,7 +133,7 @@ export const CollabActivityTab: React.FC<CollabActivityTabProps> = ({ data }) =>
       </div>
 
       {/* Timeline */}
-      <div className="rounded-2xl border border-[var(--pf-border-default)] bg-white p-5 shadow-[var(--pf-shadow-sm)]">
+      <div className="rounded-2xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-5 shadow-[var(--pf-shadow-sm)]">
         {filteredEvents.length === 0 ? (
           <div className="py-12 text-center">
             <Activity className="mx-auto h-7 w-7 text-[var(--pf-text-muted)]" />

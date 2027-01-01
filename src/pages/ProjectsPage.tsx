@@ -231,7 +231,7 @@ export const ProjectsPage: React.FC = () => {
         <div
           role="tablist"
           aria-label="Project sections"
-          className="inline-flex w-full rounded-xl border border-[var(--pf-border-medium)] bg-white p-1 shadow-[var(--pf-shadow-sm)] sm:w-auto"
+          className="inline-flex w-full rounded-xl border border-[var(--pf-border-medium)] bg-[var(--pf-bg-elevated)] p-1 shadow-[var(--pf-shadow-sm)] sm:w-auto"
         >
           <button
             type="button"
@@ -240,7 +240,7 @@ export const ProjectsPage: React.FC = () => {
             onClick={() => setActiveTab('personal')}
             className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-[13px] font-semibold transition-all whitespace-nowrap cursor-pointer sm:flex-none ${
               activeTab === 'personal'
-                ? 'bg-[var(--pf-sidebar-accent-bg)] text-white shadow-[var(--pf-shadow-sm)]'
+                ? 'bg-[var(--pf-inverted-bg)] text-[var(--pf-inverted-text)] shadow-[var(--pf-shadow-sm)]'
                 : 'text-[var(--pf-text-secondary)] hover:bg-[var(--pf-bg-hover)] hover:text-[var(--pf-text-primary)]'
             }`}
           >
@@ -294,7 +294,7 @@ export const ProjectsPage: React.FC = () => {
           {summary.overdue > 0 && (
             <>
               <span aria-hidden="true" className="text-[var(--pf-border-hover)]">·</span>
-              <span className="font-medium text-[#000000]">
+              <span className="font-medium text-[var(--pf-text-heading)]">
                 {summary.overdue} overdue
               </span>
             </>
@@ -304,7 +304,7 @@ export const ProjectsPage: React.FC = () => {
 
       {/* Personal Task Snapshot (compact, only on Personal tab) */}
       {activeTab === 'personal' && personalTaskOverview.upcoming.length > 0 && (
-        <div className="rounded-xl border border-[var(--pf-border-default)] bg-white p-4 shadow-[var(--pf-shadow-sm)]">
+        <div className="rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-4 shadow-[var(--pf-shadow-sm)]">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <p className="text-[13px] font-semibold text-[var(--pf-text-primary)]">
               Upcoming personal tasks
@@ -314,7 +314,7 @@ export const ProjectsPage: React.FC = () => {
             </p>
             <Link
               to="/tasks"
-              className="text-xs font-medium text-[var(--pf-sidebar-accent-text)] hover:underline"
+              className="text-xs font-medium text-[var(--pf-primary)] hover:underline"
             >
               View tasks
             </Link>
@@ -338,9 +338,9 @@ export const ProjectsPage: React.FC = () => {
                   <span
                     className={`shrink-0 font-mono text-xs tabular-nums ${
                       overdue
-                        ? 'font-semibold text-[#000000]'
+                        ? 'font-semibold text-[var(--pf-text-heading)]'
                         : dueToday
-                        ? 'font-medium text-[var(--pf-sidebar-accent-text)]'
+                        ? 'font-medium text-[var(--pf-primary)]'
                         : 'text-[var(--pf-text-muted)]'
                     }`}
                   >
@@ -364,7 +364,7 @@ export const ProjectsPage: React.FC = () => {
               placeholder={
                 activeTab === 'collab' ? 'Search collab projects...' : 'Search personal projects...'
               }
-              className="pl-9 bg-white"
+              className="pl-9 bg-[var(--pf-bg-elevated)]"
             />
           </div>
 
@@ -372,12 +372,12 @@ export const ProjectsPage: React.FC = () => {
             variant={showFilters || hasActiveFilters ? 'subtle' : 'outline'}
             size="md"
             onClick={() => setShowFilters((prev) => !prev)}
-            className="bg-white"
+            className="bg-[var(--pf-bg-elevated)]"
           >
             <SlidersHorizontal className="h-4 w-4" />
             <span>Filters</span>
             {hasActiveFilters && (
-              <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--pf-sidebar-accent-bg)] px-1 font-mono text-[10px] font-bold text-white">
+              <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--pf-inverted-bg)] px-1 font-mono text-[10px] font-bold text-[var(--pf-inverted-text)]">
                 {(statusFilter !== 'all' ? 1 : 0) +
                   (priorityFilter !== 'all' ? 1 : 0) +
                   (sortBy !== 'targetDate' ? 1 : 0)}
@@ -385,7 +385,7 @@ export const ProjectsPage: React.FC = () => {
             )}
           </Button>
 
-          <div className="ml-auto inline-flex rounded-lg border border-[var(--pf-border-medium)] bg-white p-0.5">
+          <div className="ml-auto inline-flex rounded-lg border border-[var(--pf-border-medium)] bg-[var(--pf-bg-elevated)] p-0.5">
             <button
               type="button"
               onClick={() => setViewMode('grid')}
@@ -414,7 +414,7 @@ export const ProjectsPage: React.FC = () => {
         </div>
 
         {(showFilters || hasActiveFilters) && (
-          <div className="flex flex-wrap items-center gap-2.5 rounded-xl border border-[var(--pf-border-default)] bg-white p-3">
+          <div className="flex flex-wrap items-center gap-2.5 rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-3">
             <div className="w-40">
               <Select
                 aria-label="Filter by status"
@@ -465,7 +465,7 @@ export const ProjectsPage: React.FC = () => {
                   setPriorityFilter('all');
                   setSortBy('targetDate');
                 }}
-                className="px-2 py-1 text-[13px] font-medium text-[var(--pf-sidebar-accent-text)] hover:underline cursor-pointer"
+                className="px-2 py-1 text-[13px] font-medium text-[var(--pf-primary)] hover:underline cursor-pointer"
               >
                 Reset
               </button>
@@ -538,7 +538,7 @@ export const ProjectsPage: React.FC = () => {
             return (
               <article
                 key={project.id}
-                className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[var(--pf-border-default)] bg-white shadow-[var(--pf-shadow-sm)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--pf-border-hover)] hover:shadow-[var(--pf-shadow-md)]"
+                className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] shadow-[var(--pf-shadow-sm)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--pf-border-hover)] hover:shadow-[var(--pf-shadow-md)]"
               >
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
@@ -553,7 +553,7 @@ export const ProjectsPage: React.FC = () => {
                         <div className="min-w-0">
                           <Link
                             to={`/projects/${project.id}`}
-                            className="inline-flex max-w-full items-center gap-1 font-display text-base font-semibold tracking-tight text-[var(--pf-text-primary)] group-hover:text-[var(--pf-sidebar-accent-bg-hover)] transition-colors"
+                            className="inline-flex max-w-full items-center gap-1 font-display text-base font-semibold tracking-tight text-[var(--pf-text-primary)] group-hover:text-[var(--pf-primary-hover)] transition-colors"
                           >
                             <span className="truncate">{project.name}</span>
                             <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
@@ -650,7 +650,7 @@ export const ProjectsPage: React.FC = () => {
                     <div className="flex items-center justify-between gap-2 text-xs text-[var(--pf-text-secondary)]">
                       <span
                         className={`inline-flex items-center gap-1.5 font-medium ${
-                          isOverdue ? 'text-[#000000]' : ''
+                          isOverdue ? 'text-[var(--pf-text-heading)]' : ''
                         }`}
                       >
                         <Calendar className="h-3.5 w-3.5 shrink-0" />
@@ -664,7 +664,7 @@ export const ProjectsPage: React.FC = () => {
                     {activeTab === 'collab' && (
                       <Link
                         to={`/projects/${project.id}`}
-                        className="flex items-center justify-between rounded-lg border border-[#D4D4D4] bg-[#FAFAFA] px-3 py-2 text-[13px] font-semibold text-[var(--ph-sky-ink)] transition-colors hover:bg-[#FAFAFA]"
+                        className="flex items-center justify-between rounded-lg border border-[var(--pf-border-medium)] bg-[var(--pf-bg-subtle)] px-3 py-2 text-[13px] font-semibold text-[var(--ph-sky-ink)] transition-colors hover:bg-[var(--pf-bg-hover)]"
                       >
                         <span>Open Workspace</span>
                         <ArrowUpRight className="h-4 w-4" />
@@ -715,7 +715,7 @@ export const ProjectsPage: React.FC = () => {
                       <div>
                         <Link
                           to={`/projects/${project.id}`}
-                          className="font-semibold text-[var(--pf-text-primary)] hover:text-[var(--pf-sidebar-accent-bg-hover)] transition-colors"
+                          className="font-semibold text-[var(--pf-text-primary)] hover:text-[var(--pf-primary-hover)] transition-colors"
                         >
                           {project.name}
                         </Link>
@@ -769,7 +769,7 @@ export const ProjectsPage: React.FC = () => {
                   <TableCell
                     className={`font-mono text-xs tabular-nums ${
                       isOverdue
-                        ? 'font-semibold text-[#000000]'
+                        ? 'font-semibold text-[var(--pf-text-heading)]'
                         : 'text-[var(--pf-text-secondary)]'
                     }`}
                   >

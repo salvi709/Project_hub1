@@ -1,28 +1,6 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 @import "./styles/tokens.css";
-@import "./styles/premium-monochrome-system.css";
-@import "./styles/premium-overrides.css";
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   LANDING PAGE — PERMANENT DARK THEME
-   Independent of application theme, always displays in premium dark
-═══════════════════════════════════════════════════════════════════════════ */
-
-.landing-page-dark {
-  /* Landing page CSS variables - always dark */
-  --landing-bg: #0A0A0A;
-  --landing-bg-secondary: #111111;
-  --landing-bg-elevated: #1C1C1C;
-  --landing-text-primary: #FFFFFF;
-  --landing-text-secondary: #B0B0B0;
-  --landing-text-muted: #737373;
-  --landing-border: #303030;
-}
-
-/* Force landing page children to use landing variables */
-.landing-page-dark * {
-  border-color: var(--landing-border);
-}
 
 @layer base {
   :root {
@@ -41,12 +19,6 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  body {
-    background-color: var(--pf-bg-app);
-    color: var(--pf-text-primary);
-    transition: background-color 200ms ease, color 200ms ease;
-  }
-
   @media (min-width: 1024px) {
     html {
       font-size: 16.5px;
@@ -55,11 +27,14 @@
 
   body {
     background-color: var(--pf-bg-app);
+    background-image: var(--pf-texture-page);
+    background-attachment: fixed;
     color: var(--pf-text-primary);
     line-height: 1.5;
     min-height: 100vh;
     overflow-x: hidden;
-    transition: background-color 200ms ease, color 200ms ease;
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 220ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   h1, h2, h3, h4 {
@@ -72,13 +47,144 @@
   }
 
   ::selection {
-    background-color: var(--pf-bg-active);
-    color: var(--pf-text-primary);
+    background-color: var(--pf-inverted-bg);
+    color: var(--pf-inverted-text);
   }
 
   :focus-visible {
     outline: 2px solid var(--pf-state-focus);
     outline-offset: 2px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LANDING PAGE — PERMANENT PURE BLACK MONOCHROME SHOWCASE
+   Always renders pure black with white text independent of app theme toggle
+   ═══════════════════════════════════════════════════════════════════════════ */
+.landing-page-dark {
+  color-scheme: dark;
+  --landing-bg: #050505;
+  --landing-bg-secondary: #0C0C0C;
+  --landing-bg-card: #111111;
+  --landing-bg-elevated: #171717;
+  --landing-text-primary: #FFFFFF;
+  --landing-text-secondary: #B8B8B8;
+  --landing-text-muted: #808080;
+  --landing-border: #242424;
+  --landing-border-strong: #363636;
+  background-color: #050505;
+  color: #FFFFFF;
+}
+
+@layer components {
+  /* Corbel-Inspired Monochrome Surfaces & Patterns */
+  .cb-pane {
+    background-color: var(--cb-pane);
+    background-image: var(--pf-texture-card);
+    border: 1px solid var(--cb-pane-border);
+    box-shadow: var(--cb-pane-shadow);
+    border-radius: 1.25rem;
+    position: relative;
+  }
+
+  /* Subtle Adaptive Sidebar Gradient + Micro-Dot Texture */
+  .pf-sidebar-texture {
+    background-color: var(--pf-sidebar-bg);
+    background-image:
+      radial-gradient(circle at 1px 1px, var(--pf-texture-grain-dot) 1px, transparent 0),
+      var(--pf-sidebar-bg-gradient);
+    background-size: 20px 20px, 100% 100%;
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Softer Editorial Hero Texture for Collab Overview */
+  .pf-collab-hero-texture {
+    background-color: var(--cb-pane);
+    background-image:
+      radial-gradient(circle at 1px 1px, var(--pf-texture-grain-dot) 1px, transparent 0),
+      var(--pf-texture-collab-hero);
+    background-size: 24px 24px, 100% 100%;
+    border: 1px solid var(--pf-border-default);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 8px 28px rgba(0, 0, 0, 0.035);
+    border-radius: 1.25rem;
+  }
+
+  .pf-subtle-pane {
+    background-color: var(--cb-pane);
+    background-image: var(--pf-texture-card);
+    border: 1px solid var(--pf-border-default);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
+    border-radius: 1.25rem;
+    transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .pf-subtle-pane:hover {
+    border-color: var(--pf-border-medium);
+    box-shadow: var(--pf-card-shadow-hover);
+  }
+
+  .pf-card-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pf-card-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: var(--pf-texture-sheen);
+    transform: translateX(-110%);
+    transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .pf-card-sheen:hover::after {
+    transform: translateX(110%);
+  }
+
+  .cb-hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--cb-hatch-a) 0px,
+      var(--cb-hatch-a) 4px,
+      var(--cb-hatch-b) 4px,
+      var(--cb-hatch-b) 6px
+    );
+  }
+
+  .cb-hatch-soft {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent 0px,
+      transparent 5px,
+      var(--cb-hatch-b) 5px,
+      var(--cb-hatch-b) 6px
+    );
+  }
+
+  .cb-lens {
+    background: linear-gradient(180deg, var(--cb-lens-a) 0%, var(--cb-lens-b) 100%);
+    color: var(--cb-lens-text);
+  }
+
+  .cb-mesh {
+    background-image: radial-gradient(circle at 1px 1px, var(--cb-mesh-dot) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  .landing-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .landing-radial-mask {
+    mask-image: radial-gradient(ellipse 75% 60% at 50% 35%, #000 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 35%, #000 35%, transparent 100%);
   }
 }
 
@@ -88,6 +194,13 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* View Transitions for smooth theme ripple */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @keyframes ph-fade-in {
@@ -130,6 +243,62 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+@keyframes pf-slow-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.06);
+    opacity: 0.8;
+  }
+}
+
+@keyframes pf-marquee-line {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.pf-drift {
+  animation: pf-slow-drift 10s ease-in-out infinite;
+}
+
+.pf-shimmer-line {
+  animation: pf-marquee-line 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes pf-soft-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+.pf-live-dot {
+  animation: pf-soft-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes pf-texture-breathe {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.pf-texture-breathe {
+  animation: pf-texture-breathe 7.5s ease-in-out infinite;
 }
 
 .ph-overlay-anim[data-state='open'] {

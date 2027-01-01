@@ -289,7 +289,7 @@ export const CollabFilesTab: React.FC<CollabFilesTabProps> = ({ data, updateWork
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
       {/* Folders Sidebar */}
       <aside className="space-y-4 lg:col-span-3">
-        <div className="rounded-2xl border border-[var(--pf-border-default)] bg-white p-3.5 shadow-[var(--pf-shadow-sm)]">
+        <div className="rounded-2xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-3.5 shadow-[var(--pf-shadow-sm)]">
           <div className="mb-3 flex items-center justify-between px-1">
             <h4 className="font-display text-xs font-bold text-[var(--pf-text-primary)]">
               Folders
@@ -345,9 +345,9 @@ export const CollabFilesTab: React.FC<CollabFilesTabProps> = ({ data, updateWork
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[var(--pf-border-default)] bg-white p-4 shadow-[var(--pf-shadow-sm)]">
+        <div className="rounded-2xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-4 shadow-[var(--pf-shadow-sm)]">
           <div className="flex items-center gap-2 text-xs font-semibold text-[var(--pf-text-primary)]">
-            <HardDrive className="h-4 w-4 text-[var(--pf-sidebar-accent-bg)]" />
+            <HardDrive className="h-4 w-4 text-[var(--pf-primary)]" />
             <span>Preview Storage</span>
           </div>
           <p className="mt-2 font-display text-lg font-bold text-[var(--pf-text-primary)] tabular-nums">
@@ -377,12 +377,12 @@ export const CollabFilesTab: React.FC<CollabFilesTabProps> = ({ data, updateWork
           onDrop={handleDrop}
           className={`flex flex-col gap-3 rounded-2xl border-2 border-dashed p-5 transition-colors sm:flex-row sm:items-center sm:justify-between ${
             isDragging
-              ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-bg-selected)]/60'
+              ? 'border-[var(--pf-primary)] bg-[var(--pf-bg-selected)]/60'
               : 'border-[var(--pf-border-medium)] bg-[var(--ph-bg-subtle)]'
           }`}
         >
           <div className="flex items-start gap-3.5">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[var(--pf-sidebar-accent-bg)] shadow-[var(--pf-shadow-sm)]">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--pf-bg-elevated)] text-[var(--pf-primary)] shadow-[var(--pf-shadow-sm)]">
               <Upload className="h-5 w-5" />
             </span>
             <div>
@@ -401,7 +401,7 @@ export const CollabFilesTab: React.FC<CollabFilesTabProps> = ({ data, updateWork
                 aria-label="Destination folder"
                 value={uploadTargetFolder}
                 onChange={(e) => setUploadTargetFolder(e.target.value as CollabFolderName)}
-                className="h-9 w-44 bg-white text-xs"
+                className="h-9 w-44 bg-[var(--pf-bg-elevated)] text-xs"
               >
                 {COLLAB_FOLDERS.map((folder) => (
                   <option key={folder} value={folder}>
@@ -437,20 +437,20 @@ export const CollabFilesTab: React.FC<CollabFilesTabProps> = ({ data, updateWork
 
         {/* Simulated Upload Progress Bars */}
         {uploads.length > 0 && (
-          <div className="space-y-2 rounded-2xl border border-[var(--pf-border-default)] bg-white p-3.5 shadow-[var(--pf-shadow-sm)]">
+          <div className="space-y-2 rounded-2xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-3.5 shadow-[var(--pf-shadow-sm)]">
             {uploads.map((item) => (
               <div key={item.id} className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="truncate font-medium text-[var(--pf-text-primary)]">
                     Uploading {item.name} → {item.folder}
                   </span>
-                  <span className="font-mono text-[11px] font-semibold text-[var(--pf-sidebar-accent-bg-hover)] tabular-nums">
+                  <span className="font-mono text-[11px] font-semibold text-[var(--pf-primary-hover)] tabular-nums">
                     {item.progress}%
                   </span>
                 </div>
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--pf-bg-secondary)]">
                   <div
-                    className="h-full rounded-full bg-[var(--pf-sidebar-accent-bg)] transition-all duration-150"
+                    className="h-full rounded-full bg-[var(--pf-primary)] transition-all duration-150"
                     style={{ width: `${item.progress}%` }}
                   />
                 </div>
@@ -460,7 +460,7 @@ export const CollabFilesTab: React.FC<CollabFilesTabProps> = ({ data, updateWork
         )}
 
         {/* Search & Filter Toolbar */}
-        <div className="flex flex-col gap-3 rounded-xl border border-[var(--pf-border-default)] bg-white p-3 shadow-[var(--pf-shadow-sm)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-3 shadow-[var(--pf-shadow-sm)] sm:flex-row sm:items-center sm:justify-between">
           <div className="relative flex-1 max-w-sm">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--pf-text-muted)]" />
             <Input
@@ -492,7 +492,7 @@ export const CollabFilesTab: React.FC<CollabFilesTabProps> = ({ data, updateWork
                 aria-label="Grid view"
                 className={`rounded-md p-1.5 transition-colors cursor-pointer ${
                   viewMode === 'grid'
-                    ? 'bg-white text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)]'
+                    ? 'bg-[var(--pf-bg-elevated)] text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)]'
                     : 'text-[var(--pf-text-secondary)] hover:text-[var(--pf-text-primary)]'
                 }`}
               >
@@ -504,7 +504,7 @@ export const CollabFilesTab: React.FC<CollabFilesTabProps> = ({ data, updateWork
                 aria-label="List view"
                 className={`rounded-md p-1.5 transition-colors cursor-pointer ${
                   viewMode === 'list'
-                    ? 'bg-white text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)]'
+                    ? 'bg-[var(--pf-bg-elevated)] text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)]'
                     : 'text-[var(--pf-text-secondary)] hover:text-[var(--pf-text-primary)]'
                 }`}
               >
@@ -516,7 +516,7 @@ export const CollabFilesTab: React.FC<CollabFilesTabProps> = ({ data, updateWork
 
         {/* File Listing */}
         {filteredFiles.length === 0 ? (
-          <div className="rounded-2xl border border-[var(--pf-border-default)] bg-white p-10 text-center">
+          <div className="rounded-2xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-10 text-center">
             <Folder className="mx-auto h-7 w-7 text-[var(--pf-text-muted)]" />
             <p className="mt-2 font-display text-sm font-semibold text-[var(--pf-text-primary)]">
               No files match this view
@@ -535,7 +535,7 @@ export const CollabFilesTab: React.FC<CollabFilesTabProps> = ({ data, updateWork
               return (
                 <article
                   key={file.id}
-                  className="flex flex-col justify-between rounded-2xl border border-[var(--pf-border-default)] bg-white p-4 shadow-[var(--pf-shadow-sm)] transition-all hover:border-[var(--pf-border-hover)] hover:shadow-[var(--pf-shadow-md)]"
+                  className="flex flex-col justify-between rounded-2xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-4 shadow-[var(--pf-shadow-sm)] transition-all hover:border-[var(--pf-border-hover)] hover:shadow-[var(--pf-shadow-md)]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -556,7 +556,7 @@ export const CollabFilesTab: React.FC<CollabFilesTabProps> = ({ data, updateWork
                     <button
                       type="button"
                       onClick={() => setPreviewFile(file)}
-                      className="mt-3 block w-full truncate text-left font-display text-sm font-semibold text-[var(--pf-text-primary)] hover:text-[var(--pf-sidebar-accent-bg-hover)] cursor-pointer"
+                      className="mt-3 block w-full truncate text-left font-display text-sm font-semibold text-[var(--pf-text-primary)] hover:text-[var(--pf-primary-hover)] cursor-pointer"
                       title={file.name}
                     >
                       {file.name}
@@ -619,7 +619,7 @@ export const CollabFilesTab: React.FC<CollabFilesTabProps> = ({ data, updateWork
             })}
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-2xl border border-[var(--pf-border-default)] bg-white shadow-[var(--pf-shadow-sm)]">
+          <div className="overflow-x-auto rounded-2xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] shadow-[var(--pf-shadow-sm)]">
             <table className="w-full min-w-[600px] text-left text-xs">
               <thead className="border-b border-[var(--pf-border-medium)] bg-[var(--pf-bg-secondary)] text-[11px] font-semibold text-[var(--pf-text-secondary)]">
                 <tr>
@@ -643,7 +643,7 @@ export const CollabFilesTab: React.FC<CollabFilesTabProps> = ({ data, updateWork
                         <button
                           type="button"
                           onClick={() => setPreviewFile(file)}
-                          className="flex items-center gap-2.5 text-left font-medium text-[var(--pf-text-primary)] hover:text-[var(--pf-sidebar-accent-bg-hover)] cursor-pointer"
+                          className="flex items-center gap-2.5 text-left font-medium text-[var(--pf-text-primary)] hover:text-[var(--pf-primary-hover)] cursor-pointer"
                         >
                           <span
                             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"

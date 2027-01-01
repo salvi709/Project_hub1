@@ -16,10 +16,10 @@ export function getCollabInitials(name: string): string {
 }
 
 const STATUS_DOT_CLASS: Record<CollabMemberStatus, string> = {
-  online: 'bg-[var(--ph-success)]',
-  away: 'bg-[var(--ph-warning)]',
-  busy: 'bg-[var(--ph-error)]',
-  offline: 'bg-[#737373]',
+  online: 'bg-[var(--pf-inverted-bg)]',
+  away: 'bg-[var(--pf-card-bg)] border-[1.5px] border-[var(--pf-inverted-bg)]',
+  busy: 'bg-[var(--pf-text-secondary)]',
+  offline: 'bg-[var(--pf-text-muted)]',
 };
 
 export const STATUS_LABEL: Record<CollabMemberStatus, string> = {
@@ -72,7 +72,7 @@ export const CollabAvatar: React.FC<CollabAvatarProps> = ({
         <span
           aria-label={STATUS_LABEL[member.status]}
           className={cn(
-            'absolute -bottom-0.5 -right-0.5 rounded-full ring-white',
+            'absolute -bottom-0.5 -right-0.5 rounded-full ring-[var(--pf-card-bg)]',
             DOT_CLASSES[size],
             STATUS_DOT_CLASS[member.status]
           )}
@@ -103,13 +103,13 @@ export const CollabAvatarGroup: React.FC<CollabAvatarGroupProps> = ({
           key={m.id}
           member={m}
           size={size}
-          className="rounded-full ring-2 ring-white"
+          className="rounded-full ring-2 ring-[var(--pf-card-bg)]"
         />
       ))}
       {remaining > 0 && (
         <span
           className={cn(
-            'flex items-center justify-center rounded-full bg-[var(--pf-bg-selected)] font-mono font-bold text-[var(--pf-text-primary)] ring-2 ring-white tabular-nums',
+            'flex items-center justify-center rounded-full bg-[var(--pf-bg-selected)] font-mono font-bold text-[var(--pf-text-primary)] ring-2 ring-[var(--pf-card-bg)] tabular-nums',
             size === 'xs' ? 'h-6 min-w-[24px] px-1 text-[9px]' : 'h-8 min-w-[32px] px-1.5 text-[10px]'
           )}
         >

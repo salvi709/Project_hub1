@@ -238,7 +238,7 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
   return (
     <div className="space-y-5">
       {/* Toolbar */}
-      <div className="flex flex-col gap-3 rounded-xl border border-[var(--pf-border-default)] bg-white p-3 shadow-[var(--pf-shadow-sm)] lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-3 shadow-[var(--pf-shadow-sm)] lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex rounded-lg border border-[var(--pf-border-default)] bg-[var(--pf-bg-secondary)] p-0.5">
             <button
@@ -246,7 +246,7 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
               onClick={() => setViewMode('members')}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === 'members'
-                  ? 'bg-white text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)]'
+                  ? 'bg-[var(--pf-bg-elevated)] text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)]'
                   : 'text-[var(--pf-text-secondary)] hover:text-[var(--pf-text-primary)]'
               }`}
             >
@@ -258,7 +258,7 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
               onClick={() => setViewMode('permissions')}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === 'permissions'
-                  ? 'bg-white text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)]'
+                  ? 'bg-[var(--pf-bg-elevated)] text-[var(--pf-text-primary)] shadow-[var(--pf-shadow-sm)]'
                   : 'text-[var(--pf-text-secondary)] hover:text-[var(--pf-text-primary)]'
               }`}
             >
@@ -338,14 +338,14 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
                       setSelectedMemberId(member.id);
                     }
                   }}
-                  className="group flex flex-col justify-between rounded-xl border border-[var(--pf-border-default)] bg-white p-5 shadow-[var(--pf-shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-[var(--pf-border-hover)] hover:shadow-[var(--pf-shadow-md)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-accent-bg)]"
+                  className="group flex flex-col justify-between rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-5 shadow-[var(--pf-shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-[var(--pf-border-hover)] hover:shadow-[var(--pf-shadow-md)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-primary)]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex min-w-0 items-center gap-3">
                         <CollabAvatar member={member} size="lg" showStatus />
                         <div className="min-w-0">
-                          <h4 className="truncate font-display text-sm font-bold text-[var(--pf-text-primary)] group-hover:text-[var(--pf-sidebar-accent-bg-hover)]">
+                          <h4 className="truncate font-display text-sm font-bold text-[var(--pf-text-primary)] group-hover:text-[var(--pf-primary-hover)]">
                             {member.name}
                           </h4>
                           <p className="truncate text-xs text-[var(--pf-text-secondary)]">
@@ -388,7 +388,7 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
                     </div>
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--pf-bg-secondary)]">
                       <div
-                        className="h-full rounded-full bg-[var(--pf-sidebar-accent-bg)] transition-all duration-300"
+                        className="h-full rounded-full bg-[var(--pf-primary)] transition-all duration-300"
                         style={{ width: `${completionPct}%` }}
                       />
                     </div>
@@ -449,8 +449,8 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
                             aria-label={`${perm.label} for ${COLLAB_ROLE_META[role].label}`}
                             className={`inline-flex h-6 w-6 items-center justify-center rounded-md border transition-colors ${
                               enabled
-                                ? 'border-[var(--pf-sidebar-accent-bg)] bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
-                                : 'border-[var(--pf-border-default)] bg-white text-transparent hover:border-[var(--pf-border-hover)]'
+                                ? 'border-[var(--pf-primary)] bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
+                                : 'border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] text-transparent hover:border-[var(--pf-border-hover)]'
                             } ${locked ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
                           >
                             <Check className="h-3.5 w-3.5" />
@@ -548,7 +548,7 @@ export const CollabMembersTab: React.FC<CollabMembersTabProps> = ({
                       className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-[11px] ${
                         granted
                           ? 'bg-[var(--ph-mint-soft)]/70 text-[var(--ph-mint-ink)] font-medium'
-                          : 'bg-white text-[var(--pf-text-muted)] line-through opacity-75'
+                          : 'bg-[var(--pf-bg-elevated)] text-[var(--pf-text-muted)] line-through opacity-75'
                       }`}
                     >
                       <Check className={`h-3 w-3 shrink-0 ${granted ? '' : 'opacity-0'}`} />

@@ -9,7 +9,7 @@ import type {
 export const SAMPLE_TASKS: WorkspaceTask[] = [
   {
     id: 'task-sample-1',
-    title: 'Finalize Fresh Lavender token & contrast audit',
+    title: 'Finalize Monochrome token & contrast audit',
     description:
       'Verify light canvas (#FAFAFA) and white surface (#FFFFFF) contrast ratios across cards, pastel badges, and interactive forms.',
     projectId: 'proj-sample-1',
@@ -119,7 +119,7 @@ export const SAMPLE_TASKS: WorkspaceTask[] = [
 export const SAMPLE_NOTES: WorkspaceNote[] = [
   {
     id: 'note-sample-1',
-    title: 'Fresh Lavender Design Principles',
+    title: 'Monochrome Design Principles',
     content:
       'Keep primary surfaces airy (#FAFAFA canvas, #FFFFFF cards). Use #737373 for primary actions and active navigation states, and balance visual hierarchy with soft peach, mint, and sky blue pastels.',
     projectId: 'proj-sample-1',
@@ -127,7 +127,7 @@ export const SAMPLE_NOTES: WorkspaceNote[] = [
       { label: 'Plus Jakarta Sans', url: 'https://fonts.google.com/specimen/Plus+Jakarta+Sans' },
       { label: 'WCAG Contrast Checker', url: 'https://webaim.org/resources/contrastchecker/' },
     ],
-    attachmentNames: ['fresh-lavender-tokens.json', 'typography-scale.md'],
+    attachmentNames: ['monochrome-tokens.json', 'typography-scale.md'],
     updatedAt: offsetISODate(0),
     isSample: true,
   },
@@ -164,7 +164,7 @@ export const SAMPLE_ACTIVITY: WorkspaceActivityItem[] = [
     id: 'act-sample-1',
     actor: 'You',
     action: 'updated task',
-    target: 'Finalize Fresh Lavender token & contrast audit',
+    target: 'Finalize Monochrome token & contrast audit',
     context: 'ProjectFlow Core',
     timestamp: 'Today · 10:24 AM',
     category: 'task',
@@ -206,7 +206,7 @@ export const SAMPLE_NOTIFICATIONS: SampleNotification[] = [
   {
     id: 'notif-1',
     title: '2 tasks due today',
-    detail: 'Fresh Lavender token audit & Redis sliding-window rate limiter.',
+    detail: 'Monochrome token audit & Redis sliding-window rate limiter.',
     timestamp: 'Today',
     read: false,
   },

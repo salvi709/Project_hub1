@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { NAVIGATION_ITEMS, type NavItem, type NavSection } from '../../types/navigation';
 import { useAuth } from '../../features/auth/AuthContext';
+import { useTheme } from '../../features/theme/ThemeContext';
 import { useProjectMeta } from '../../features/projects/projectMetaStore';
 import { useWorkspace } from '../../features/workspace/WorkspaceContext';
 import { prefetchRoute } from '../../lib/routePrefetch';
@@ -46,6 +47,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onCloseMobile,
 }) => {
   const { displayName, displayEmail, isGuestMode } = useAuth();
+  const { theme } = useTheme();
   const { projects, tasks, getProjectById } = useWorkspace();
   const { getMeta } = useProjectMeta();
   const navigate = useNavigate();
@@ -132,18 +134,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   type="button"
                   aria-label={item.label}
                   className={cn(
-                    'group relative flex w-full items-center justify-center rounded-lg px-2 py-2 text-sm font-medium transition-colors duration-150 cursor-pointer',
+                    'group relative flex w-full items-center justify-center rounded-lg px-2 py-2 text-sm font-medium transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-focus)]',
                     groupActive
-                      ? 'bg-[var(--pf-sidebar-accent-bg)] text-white shadow-[var(--pf-shadow-sm)]'
-                      : 'text-[var(--pf-text-secondary)] hover:bg-[var(--pf-bg-hover)] hover:text-[var(--pf-text-primary)]'
+                      ? 'bg-[var(--pf-sidebar-active)] text-[var(--pf-sidebar-text-active)] shadow-[var(--pf-shadow-xs)]'
+                      : 'text-[var(--pf-sidebar-text)] hover:bg-[var(--pf-sidebar-hover)] hover:text-[var(--pf-sidebar-text-hover)]'
                   )}
                 >
                   <span
                     className={cn(
-                      'flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors',
+                      'flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-transform duration-150 group-hover:scale-105',
                       groupActive
-                        ? 'bg-white/15 text-white'
-                        : 'text-[var(--pf-text-secondary)] group-hover:text-[var(--pf-text-primary)]'
+                        ? 'text-[var(--pf-sidebar-text-active)]'
+                        : 'text-[var(--pf-sidebar-text-muted)] group-hover:text-[var(--pf-sidebar-text-hover)]'
                     )}
                   >
                     <NavIcon name={item.iconName} className="h-[18px] w-[18px]" />
@@ -189,22 +191,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
           onClick={() => setProjectsExpanded((prev) => !prev)}
           aria-expanded={projectsExpanded}
           className={cn(
-            'group relative flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors duration-150 cursor-pointer',
+            'group relative flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-focus)]',
             groupActive && !projectsExpanded
-              ? 'bg-[var(--pf-sidebar-accent-bg)] text-white font-semibold shadow-[var(--pf-shadow-sm)]'
+              ? 'bg-[var(--pf-sidebar-active)] text-[var(--pf-sidebar-text-active)] font-semibold shadow-[var(--pf-shadow-xs)]'
               : groupActive
-              ? 'text-[var(--pf-text-primary)] font-semibold hover:bg-[var(--pf-bg-hover)]'
-              : 'text-[var(--pf-text-secondary)] hover:bg-[var(--pf-bg-hover)] hover:text-[var(--pf-text-primary)]'
+              ? 'text-[var(--pf-sidebar-text-hover)] font-semibold hover:bg-[var(--pf-sidebar-hover)]'
+              : 'text-[var(--pf-sidebar-text)] hover:bg-[var(--pf-sidebar-hover)] hover:text-[var(--pf-sidebar-text-hover)] hover:translate-x-[1px]'
           )}
         >
           <span
             className={cn(
-              'relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors',
+              'relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-transform duration-150 group-hover:scale-105',
               groupActive && !projectsExpanded
-                ? 'bg-white/15 text-white'
+                ? 'text-[var(--pf-sidebar-text-active)]'
                 : groupActive
-                ? 'bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]'
-                : 'text-[var(--pf-text-secondary)] group-hover:text-[var(--pf-text-primary)]'
+                ? 'bg-[var(--pf-sidebar-hover)] text-[var(--pf-sidebar-text-hover)]'
+                : 'text-[var(--pf-sidebar-text-muted)] group-hover:text-[var(--pf-sidebar-text-hover)]'
             )}
           >
             <NavIcon name={item.iconName} className="h-[18px] w-[18px]" />
@@ -216,8 +218,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
             className={cn(
               'h-4 w-4 shrink-0 transition-transform duration-150',
               groupActive && !projectsExpanded
-                ? 'text-white/80'
-                : 'text-[var(--pf-text-muted)]',
+                ? 'text-[var(--pf-sidebar-text-active)] opacity-80'
+                : 'text-[var(--pf-sidebar-text-muted)]',
               projectsExpanded && 'rotate-180'
             )}
           />
@@ -229,10 +231,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
               className="overflow-hidden"
             >
-              <div className="ml-5 border-l border-[var(--pf-border-medium)] pl-2.5 pt-0.5 pb-1 space-y-0.5">
+              <div className="ml-5 border-l border-[var(--pf-sidebar-surface-border)] pl-2.5 pt-0.5 pb-1 space-y-0.5">
                 {children.map((child) => {
                   const childActive = isChildActive(child.id);
                   return (
@@ -243,10 +245,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       onMouseEnter={() => prefetchRoute(child.path)}
                       onFocus={() => prefetchRoute(child.path)}
                       className={cn(
-                        'relative flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] font-medium transition-colors duration-150',
+                        'relative flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-focus)]',
                         childActive
-                          ? 'text-white font-semibold'
-                          : 'text-[var(--pf-text-secondary)] hover:bg-[var(--pf-bg-hover)] hover:text-[var(--pf-text-primary)]'
+                          ? 'text-[var(--pf-sidebar-text-active)] font-semibold'
+                          : 'text-[var(--pf-sidebar-text)] hover:bg-[var(--pf-sidebar-hover)] hover:text-[var(--pf-sidebar-text-hover)] hover:translate-x-[1px]'
                       )}
                     >
                       {childActive && (
@@ -254,15 +256,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           layoutId={
                             isMobile ? 'sidebar-active-mobile' : 'sidebar-active-desktop'
                           }
-                          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                          className="absolute inset-0 rounded-lg bg-[var(--pf-sidebar-accent-bg)] shadow-[var(--pf-shadow-sm)]"
+                          transition={{ type: 'spring', stiffness: 460, damping: 36 }}
+                          className="absolute inset-0 rounded-lg bg-[var(--pf-sidebar-active)] shadow-[var(--pf-shadow-xs)]"
                         />
                       )}
                       <NavIcon
                         name={child.iconName}
                         className={cn(
                           'relative z-10 h-4 w-4 shrink-0',
-                          childActive ? 'text-white' : 'text-[var(--pf-text-secondary)]'
+                          childActive
+                            ? 'text-[var(--pf-sidebar-text-active)]'
+                            : 'text-[var(--pf-sidebar-text-muted)]'
                         )}
                       />
                       <span className="relative z-10 truncate whitespace-nowrap">
@@ -283,7 +287,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     const isCollapsed = collapsed && !isMobile;
 
     return (
-      <div className="flex h-full flex-col border-r border-[var(--pf-sidebar-border)] bg-[var(--pf-sidebar-bg)]">
+      <div className="pf-sidebar-texture flex h-full flex-col border-r border-[var(--pf-sidebar-border)] text-[var(--pf-sidebar-text-hover)]">
         {/* Brand Header */}
         <div
           className={cn(
@@ -294,9 +298,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <NavLink
             to="/overview"
             onClick={onCloseMobile}
-            className="flex items-center focus-visible:outline-none"
+            className="flex items-center rounded-md transition-opacity duration-150 hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-focus)]"
           >
-            <BrandLogo collapsed={isCollapsed} />
+            <BrandLogo collapsed={isCollapsed} tone={theme === 'dark' ? 'dark' : 'light'} />
           </NavLink>
 
           {!isMobile && !isCollapsed && (
@@ -304,7 +308,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               type="button"
               onClick={onToggleCollapse}
               aria-label="Collapse sidebar"
-              className="hidden lg:flex h-7 w-7 items-center justify-center rounded-lg text-[var(--pf-text-secondary)] hover:bg-[var(--pf-bg-secondary)] hover:text-[var(--pf-text-primary)] transition-colors cursor-pointer"
+              className="hidden lg:flex h-7 w-7 items-center justify-center rounded-lg text-[var(--pf-sidebar-text-muted)] hover:bg-[var(--pf-sidebar-hover)] hover:text-[var(--pf-sidebar-text-hover)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-focus)]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -315,7 +319,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               type="button"
               onClick={onCloseMobile}
               aria-label="Close navigation menu"
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--pf-text-secondary)] hover:bg-[var(--pf-bg-secondary)] hover:text-[var(--pf-text-primary)] cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--pf-sidebar-text-muted)] hover:bg-[var(--pf-sidebar-hover)] hover:text-[var(--pf-sidebar-text-hover)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-focus)]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -325,15 +329,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Workspace Summary Chip */}
         {!isCollapsed && (
           <div className="px-3.5 pb-1">
-            <div className="flex items-center gap-2.5 rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] px-3 py-2.5 shadow-[var(--pf-shadow-sm)]">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--pf-sidebar-accent-bg)] text-white">
+            <div className="pf-card-sheen flex items-center gap-2.5 rounded-xl border border-[var(--pf-sidebar-surface-border)] bg-[var(--pf-sidebar-surface)] px-3 py-2.5 shadow-[var(--pf-shadow-xs)] transition-colors duration-200">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--pf-sidebar-chip-bg)] text-[var(--pf-sidebar-chip-fg)]">
                 <Layers className="h-4 w-4" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate font-display text-[13px] font-semibold text-[var(--pf-text-primary)]">
+                <p className="truncate font-display text-[13px] font-semibold text-[var(--pf-sidebar-text-hover)]">
                   {isGuestMode ? 'Guest Preview' : 'ProjectFlow'}
                 </p>
-                <p className="truncate text-xs text-[var(--pf-text-secondary)] tabular-nums">
+                <p className="truncate text-xs text-[var(--pf-sidebar-text-muted)] tabular-nums">
                   {activeProjectsCount} active · {openTasksCount} open
                 </p>
               </div>
@@ -351,7 +355,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             return (
               <div key={section}>
                 {!isCollapsed && (
-                  <p className="mb-2 px-2.5 text-[11px] font-semibold uppercase tracking-[0.07em] text-[var(--pf-text-muted)]">
+                  <p className="mb-2 px-2.5 text-[11px] font-semibold uppercase tracking-[0.07em] text-[var(--pf-sidebar-text-muted)]">
                     {SECTION_TITLES[section]}
                   </p>
                 )}
@@ -371,11 +375,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         onMouseEnter={() => prefetchRoute(item.path)}
                         onFocus={() => prefetchRoute(item.path)}
                         className={cn(
-                          'group relative flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors duration-150',
+                          'group relative flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-focus)]',
                           isCollapsed && 'justify-center px-2',
                           active
-                            ? 'text-white font-semibold'
-                            : 'text-[var(--pf-text-secondary)] hover:bg-[var(--pf-bg-hover)] hover:text-[var(--pf-text-primary)]'
+                            ? 'text-[var(--pf-sidebar-text-active)] font-semibold'
+                            : 'text-[var(--pf-sidebar-text)] hover:bg-[var(--pf-sidebar-hover)] hover:text-[var(--pf-sidebar-text-hover)] hover:translate-x-[1px]'
                         )}
                       >
                         {active && (
@@ -383,16 +387,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
                             layoutId={
                               isMobile ? 'sidebar-active-mobile' : 'sidebar-active-desktop'
                             }
-                            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                            className="absolute inset-0 rounded-lg bg-[var(--pf-sidebar-accent-bg)] shadow-[var(--pf-shadow-sm)]"
+                            transition={{ type: 'spring', stiffness: 460, damping: 36 }}
+                            className="absolute inset-0 rounded-lg bg-[var(--pf-sidebar-active)] shadow-[var(--pf-shadow-xs)]"
                           />
                         )}
                         <span
                           className={cn(
-                            'relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors',
+                            'relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-transform duration-150 group-hover:scale-105',
                             active
-                              ? 'bg-white/15 text-white'
-                              : 'text-[var(--pf-text-secondary)] group-hover:text-[var(--pf-text-primary)]'
+                              ? 'text-[var(--pf-sidebar-text-active)]'
+                              : 'text-[var(--pf-sidebar-text-muted)] group-hover:text-[var(--pf-sidebar-text-hover)]'
                           )}
                         >
                           <NavIcon name={item.iconName} className="h-[18px] w-[18px]" />
@@ -424,38 +428,38 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Expand Toggle when Collapsed */}
         {!isMobile && isCollapsed && (
-          <div className="flex justify-center border-t border-[var(--pf-border-medium)] py-2.5">
+          <div className="flex justify-center border-t border-[var(--pf-sidebar-border)] py-2.5">
             <button
               type="button"
               onClick={onToggleCollapse}
               aria-label="Expand sidebar"
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--pf-text-secondary)] hover:bg-[var(--pf-bg-secondary)] hover:text-[var(--pf-text-primary)] cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--pf-sidebar-text-muted)] hover:bg-[var(--pf-sidebar-hover)] hover:text-[var(--pf-sidebar-text-hover)] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-focus)]"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
         )}
 
-        {/* Compact Account Chip (menu lives in top-right header) */}
-        <div className="border-t border-[var(--pf-border-default)] p-3">
+        {/* Compact Account Chip */}
+        <div className="border-t border-[var(--pf-sidebar-border)] p-3">
           <NavLink
             to="/settings"
             onClick={onCloseMobile}
             title={isCollapsed ? displayName : undefined}
             className={cn(
-              'flex w-full items-center gap-2.5 rounded-xl p-1.5 text-left transition-colors hover:bg-[var(--pf-bg-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-accent-bg)]',
+              'flex w-full items-center gap-2.5 rounded-xl p-1.5 text-left transition-colors hover:bg-[var(--pf-sidebar-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-sidebar-focus)]',
               isCollapsed && 'justify-center'
             )}
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--pf-bg-selected)] text-xs font-bold text-[var(--pf-text-primary)]">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--pf-sidebar-avatar-border)] bg-[var(--pf-sidebar-avatar-bg)] text-xs font-bold text-[var(--pf-sidebar-avatar-fg)]">
               {initials || 'PF'}
             </div>
             {!isCollapsed && (
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] font-semibold text-[var(--pf-text-primary)]">
+                <p className="truncate text-[13px] font-semibold text-[var(--pf-sidebar-text-hover)]">
                   {displayName}
                 </p>
-                <p className="truncate text-xs text-[var(--pf-text-muted)]">
+                <p className="truncate text-xs text-[var(--pf-sidebar-text-muted)]">
                   {displayEmail}
                 </p>
               </div>
@@ -485,7 +489,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.16 }}
-              className="fixed inset-0 bg-[#000000]/40 backdrop-blur-[2px]"
+              className="fixed inset-0 bg-black/55 backdrop-blur-[2px]"
               onClick={onCloseMobile}
               aria-hidden="true"
             />

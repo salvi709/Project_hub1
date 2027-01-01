@@ -6,11 +6,11 @@ import { Button } from '../components/ui/Button';
 export const NotFoundPage: React.FC = () => {
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center">
-      <div className="w-full max-w-md rounded-2xl border border-[var(--pf-border-default)] bg-white p-8 shadow-[var(--pf-shadow-sm)]">
+      <div className="w-full max-w-md rounded-2xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] p-8 shadow-[var(--pf-shadow-sm)]">
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--pf-bg-selected)] text-[var(--pf-text-primary)]">
           <Compass className="h-6 w-6" />
         </div>
-        <p className="font-mono text-xs font-semibold text-[var(--pf-sidebar-accent-text)] tabular-nums">
+        <p className="font-mono text-xs font-semibold text-[var(--pf-primary)] tabular-nums">
           404 · Route not found
         </p>
         <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--pf-text-primary)]">

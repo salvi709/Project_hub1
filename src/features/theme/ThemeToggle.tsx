@@ -10,30 +10,29 @@ interface ThemeToggleProps {
 
 export const ThemeToggle: React.FC<ThemeToggleProps> = ({ className, showLabel = false }) => {
   const { theme, toggleTheme } = useTheme();
+  const isDark = theme === 'dark';
 
   return (
     <button
       type="button"
-      onClick={toggleTheme}
-      aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+      onClick={(e) => toggleTheme(e.currentTarget)}
+      aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+      title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
       className={cn(
-        'inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-        'bg-[var(--pf-bg-secondary)] hover:bg-[var(--pf-bg-hover)] text-[var(--pf-text-primary)]',
-        'border border-[var(--pf-border-default)] hover:border-[var(--pf-border-medium)]',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-border-focus)]',
-        'cursor-pointer',
+        'inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[var(--pf-border-medium)] bg-[var(--pf-bg-elevated)] px-2.5 text-xs font-semibold text-[var(--pf-text-primary)] transition-colors hover:border-[var(--pf-border-hover)] hover:bg-[var(--pf-bg-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-state-focus)] cursor-pointer whitespace-nowrap shrink-0',
+        !showLabel && 'w-9 px-0',
         className
       )}
     >
-      {theme === 'light' ? (
+      {isDark ? (
         <>
-          <Moon className="h-4 w-4" />
-          {showLabel && <span>Dark Mode</span>}
+          <Sun className="h-4 w-4 shrink-0" />
+          {showLabel && <span>Light</span>}
         </>
       ) : (
         <>
-          <Sun className="h-4 w-4" />
-          {showLabel && <span>Light Mode</span>}
+          <Moon className="h-4 w-4 shrink-0" />
+          {showLabel && <span>Dark</span>}
         </>
       )}
     </button>

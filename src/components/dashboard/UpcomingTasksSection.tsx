@@ -21,9 +21,9 @@ interface UpcomingTasksSectionProps {
 }
 
 const PRIORITY_CARD_TINTS = [
-  { bg: '#F5F5F5', border: '#D4D4D4' },
-  { bg: '#F5F5F5', border: '#D4D4D4' },
-  { bg: '#F5F5F5', border: '#D4D4D4' },
+  { bg: 'var(--pf-bg-subtle)', border: 'var(--pf-border-default)' },
+  { bg: 'var(--pf-bg-subtle)', border: 'var(--pf-border-default)' },
+  { bg: 'var(--pf-bg-subtle)', border: 'var(--pf-border-default)' },
 ];
 
 export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.memo(({ onNewTask }) => {
@@ -168,7 +168,7 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
                               });
                             }}
                             aria-label={`Complete ${task.title}`}
-                            className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[var(--pf-text-primary)]/25 bg-white text-transparent transition-colors hover:border-[var(--pf-sidebar-accent-bg)] hover:text-[var(--pf-sidebar-accent-bg)] cursor-pointer"
+                            className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[var(--pf-border-strong)] bg-[var(--pf-bg-elevated)] text-transparent transition-colors hover:border-[var(--pf-primary)] hover:text-[var(--pf-primary)] cursor-pointer"
                           >
                             <Check className="h-3 w-3" />
                           </button>
@@ -176,7 +176,7 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
                             <button
                               type="button"
                               onClick={() => setEditingTask(task)}
-                              className="block max-w-full truncate text-left font-display text-sm font-semibold text-[var(--pf-text-primary)] hover:text-[var(--pf-sidebar-accent-bg-hover)] hover:underline cursor-pointer"
+                              className="block max-w-full truncate text-left font-display text-sm font-semibold text-[var(--pf-text-primary)] hover:text-[var(--pf-primary-hover)] hover:underline cursor-pointer"
                             >
                               {task.title}
                             </button>
@@ -198,7 +198,7 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
                               overdue
                                 ? 'text-[var(--ph-error-ink)]'
                                 : dueToday
-                                ? 'text-[var(--pf-sidebar-accent-bg-hover)]'
+                                ? 'text-[var(--pf-primary-hover)]'
                                 : 'text-[var(--pf-text-secondary)]'
                             }`}
                           >
@@ -217,7 +217,7 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
                   <p className="mb-2 text-[11px] font-semibold text-[var(--pf-text-secondary)]">
                     Upcoming Deadlines
                   </p>
-                  <div className="divide-y divide-[var(--pf-border-default)] rounded-xl border border-[var(--pf-border-default)] bg-white overflow-hidden">
+                  <div className="divide-y divide-[var(--pf-border-default)] rounded-xl border border-[var(--pf-border-default)] bg-[var(--pf-bg-elevated)] overflow-hidden">
                     {upcomingList.map((task) => {
                       const project = getProjectById(task.projectId);
                       return (
@@ -230,7 +230,7 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
                               type="button"
                               onClick={() => moveTaskStatus(task.id, 'done')}
                               aria-label={`Complete ${task.title}`}
-                              className="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-[var(--pf-border-hover)] text-transparent hover:border-[var(--pf-sidebar-accent-bg)] hover:text-[var(--pf-sidebar-accent-bg)] cursor-pointer"
+                              className="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-[var(--pf-border-hover)] text-transparent hover:border-[var(--pf-primary)] hover:text-[var(--pf-primary)] cursor-pointer"
                             >
                               <Check className="h-2.5 w-2.5" />
                             </button>
@@ -238,7 +238,7 @@ export const UpcomingTasksSection: React.FC<UpcomingTasksSectionProps> = React.m
                               <button
                                 type="button"
                                 onClick={() => setEditingTask(task)}
-                                className="block max-w-full truncate text-left font-medium text-[var(--pf-text-primary)] hover:text-[var(--pf-sidebar-accent-bg-hover)] hover:underline cursor-pointer"
+                                className="block max-w-full truncate text-left font-medium text-[var(--pf-text-primary)] hover:text-[var(--pf-primary-hover)] hover:underline cursor-pointer"
                               >
                                 {task.title}
                               </button>

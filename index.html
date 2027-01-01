@@ -6,24 +6,45 @@
     <title>ProjectFlow — Personal &amp; Collaborative Workspace</title>
     <meta
       name="description"
-      content="A calm, bright workspace for personal projects, collaborative teams, tasks, deadlines, GitHub repositories, notes, and productivity."
+      content="A calm, high-contrast workspace for personal projects, collaborative teams, tasks, deadlines, GitHub repositories, notes, and productivity."
     />
     <meta property="og:title" content="ProjectFlow — Personal &amp; Collaborative Workspace" />
     <meta
       property="og:description"
-      content="A calm, bright workspace for personal projects, collaborative teams, tasks, deadlines, GitHub repositories, notes, and productivity."
+      content="A calm, high-contrast workspace for personal projects, collaborative teams, tasks, deadlines, GitHub repositories, notes, and productivity."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- PWA & Mobile Capability (Light Only) -->
-    <meta name="theme-color" content="#F4F2FA" />
+    <!-- PWA & Mobile Capability -->
+    <meta name="theme-color" content="#F4F4F4" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="ProjectFlow" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+
+    <!-- Prevent theme flash before React hydrates -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('pf-theme');
+          var theme = stored === 'dark' || stored === 'light'
+            ? stored
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          var root = document.documentElement;
+          root.classList.remove('light', 'dark');
+          root.classList.add(theme);
+          root.setAttribute('data-theme', theme);
+          root.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', window.location.pathname === '/' ? '#050505' : (theme === 'dark' ? '#0A0A0A' : '#F4F4F4'));
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Fonts: Plus Jakarta Sans (Display/UI), DM Sans (Body), JetBrains Mono (Data/Dates) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
