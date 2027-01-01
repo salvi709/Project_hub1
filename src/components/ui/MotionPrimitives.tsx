@@ -17,10 +17,10 @@ export const SectionReveal: React.FC<SectionRevealProps> = ({
 }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.14 }}
-      transition={{ duration: 0.22, delay, ease: PH_EASE }}
+      viewport={{ once: true, amount: 0.06 }}
+      transition={{ duration: 0.48, delay, ease: PH_EASE }}
       className={className}
     >
       {children}

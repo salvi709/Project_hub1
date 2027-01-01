@@ -12,9 +12,10 @@ export interface FloatingPathsProps {
 }
 
 /**
- * Unmistakable monochrome sweeping Bézier ribbons adapted from @kokonutd/background-paths.
- * Renders a crisp static vector mesh inside a strictly isolated GPU compositor layer so
- * hovering text, buttons, or sticky navbars never triggers SVG re-rasterization or flicker.
+ * Animated monochrome sweeping Bézier ribbons adapted from @kokonutd/background-paths.
+ * Uses a static base ribbon mesh plus a lean GPU-composited accent layer animated purely
+ * via transform (translate3d + scale) and opacity — zero stroke-dashoffset re-rasterization,
+ * so motion stays silky at 60fps with zero flicker when hovering text, buttons, or navbars.
  */
 export const FloatingPaths: React.FC<FloatingPathsProps> = ({
   position,
@@ -23,27 +24,39 @@ export const FloatingPaths: React.FC<FloatingPathsProps> = ({
   pathCount = 32,
   maxOpacity = 0.36,
 }) => {
-  const paths = useMemo(
-    () =>
-      Array.from({ length: pathCount }, (_, i) => {
-        const ratio = i / Math.max(1, pathCount - 1);
-        const shift = i * 5 * position;
-        const isAccent = i % 6 === 2;
-        return {
-          id: i,
-          d: `M-${380 - shift} -${189 + i * 6}C-${380 - shift} -${189 + i * 6} -${
-            312 - shift
-          } ${216 - i * 6} ${152 - shift} ${343 - i * 6}C${616 - shift} ${470 - i * 6} ${
-            684 - shift
-          } ${875 - i * 6} ${684 - shift} ${875 - i * 6}`,
-          width: isAccent ? 0.9 + ratio * 1.05 : 0.55 + ratio * 0.9,
-          opacity: isAccent
-            ? Math.min(0.56, 0.14 + ratio * (maxOpacity + 0.1))
-            : 0.06 + ratio * maxOpacity,
-        };
-      }),
-    [position, pathCount, maxOpacity]
-  );
+  const prefersReduced = useReducedMotion();
+
+  const { basePaths, accentPaths } = useMemo(() => {
+    const all = Array.from({ length: pathCount }, (_, i) => {
+      const ratio = i / Math.max(1, pathCount - 1);
+      const shift = i * 5 * position;
+      const isAccent = i % 4 === 1;
+      return {
+        id: i,
+        d: `M-${380 - shift} -${189 + i * 6}C-${380 - shift} -${189 + i * 6} -${
+          312 - shift
+        } ${216 - i * 6} ${152 - shift} ${343 - i * 6}C${616 - shift} ${470 - i * 6} ${
+          684 - shift
+        } ${875 - i * 6} ${684 - shift} ${875 - i * 6}`,
+        width: isAccent ? 0.95 + ratio * 1.1 : 0.55 + ratio * 0.85,
+        opacity: isAccent
+          ? Math.min(0.46, 0.14 + ratio * (maxOpacity + 0.08))
+          : 0.06 + ratio * maxOpacity,
+        isAccent,
+      };
+    });
+
+    return {
+      basePaths: all,
+      accentPaths: all.filter((_, idx) => idx % 3 === 1).map((p) => ({
+        ...p,
+        width: p.width + 0.65,
+        opacity: Math.min(0.72, p.opacity + 0.28),
+      })),
+    };
+  }, [position, pathCount, maxOpacity]);
+
+  const driftClass = position >= 0 ? 'pf-ribbon-drift-a' : 'pf-ribbon-drift-b';
 
   return (
     <div
@@ -51,15 +64,16 @@ export const FloatingPaths: React.FC<FloatingPathsProps> = ({
       className={cn('pointer-events-none absolute inset-0 overflow-hidden', className)}
       style={{ transform: 'translateZ(0)', contain: 'layout paint style' }}
     >
+      {/* Static crisp base ribbon mesh — cached GPU layer, visible from frame 0 */}
       <svg
-        className={cn('block h-full w-full', strokeClassName)}
+        className={cn('absolute inset-0 block h-full w-full', strokeClassName)}
         viewBox="0 0 696 316"
         fill="none"
         preserveAspectRatio="xMidYMid slice"
         shapeRendering="geometricPrecision"
       >
         <title>Background Paths</title>
-        {paths.map((path) => (
+        {basePaths.map((path) => (
           <path
             key={path.id}
             d={path.d}
@@ -69,6 +83,32 @@ export const FloatingPaths: React.FC<FloatingPathsProps> = ({
           />
         ))}
       </svg>
+
+      {/* GPU-composited flowing highlight layer — animates transform & opacity only */}
+      {!prefersReduced && (
+        <div
+          className={cn('absolute -inset-[6%]', driftClass)}
+          style={{ willChange: 'transform, opacity' }}
+        >
+          <svg
+            className={cn('block h-full w-full', strokeClassName)}
+            viewBox="0 0 696 316"
+            fill="none"
+            preserveAspectRatio="xMidYMid slice"
+            shapeRendering="geometricPrecision"
+          >
+            {accentPaths.map((path) => (
+              <path
+                key={`accent-${path.id}`}
+                d={path.d}
+                stroke="currentColor"
+                strokeWidth={path.width}
+                strokeOpacity={path.opacity}
+              />
+            ))}
+          </svg>
+        </div>
+      )}
     </div>
   );
 };

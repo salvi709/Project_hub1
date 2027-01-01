@@ -183,7 +183,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
       id="top"
       className="relative isolate overflow-hidden border-b border-[#1E1E1E] bg-[#050505] pt-14 pb-20 sm:pt-20 sm:pb-28"
     >
-      {/* Signature Monochrome Background Paths (@kokonutd/background-paths) — isolated static GPU layer */}
+      {/* Signature Monochrome Background Paths (@kokonutd/background-paths) — isolated GPU-animated layers */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -191,6 +191,9 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
       >
         <FloatingPaths position={1} pathCount={32} maxOpacity={0.38} />
         <FloatingPaths position={-1} pathCount={32} maxOpacity={0.3} />
+        {!prefersReduced && (
+          <div className="pf-light-sweep absolute inset-y-0 -left-1/2 w-full bg-[linear-gradient(108deg,transparent_36%,rgba(255,255,255,0.085)_50%,transparent_64%)]" />
+        )}
       </div>
 
       {/* Soft center-only dark scrim so headline stays razor sharp while side/top ribbons shine */}
@@ -215,13 +218,13 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
         className="relative z-10 isolate mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"
         style={{ transform: 'translateZ(0)' }}
       >
-        {/* Subtle floating monochrome marketing tags (scroll parallax only — rock-solid on hover) */}
+        {/* Subtle floating monochrome marketing tags (scroll parallax + GPU-only CSS float) */}
         <motion.div
           style={prefersReduced ? undefined : { y: tagLeftY }}
           className="pointer-events-none absolute left-4 top-20 hidden lg:block"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#2C2C2C] bg-[#0D0D0D] px-3.5 py-1.5 text-[11px] font-medium text-[#D4D4D4] shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+          <div className="pf-float-up inline-flex items-center gap-2 rounded-full border border-[#2C2C2C] bg-[#0D0D0D] px-3.5 py-1.5 text-[11px] font-medium text-[#D4D4D4] shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-white pf-live-dot" />
             <span>Built for Better Collaboration</span>
           </div>
         </motion.div>
@@ -230,7 +233,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
           style={prefersReduced ? undefined : { y: tagRightY }}
           className="pointer-events-none absolute right-4 top-32 hidden lg:block"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#2C2C2C] bg-[#0D0D0D] px-3.5 py-1.5 text-[11px] font-medium text-[#D4D4D4] shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
+          <div className="pf-float-down inline-flex items-center gap-2 rounded-full border border-[#2C2C2C] bg-[#0D0D0D] px-3.5 py-1.5 text-[11px] font-medium text-[#D4D4D4] shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
             <Sparkles className="h-3 w-3 text-white/80" />
             <span>Stay Organized. Move Faster.</span>
           </div>
@@ -245,7 +248,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
         >
           {/* Marketing pill badge */}
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#2E2E2E] bg-[#111111] px-3.5 py-1.5 text-[11px] font-medium tracking-[0.04em] text-[#D4D4D4]">
-            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+            <span className="h-1.5 w-1.5 rounded-full bg-white pf-live-dot" />
             <span>Your Workspace. Your Flow.</span>
             <span className="text-[#525252]" aria-hidden="true">|</span>
             <span className="text-[#8C8C8C]">Project Operating System</span>
@@ -292,7 +295,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               to={getStartedPath}
-              className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white px-7 text-sm font-semibold text-[#050505] transition-colors duration-200 hover:bg-[#EAEAEA] active:scale-[0.985] sm:w-auto"
+              className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white px-7 text-sm font-semibold text-[#050505] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[#EAEAEA] active:scale-[0.985] sm:w-auto"
             >
               <span>Get Started</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -300,7 +303,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ getStartedPath }) => {
             <a
               href="#platform"
               onClick={handleExplorePlatform}
-              className="inline-flex h-12 w-full items-center justify-center rounded-xl border border-[#363636] bg-[#111111] px-7 text-sm font-semibold text-white transition-colors duration-200 hover:border-[#666666] hover:bg-[#1A1A1A] active:scale-[0.985] sm:w-auto"
+              className="inline-flex h-12 w-full items-center justify-center rounded-xl border border-[#363636] bg-[#111111] px-7 text-sm font-semibold text-white transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#666666] hover:bg-[#1A1A1A] active:scale-[0.985] sm:w-auto"
             >
               Explore the OS
             </a>
