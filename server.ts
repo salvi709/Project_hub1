@@ -283,9 +283,36 @@ async function createApp() {
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: false,
+        ws: false,
+        watch: null,
+      },
       appType: 'spa',
     });
+
+    // Vite 8 still emits wsTransport.connect() in /@vite/client even with hmr: false,
+    // which fails against the preview proxy with "WebSocket closed without opened."
+    // Make the socket transport a quiet no-op while preserving style/HMR API exports.
+    app.get('/@vite/client', async (_req: Request, res: Response, next: NextFunction) => {
+      try {
+        const transformed = await vite.transformRequest('/@vite/client');
+        if (!transformed?.code) {
+          next();
+          return;
+        }
+        const patched = transformed.code
+          .replace('await wsTransport.connect(handlers);', 'return;')
+          .replace('wsTransport.send(data);', '');
+        res.setHeader('Content-Type', 'application/javascript');
+        res.setHeader('Cache-Control', 'no-cache');
+        res.send(patched);
+      } catch {
+        next();
+      }
+    });
+
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
